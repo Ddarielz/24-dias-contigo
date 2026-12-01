@@ -207,6 +207,7 @@
   let lastFocusedTrigger = null;
   let envelopeTimers = [];
   let isEnvelopeOpening = false;
+  let starfieldController = { sync() {} };
 
   /* ============================================================
      UTILIDADES DE FECHAS Y TIEMPO (-07:00)
@@ -584,7 +585,7 @@
       { glyph: "♥", color: "#F9A8D4" },
       { glyph: "✧", color: "#FFFDF5" }
     ];
-    const count = 14;
+    const count = 10;
 
     for (let i = 0; i < count; i += 1) {
       const p = document.createElement("span");
@@ -688,6 +689,9 @@
         dom.letterImage.src = item.imagen;
         dom.letterImage.alt = item.titulo || `Imagen del día ${item.dia}`;
         dom.letterFigure.hidden = false;
+        if (typeof dom.letterImage.decode === "function") {
+          dom.letterImage.decode().catch(() => {});
+        }
       } else if (dom.letterImage && dom.letterFigure) {
         dom.letterImage.removeAttribute("src");
         dom.letterImage.alt = "";
@@ -707,6 +711,7 @@
 
       dom.modal.hidden = false;
       document.body.classList.add("modal-open");
+      starfieldController.sync();
 
       window.requestAnimationFrame(() => {
         if (dom.envelopeTrigger) dom.envelopeTrigger.focus();
@@ -761,6 +766,7 @@
 
     dom.modal.hidden = false;
     document.body.classList.add("modal-open");
+    starfieldController.sync();
     dom.modalPanel.scrollTop = 0;
 
     window.requestAnimationFrame(() => {
@@ -772,6 +778,7 @@
     if (dom.modal.hidden) return;
     dom.modal.hidden = true;
     document.body.classList.remove("modal-open");
+    starfieldController.sync();
     dom.modalSparkles.innerHTML = "";
     resetEnvelopeView();
 
@@ -785,7 +792,7 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const glyphs = ["✦", "✧", "❄"];
-    const count = 14;
+    const count = 10;
     for (let i = 0; i < count; i += 1) {
       const spark = document.createElement("span");
       spark.className = "modal__sparkle";
@@ -959,57 +966,61 @@
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const palette = [
-      { r: 255, g: 253, b: 245 },
-      { r: 196, g: 181, b: 253 },
-      { r: 147, g: 197, b: 253 },
-      { r: 255, g: 238, b: 85 }
-    ];
+    const palette = ["#FFFDF5", "#C4B5FD", "#93C5FD", "#FFEE55"];
+    const FRAME_INTERVAL = 33; // ~30 fps: suave y ligero para batería y GPU
 
     let width = 0;
     let height = 0;
     let stars = [];
     let snowflakes = [];
     let rafId = null;
+    let lastFrameAt = 0;
+    let resizeTimer = null;
+
+    function shouldAnimate() {
+      return (
+        !prefersReducedMotion &&
+        !document.hidden &&
+        !document.body.classList.contains("intro-open") &&
+        !document.body.classList.contains("modal-open")
+      );
+    }
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const starCount = Math.max(45, Math.min(105, Math.floor((width * height) / 14500)));
+      const starCount = Math.max(28, Math.min(58, Math.floor((width * height) / 22000)));
       stars = Array.from({ length: starCount }, () => {
-        const isGolden = Math.random() < 0.14;
-        const color = isGolden ? palette[3] : palette[Math.floor(Math.random() * 3)];
+        const isGolden = Math.random() < 0.16;
         return {
           x: Math.random() * width,
           y: Math.random() * height,
-          radius: isGolden ? 0.8 + Math.random() * 1 : 0.4 + Math.random() * 1.1,
-          baseAlpha: isGolden ? 0.22 + Math.random() * 0.26 : 0.12 + Math.random() * 0.34,
-          twinkleSpeed: 0.35 + Math.random() * 1.1,
+          radius: isGolden ? 0.9 + Math.random() * 0.9 : 0.45 + Math.random() * 1.0,
+          baseAlpha: isGolden ? 0.24 + Math.random() * 0.24 : 0.14 + Math.random() * 0.3,
+          twinkleSpeed: 0.4 + Math.random() * 1.0,
           phase: Math.random() * Math.PI * 2,
-          color
+          color: isGolden ? palette[3] : palette[Math.floor(Math.random() * 3)]
         };
       });
 
-      const snowCount = Math.max(16, Math.min(36, Math.floor(width / 34)));
+      const snowCount = Math.max(10, Math.min(20, Math.floor(width / 56)));
       snowflakes = Array.from({ length: snowCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        radius: 0.8 + Math.random() * 1.5,
-        speedY: 0.18 + Math.random() * 0.36,
-        swayAmp: 0.12 + Math.random() * 0.28,
-        swaySpeed: 0.45 + Math.random() * 0.8,
+        radius: 0.9 + Math.random() * 1.4,
+        speedY: 0.32 + Math.random() * 0.55,
+        swayAmp: 0.16 + Math.random() * 0.32,
+        swaySpeed: 0.45 + Math.random() * 0.75,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.12 + Math.random() * 0.2
+        alpha: 0.14 + Math.random() * 0.2
       }));
 
-      if (prefersReducedMotion) {
-        drawFrame(performance.now(), false);
-      }
+      drawFrame(performance.now(), false);
     }
 
     function drawFrame(now, animate) {
@@ -1019,14 +1030,14 @@
       for (let i = 0; i < stars.length; i += 1) {
         const s = stars[i];
         const twinkle = animate ? 0.55 + 0.45 * Math.sin(t * s.twinkleSpeed + s.phase) : 0.85;
-        const alpha = s.baseAlpha * twinkle;
-
+        ctx.globalAlpha = s.baseAlpha * twinkle;
+        ctx.fillStyle = s.color;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${s.color.r}, ${s.color.g}, ${s.color.b}, ${alpha.toFixed(3)})`;
         ctx.fill();
       }
 
+      ctx.fillStyle = "#EBF0FF";
       for (let i = 0; i < snowflakes.length; i += 1) {
         const f = snowflakes[i];
         if (animate) {
@@ -1040,41 +1051,50 @@
           if (f.x > width + 6) f.x = -6;
         }
 
+        ctx.globalAlpha = f.alpha;
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(235, 240, 255, ${f.alpha.toFixed(3)})`;
         ctx.fill();
       }
+
+      ctx.globalAlpha = 1;
     }
 
     function loop(now) {
-      drawFrame(now, true);
+      if (!shouldAnimate()) {
+        rafId = null;
+        return;
+      }
+
+      if (now - lastFrameAt >= FRAME_INTERVAL) {
+        lastFrameAt = now;
+        drawFrame(now, true);
+      }
+
       rafId = window.requestAnimationFrame(loop);
     }
 
-    function start() {
-      if (prefersReducedMotion || rafId !== null) return;
-      rafId = window.requestAnimationFrame(loop);
-    }
-
-    function stop() {
-      if (rafId !== null) {
+    function sync() {
+      if (shouldAnimate()) {
+        if (rafId === null) {
+          lastFrameAt = performance.now();
+          rafId = window.requestAnimationFrame(loop);
+        }
+      } else if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
         rafId = null;
       }
     }
 
+    starfieldController = { sync };
     resize();
-    start();
+    sync();
 
-    window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        stop();
-      } else {
-        start();
-      }
+    window.addEventListener("resize", () => {
+      if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 160);
     });
+    document.addEventListener("visibilitychange", sync);
   }
 
   /* ============================================================
@@ -1181,7 +1201,7 @@
           retriggerClass(dom.giftIntroHint, "is-pop");
         }
 
-        spawnIntroSparks(10 + taps * 2, 55, 135 + taps * 18);
+        spawnIntroSparks(7 + taps, 55, 130 + taps * 16);
         return;
       }
 
@@ -1189,13 +1209,14 @@
       isOpening = true;
       overlay.dataset.taps = String(INTRO_REQUIRED_TAPS);
       markIntroOpened();
-      spawnIntroSparks(32, 75, 235);
+      spawnIntroSparks(20, 75, 220);
       overlay.classList.add("is-opening");
 
-      const finishDelay = prefersReducedMotion ? 30 : 1040;
+      const finishDelay = prefersReducedMotion ? 30 : 980;
       window.setTimeout(() => {
         document.body.classList.remove("intro-open");
         overlay.remove();
+        starfieldController.sync();
       }, finishDelay);
     }
 

@@ -1,6 +1,9 @@
 # Carpeta de imágenes personales (se mantiene fuera de GitHub)
 imagenes/
 
+# Estado local de Netlify CLI
+.netlify/
+
 # Archivos temporales del sistema
 .DS_Store
 Thumbs.db

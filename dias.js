@@ -29,7 +29,7 @@ Preparé este calendario de adviento especialmente para ti. Cada mañana a las 7
 
 Gracias por iluminar mis días como las estrellas en la noche. ¡Feliz 1 de diciembre!
 `,
-    imagen: "",
+    imagen: "imagenes/dia1.jpg",
     linkTexto: "",
     linkUrl: ""
   },

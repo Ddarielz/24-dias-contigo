@@ -131,40 +131,25 @@ html.skip-intro #gift-intro {
   width: 50.2%;
   background-color: var(--bg-deep);
   background-image:
-    radial-gradient(circle, rgba(255, 238, 85, 0.34) 1.2px, transparent 1.8px),
-    radial-gradient(circle, rgba(196, 181, 253, 0.28) 1px, transparent 1.6px),
-    radial-gradient(circle, rgba(147, 197, 253, 0.25) 0.9px, transparent 1.5px),
-    repeating-linear-gradient(
-      45deg,
-      rgba(109, 40, 217, 0.12) 0px,
-      rgba(109, 40, 217, 0.12) 2px,
-      transparent 2px,
-      transparent 22px
-    ),
-    repeating-linear-gradient(
-      -45deg,
-      rgba(37, 99, 235, 0.11) 0px,
-      rgba(37, 99, 235, 0.11) 2px,
-      transparent 2px,
-      transparent 22px
-    ),
-    radial-gradient(ellipse 90% 70% at 50% 42%, rgba(109, 40, 217, 0.32), rgba(37, 99, 235, 0.18) 52%, rgba(11, 13, 20, 0.98) 92%);
-  background-size: 46px 46px, 34px 34px, 58px 58px, 100% 100%, 100% 100%, 100% 100%;
-  background-position: 8px 10px, 22px 26px, 15px 4px, 0 0, 0 0, 0 0;
+    radial-gradient(circle, rgba(255, 238, 85, 0.32) 1.2px, transparent 1.8px),
+    radial-gradient(circle, rgba(196, 181, 253, 0.24) 1px, transparent 1.6px),
+    radial-gradient(ellipse 95% 75% at 50% 42%, rgba(109, 40, 217, 0.34), rgba(37, 99, 235, 0.18) 54%, rgba(11, 13, 20, 0.98) 92%);
+  background-size: 46px 46px, 34px 34px, 100% 100%;
+  background-position: 8px 10px, 22px 26px, 0 0;
+  contain: strict;
   will-change: transform;
-  transition: transform 0.82s cubic-bezier(0.76, 0, 0.24, 1);
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.78s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .gift-intro__panel--left {
   left: 0;
   border-right: 1px solid rgba(255, 238, 85, 0.14);
-  box-shadow: inset -14px 0 30px rgba(0, 0, 0, 0.42);
 }
 
 .gift-intro__panel--right {
   right: 0;
   border-left: 1px solid rgba(255, 238, 85, 0.14);
-  box-shadow: inset 14px 0 30px rgba(0, 0, 0, 0.42);
 }
 
 /* Listones cruzados en amarillo brillante (#FFEE55) */
@@ -172,12 +157,11 @@ html.skip-intro #gift-intro {
   position: absolute;
   z-index: 2;
   pointer-events: none;
-  box-shadow:
-    0 0 28px rgba(255, 238, 85, 0.36),
-    0 6px 18px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 22px rgba(255, 238, 85, 0.34);
+  will-change: transform, opacity;
   transition:
-    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.38s ease;
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.36s ease;
 }
 
 .gift-intro__ribbon--v {
@@ -234,7 +218,7 @@ html.skip-intro #gift-intro {
   color: var(--accent-yellow);
   font-size: var(--size, 16px);
   line-height: 1;
-  text-shadow: 0 0 12px rgba(255, 238, 85, 0.95), 0 0 22px rgba(255, 238, 85, 0.6);
+  text-shadow: 0 0 10px rgba(255, 238, 85, 0.85);
   will-change: transform, opacity;
   animation: sparkFly var(--dur, 720ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -247,11 +231,12 @@ html.skip-intro #gift-intro {
   z-index: 4;
   width: clamp(152px, 38vw, 212px);
   transform: translate(-50%, -50%) rotate(var(--bow-tilt)) scale(var(--bow-scale));
-  filter: drop-shadow(0 10px 28px rgba(255, 238, 85, 0.48)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0 8px 18px rgba(255, 238, 85, 0.42));
   pointer-events: none;
+  will-change: transform, opacity;
   transition:
-    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.36s ease;
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.34s ease;
 }
 
 .gift-intro__bow svg {
@@ -261,7 +246,7 @@ html.skip-intro #gift-intro {
 }
 
 .gift-intro__bow.is-bouncing {
-  animation: bowBounce 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  animation: bowBounce 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
 
 /* Tarjetita colgante estilo etiqueta de regalo */
@@ -276,7 +261,8 @@ html.skip-intro #gift-intro {
   transform-origin: top center;
   transform: translateX(-50%) rotate(-3deg);
   pointer-events: none;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
+  will-change: transform, opacity;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
 }
 
 .gift-intro__tag.is-swinging {
@@ -376,13 +362,12 @@ html.skip-intro #gift-intro {
   font-size: clamp(0.88rem, 3.6vw, 0.98rem);
   font-weight: 600;
   color: var(--cream);
-  background: rgba(11, 13, 20, 0.76);
-  border: 1px solid rgba(255, 238, 85, 0.45);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(11, 13, 20, 0.9);
+  border: 1px solid rgba(255, 238, 85, 0.48);
   box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.45),
-    0 0 20px rgba(255, 238, 85, 0.2);
+    0 10px 26px rgba(0, 0, 0, 0.48),
+    0 0 18px rgba(255, 238, 85, 0.22);
+  will-change: transform, opacity;
   animation: hintPulse 2.1s ease-in-out infinite;
 }
 
@@ -471,26 +456,24 @@ html.skip-intro #gift-intro {
 .ambient-glow {
   position: fixed;
   border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.22;
   pointer-events: none;
   z-index: 0;
 }
 
 .ambient-glow--purple {
-  width: 320px;
-  height: 320px;
-  top: -100px;
-  left: -80px;
-  background: radial-gradient(circle, var(--purple-bright), var(--purple-deep) 70%, transparent);
+  width: 520px;
+  height: 520px;
+  top: -190px;
+  left: -170px;
+  background: radial-gradient(circle, rgba(109, 40, 217, 0.22) 0%, rgba(76, 29, 149, 0.08) 42%, transparent 72%);
 }
 
 .ambient-glow--blue {
-  width: 340px;
-  height: 340px;
-  bottom: -130px;
-  right: -90px;
-  background: radial-gradient(circle, var(--blue-bright), var(--blue-deep) 70%, transparent);
+  width: 540px;
+  height: 540px;
+  bottom: -210px;
+  right: -180px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, rgba(30, 58, 138, 0.07) 42%, transparent 72%);
 }
 
 /* ============================================================
@@ -503,7 +486,7 @@ html.skip-intro #gift-intro {
   z-index: 30;
   width: 100%;
   background: var(--topbar-bg);
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
 }
 
 .topbar__inner {
@@ -807,14 +790,14 @@ html.skip-intro #gift-intro {
   text-align: left;
   cursor: pointer;
   overflow: hidden;
+  contain: layout paint;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 6px 16px rgba(0, 0, 0, 0.32);
+    0 5px 14px rgba(0, 0, 0, 0.3);
   transition:
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.24s ease,
-    border-color 0.24s ease,
-    opacity 0.24s ease;
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .bento-tile:focus-visible {
@@ -1010,11 +993,9 @@ html.skip-intro #gift-intro {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: rgba(11, 13, 20, 0.62);
-  border: 1px solid rgba(255, 253, 245, 0.16);
-  color: rgba(255, 253, 245, 0.88);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(11, 13, 20, 0.8);
+  border: 1px solid rgba(255, 253, 245, 0.18);
+  color: rgba(255, 253, 245, 0.9);
 }
 
 .bento-tile--day24 .bento-tile__status {
@@ -1057,10 +1038,9 @@ html.skip-intro #gift-intro {
   z-index: 1;
   width: 30px;
   height: 30px;
-  color: rgba(255, 253, 245, 0.92);
-  filter: drop-shadow(0 2px 4px rgba(11, 13, 20, 0.34));
+  color: rgba(255, 253, 245, 0.94);
   pointer-events: none;
-  transition: transform 0.24s ease;
+  transition: transform 0.2s ease;
 }
 
 .bento-tile__art svg {
@@ -1071,7 +1051,6 @@ html.skip-intro #gift-intro {
 
 .paper--noir .bento-tile__art {
   color: var(--accent-yellow);
-  filter: drop-shadow(0 0 8px rgba(255, 238, 85, 0.32));
 }
 
 .bento-tile--day1 .bento-tile__art {
@@ -1087,7 +1066,6 @@ html.skip-intro #gift-intro {
   width: 58px;
   height: 58px;
   color: #3B2803;
-  filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.25));
 }
 
 /* Contador compacto y discreto en la parte inferior si está bloqueada */
@@ -1099,8 +1077,8 @@ html.skip-intro #gift-intro {
   max-width: calc(100% - 36px);
   padding: 2px 5px;
   border-radius: 6px;
-  background: rgba(11, 13, 20, 0.72);
-  border: 1px solid rgba(255, 253, 245, 0.12);
+  background: rgba(11, 13, 20, 0.84);
+  border: 1px solid rgba(255, 253, 245, 0.14);
   color: var(--cream);
   font-size: 0.56rem;
   font-weight: 600;
@@ -1110,8 +1088,6 @@ html.skip-intro #gift-intro {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
 }
 
 .bento-tile--day1 .bento-tile__countdown {
@@ -1229,10 +1205,24 @@ html.skip-intro #gift-intro {
   transform: translateY(-1px) scale(0.98);
 }
 
-/* Disponible HOY: borde luminoso y pulso suave en amarillo #FFEE55 */
+/* Disponible HOY: borde luminoso y pulso suave en GPU (solo opacidad) */
 .bento-tile.is-today {
   border: 2px solid var(--accent-yellow);
-  animation: todayPulse 2.6s ease-in-out infinite;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 85, 0.48),
+    0 6px 20px rgba(0, 0, 0, 0.4),
+    0 0 18px rgba(255, 238, 85, 0.48);
+}
+
+.bento-tile.is-today::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--accent-yellow);
+  box-shadow: inset 0 0 16px rgba(255, 238, 85, 0.45);
+  pointer-events: none;
+  animation: todayPulse 2.4s ease-in-out infinite;
 }
 
 /* Ya abierto: opacidad ligeramente reducida + check dorado */
@@ -1292,15 +1282,14 @@ html.skip-intro #gift-intro {
   font-size: 0.86rem;
   font-weight: 500;
   color: var(--cream);
-  background: linear-gradient(135deg, rgba(20, 24, 36, 0.95), rgba(76, 29, 149, 0.92));
-  border: 1px solid rgba(255, 238, 85, 0.42);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(135deg, rgba(20, 24, 36, 0.96), rgba(76, 29, 149, 0.94));
+  border: 1px solid rgba(255, 238, 85, 0.45);
   box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.58),
-    0 0 22px rgba(255, 238, 85, 0.18);
+    0 12px 30px rgba(0, 0, 0, 0.56),
+    0 0 18px rgba(255, 238, 85, 0.16);
   pointer-events: none;
   opacity: 0;
+  will-change: transform, opacity;
   transform: translate(-50%, 16px) scale(0.96);
   transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1337,10 +1326,8 @@ html.skip-intro #gift-intro {
 .modal__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(6, 8, 15, 0.8);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  animation: fadeIn 0.24s ease forwards;
+  background: rgba(6, 8, 15, 0.86);
+  animation: fadeIn 0.22s ease forwards;
 }
 
 .modal__panel {
@@ -1773,8 +1760,9 @@ html.skip-intro #gift-intro {
     #FAF6EE;
   border: 1px solid rgba(234, 179, 8, 0.32);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-  transform: translateY(4px) scale(0.96);
-  transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1) 0.24s;
+  will-change: transform;
+  transform: translate3d(0, 4px, 0) scale(0.96);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
 }
 
 .envelope__paper-heart {
@@ -1816,10 +1804,11 @@ html.skip-intro #gift-intro {
   z-index: 5;
   transform-origin: top center;
   transform-style: preserve-3d;
+  will-change: transform;
   transform: rotateX(0deg);
   transition:
-    transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-    z-index 0s linear 0.24s;
+    transform 0.56s cubic-bezier(0.4, 0, 0.2, 1),
+    z-index 0s linear 0.22s;
 }
 
 .envelope__flap-face {
@@ -2165,18 +2154,8 @@ html.skip-intro #gift-intro {
 }
 
 @keyframes todayPulse {
-  0%, 100% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 238, 85, 0.4),
-      0 6px 20px rgba(0, 0, 0, 0.38),
-      0 0 14px rgba(255, 238, 85, 0.42);
-  }
-  50% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 238, 85, 0.6),
-      0 8px 24px rgba(0, 0, 0, 0.44),
-      0 0 28px rgba(255, 238, 85, 0.72);
-  }
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
 }
 
 @keyframes pulseDot {
@@ -2243,11 +2222,11 @@ html.skip-intro #gift-intro {
 @keyframes hintPulse {
   0%, 100% {
     transform: scale(1);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 238, 85, 0.2);
+    opacity: 0.92;
   }
   50% {
     transform: scale(1.03);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 28px rgba(255, 238, 85, 0.38);
+    opacity: 1;
   }
 }
 
@@ -2273,10 +2252,12 @@ html.skip-intro #gift-intro {
 
 @keyframes sealGlow {
   0%, 100% {
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42), 0 0 18px rgba(255, 238, 85, 0.56);
+    transform: translateX(-50%) scale(1);
+    opacity: 0.94;
   }
   50% {
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 30px rgba(255, 238, 85, 0.92);
+    transform: translateX(-50%) scale(1.07);
+    opacity: 1;
   }
 }
 
