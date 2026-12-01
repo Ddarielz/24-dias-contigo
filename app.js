@@ -1,0 +1,1242 @@
+(() => {
+  "use strict";
+
+  /* ============================================================
+     CONSTANTES, ORDEN BENTO Y PAPELES DE REGALO
+     ============================================================ */
+  const ADVENT_YEAR = 2026;
+  const ADVENT_MONTH = 12;
+  const UNLOCK_HOUR = "07:00:00";
+  const TIMEZONE_SUFFIX = "-07:00";
+  const TIMEZONE_OFFSET_MS = -7 * 60 * 60 * 1000;
+  const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
+  // Orden exacto desordenado (28 celdas = 7 filas x 4 columnas)
+  const BENTO_ORDER = [
+    1, 9, 17, 5, 12, 21, 3, 24, 14, 7, 19, 2,
+    10, 16, 22, 6, 13, 4, 20, 8, 15, 11, 23, 18
+  ];
+
+  // 5 papeles de regalo CSS alternados sin repetir vecinos + Día 24 Nochebuena
+  const PAPER_BY_DAY = {
+    1: "paper--dots",
+    9: "paper--stripes",
+    17: "paper--solid-purple",
+    5: "paper--stripes",
+    12: "paper--tartan",
+    21: "paper--dots",
+    3: "paper--solid-blue",
+    24: "paper--nochebuena",
+    14: "paper--stripes",
+    7: "paper--noir",
+    19: "paper--solid-blue",
+    2: "paper--dots",
+    10: "paper--dots",
+    16: "paper--noir",
+    22: "paper--stripes",
+    6: "paper--solid-purple",
+    13: "paper--solid-blue",
+    4: "paper--tartan",
+    20: "paper--dots",
+    8: "paper--noir",
+    15: "paper--tartan",
+    11: "paper--solid-purple",
+    23: "paper--stripes",
+    18: "paper--solid-blue"
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const IS_TEST_MODE = params.get("test") === "1";
+  const IS_INTRO_FORCED = params.get("intro") === "1";
+
+  // Todos los días respetan su horario oficial de desbloqueo (07:00:00-07:00)
+  const MANUALLY_UNLOCKED_DAYS = new Set([]);
+
+  const INTRO_STORAGE_KEY = "envoltura_abierta";
+  const INTRO_REQUIRED_TAPS = 5;
+  const INTRO_MESSAGES = [
+    "Toca el regalo para abrirlo ✨",
+    "Mmm, está bien amarrado... toca otra vez",
+    "Ya casi se desata el moño 👀",
+    "¡Un poquito más!",
+    "¡Último toque! 🎁"
+  ];
+
+  // Clave separada en modo prueba para no alterar el progreso real
+  const STORAGE_KEY = IS_TEST_MODE
+    ? "advent_2026_opened_days_test"
+    : "advent_2026_opened_days";
+
+  /* ============================================================
+     ICONOS DE ESTADO Y 24 ÍCONOS NAVIDEÑOS/MÁGICOS DISTINTOS
+     ============================================================ */
+  const STATUS_ICONS = {
+    lock: `
+      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
+        <path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path>
+      </svg>
+    `,
+    check: `
+      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    `,
+    star: `
+      <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true">
+        <path d="M12 2.5l2.3 6.2 6.2 2.3-6.2 2.3-2.3 6.2-2.3-6.2-6.2-2.3 6.2-2.3L12 2.5z"></path>
+      </svg>
+    `
+  };
+
+  const DAY_ICONS = {
+    // 1: Esfera navideña con estrellitas
+    1: `<svg viewBox="0 0 32 32" fill="none"><path d="M14 5h4v3h-4z" fill="currentColor"/><circle cx="16" cy="4" r="1.5" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="18" r="9.5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><path d="M7 16.5h18M7.8 20.5h16.4" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="18.5" r="1.1" fill="currentColor"/><circle cx="16" cy="18.5" r="1.1" fill="currentColor"/><circle cx="20" cy="18.5" r="1.1" fill="currentColor"/></svg>`,
+    // 2: Arbolito de Navidad
+    2: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 4l1.2 2.4 2.6.4-1.9 1.8.4 2.6L16 10l-2.3 1.2.4-2.6-1.9-1.8 2.6-.4L16 4z" fill="currentColor"/><path d="M16 9l6 7h-3l4.5 6h-3.5l4.5 5H7.5l4.5-5H8.5L13 16h-3l6-7z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><rect x="14.2" y="27" width="3.6" height="3" rx="0.8" fill="currentColor"/></svg>`,
+    // 3: Moño elegante
+    3: `<svg viewBox="0 0 32 32" fill="none"><path d="M15.2 15C10.5 15 5 15.5 4.2 11.4C3.5 7.8 7.5 5.8 11 8C13.6 9.7 14.8 12.6 15.5 14.8Z" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16.8 15C21.5 15 27 15.5 27.8 11.4C28.5 7.8 24.5 5.8 21 8C18.4 9.7 17.2 12.6 16.5 14.8Z" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.5 16.8L9 26M17.5 16.8L23 26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="15.2" r="2.3" fill="currentColor"/></svg>`,
+    // 4: Caja de regalo minimalista
+    4: `<svg viewBox="0 0 32 32" fill="none"><rect x="6" y="13" width="20" height="14" rx="2.5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="5" y="10" width="22" height="4.5" rx="1.5" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.6"/><path d="M16 10v17M16 10c-2.5-4-6-4-6-1.5S13.5 10 16 10zm0 0c2.5-4 6-4 6-1.5S18.5 10 16 10z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+    // 5: Campana navideña
+    5: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 7c-4.5 0-7.5 3.6-7.5 8.5 0 3.2-1.5 5.5-2.5 6.5h20c-1-1-2.5-3.3-2.5-6.5C23.5 10.6 20.5 7 16 7z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.2 22a2.8 2.8 0 0 0 5.6 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="5.5" r="1.5" fill="currentColor"/></svg>`,
+    // 6: Adorno gota vintage
+    6: `<svg viewBox="0 0 32 32" fill="none"><path d="M14 5h4v2.5h-4z" fill="currentColor"/><path d="M16 7.5C21 11.5 23 16 21 20.5 19.5 23.8 16 27.5 16 27.5s-3.5-3.7-5-7C9 16 11 11.5 16 7.5z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 7.5v20M11.5 16.5c2.8 1.5 6.2 1.5 9 0" stroke="currentColor" stroke-width="1.3"/></svg>`,
+    // 7: Media luna con estrellas
+    7: `<svg viewBox="0 0 32 32" fill="none"><path d="M21.5 19.8A8.5 8.5 0 0 1 11.2 8.5a8.5 8.5 0 1 0 12.3 11.3z" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 7l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8L22 7z" fill="currentColor"/><circle cx="25.5" cy="14" r="1.1" fill="currentColor"/></svg>`,
+    // 8: Estrella mágica de 8 puntas
+    8: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 4l2.7 8.3L27 15l-8.3 2.7L16 26l-2.7-8.3L5 15l8.3-2.7L16 4z" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="16" cy="15" r="2" fill="currentColor"/></svg>`,
+    // 9: Bota navideña
+    9: `<svg viewBox="0 0 32 32" fill="none"><rect x="12" y="5" width="11" height="4.5" rx="1.8" fill="currentColor" fill-opacity="0.34" stroke="currentColor" stroke-width="1.6"/><path d="M13 9.5v8.8l-3.8 2.2a3.8 3.8 0 0 0 2 7c3.8 0 10.8-2.2 10.8-7.5V9.5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17.5 14.5l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3.8-1.6z" fill="currentColor"/></svg>`,
+    // 10: Copo de nieve
+    10: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 4v24M5.6 10l20.8 12M26.4 10L5.6 22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M13.5 6.5L16 9l2.5-2.5M13.5 25.5L16 23l2.5 2.5M7 13.5l3-.8-.8-3M25 18.5l-3 .8.8 3M25 13.5l-3-.8.8-3M7 18.5l3 .8-.8 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    // 11: Corazón con destello
+    11: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 26.2S6 19.6 6 12.8A5.5 5.5 0 0 1 16 9.5a5.5 5.5 0 0 1 10 3.3c0 6.8-10 13.4-10 13.4z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 12.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z" fill="currentColor"/></svg>`,
+    // 12: Mitón de invierno
+    12: `<svg viewBox="0 0 32 32" fill="none"><path d="M11 22V12a6 6 0 0 1 12 0v5.5a2.5 2.5 0 0 1 2.5 2.5c0 2-1.8 3-3.5 3h-11v-1z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M11 16.5l-3-2.2a2.1 2.1 0 0 0-2.5 3.3l5.5 4.4" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="22.5" width="13" height="4" rx="1.8" fill="currentColor" fill-opacity="0.34" stroke="currentColor" stroke-width="1.6"/></svg>`,
+    // 13: Taza de chocolate caliente
+    13: `<svg viewBox="0 0 32 32" fill="none"><path d="M7 13h14v9a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5v-9z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M21 15h2.5a3 3 0 0 1 0 6H21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M11 9.5c0-1.5 1.5-1.8 1.5-3.2M16 9.5c0-1.5 1.5-1.8 1.5-3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+    // 14: Estrella fugaz
+    14: `<svg viewBox="0 0 32 32" fill="none"><path d="M21.5 7l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6L21.5 7z" fill="currentColor"/><path d="M15 17.5L5.5 25M12.5 14L6 19M18 20.5L11.5 26" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+    // 15: Farol navideño
+    15: `<svg viewBox="0 0 32 32" fill="none"><path d="M13 6a3 3 0 0 1 6 0M10 10h12l-1.5 14h-9L10 10z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10h14M10.5 24h11M16 14.2c1.2 1.5 1.2 3.3 0 4.3-1.2-1-1.2-2.8 0-4.3z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+    // 16: Casita de jengibre
+    16: `<svg viewBox="0 0 32 32" fill="none"><path d="M5.5 15L16 6.5 26.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 13.5V26h15V13.5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.5 26v-5.5a2.5 2.5 0 0 1 5 0V26" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="12.8" r="1.4" fill="currentColor"/></svg>`,
+    // 17: Esfera rombo / diamante vintage
+    17: `<svg viewBox="0 0 32 32" fill="none"><path d="M14.2 5h3.6v2.8h-3.6z" fill="currentColor"/><path d="M16 7.8L23 17l-7 10.2L9 17l7-9.2z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 17h13M12.5 12.5h7M12.5 21.5h7" stroke="currentColor" stroke-width="1.3"/></svg>`,
+    // 18: Muñeco de nieve minimalista
+    18: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="11.5" r="4.2" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.7"/><circle cx="16" cy="21.5" r="6" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.7"/><path d="M12.5 7.5h7M13.8 5h4.4v2.5h-4.4z" fill="currentColor" stroke="currentColor" stroke-width="1.3"/><circle cx="14.7" cy="11" r="0.8" fill="currentColor"/><circle cx="17.3" cy="11" r="0.8" fill="currentColor"/><circle cx="16" cy="20" r="0.9" fill="currentColor"/><circle cx="16" cy="23" r="0.9" fill="currentColor"/></svg>`,
+    // 19: Hojas de acebo / muérdago
+    19: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 17C12 12 6.5 12.5 5 16c3 1.5 3.5 4.5 7.5 4.5 1.8 0 3-.8 3.5-3.5z" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 17c4-5 9.5-4.5 11-1-3 1.5-3.5 4.5-7.5 4.5-1.8 0-3-.8-3.5-3.5z" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="14" r="1.9" fill="currentColor"/><circle cx="13.8" cy="16.5" r="1.7" fill="currentColor"/><circle cx="18.2" cy="16.5" r="1.7" fill="currentColor"/></svg>`,
+    // 20: Corona navideña
+    20: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16.5" r="8.8" stroke="currentColor" stroke-width="3.6" stroke-opacity="0.3"/><circle cx="16" cy="16.5" r="8.8" stroke="currentColor" stroke-width="1.7" stroke-dasharray="3.5 2.5"/><path d="M13 8.5l3 2 3-2M14.2 10.5L12 14M17.8 10.5L20 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="10" r="1.7" fill="currentColor"/></svg>`,
+    // 21: Vela navideña
+    21: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 5.5c2 2.4 2 4.8 0 6.3-2-1.5-2-3.9 0-6.3z" fill="currentColor"/><rect x="11.5" y="13" width="9" height="14" rx="1.8" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.7"/><path d="M9 27h14M13.5 13v3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+    // 22: Bastón de caramelo
+    22: `<svg viewBox="0 0 32 32" fill="none"><path d="M21 11.5a5 5 0 0 0-10 0v14a2.2 2.2 0 0 0 4.4 0v-14a.6.6 0 0 1 1.2 0v1.8a2.2 2.2 0 0 0 4.4 0v-1.8z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M11 15l4.4-2M11 20l4.4-2M11 24.5l4.4-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+    // 23: Carta / sobre con corazón
+    23: `<svg viewBox="0 0 32 32" fill="none"><rect x="5.5" y="9" width="21" height="15" rx="2.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 10.5L16 17.8l9.5-7.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="17.5" r="1.7" fill="currentColor"/></svg>`,
+    // 24: Trío de regalos de Nochebuena
+    24: `<svg viewBox="0 0 44 36" fill="none"><rect x="4" y="16" width="16" height="16" rx="2.5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2"/><path d="M4 21h16M12 16v16" stroke="currentColor" stroke-width="1.9"/><path d="M12 16c-2-3.5-5-3.5-5-1.2S10 16 12 16zm0 0c2-3.5 5-3.5 5-1.2S14 16 12 16z" stroke="currentColor" stroke-width="1.7"/><rect x="22" y="10" width="18" height="22" rx="2.5" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="2"/><path d="M22 16h18M31 10v22" stroke="currentColor" stroke-width="1.9"/><path d="M31 10c-2.2-3.8-5.5-3.8-5.5-1.3S28.8 10 31 10zm0 0c2.2-3.8 5.5-3.8 5.5-1.3S33.2 10 31 10z" stroke="currentColor" stroke-width="1.8"/><path d="M12 24.5l.8 1.7 1.8.3-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.3.8-1.7z" fill="currentColor"/></svg>`
+  };
+
+  /* ============================================================
+     REFERENCIAS AL DOM
+     ============================================================ */
+  const dom = {
+    giftIntro: document.getElementById("gift-intro"),
+    giftIntroBow: document.getElementById("gift-intro-bow"),
+    giftIntroTag: document.getElementById("gift-intro-tag"),
+    giftIntroHint: document.getElementById("gift-intro-hint"),
+    giftIntroDots: document.getElementById("gift-intro-dots"),
+    giftIntroSparks: document.getElementById("gift-intro-sparks"),
+    testBadge: document.getElementById("test-badge"),
+    soundToggle: document.getElementById("sound-toggle"),
+    grid: document.getElementById("calendar-grid"),
+    progressLabel: document.getElementById("progress-label"),
+    nextUnlockLabel: document.getElementById("next-unlock-label"),
+    toast: document.getElementById("toast"),
+    toastMessage: document.getElementById("toast-message"),
+    modal: document.getElementById("day-modal"),
+    modalBackdrop: document.getElementById("modal-backdrop"),
+    modalPanel: document.querySelector(".modal__panel"),
+    modalSparkles: document.getElementById("modal-sparkles"),
+    modalDayLabel: document.getElementById("modal-day-label"),
+    modalSpecialPill: document.getElementById("modal-special-pill"),
+    modalTypeBadge: document.getElementById("modal-type-badge"),
+    modalTitle: document.getElementById("modal-title"),
+    modalFigure: document.getElementById("modal-figure"),
+    modalImage: document.getElementById("modal-image"),
+    modalMessage: document.getElementById("modal-message"),
+    modalLinkWrap: document.getElementById("modal-link-wrap"),
+    modalLink: document.getElementById("modal-link"),
+    modalLinkText: document.getElementById("modal-link-text"),
+    modalClose: document.getElementById("modal-close"),
+    modalDone: document.getElementById("modal-done"),
+    letterStage: document.getElementById("letter-stage"),
+    letterBurst: document.getElementById("letter-burst"),
+    envelopeScene: document.getElementById("envelope-scene"),
+    envelopeDayLabel: document.getElementById("envelope-day-label"),
+    envelopeClose: document.getElementById("envelope-close"),
+    envelopeTrigger: document.getElementById("envelope-trigger"),
+    letterSheet: document.getElementById("letter-sheet"),
+    letterScroll: document.querySelector(".letter-sheet__scroll"),
+    letterDayLabel: document.getElementById("letter-day-label"),
+    letterSpecialPill: document.getElementById("letter-special-pill"),
+    letterClose: document.getElementById("letter-close"),
+    letterTitle: document.getElementById("letter-title"),
+    letterFigure: document.getElementById("letter-figure"),
+    letterImage: document.getElementById("letter-image"),
+    letterMessage: document.getElementById("letter-message"),
+    letterLinkWrap: document.getElementById("letter-link-wrap"),
+    letterLink: document.getElementById("letter-link"),
+    letterLinkText: document.getElementById("letter-link-text"),
+    letterDone: document.getElementById("letter-done")
+  };
+
+  /* ============================================================
+     ESTADO
+     ============================================================ */
+  const daysByNumber = normalizeDaysMap(typeof DIAS !== "undefined" ? DIAS : []);
+  const orderedDays = BENTO_ORDER
+    .map((num) => daysByNumber.get(num))
+    .filter(Boolean);
+  const openedDays = loadOpenedDays();
+  const cardRefs = new Map();
+  let toastTimeoutId = null;
+  let lastFocusedTrigger = null;
+  let envelopeTimers = [];
+  let isEnvelopeOpening = false;
+
+  /* ============================================================
+     UTILIDADES DE FECHAS Y TIEMPO (-07:00)
+     ============================================================ */
+  function normalizeDaysMap(source) {
+    const rawList = Array.isArray(source) ? source : Object.values(source || {});
+    const map = new Map();
+
+    rawList.forEach((item) => {
+      const dia = Number(item.dia);
+      if (!Number.isInteger(dia) || dia < 1 || dia > 24) return;
+      map.set(dia, {
+        dia,
+        especial: Boolean(item.especial),
+        titulo: item.titulo || `Día ${dia}`,
+        tipo: item.tipo || "Sorpresa",
+        mensaje: typeof item.mensaje === "string" ? item.mensaje : "",
+        imagen: typeof item.imagen === "string" ? item.imagen.trim() : "",
+        linkTexto: typeof item.linkTexto === "string" ? item.linkTexto.trim() : "",
+        linkUrl: typeof item.linkUrl === "string" ? item.linkUrl.trim() : "",
+        unlockAt: getUnlockTimestamp(dia)
+      });
+    });
+
+    return map;
+  }
+
+  function getUnlockTimestamp(dayNumber) {
+    const dd = String(dayNumber).padStart(2, "0");
+    return new Date(
+      `${ADVENT_YEAR}-${String(ADVENT_MONTH).padStart(2, "0")}-${dd}T${UNLOCK_HOUR}${TIMEZONE_SUFFIX}`
+    ).getTime();
+  }
+
+  function getTodayAdventDay(nowMs) {
+    const shifted = new Date(nowMs + TIMEZONE_OFFSET_MS);
+    const year = shifted.getUTCFullYear();
+    const month = shifted.getUTCMonth() + 1;
+    const day = shifted.getUTCDate();
+
+    if (year === ADVENT_YEAR && month === ADVENT_MONTH && day >= 1 && day <= 24) {
+      return day;
+    }
+    return null;
+  }
+
+  // Formato compacto para casillas bento (ej. "3d 8h", "8h 30m", o "12m 05s" en la última hora)
+  function formatCompactCountdown(diffMs) {
+    const totalSeconds = Math.max(1, Math.ceil(diffMs / 1000));
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    if (days > 0) {
+      return `${days}d ${hours}h`;
+    }
+    if (hours > 0) {
+      return `${hours}h ${minutes}m`;
+    }
+    return `${minutes}m ${String(seconds).padStart(2, "0")}s`;
+  }
+
+  // Formato detallado en vivo para el pie discreto de la tarjeta
+  function formatFullCountdown(diffMs) {
+    const totalSeconds = Math.max(1, Math.ceil(diffMs / 1000));
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    if (days > 0) {
+      return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+    return `${hours}h ${minutes}m ${seconds}s`;
+  }
+
+  function isSafeUrl(url) {
+    if (!url) return false;
+    try {
+      const parsed = new URL(url, window.location.href);
+      return ["http:", "https:", "mailto:"].includes(parsed.protocol);
+    } catch {
+      return false;
+    }
+  }
+
+  /* ============================================================
+     PERSISTENCIA (localStorage)
+     ============================================================ */
+  function loadOpenedDays() {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (!saved) return new Set();
+      const parsed = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return new Set();
+      return new Set(
+        parsed
+          .map(Number)
+          .filter((n) => Number.isInteger(n) && n >= 1 && n <= 24)
+      );
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveOpenedDays() {
+    try {
+      const ordered = Array.from(openedDays).sort((a, b) => a - b);
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(ordered));
+    } catch {
+      // Ignorar si el navegador bloquea localStorage
+    }
+  }
+
+  /* ============================================================
+     CONSTRUCCIÓN Y ACTUALIZACIÓN DEL GRID BENTO
+     ============================================================ */
+  function buildCalendar() {
+    const fragment = document.createDocumentFragment();
+
+    orderedDays.forEach((item) => {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      const paperClass = PAPER_BY_DAY[item.dia] || "paper--solid-purple";
+      tile.className = `bento-tile ${paperClass}`;
+      tile.dataset.day = String(item.dia);
+
+      if (item.dia === 1) tile.classList.add("bento-tile--day1");
+      if (item.dia === 24) tile.classList.add("bento-tile--day24");
+      if (item.especial) tile.classList.add("is-special");
+
+      // Arriba a la izquierda: pastilla crema con el número del día
+      const numPill = document.createElement("span");
+      numPill.className = "bento-tile__num";
+      numPill.textContent = String(item.dia);
+
+      // Arriba a la derecha: contenedor de candado / check dorado / estrella de hoy
+      const statusWrap = document.createElement("span");
+      statusWrap.className = "bento-tile__status";
+
+      const badge = document.createElement("span");
+      badge.className = "bento-tile__badge";
+
+      // Contador compacto discreto (solo visible cuando está bloqueada)
+      const countdown = document.createElement("span");
+      countdown.className = "bento-tile__countdown";
+      countdown.hidden = true;
+
+      if (item.dia === 24) {
+        statusWrap.append(countdown, badge);
+      } else {
+        statusWrap.append(badge);
+      }
+
+      // Abajo a la derecha: ícono SVG navideño/mágico distinto
+      const art = document.createElement("span");
+      art.className = "bento-tile__art";
+      art.setAttribute("aria-hidden", "true");
+      art.innerHTML = DAY_ICONS[item.dia] || DAY_ICONS[8];
+
+      tile.append(numPill, statusWrap, art);
+
+      if (item.dia === 24) {
+        const nochebuenaPill = document.createElement("span");
+        nochebuenaPill.className = "bento-tile__nochebuena";
+        nochebuenaPill.textContent = "Nochebuena";
+        tile.appendChild(nochebuenaPill);
+      } else {
+        tile.appendChild(countdown);
+      }
+
+      tile.addEventListener("click", () => handleCardClick(item, tile));
+      tile.addEventListener("animationend", (event) => {
+        if (event.animationName === "cardShake") {
+          tile.classList.remove("is-shaking");
+        }
+      });
+
+      cardRefs.set(item.dia, {
+        item,
+        el: tile,
+        badgeEl: badge,
+        countdownEl: countdown,
+        stateKey: ""
+      });
+
+      fragment.appendChild(tile);
+    });
+
+    dom.grid.innerHTML = "";
+    dom.grid.appendChild(fragment);
+  }
+
+  function updateCalendar() {
+    const nowMs = Date.now();
+    const todayAdventDay = getTodayAdventDay(nowMs);
+    let nextLockedDiff = null;
+    let openedVisibleCount = 0;
+
+    orderedDays.forEach((item) => {
+      const ref = cardRefs.get(item.dia);
+      if (!ref) return;
+
+      const diffMs = item.unlockAt - nowMs;
+      const isUnlocked = IS_TEST_MODE || MANUALLY_UNLOCKED_DAYS.has(item.dia) || diffMs <= 0;
+      const isOpened = isUnlocked && openedDays.has(item.dia);
+      const isToday = isUnlocked && todayAdventDay === item.dia;
+
+      if (isOpened) {
+        openedVisibleCount += 1;
+      }
+
+      if (!isUnlocked && (nextLockedDiff === null || diffMs < nextLockedDiff)) {
+        nextLockedDiff = diffMs;
+      }
+
+      const stateKey = `${isUnlocked ? "U" : "L"}-${isOpened ? "O" : "N"}-${isToday ? "T" : "F"}`;
+
+      if (ref.stateKey !== stateKey) {
+        ref.stateKey = stateKey;
+        renderTileState(ref, { isUnlocked, isOpened, isToday, diffMs });
+      } else if (!isUnlocked && ref.countdownEl) {
+        const compact = formatCompactCountdown(diffMs);
+        if (ref.countdownEl.textContent !== compact) {
+          ref.countdownEl.textContent = compact;
+        }
+      }
+    });
+
+    updateFooterProgress(openedVisibleCount, nextLockedDiff);
+  }
+
+  function renderTileState(ref, { isUnlocked, isOpened, isToday, diffMs }) {
+    const { item, el, badgeEl, countdownEl } = ref;
+
+    el.classList.toggle("is-locked", !isUnlocked);
+    el.classList.toggle("is-unlocked", isUnlocked);
+    el.classList.toggle("is-opened", isOpened);
+    el.classList.toggle("is-today", isToday);
+
+    if (!isUnlocked) {
+      badgeEl.hidden = false;
+      badgeEl.innerHTML = STATUS_ICONS.lock;
+      countdownEl.hidden = false;
+      countdownEl.textContent = formatCompactCountdown(diffMs);
+      el.setAttribute(
+        "aria-label",
+        `Día ${item.dia}, bloqueado. Disponible el ${item.dia} de diciembre a las 7:00 AM.`
+      );
+    } else if (isOpened) {
+      badgeEl.hidden = false;
+      badgeEl.innerHTML = STATUS_ICONS.check;
+      countdownEl.hidden = true;
+      countdownEl.textContent = "";
+      el.setAttribute(
+        "aria-label",
+        `Día ${item.dia}, ya abierto (${item.tipo}). Pulsa para volver a leer.`
+      );
+    } else if (isToday) {
+      badgeEl.hidden = false;
+      badgeEl.innerHTML = STATUS_ICONS.star;
+      countdownEl.hidden = true;
+      countdownEl.textContent = "";
+      el.setAttribute("aria-label", `Día ${item.dia}, disponible hoy. Pulsa para abrir.`);
+    } else {
+      badgeEl.hidden = false;
+      badgeEl.innerHTML = STATUS_ICONS.star;
+      countdownEl.hidden = true;
+      countdownEl.textContent = "";
+      el.setAttribute("aria-label", `Día ${item.dia}, disponible para abrir.`);
+    }
+  }
+
+  function updateFooterProgress(openedCount, nextLockedDiff) {
+    const total = orderedDays.length || 24;
+    if (dom.progressLabel) {
+      dom.progressLabel.textContent = `${openedCount} de ${total} abiertos`;
+    }
+    if (dom.nextUnlockLabel) {
+      if (IS_TEST_MODE) {
+        dom.nextUnlockLabel.textContent = "Vista previa activa";
+      } else if (nextLockedDiff !== null) {
+        dom.nextUnlockLabel.textContent = `Próximo en ${formatFullCountdown(nextLockedDiff)}`;
+      } else {
+        dom.nextUnlockLabel.textContent = "¡Feliz Navidad! ✦";
+      }
+    }
+  }
+
+  /* ============================================================
+     INTERACCIÓN CON CASILLAS, TOAST Y MODAL
+     ============================================================ */
+  function handleCardClick(item, tileEl) {
+    const nowMs = Date.now();
+    const diffMs = item.unlockAt - nowMs;
+    const isUnlocked = IS_TEST_MODE || MANUALLY_UNLOCKED_DAYS.has(item.dia) || diffMs <= 0;
+
+    if (!isUnlocked) {
+      triggerCardShake(tileEl);
+      soundEngine.playLockedTap();
+      const sweetMessage =
+        diffMs <= ONE_DAY_MS
+          ? "Todavía no, vuelve a las 7:00 AM ✨"
+          : `Todavía no, el día ${item.dia} se abre el ${item.dia} de dic a las 7:00 AM ✨`;
+      showToast(sweetMessage);
+      return;
+    }
+
+    const isFirstOpen = !openedDays.has(item.dia);
+    if (isFirstOpen) {
+      openedDays.add(item.dia);
+      saveOpenedDays();
+      updateCalendar();
+    }
+
+    soundEngine.playOpenChime();
+    openModal(item, tileEl, isFirstOpen);
+  }
+
+  function triggerCardShake(tileEl) {
+    tileEl.classList.remove("is-shaking");
+    void tileEl.offsetWidth;
+    tileEl.classList.add("is-shaking");
+  }
+
+  function showToast(message) {
+    dom.toastMessage.textContent = message;
+    dom.toast.classList.add("is-visible");
+
+    if (toastTimeoutId !== null) {
+      window.clearTimeout(toastTimeoutId);
+    }
+
+    toastTimeoutId = window.setTimeout(() => {
+      dom.toast.classList.remove("is-visible");
+      toastTimeoutId = null;
+    }, 3200);
+  }
+
+  function isLetterType(item) {
+    return typeof item.tipo === "string" && item.tipo.trim().toLowerCase() === "carta";
+  }
+
+  function clearEnvelopeTimers() {
+    envelopeTimers.forEach((id) => window.clearTimeout(id));
+    envelopeTimers = [];
+  }
+
+  function resetEnvelopeView() {
+    clearEnvelopeTimers();
+    isEnvelopeOpening = false;
+
+    if (dom.envelopeTrigger) {
+      dom.envelopeTrigger.classList.remove("is-opening");
+    }
+    if (dom.envelopeScene) {
+      dom.envelopeScene.classList.remove("is-fading", "is-opening-hint");
+      dom.envelopeScene.hidden = false;
+    }
+    if (dom.letterSheet) {
+      dom.letterSheet.hidden = true;
+    }
+    if (dom.letterBurst) {
+      dom.letterBurst.innerHTML = "";
+    }
+  }
+
+  function spawnLetterBurst() {
+    if (!dom.letterBurst || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const particles = [
+      { glyph: "♥", color: "#FFEE55" },
+      { glyph: "✦", color: "#FFEE55" },
+      { glyph: "♥", color: "#F9A8D4" },
+      { glyph: "✧", color: "#FFFDF5" }
+    ];
+    const count = 14;
+
+    for (let i = 0; i < count; i += 1) {
+      const p = document.createElement("span");
+      const spec = particles[i % particles.length];
+      p.className = "letter-particle";
+      p.textContent = spec.glyph;
+
+      const angle = -Math.PI * 0.9 + (Math.PI * 0.8 * i) / (count - 1) + (Math.random() - 0.5) * 0.25;
+      const dist = 70 + Math.random() * 110;
+      const dx = Math.round(Math.cos(angle) * dist);
+      const dy = Math.round(Math.sin(angle) * dist - 20);
+      const rot = Math.round((Math.random() - 0.5) * 90);
+      const size = Math.round(12 + Math.random() * 9);
+      const dur = Math.round(820 + Math.random() * 420);
+
+      p.style.setProperty("--dx", `${dx}px`);
+      p.style.setProperty("--dy", `${dy}px`);
+      p.style.setProperty("--rot", `${rot}deg`);
+      p.style.setProperty("--size", `${size}px`);
+      p.style.setProperty("--dur", `${dur}ms`);
+      p.style.setProperty("--p-color", spec.color);
+
+      const cleanup = () => {
+        if (p.parentNode) p.remove();
+      };
+      p.addEventListener("animationend", cleanup);
+      envelopeTimers.push(window.setTimeout(cleanup, dur + 120));
+
+      dom.letterBurst.appendChild(p);
+    }
+  }
+
+  function handleEnvelopeOpen() {
+    if (isEnvelopeOpening || !dom.envelopeTrigger || !dom.letterSheet) return;
+    isEnvelopeOpening = true;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    dom.envelopeTrigger.classList.add("is-opening");
+    if (dom.envelopeScene) {
+      dom.envelopeScene.classList.add("is-opening-hint");
+    }
+
+    spawnLetterBurst();
+    soundEngine.playOpenChime();
+
+    if (prefersReducedMotion) {
+      if (dom.envelopeScene) dom.envelopeScene.hidden = true;
+      dom.letterSheet.hidden = false;
+      if (dom.letterScroll) dom.letterScroll.scrollTop = 0;
+      dom.letterSheet.focus();
+      return;
+    }
+
+    envelopeTimers.push(
+      window.setTimeout(() => {
+        if (dom.envelopeScene) {
+          dom.envelopeScene.classList.add("is-fading");
+        }
+      }, 640)
+    );
+
+    envelopeTimers.push(
+      window.setTimeout(() => {
+        if (dom.envelopeScene) {
+          dom.envelopeScene.hidden = true;
+        }
+        dom.letterSheet.hidden = false;
+        if (dom.letterScroll) {
+          dom.letterScroll.scrollTop = 0;
+        }
+        window.requestAnimationFrame(() => {
+          dom.letterSheet.focus();
+        });
+      }, 860)
+    );
+  }
+
+  function openModal(item, triggerEl, isFirstOpen) {
+    lastFocusedTrigger = triggerEl;
+    clearEnvelopeTimers();
+
+    const dayLabelText =
+      item.dia === 24
+        ? "Día 24 · Nochebuena"
+        : `Día ${item.dia} · ${item.dia} de diciembre`;
+
+    // Si el regalo es tipo "Carta", mostramos el sobre interactivo 3D
+    if (isLetterType(item) && dom.letterStage) {
+      dom.modal.dataset.mode = "carta";
+      dom.modal.setAttribute("aria-labelledby", "letter-title");
+      dom.letterStage.hidden = false;
+      resetEnvelopeView();
+
+      if (dom.envelopeDayLabel) dom.envelopeDayLabel.textContent = dayLabelText;
+      if (dom.letterDayLabel) dom.letterDayLabel.textContent = dayLabelText;
+      if (dom.letterSpecialPill) dom.letterSpecialPill.hidden = !item.especial;
+      if (dom.letterTitle) dom.letterTitle.textContent = item.titulo;
+      if (dom.letterMessage) dom.letterMessage.textContent = item.mensaje;
+
+      if (item.imagen && dom.letterImage && dom.letterFigure) {
+        dom.letterImage.src = item.imagen;
+        dom.letterImage.alt = item.titulo || `Imagen del día ${item.dia}`;
+        dom.letterFigure.hidden = false;
+      } else if (dom.letterImage && dom.letterFigure) {
+        dom.letterImage.removeAttribute("src");
+        dom.letterImage.alt = "";
+        dom.letterFigure.hidden = true;
+      }
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.letterLink && dom.letterLinkWrap) {
+        dom.letterLink.href = item.linkUrl;
+        if (dom.letterLinkText) {
+          dom.letterLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.letterLinkWrap.hidden = false;
+      } else if (dom.letterLink && dom.letterLinkWrap) {
+        dom.letterLink.removeAttribute("href");
+        dom.letterLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+
+      window.requestAnimationFrame(() => {
+        if (dom.envelopeTrigger) dom.envelopeTrigger.focus();
+      });
+      return;
+    }
+
+    // Modal estándar para el resto de tipos (Sorpresa, Cupón, Recuerdo, etc.)
+    dom.modal.dataset.mode = "standard";
+    dom.modal.setAttribute("aria-labelledby", "modal-title");
+    if (dom.letterStage) {
+      dom.letterStage.hidden = true;
+    }
+
+    dom.modalPanel.dataset.special = item.especial ? "true" : "false";
+    dom.modalDayLabel.textContent = dayLabelText;
+    dom.modalSpecialPill.hidden = !item.especial;
+
+    if (item.tipo) {
+      dom.modalTypeBadge.textContent = item.tipo;
+      dom.modalTypeBadge.hidden = false;
+    } else {
+      dom.modalTypeBadge.hidden = true;
+    }
+
+    dom.modalTitle.textContent = item.titulo;
+    dom.modalMessage.textContent = item.mensaje;
+
+    if (item.imagen) {
+      dom.modalImage.src = item.imagen;
+      dom.modalImage.alt = item.titulo || `Imagen del día ${item.dia}`;
+      dom.modalFigure.hidden = false;
+    } else {
+      dom.modalImage.removeAttribute("src");
+      dom.modalImage.alt = "";
+      dom.modalFigure.hidden = true;
+    }
+
+    if (item.linkUrl && isSafeUrl(item.linkUrl)) {
+      dom.modalLink.href = item.linkUrl;
+      dom.modalLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+      dom.modalLinkWrap.hidden = false;
+    } else {
+      dom.modalLink.removeAttribute("href");
+      dom.modalLinkWrap.hidden = true;
+    }
+
+    dom.modalSparkles.innerHTML = "";
+    if (isFirstOpen) {
+      spawnModalSparkles();
+    }
+
+    dom.modal.hidden = false;
+    document.body.classList.add("modal-open");
+    dom.modalPanel.scrollTop = 0;
+
+    window.requestAnimationFrame(() => {
+      dom.modalPanel.focus();
+    });
+  }
+
+  function closeModal() {
+    if (dom.modal.hidden) return;
+    dom.modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    dom.modalSparkles.innerHTML = "";
+    resetEnvelopeView();
+
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
+      lastFocusedTrigger.focus();
+      lastFocusedTrigger = null;
+    }
+  }
+
+  function spawnModalSparkles() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const glyphs = ["✦", "✧", "❄"];
+    const count = 14;
+    for (let i = 0; i < count; i += 1) {
+      const spark = document.createElement("span");
+      spark.className = "modal__sparkle";
+      spark.textContent = glyphs[i % glyphs.length];
+      spark.style.left = `${10 + Math.random() * 80}%`;
+      spark.style.top = `${12 + Math.random() * 48}%`;
+      spark.style.animationDelay = `${(Math.random() * 0.35).toFixed(2)}s`;
+      spark.style.setProperty("--tx", `${Math.round((Math.random() - 0.5) * 70)}px`);
+      spark.style.setProperty("--ty", `${Math.round(-25 - Math.random() * 55)}px`);
+      dom.modalSparkles.appendChild(spark);
+    }
+  }
+
+  function bindModalEvents() {
+    dom.modalClose.addEventListener("click", closeModal);
+    dom.modalDone.addEventListener("click", closeModal);
+    dom.modalBackdrop.addEventListener("click", closeModal);
+
+    if (dom.envelopeTrigger) {
+      dom.envelopeTrigger.addEventListener("click", handleEnvelopeOpen);
+    }
+    if (dom.envelopeClose) {
+      dom.envelopeClose.addEventListener("click", closeModal);
+    }
+    if (dom.letterClose) {
+      dom.letterClose.addEventListener("click", closeModal);
+    }
+    if (dom.letterDone) {
+      dom.letterDone.addEventListener("click", closeModal);
+    }
+
+    dom.modalImage.addEventListener("error", () => {
+      dom.modalFigure.hidden = true;
+    });
+
+    if (dom.letterImage && dom.letterFigure) {
+      dom.letterImage.addEventListener("error", () => {
+        dom.letterFigure.hidden = true;
+      });
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !dom.modal.hidden) {
+        closeModal();
+      }
+    });
+  }
+
+  /* ============================================================
+     CAJITA MUSICAL NAVIDEÑA SUAVE (WEB AUDIO API SIN ARCHIVOS)
+     ============================================================ */
+  const soundEngine = (() => {
+    let audioCtx = null;
+    let isPlaying = false;
+    let stepTimer = null;
+    let noteIndex = 0;
+
+    // Melodía suave estilo cajita musical invernal (Hz)
+    const melody = [
+      523.25, 659.25, 783.99, 659.25,
+      587.33, 783.99, 987.77, 783.99,
+      659.25, 783.99, 1046.5, 987.77,
+      880.0, 783.99, 659.25, 587.33
+    ];
+
+    function ensureContext() {
+      const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextCtor) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioContextCtor();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playBell(freq, duration = 1.4, volume = 0.038) {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const harmonic = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      harmonic.type = "triangle";
+      harmonic.frequency.setValueAtTime(freq * 2, now);
+
+      const harmonicGain = ctx.createGain();
+      harmonicGain.gain.setValueAtTime(0.16, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      harmonic.connect(harmonicGain);
+      harmonicGain.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      harmonic.start(now);
+      osc.stop(now + duration + 0.05);
+      harmonic.stop(now + duration + 0.05);
+    }
+
+    function tickMelody() {
+      if (!isPlaying) return;
+      const freq = melody[noteIndex % melody.length];
+      playBell(freq, 1.5, 0.032);
+      noteIndex += 1;
+      stepTimer = window.setTimeout(tickMelody, 620);
+    }
+
+    function toggle() {
+      if (isPlaying) {
+        isPlaying = false;
+        if (stepTimer !== null) {
+          window.clearTimeout(stepTimer);
+          stepTimer = null;
+        }
+        return false;
+      }
+
+      const ctx = ensureContext();
+      if (!ctx) return false;
+
+      isPlaying = true;
+      tickMelody();
+      return true;
+    }
+
+    function playOpenChime() {
+      if (!isPlaying) return;
+      playBell(783.99, 0.7, 0.045);
+      window.setTimeout(() => playBell(1046.5, 1.0, 0.042), 95);
+    }
+
+    function playLockedTap() {
+      if (!isPlaying) return;
+      playBell(329.63, 0.22, 0.028);
+    }
+
+    return { toggle, playOpenChime, playLockedTap };
+  })();
+
+  function bindSoundButton() {
+    if (!dom.soundToggle) return;
+    dom.soundToggle.addEventListener("click", () => {
+      const active = soundEngine.toggle();
+      dom.soundToggle.classList.toggle("is-playing", active);
+      dom.soundToggle.setAttribute("aria-pressed", active ? "true" : "false");
+      dom.soundToggle.setAttribute(
+        "aria-label",
+        active ? "Silenciar sonido navideño" : "Activar sonido navideño"
+      );
+    });
+  }
+
+  /* ============================================================
+     FONDO ANIMADO MUY SUTIL DE ESTRELLAS Y NIEVE (CANVAS)
+     ============================================================ */
+  function initStarfield() {
+    const canvas = document.getElementById("starfield");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const palette = [
+      { r: 255, g: 253, b: 245 },
+      { r: 196, g: 181, b: 253 },
+      { r: 147, g: 197, b: 253 },
+      { r: 255, g: 238, b: 85 }
+    ];
+
+    let width = 0;
+    let height = 0;
+    let stars = [];
+    let snowflakes = [];
+    let rafId = null;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const starCount = Math.max(45, Math.min(105, Math.floor((width * height) / 14500)));
+      stars = Array.from({ length: starCount }, () => {
+        const isGolden = Math.random() < 0.14;
+        const color = isGolden ? palette[3] : palette[Math.floor(Math.random() * 3)];
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: isGolden ? 0.8 + Math.random() * 1 : 0.4 + Math.random() * 1.1,
+          baseAlpha: isGolden ? 0.22 + Math.random() * 0.26 : 0.12 + Math.random() * 0.34,
+          twinkleSpeed: 0.35 + Math.random() * 1.1,
+          phase: Math.random() * Math.PI * 2,
+          color
+        };
+      });
+
+      const snowCount = Math.max(16, Math.min(36, Math.floor(width / 34)));
+      snowflakes = Array.from({ length: snowCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: 0.8 + Math.random() * 1.5,
+        speedY: 0.18 + Math.random() * 0.36,
+        swayAmp: 0.12 + Math.random() * 0.28,
+        swaySpeed: 0.45 + Math.random() * 0.8,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.12 + Math.random() * 0.2
+      }));
+
+      if (prefersReducedMotion) {
+        drawFrame(performance.now(), false);
+      }
+    }
+
+    function drawFrame(now, animate) {
+      ctx.clearRect(0, 0, width, height);
+      const t = now * 0.001;
+
+      for (let i = 0; i < stars.length; i += 1) {
+        const s = stars[i];
+        const twinkle = animate ? 0.55 + 0.45 * Math.sin(t * s.twinkleSpeed + s.phase) : 0.85;
+        const alpha = s.baseAlpha * twinkle;
+
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${s.color.r}, ${s.color.g}, ${s.color.b}, ${alpha.toFixed(3)})`;
+        ctx.fill();
+      }
+
+      for (let i = 0; i < snowflakes.length; i += 1) {
+        const f = snowflakes[i];
+        if (animate) {
+          f.y += f.speedY;
+          f.x += Math.sin(t * f.swaySpeed + f.phase) * f.swayAmp;
+          if (f.y > height + 6) {
+            f.y = -6;
+            f.x = Math.random() * width;
+          }
+          if (f.x < -6) f.x = width + 6;
+          if (f.x > width + 6) f.x = -6;
+        }
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(235, 240, 255, ${f.alpha.toFixed(3)})`;
+        ctx.fill();
+      }
+    }
+
+    function loop(now) {
+      drawFrame(now, true);
+      rafId = window.requestAnimationFrame(loop);
+    }
+
+    function start() {
+      if (prefersReducedMotion || rafId !== null) return;
+      rafId = window.requestAnimationFrame(loop);
+    }
+
+    function stop() {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    resize();
+    start();
+
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stop();
+      } else {
+        start();
+      }
+    });
+  }
+
+  /* ============================================================
+     PANTALLA INICIAL: ENVOLTORIO INTERACTIVO (5 TOQUES)
+     ============================================================ */
+  function isIntroAlreadyOpened() {
+    try {
+      return window.localStorage.getItem(INTRO_STORAGE_KEY) === "true";
+    } catch {
+      return false;
+    }
+  }
+
+  function markIntroOpened() {
+    try {
+      window.localStorage.setItem(INTRO_STORAGE_KEY, "true");
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }
+
+  function initGiftIntro() {
+    const overlay = dom.giftIntro;
+    if (!overlay) return;
+
+    if (!IS_INTRO_FORCED && isIntroAlreadyOpened()) {
+      overlay.remove();
+      document.body.classList.remove("intro-open");
+      return;
+    }
+
+    document.documentElement.classList.remove("skip-intro");
+    document.body.classList.add("intro-open");
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dots = dom.giftIntroDots
+      ? Array.from(dom.giftIntroDots.children)
+      : [];
+
+    let taps = 0;
+    let isOpening = false;
+
+    if (dom.giftIntroHint) {
+      dom.giftIntroHint.textContent = INTRO_MESSAGES[0];
+    }
+
+    function retriggerClass(el, className) {
+      if (!el) return;
+      el.classList.remove(className);
+      void el.offsetWidth;
+      el.classList.add(className);
+    }
+
+    function spawnIntroSparks(count, minRadius, maxRadius) {
+      if (!dom.giftIntroSparks || prefersReducedMotion) return;
+      const glyphs = ["✦", "✧", "★", "✦", "•"];
+
+      for (let i = 0; i < count; i += 1) {
+        const spark = document.createElement("span");
+        spark.className = "gift-spark";
+        spark.textContent = glyphs[i % glyphs.length];
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const distance = minRadius + Math.random() * (maxRadius - minRadius);
+        const dx = Math.round(Math.cos(angle) * distance);
+        const dy = Math.round(Math.sin(angle) * distance);
+        const rot = Math.round((Math.random() - 0.5) * 260);
+        const size = Math.round(11 + Math.random() * 12);
+        const dur = Math.round(520 + Math.random() * 380);
+        const scale = (0.85 + Math.random() * 0.65).toFixed(2);
+
+        spark.style.setProperty("--dx", `${dx}px`);
+        spark.style.setProperty("--dy", `${dy}px`);
+        spark.style.setProperty("--rot", `${rot}deg`);
+        spark.style.setProperty("--size", `${size}px`);
+        spark.style.setProperty("--dur", `${dur}ms`);
+        spark.style.setProperty("--scale", scale);
+
+        const removeSpark = () => {
+          if (spark.parentNode) spark.remove();
+        };
+        spark.addEventListener("animationend", removeSpark);
+        window.setTimeout(removeSpark, dur + 120);
+
+        dom.giftIntroSparks.appendChild(spark);
+      }
+    }
+
+    function handleIntroTap() {
+      if (isOpening) return;
+      taps += 1;
+
+      if (dots[taps - 1]) {
+        dots[taps - 1].classList.add("is-lit");
+      }
+
+      if (taps < INTRO_REQUIRED_TAPS) {
+        overlay.dataset.taps = String(taps);
+        retriggerClass(dom.giftIntroBow, "is-bouncing");
+        retriggerClass(dom.giftIntroTag, "is-swinging");
+
+        if (dom.giftIntroHint) {
+          dom.giftIntroHint.textContent = INTRO_MESSAGES[taps];
+          retriggerClass(dom.giftIntroHint, "is-pop");
+        }
+
+        spawnIntroSparks(10 + taps * 2, 55, 135 + taps * 18);
+        return;
+      }
+
+      // Toque 5: desatar listones/moño, explosión de destellos y abrir puertas
+      isOpening = true;
+      overlay.dataset.taps = String(INTRO_REQUIRED_TAPS);
+      markIntroOpened();
+      spawnIntroSparks(32, 75, 235);
+      overlay.classList.add("is-opening");
+
+      const finishDelay = prefersReducedMotion ? 30 : 1040;
+      window.setTimeout(() => {
+        document.body.classList.remove("intro-open");
+        overlay.remove();
+      }, finishDelay);
+    }
+
+    if (dom.giftIntroBow) {
+      dom.giftIntroBow.addEventListener("animationend", () => {
+        dom.giftIntroBow.classList.remove("is-bouncing");
+      });
+    }
+
+    if (dom.giftIntroTag) {
+      dom.giftIntroTag.addEventListener("animationend", () => {
+        dom.giftIntroTag.classList.remove("is-swinging");
+      });
+    }
+
+    overlay.addEventListener("click", handleIntroTap);
+    overlay.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        handleIntroTap();
+      }
+    });
+  }
+
+  /* ============================================================
+     INICIALIZACIÓN
+     ============================================================ */
+  function init() {
+    if (IS_TEST_MODE && dom.testBadge) {
+      dom.testBadge.hidden = false;
+    }
+
+    initGiftIntro();
+    bindSoundButton();
+    bindModalEvents();
+    buildCalendar();
+    updateCalendar();
+    initStarfield();
+
+    window.setInterval(updateCalendar, 1000);
+  }
+
+  init();
+})();
