@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0B0D14">
+  <meta name="theme-color" content="#121110">
   <meta name="description" content="Calendario de Adviento hasta el 24 — Para Alejandra, de parte de Erick.">
   <title>hasta el 24 · Para Alejandra</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
     (function () {
       try {
         var p = new URLSearchParams(window.location.search);
-        if (p.get("intro") !== "1" && window.localStorage.getItem("envoltura_abierta") === "true") {
+        if (p.get("intro") !== "1" && window.localStorage.getItem("envoltura_abierta_2026_12_02") === "true") {
           document.documentElement.classList.add("skip-intro");
         }
       } catch (e) {}
@@ -41,13 +41,13 @@
       <svg viewBox="0 0 220 132" fill="none">
         <defs>
           <linearGradient id="bowGradMain" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FFF9B8"/>
-            <stop offset="48%" stop-color="#FFEE55"/>
-            <stop offset="100%" stop-color="#EAB308"/>
+            <stop offset="0%" stop-color="#F7D98B"/>
+            <stop offset="48%" stop-color="#E5A93C"/>
+            <stop offset="100%" stop-color="#D97706"/>
           </linearGradient>
           <linearGradient id="bowGradInner" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#CA8A04"/>
-            <stop offset="100%" stop-color="#854D0E"/>
+            <stop offset="0%" stop-color="#92400E"/>
+            <stop offset="100%" stop-color="#5C2809"/>
           </linearGradient>
         </defs>
         <!-- Colas del listón -->
@@ -357,7 +357,155 @@
         </div>
       </article>
     </div>
+
+    <!-- Vista interactiva de cámara instantánea retro y galería de Polaroids (tipoVista: "polaroids") -->
+    <div id="polaroid-stage" class="polaroid-stage" hidden>
+      <!-- Estado 1: Cámara retro interactiva -->
+      <div id="camera-scene" class="camera-scene">
+        <div class="camera-scene__top">
+          <span id="camera-day-label" class="camera-scene__day">Día 2 · 2 de diciembre</span>
+          <button id="camera-close" class="camera-scene__close" type="button" aria-label="Cerrar cámara">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <button id="camera-trigger" class="retro-camera" type="button" aria-label="Toca la cámara para revelar tus recuerdos">
+          <svg class="retro-camera__svg" viewBox="0 0 320 264" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="camTopMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#58524C"/>
+                <stop offset="55%" stop-color="#36322E"/>
+                <stop offset="100%" stop-color="#272320"/>
+              </linearGradient>
+              <linearGradient id="camLeather" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2E2620"/>
+                <stop offset="55%" stop-color="#26201B"/>
+                <stop offset="100%" stop-color="#191512"/>
+              </linearGradient>
+              <linearGradient id="camKodakGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#E5A93C"/>
+                <stop offset="100%" stop-color="#D97706"/>
+              </linearGradient>
+              <radialGradient id="camLensGlass" cx="38%" cy="34%" r="65%">
+                <stop offset="0%" stop-color="#4A4540"/>
+                <stop offset="35%" stop-color="#1C1A18"/>
+                <stop offset="78%" stop-color="#0E0D0C"/>
+                <stop offset="100%" stop-color="#261F18"/>
+              </radialGradient>
+              <linearGradient id="camFlashGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F5EFE6"/>
+                <stop offset="55%" stop-color="#D6CEC2"/>
+                <stop offset="100%" stop-color="#8C8275"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Botón disparador (shutter) arriba a la derecha -->
+            <rect x="234" y="14" width="38" height="16" rx="6" fill="url(#camKodakGrad)" stroke="#F5EFE6" stroke-opacity="0.35" stroke-width="1.5"/>
+            <rect x="242" y="10" width="22" height="6" rx="3" fill="#F5EFE6" fill-opacity="0.7"/>
+
+            <!-- Selector lateral izquierdo -->
+            <rect x="46" y="19" width="34" height="11" rx="4" fill="#36322E" stroke="#F5EFE6" stroke-opacity="0.2" stroke-width="1.2"/>
+
+            <!-- Cuerpo principal de la cámara -->
+            <rect x="18" y="28" width="284" height="214" rx="28" fill="url(#camLeather)" stroke="#E5A93C" stroke-opacity="0.48" stroke-width="2"/>
+
+            <!-- Placa superior metálica gris cámara -->
+            <path d="M18 56C18 40.5 30.5 28 46 28H274C289.5 28 302 40.5 302 56V96H18V56Z" fill="url(#camTopMetal)"/>
+            <line x1="18" y1="96" x2="302" y2="96" stroke="#121110" stroke-width="2"/>
+            <line x1="18" y1="98" x2="302" y2="98" stroke="#F5EFE6" stroke-opacity="0.12" stroke-width="1"/>
+
+            <!-- Unidad de flash arriba a la izquierda -->
+            <rect x="40" y="44" width="66" height="36" rx="9" fill="#181614" stroke="#6E665E" stroke-width="1.5"/>
+            <rect x="46" y="50" width="54" height="24" rx="5" fill="url(#camFlashGlass)"/>
+            <line x1="56" y1="50" x2="56" y2="74" stroke="#181614" stroke-opacity="0.22" stroke-width="1.2"/>
+            <line x1="67" y1="50" x2="67" y2="74" stroke="#181614" stroke-opacity="0.22" stroke-width="1.2"/>
+            <line x1="78" y1="50" x2="78" y2="74" stroke="#181614" stroke-opacity="0.22" stroke-width="1.2"/>
+            <line x1="89" y1="50" x2="89" y2="74" stroke="#181614" stroke-opacity="0.22" stroke-width="1.2"/>
+
+            <!-- Visor óptico y sensor arriba a la derecha -->
+            <rect x="228" y="44" width="44" height="36" rx="9" fill="#141210" stroke="#6E665E" stroke-width="1.5"/>
+            <rect x="235" y="51" width="30" height="22" rx="5" fill="#2A2622" stroke="#E5A93C" stroke-opacity="0.45" stroke-width="1.2"/>
+            <circle cx="244" cy="59" r="3" fill="#F5EFE6" fill-opacity="0.45"/>
+            <circle cx="208" cy="62" r="7" fill="#181614" stroke="#E5A93C" stroke-opacity="0.55" stroke-width="1.4"/>
+            <circle cx="208" cy="62" r="2.6" fill="#E5A93C"/>
+
+            <!-- Franjas icónicas Kodak Gold / Naranja quemado -->
+            <rect x="20" y="138" width="280" height="10" fill="#E5A93C"/>
+            <rect x="20" y="148" width="280" height="8" fill="#D97706"/>
+            <rect x="20" y="156" width="280" height="5" fill="#92400E"/>
+
+            <!-- Etiqueta retro lateral -->
+            <text x="42" y="126" fill="#F5EFE6" fill-opacity="0.72" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" letter-spacing="2.4">GOLD 200</text>
+            <circle cx="272" cy="122" r="5" fill="#D97706"/>
+
+            <!-- Lente central multicapa -->
+            <circle cx="160" cy="148" r="58" fill="#141210" stroke="#6E665E" stroke-width="2.5"/>
+            <circle cx="160" cy="148" r="49" fill="#2A2622" stroke="#E5A93C" stroke-width="2.2"/>
+            <circle cx="160" cy="148" r="39" fill="#161412" stroke="#4D4740" stroke-width="1.5"/>
+            <circle cx="160" cy="148" r="31" fill="url(#camLensGlass)"/>
+            <circle cx="160" cy="148" r="18" fill="#0B0A09" stroke="#E5A93C" stroke-opacity="0.28" stroke-width="1.2"/>
+            <!-- Reflejos cristalinos del lente -->
+            <ellipse cx="146" cy="134" rx="9" ry="5.5" transform="rotate(-32 146 134)" fill="#F5EFE6" fill-opacity="0.42"/>
+            <circle cx="174" cy="162" r="4" fill="#E5A93C" fill-opacity="0.45"/>
+
+            <!-- Ranura inferior de salida de Polaroids -->
+            <rect x="64" y="216" width="192" height="14" rx="7" fill="#0D0C0B" stroke="#4A4540" stroke-width="1.4"/>
+            <rect x="82" y="221" width="156" height="4" rx="2" fill="#F5EFE6" fill-opacity="0.22"/>
+          </svg>
+        </button>
+
+        <p class="camera-scene__hint">Toca la cámara para revelar tus recuerdos 📸</p>
+      </div>
+
+      <!-- Estado 2: Galería de Polaroids reversibles -->
+      <article id="polaroid-gallery" class="polaroid-gallery" tabindex="-1" hidden>
+        <div class="polaroid-gallery__header">
+          <div class="polaroid-gallery__meta">
+            <span id="polaroid-day-label" class="polaroid-gallery__day">Día 2 · 2 de diciembre</span>
+            <span id="polaroid-special-pill" class="polaroid-gallery__special" hidden>✦ Día especial</span>
+            <span id="polaroid-type-badge" class="polaroid-gallery__type">Recuerdos</span>
+          </div>
+
+          <button id="polaroid-close" class="polaroid-gallery__close" type="button" aria-label="Cerrar galería">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="polaroid-gallery__scroll">
+          <div class="polaroid-gallery__intro">
+            <h2 id="polaroid-title" class="polaroid-gallery__title"></h2>
+            <p id="polaroid-legend" class="polaroid-gallery__legend"></p>
+          </div>
+
+          <div id="polaroid-grid" class="polaroid-grid"></div>
+
+          <div id="polaroid-link-wrap" class="polaroid-gallery__actions" hidden>
+            <a id="polaroid-link" class="polaroid-gallery__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="polaroid-link-text">Ver sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="polaroid-gallery__footer">
+          <span class="polaroid-gallery__stamp" aria-hidden="true">KODAK GOLD ✦ RECUERDOS</span>
+          <button id="polaroid-done" class="polaroid-gallery__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
   </div>
+
+  <!-- Flash fotográfico blanco a pantalla completa (~0.4s) -->
+  <div id="camera-flash" class="camera-flash" aria-hidden="true"></div>
 
   <script src="dias.js"></script>
   <script src="app.js"></script>

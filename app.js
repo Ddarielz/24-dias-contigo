@@ -6,7 +6,7 @@
      ============================================================ */
   const ADVENT_YEAR = 2026;
   const ADVENT_MONTH = 12;
-  const UNLOCK_HOUR = "07:00:00";
+  const UNLOCK_HOUR = "06:00:00";
   const TIMEZONE_SUFFIX = "-07:00";
   const TIMEZONE_OFFSET_MS = -7 * 60 * 60 * 1000;
   const ONE_DAY_MS = 24 * 60 * 60 * 1000;
@@ -49,10 +49,10 @@
   const IS_TEST_MODE = params.get("test") === "1";
   const IS_INTRO_FORCED = params.get("intro") === "1";
 
-  // Todos los días respetan su horario oficial de desbloqueo (07:00:00-07:00)
+  // Todos los días respetan su horario oficial de desbloqueo (06:00:00-07:00)
   const MANUALLY_UNLOCKED_DAYS = new Set([]);
 
-  const INTRO_STORAGE_KEY = "envoltura_abierta";
+  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_02";
   const INTRO_REQUIRED_TAPS = 5;
   const INTRO_MESSAGES = [
     "Toca el regalo para abrirlo ✨",
@@ -191,7 +191,26 @@
     letterLinkWrap: document.getElementById("letter-link-wrap"),
     letterLink: document.getElementById("letter-link"),
     letterLinkText: document.getElementById("letter-link-text"),
-    letterDone: document.getElementById("letter-done")
+    letterDone: document.getElementById("letter-done"),
+    polaroidStage: document.getElementById("polaroid-stage"),
+    cameraScene: document.getElementById("camera-scene"),
+    cameraDayLabel: document.getElementById("camera-day-label"),
+    cameraClose: document.getElementById("camera-close"),
+    cameraTrigger: document.getElementById("camera-trigger"),
+    cameraFlash: document.getElementById("camera-flash"),
+    polaroidGallery: document.getElementById("polaroid-gallery"),
+    polaroidScroll: document.querySelector(".polaroid-gallery__scroll"),
+    polaroidDayLabel: document.getElementById("polaroid-day-label"),
+    polaroidSpecialPill: document.getElementById("polaroid-special-pill"),
+    polaroidTypeBadge: document.getElementById("polaroid-type-badge"),
+    polaroidClose: document.getElementById("polaroid-close"),
+    polaroidTitle: document.getElementById("polaroid-title"),
+    polaroidLegend: document.getElementById("polaroid-legend"),
+    polaroidGrid: document.getElementById("polaroid-grid"),
+    polaroidLinkWrap: document.getElementById("polaroid-link-wrap"),
+    polaroidLink: document.getElementById("polaroid-link"),
+    polaroidLinkText: document.getElementById("polaroid-link-text"),
+    polaroidDone: document.getElementById("polaroid-done")
   };
 
   /* ============================================================
@@ -207,11 +226,28 @@
   let lastFocusedTrigger = null;
   let envelopeTimers = [];
   let isEnvelopeOpening = false;
+  let polaroidTimers = [];
+  let isCameraSnapping = false;
   let starfieldController = { sync() {} };
 
   /* ============================================================
      UTILIDADES DE FECHAS Y TIEMPO (-07:00)
      ============================================================ */
+  function normalizePolaroids(list) {
+    if (!Array.isArray(list)) return [];
+    return list.map((p, idx) => ({
+      imagen: typeof (p.imagen || p.foto || p.src) === "string"
+        ? String(p.imagen || p.foto || p.src).trim()
+        : "",
+      pie: typeof (p.pie || p.caption || p.titulo) === "string"
+        ? String(p.pie || p.caption || p.titulo).trim()
+        : `Recuerdo ${idx + 1}`,
+      dedicatoria: typeof (p.dedicatoria || p.reverso || p.texto || p.mensaje) === "string"
+        ? String(p.dedicatoria || p.reverso || p.texto || p.mensaje).trim()
+        : ""
+    }));
+  }
+
   function normalizeDaysMap(source) {
     const rawList = Array.isArray(source) ? source : Object.values(source || {});
     const map = new Map();
@@ -224,6 +260,9 @@
         especial: Boolean(item.especial),
         titulo: item.titulo || `Día ${dia}`,
         tipo: item.tipo || "Sorpresa",
+        tipoVista: typeof item.tipoVista === "string" ? item.tipoVista.trim() : "",
+        leyenda: typeof item.leyenda === "string" ? item.leyenda.trim() : "",
+        polaroids: normalizePolaroids(item.polaroids || item.fotos),
         mensaje: typeof item.mensaje === "string" ? item.mensaje : "",
         imagen: typeof item.imagen === "string" ? item.imagen.trim() : "",
         linkTexto: typeof item.linkTexto === "string" ? item.linkTexto.trim() : "",
@@ -456,7 +495,7 @@
       countdownEl.textContent = formatCompactCountdown(diffMs);
       el.setAttribute(
         "aria-label",
-        `Día ${item.dia}, bloqueado. Disponible el ${item.dia} de diciembre a las 7:00 AM.`
+        `Día ${item.dia}, bloqueado. Disponible el ${item.dia} de diciembre a las 6:00 AM.`
       );
     } else if (isOpened) {
       badgeEl.hidden = false;
@@ -511,8 +550,8 @@
       soundEngine.playLockedTap();
       const sweetMessage =
         diffMs <= ONE_DAY_MS
-          ? "Todavía no, vuelve a las 7:00 AM ✨"
-          : `Todavía no, el día ${item.dia} se abre el ${item.dia} de dic a las 7:00 AM ✨`;
+          ? "Todavía no, vuelve a las 6:00 AM ✨"
+          : `Todavía no, el día ${item.dia} se abre el ${item.dia} de dic a las 6:00 AM ✨`;
       showToast(sweetMessage);
       return;
     }
@@ -663,16 +702,247 @@
     );
   }
 
+  function isPolaroidsView(item) {
+    return typeof item.tipoVista === "string" && item.tipoVista.trim().toLowerCase() === "polaroids";
+  }
+
+  function clearPolaroidTimers() {
+    polaroidTimers.forEach((id) => window.clearTimeout(id));
+    polaroidTimers = [];
+  }
+
+  function resetPolaroidView() {
+    clearPolaroidTimers();
+    isCameraSnapping = false;
+
+    if (dom.cameraTrigger) {
+      dom.cameraTrigger.classList.remove("is-snapping");
+    }
+    if (dom.cameraFlash) {
+      dom.cameraFlash.classList.remove("is-flashing");
+    }
+    if (dom.cameraScene) {
+      dom.cameraScene.hidden = false;
+    }
+    if (dom.polaroidGallery) {
+      dom.polaroidGallery.hidden = true;
+    }
+  }
+
+  function buildPolaroidCards(polaroids) {
+    if (!dom.polaroidGrid) return;
+    dom.polaroidGrid.innerHTML = "";
+
+    const total = polaroids.length;
+    const fragment = document.createDocumentFragment();
+
+    polaroids.forEach((p, idx) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "polaroid-card";
+      card.setAttribute("aria-pressed", "false");
+      card.setAttribute("aria-label", `${p.pie || `Foto ${idx + 1}`}. Pulsa para girar y leer la dedicatoria.`);
+
+      const inner = document.createElement("span");
+      inner.className = "polaroid-card__inner";
+
+      // Frente de la Polaroid
+      const front = document.createElement("span");
+      front.className = "polaroid-card__face polaroid-card__face--front";
+
+      const photoBox = document.createElement("span");
+      photoBox.className = "polaroid-card__photo-box";
+
+      const showPlaceholder = () => {
+        photoBox.innerHTML = "";
+        const ph = document.createElement("span");
+        ph.className = "polaroid-card__placeholder";
+        const icon = document.createElement("span");
+        icon.className = "polaroid-card__placeholder-icon";
+        icon.textContent = "✦";
+        const txt = document.createElement("span");
+        txt.textContent = `Foto ${idx + 1}`;
+        ph.append(icon, txt);
+        photoBox.appendChild(ph);
+      };
+
+      if (p.imagen) {
+        const img = document.createElement("img");
+        img.className = "polaroid-card__img";
+        img.src = p.imagen;
+        img.alt = p.pie || `Recuerdo ${idx + 1}`;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.addEventListener("error", showPlaceholder);
+        photoBox.appendChild(img);
+        if (typeof img.decode === "function") {
+          img.decode().catch(() => {});
+        }
+      } else {
+        showPlaceholder();
+      }
+
+      const caption = document.createElement("span");
+      caption.className = "polaroid-card__caption";
+      caption.textContent = p.pie || `Recuerdo ${idx + 1}`;
+
+      const hint = document.createElement("span");
+      hint.className = "polaroid-card__hint";
+      hint.textContent = "Toca para leer ↻";
+
+      front.append(photoBox, caption, hint);
+
+      // Reverso de la Polaroid (papel crema + dedicatoria)
+      const back = document.createElement("span");
+      back.className = "polaroid-card__face polaroid-card__face--back";
+
+      const backTop = document.createElement("span");
+      backTop.className = "polaroid-card__back-top";
+      const star = document.createElement("span");
+      star.className = "polaroid-card__gold-star";
+      star.setAttribute("aria-hidden", "true");
+      star.textContent = "✦";
+      const numLabel = document.createElement("span");
+      numLabel.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+      backTop.append(star, numLabel);
+
+      const dedication = document.createElement("span");
+      dedication.className = "polaroid-card__dedication";
+      dedication.textContent = p.dedicatoria || p.pie || "Un momento especial contigo.";
+
+      const backHint = document.createElement("span");
+      backHint.className = "polaroid-card__back-hint";
+      backHint.textContent = "Toca para volver ↺";
+
+      back.append(backTop, dedication, backHint);
+
+      inner.append(front, back);
+      card.appendChild(inner);
+
+      card.addEventListener("click", () => {
+        const flipped = card.classList.toggle("is-flipped");
+        card.setAttribute("aria-pressed", flipped ? "true" : "false");
+        soundEngine.playOpenChime();
+      });
+
+      fragment.appendChild(card);
+    });
+
+    dom.polaroidGrid.appendChild(fragment);
+  }
+
+  function handleCameraSnap() {
+    if (isCameraSnapping || !dom.cameraTrigger || !dom.polaroidGallery) return;
+    isCameraSnapping = true;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    soundEngine.playShutterClick();
+
+    if (prefersReducedMotion) {
+      if (dom.cameraScene) dom.cameraScene.hidden = true;
+      dom.polaroidGallery.hidden = false;
+      if (dom.polaroidScroll) dom.polaroidScroll.scrollTop = 0;
+      dom.polaroidGallery.focus();
+      return;
+    }
+
+    dom.cameraTrigger.classList.remove("is-snapping");
+    void dom.cameraTrigger.offsetWidth;
+    dom.cameraTrigger.classList.add("is-snapping");
+
+    if (dom.cameraFlash) {
+      dom.cameraFlash.classList.remove("is-flashing");
+      void dom.cameraFlash.offsetWidth;
+      dom.cameraFlash.classList.add("is-flashing");
+    }
+
+    // Al pico del flash blanco (~135ms), cambiamos la cámara por la galería
+    polaroidTimers.push(
+      window.setTimeout(() => {
+        if (dom.cameraScene) dom.cameraScene.hidden = true;
+        dom.polaroidGallery.hidden = false;
+        if (dom.polaroidScroll) dom.polaroidScroll.scrollTop = 0;
+      }, 135)
+    );
+
+    polaroidTimers.push(
+      window.setTimeout(() => {
+        if (dom.cameraFlash) dom.cameraFlash.classList.remove("is-flashing");
+        if (dom.cameraTrigger) dom.cameraTrigger.classList.remove("is-snapping");
+        window.requestAnimationFrame(() => {
+          dom.polaroidGallery.focus();
+        });
+      }, 440)
+    );
+  }
+
   function openModal(item, triggerEl, isFirstOpen) {
     lastFocusedTrigger = triggerEl;
     clearEnvelopeTimers();
+    clearPolaroidTimers();
 
     const dayLabelText =
       item.dia === 24
         ? "Día 24 · Nochebuena"
         : `Día ${item.dia} · ${item.dia} de diciembre`;
 
-    // Si el regalo es tipo "Carta", mostramos el sobre interactivo 3D
+    // 1. Vista interactiva de Polaroids (tipoVista: "polaroids")
+    if (isPolaroidsView(item) && dom.polaroidStage) {
+      dom.modal.dataset.mode = "polaroids";
+      dom.modal.setAttribute("aria-labelledby", "polaroid-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      dom.polaroidStage.hidden = false;
+      resetPolaroidView();
+
+      if (dom.cameraDayLabel) dom.cameraDayLabel.textContent = dayLabelText;
+      if (dom.polaroidDayLabel) dom.polaroidDayLabel.textContent = dayLabelText;
+      if (dom.polaroidSpecialPill) dom.polaroidSpecialPill.hidden = !item.especial;
+
+      if (dom.polaroidTypeBadge) {
+        if (item.tipo) {
+          dom.polaroidTypeBadge.textContent = item.tipo;
+          dom.polaroidTypeBadge.hidden = false;
+        } else {
+          dom.polaroidTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.polaroidTitle) dom.polaroidTitle.textContent = item.titulo;
+
+      const legendText = item.leyenda || item.mensaje || "";
+      if (dom.polaroidLegend) {
+        dom.polaroidLegend.textContent = legendText;
+        dom.polaroidLegend.hidden = !legendText;
+      }
+
+      buildPolaroidCards(item.polaroids);
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.polaroidLink && dom.polaroidLinkWrap) {
+        dom.polaroidLink.href = item.linkUrl;
+        if (dom.polaroidLinkText) {
+          dom.polaroidLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.polaroidLinkWrap.hidden = false;
+      } else if (dom.polaroidLink && dom.polaroidLinkWrap) {
+        dom.polaroidLink.removeAttribute("href");
+        dom.polaroidLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+
+      window.requestAnimationFrame(() => {
+        if (dom.cameraTrigger) dom.cameraTrigger.focus();
+      });
+      return;
+    }
+
+    if (dom.polaroidStage) {
+      dom.polaroidStage.hidden = true;
+    }
+
+    // 2. Si el regalo es tipo "Carta", mostramos el sobre interactivo 3D (intacto)
     if (isLetterType(item) && dom.letterStage) {
       dom.modal.dataset.mode = "carta";
       dom.modal.setAttribute("aria-labelledby", "letter-title");
@@ -781,6 +1051,7 @@
     starfieldController.sync();
     dom.modalSparkles.innerHTML = "";
     resetEnvelopeView();
+    resetPolaroidView();
 
     if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
       lastFocusedTrigger.focus();
@@ -822,6 +1093,18 @@
     }
     if (dom.letterDone) {
       dom.letterDone.addEventListener("click", closeModal);
+    }
+    if (dom.cameraTrigger) {
+      dom.cameraTrigger.addEventListener("click", handleCameraSnap);
+    }
+    if (dom.cameraClose) {
+      dom.cameraClose.addEventListener("click", closeModal);
+    }
+    if (dom.polaroidClose) {
+      dom.polaroidClose.addEventListener("click", closeModal);
+    }
+    if (dom.polaroidDone) {
+      dom.polaroidDone.addEventListener("click", closeModal);
     }
 
     dom.modalImage.addEventListener("error", () => {
@@ -940,7 +1223,13 @@
       playBell(329.63, 0.22, 0.028);
     }
 
-    return { toggle, playOpenChime, playLockedTap };
+    function playShutterClick() {
+      if (!isPlaying) return;
+      playBell(1320, 0.06, 0.036);
+      window.setTimeout(() => playBell(980, 0.09, 0.03), 45);
+    }
+
+    return { toggle, playOpenChime, playLockedTap, playShutterClick };
   })();
 
   function bindSoundButton() {
@@ -966,7 +1255,7 @@
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const palette = ["#FFFDF5", "#C4B5FD", "#93C5FD", "#FFEE55"];
+    const palette = ["#F5EFE6", "#E5A93C", "#D97706", "#F7D98B"];
     const FRAME_INTERVAL = 33; // ~30 fps: suave y ligero para batería y GPU
 
     let width = 0;
@@ -1037,7 +1326,7 @@
         ctx.fill();
       }
 
-      ctx.fillStyle = "#EBF0FF";
+      ctx.fillStyle = "#E5A93C";
       for (let i = 0; i < snowflakes.length; i += 1) {
         const f = snowflakes[i];
         if (animate) {
@@ -1109,6 +1398,8 @@
   }
 
   function markIntroOpened() {
+    // En modo prueba (?test=1 o ?intro=1) no ensuciamos el localStorage del link normal
+    if (IS_TEST_MODE || IS_INTRO_FORCED) return;
     try {
       window.localStorage.setItem(INTRO_STORAGE_KEY, "true");
     } catch {

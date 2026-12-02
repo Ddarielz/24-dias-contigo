@@ -36,9 +36,38 @@ Gracias por iluminar mis días como las estrellas en la noche. ¡Feliz 1 de dici
   {
     dia: 2,
     especial: false,
-    titulo: "Sorpresa del día 2",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
+    titulo: "Nuestros recuerdos",
+    tipo: "Recuerdo",
+    tipoVista: "polaroids",
+    leyenda: "Las mejores historias merecen fotos para guardar cada momento importante. Aquí tienes una pequeña selección de mis recuerdos favoritos contigo.",
+    polaroids: [
+      {
+        imagen: "imagenes/Dia 2 p1.jpeg",
+        pie: "El inicio de todo",
+        dedicatoria: "Una de las primeras veces que te invité a salir. No te voy a mentir, estaba súper nervioso y ni sabía bien qué decirte, pero tú y yo sabemos cómo terminó... Fue un día increíble, porque ahí empezó oficialmente nuestra historia."
+      },
+      {
+        imagen: "imagenes/Dia 2 p2.jpeg",
+        pie: "Toy Story en el carro",
+        dedicatoria: "Esta es una de mis fotos favoritas tuyas. Aunque ese día el plan no salió como esperábamos, me encantó quedarnos los dos juntos en el carro viendo Toy Story. Contigo hasta los planes improvisados son los mejores."
+      },
+      {
+        imagen: "imagenes/Dia 2 p3.jpeg",
+        pie: "Escapada bajo la lluvia",
+        dedicatoria: "Otro día hermoso... o mejor dicho, otra escapada JAJA. Ninguno de los dos tenía tiempo, así que pasé por ti al trabajo solo para verte aunque fuera un ratito. Todavía recuerdo cómo las luces te hacían ver preciosa, y la lluvia agarrándonos en el Parque Madero."
+      },
+      {
+        imagen: "imagenes/Dia 2 p4.jpeg",
+        pie: "Sin barba, pero contigo",
+        dedicatoria: "«Me siento raro sin barba, pero me siento bien contigo». Fue un día súper bonito a tu lado... con todo y que me tiré un pedo jajaja. Gracias por reírte conmigo hasta en esos momentos."
+      },
+      {
+        imagen: "imagenes/Dia 2 p5.jpeg",
+        pie: "El mejor día",
+        dedicatoria: "Sin duda, uno de los mejores días de todos. Me encantó escaparnos al zoológico a dar la vuelta y luego ver cómo mi familia te secuestró el resto del día. Compartir mi mundo contigo es lo mejor que me ha pasado. En serio, te amo muchísimo."
+      }
+    ],
+    mensaje: "",
     imagen: "",
     linkTexto: "",
     linkUrl: ""
