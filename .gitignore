@@ -1,5 +1,6 @@
 # Carpeta de imágenes personales (se mantiene fuera de GitHub)
 imagenes/
+audio/
 
 # Estado local de Netlify CLI
 .netlify/

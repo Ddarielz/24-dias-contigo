@@ -52,7 +52,7 @@
   // Todos los días respetan su horario oficial de desbloqueo (06:00:00-07:00)
   const MANUALLY_UNLOCKED_DAYS = new Set([]);
 
-  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_02";
+  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_03";
   const INTRO_REQUIRED_TAPS = 5;
   const INTRO_MESSAGES = [
     "Toca el regalo para abrirlo ✨",
@@ -210,7 +210,37 @@
     polaroidLinkWrap: document.getElementById("polaroid-link-wrap"),
     polaroidLink: document.getElementById("polaroid-link"),
     polaroidLinkText: document.getElementById("polaroid-link-text"),
-    polaroidDone: document.getElementById("polaroid-done")
+    polaroidDone: document.getElementById("polaroid-done"),
+    hugStage: document.getElementById("hug-stage"),
+    hugBloom: document.getElementById("hug-bloom"),
+    hugHearts: document.getElementById("hug-hearts"),
+    hugScene: document.getElementById("hug-scene"),
+    hugDayLabel: document.getElementById("hug-day-label"),
+    hugClose: document.getElementById("hug-close"),
+    hugTrigger: document.getElementById("hug-trigger"),
+    hugProgressCircle: document.getElementById("hug-progress-circle"),
+    hugHint: document.getElementById("hug-hint"),
+    hugCard: document.getElementById("hug-card"),
+    hugCardScroll: document.querySelector(".hug-card__scroll"),
+    hugCardDay: document.getElementById("hug-card-day"),
+    hugCardSpecial: document.getElementById("hug-card-special"),
+    hugCardType: document.getElementById("hug-card-type"),
+    hugCardClose: document.getElementById("hug-card-close"),
+    hugCardTitle: document.getElementById("hug-card-title"),
+    hugCardFigure: document.getElementById("hug-card-figure"),
+    hugCardImage: document.getElementById("hug-card-image"),
+    hugCardMessage: document.getElementById("hug-card-message"),
+    voicePlayer: document.getElementById("voice-player"),
+    hugAudio: document.getElementById("hug-audio"),
+    voicePlayBtn: document.getElementById("voice-play-btn"),
+    voiceSeek: document.getElementById("voice-seek"),
+    voiceCurrent: document.getElementById("voice-current"),
+    voiceDuration: document.getElementById("voice-duration"),
+    voiceUnavailable: document.getElementById("voice-unavailable"),
+    hugCardLinkWrap: document.getElementById("hug-card-link-wrap"),
+    hugCardLink: document.getElementById("hug-card-link"),
+    hugCardLinkText: document.getElementById("hug-card-link-text"),
+    hugDone: document.getElementById("hug-done")
   };
 
   /* ============================================================
@@ -228,6 +258,13 @@
   let isEnvelopeOpening = false;
   let polaroidTimers = [];
   let isCameraSnapping = false;
+  let hugTimers = [];
+  let hugRafId = null;
+  let hugProgress = 0;
+  let hugIsHolding = false;
+  let hugIsCompleted = false;
+  let hugLastTickAt = 0;
+  let isSeekingAudio = false;
   let starfieldController = { sync() {} };
 
   /* ============================================================
@@ -263,6 +300,7 @@
         tipoVista: typeof item.tipoVista === "string" ? item.tipoVista.trim() : "",
         leyenda: typeof item.leyenda === "string" ? item.leyenda.trim() : "",
         polaroids: normalizePolaroids(item.polaroids || item.fotos),
+        audio: typeof item.audio === "string" ? item.audio.trim() : "",
         mensaje: typeof item.mensaje === "string" ? item.mensaje : "",
         imagen: typeof item.imagen === "string" ? item.imagen.trim() : "",
         linkTexto: typeof item.linkTexto === "string" ? item.linkTexto.trim() : "",
@@ -620,9 +658,9 @@
 
     const particles = [
       { glyph: "♥", color: "#FFEE55" },
-      { glyph: "✦", color: "#FFEE55" },
-      { glyph: "♥", color: "#F9A8D4" },
-      { glyph: "✧", color: "#FFFDF5" }
+      { glyph: "✦", color: "#FACC15" },
+      { glyph: "♥", color: "#F7F3E9" },
+      { glyph: "✧", color: "#FFEE55" }
     ];
     const count = 10;
 
@@ -722,6 +760,7 @@
       dom.cameraFlash.classList.remove("is-flashing");
     }
     if (dom.cameraScene) {
+      dom.cameraScene.classList.remove("is-fading");
       dom.cameraScene.hidden = false;
     }
     if (dom.polaroidGallery) {
@@ -876,15 +915,391 @@
     );
   }
 
+  /* ============================================================
+     VISTA INTERACTIVA DE ABRAZO (3 SEGUNDOS) + NOTA DE VOZ
+     ============================================================ */
+  const HUG_DURATION_MS = 3000;
+  const HUG_DECAY_MS = 450;
+  const HUG_CIRCUMFERENCE = 2 * Math.PI * 94;
+  const HUG_HINT_IDLE = "Mantén presionado 3 segundos para recibirlo 🤍";
+  const HUG_HINT_HOLDING = "Abrazándote fuerte...";
+
+  function isHugView(item) {
+    return typeof item.tipoVista === "string" && item.tipoVista.trim().toLowerCase() === "abrazo";
+  }
+
+  function triggerVibrate(pattern) {
+    if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+      try {
+        navigator.vibrate(pattern);
+      } catch {
+        // Ignorar en navegadores sin soporte
+      }
+    }
+  }
+
+  function clearHugTimers() {
+    hugTimers.forEach((id) => window.clearTimeout(id));
+    hugTimers = [];
+    if (hugRafId !== null) {
+      window.cancelAnimationFrame(hugRafId);
+      hugRafId = null;
+    }
+  }
+
+  function renderHugProgress(value) {
+    const clamped = Math.max(0, Math.min(1, value));
+    if (dom.hugProgressCircle) {
+      const offset = HUG_CIRCUMFERENCE * (1 - clamped);
+      dom.hugProgressCircle.style.strokeDashoffset = offset.toFixed(2);
+    }
+    if (dom.hugTrigger) {
+      dom.hugTrigger.style.setProperty("--hug-progress", clamped.toFixed(4));
+    }
+  }
+
+  function formatAudioTime(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0) return "--:--";
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function setSeekVisual(pct) {
+    if (!dom.voiceSeek) return;
+    const clamped = Math.max(0, Math.min(100, pct));
+    dom.voiceSeek.value = String(clamped);
+    dom.voiceSeek.style.setProperty("--seek-pct", `${clamped.toFixed(2)}%`);
+  }
+
+  function stopVoiceAudio() {
+    if (!dom.hugAudio) return;
+    try {
+      dom.hugAudio.pause();
+      dom.hugAudio.currentTime = 0;
+    } catch {
+      // Ignorar en entornos sin audio real
+    }
+    if (dom.voicePlayer) dom.voicePlayer.classList.remove("is-playing");
+    if (dom.voicePlayBtn) dom.voicePlayBtn.setAttribute("aria-label", "Reproducir nota de voz");
+    if (dom.voiceCurrent) dom.voiceCurrent.textContent = "0:00";
+    setSeekVisual(0);
+  }
+
+  function markAudioUnavailable() {
+    if (dom.voicePlayer) dom.voicePlayer.classList.remove("is-playing");
+    if (dom.voicePlayBtn) {
+      dom.voicePlayBtn.disabled = true;
+      dom.voicePlayBtn.setAttribute("aria-label", "Audio no disponible todavía");
+    }
+    if (dom.voiceSeek) dom.voiceSeek.disabled = true;
+    if (dom.voiceUnavailable) dom.voiceUnavailable.hidden = false;
+  }
+
+  function setupVoicePlayer(audioSrc) {
+    stopVoiceAudio();
+    if (!dom.voicePlayer || !dom.hugAudio) return;
+
+    if (!audioSrc) {
+      dom.voicePlayer.hidden = true;
+      dom.hugAudio.removeAttribute("src");
+      return;
+    }
+
+    dom.voicePlayer.hidden = false;
+    if (dom.voiceUnavailable) dom.voiceUnavailable.hidden = true;
+    if (dom.voicePlayBtn) dom.voicePlayBtn.disabled = false;
+    if (dom.voiceSeek) dom.voiceSeek.disabled = false;
+    if (dom.voiceDuration) dom.voiceDuration.textContent = "--:--";
+
+    dom.hugAudio.src = audioSrc;
+    if (typeof dom.hugAudio.load === "function") {
+      dom.hugAudio.load();
+    }
+  }
+
+  function resetHugView() {
+    clearHugTimers();
+    stopVoiceAudio();
+    hugProgress = 0;
+    hugIsHolding = false;
+    hugIsCompleted = false;
+    hugLastTickAt = 0;
+    renderHugProgress(0);
+
+    if (dom.hugTrigger) dom.hugTrigger.classList.remove("is-holding");
+    if (dom.hugHint) dom.hugHint.textContent = HUG_HINT_IDLE;
+    if (dom.hugBloom) dom.hugBloom.classList.remove("is-blooming");
+    if (dom.hugHearts) dom.hugHearts.innerHTML = "";
+    if (dom.hugScene) {
+      dom.hugScene.classList.remove("is-fading");
+      dom.hugScene.hidden = false;
+    }
+    if (dom.hugCard) {
+      dom.hugCard.hidden = true;
+    }
+  }
+
+  function spawnHugHearts() {
+    if (!dom.hugHearts || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const specs = [
+      { glyph: "🤍", color: "#F5ECEB" },
+      { glyph: "♥", color: "#D7B9B5" },
+      { glyph: "✦", color: "#E8D1C9" },
+      { glyph: "♥", color: "#A6121C" }
+    ];
+    const count = 14;
+
+    for (let i = 0; i < count; i += 1) {
+      const p = document.createElement("span");
+      const spec = specs[i % specs.length];
+      p.className = "hug-particle";
+      p.textContent = spec.glyph;
+
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const dist = 75 + Math.random() * 115;
+      const dx = Math.round(Math.cos(angle) * dist);
+      const dy = Math.round(Math.sin(angle) * dist - 35);
+      const rot = Math.round((Math.random() - 0.5) * 70);
+      const size = Math.round(13 + Math.random() * 10);
+      const dur = Math.round(900 + Math.random() * 420);
+
+      p.style.setProperty("--dx", `${dx}px`);
+      p.style.setProperty("--dy", `${dy}px`);
+      p.style.setProperty("--rot", `${rot}deg`);
+      p.style.setProperty("--size", `${size}px`);
+      p.style.setProperty("--dur", `${dur}ms`);
+      p.style.setProperty("--p-color", spec.color);
+
+      const cleanup = () => {
+        if (p.parentNode) p.remove();
+      };
+      p.addEventListener("animationend", cleanup);
+      hugTimers.push(window.setTimeout(cleanup, dur + 120));
+
+      dom.hugHearts.appendChild(p);
+    }
+  }
+
+  function completeHug() {
+    if (hugIsCompleted) return;
+    hugIsCompleted = true;
+    hugIsHolding = false;
+    hugProgress = 1;
+    clearHugTimers();
+    renderHugProgress(1);
+
+    if (dom.hugTrigger) dom.hugTrigger.classList.remove("is-holding");
+    triggerVibrate([45, 55, 90]);
+    soundEngine.playOpenChime();
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      if (dom.hugScene) dom.hugScene.hidden = true;
+      if (dom.hugCard) {
+        dom.hugCard.hidden = false;
+        if (dom.hugCardScroll) dom.hugCardScroll.scrollTop = 0;
+        dom.hugCard.focus();
+      }
+      return;
+    }
+
+    if (dom.hugBloom) {
+      dom.hugBloom.classList.remove("is-blooming");
+      void dom.hugBloom.offsetWidth;
+      dom.hugBloom.classList.add("is-blooming");
+    }
+    spawnHugHearts();
+
+    hugTimers.push(
+      window.setTimeout(() => {
+        if (dom.hugScene) dom.hugScene.classList.add("is-fading");
+      }, 200)
+    );
+
+    hugTimers.push(
+      window.setTimeout(() => {
+        if (dom.hugScene) dom.hugScene.hidden = true;
+        if (dom.hugCard) {
+          dom.hugCard.hidden = false;
+          if (dom.hugCardScroll) dom.hugCardScroll.scrollTop = 0;
+          window.requestAnimationFrame(() => {
+            dom.hugCard.focus();
+          });
+        }
+      }, 520)
+    );
+
+    hugTimers.push(
+      window.setTimeout(() => {
+        if (dom.hugBloom) dom.hugBloom.classList.remove("is-blooming");
+      }, 780)
+    );
+  }
+
+  function stepHugFrame(now) {
+    if (hugIsCompleted) {
+      hugRafId = null;
+      return;
+    }
+
+    const dt = hugLastTickAt ? Math.min(80, Math.max(0, now - hugLastTickAt)) : 16;
+    hugLastTickAt = now;
+
+    if (hugIsHolding) {
+      hugProgress = Math.min(1, hugProgress + dt / HUG_DURATION_MS);
+      renderHugProgress(hugProgress);
+      if (hugProgress >= 1) {
+        completeHug();
+        return;
+      }
+      hugRafId = window.requestAnimationFrame(stepHugFrame);
+      return;
+    }
+
+    if (hugProgress > 0) {
+      hugProgress = Math.max(0, hugProgress - dt / HUG_DECAY_MS);
+      renderHugProgress(hugProgress);
+      if (hugProgress > 0) {
+        hugRafId = window.requestAnimationFrame(stepHugFrame);
+        return;
+      }
+    }
+
+    hugRafId = null;
+  }
+
+  function startHugHold(event) {
+    if (hugIsCompleted || hugIsHolding) return;
+    if (event && event.type === "touchstart" && typeof event.preventDefault === "function") {
+      event.preventDefault();
+    }
+    if (event && event.type === "mousedown" && event.button !== 0) return;
+
+    hugIsHolding = true;
+    hugLastTickAt = performance.now();
+    if (dom.hugTrigger) dom.hugTrigger.classList.add("is-holding");
+    if (dom.hugHint) dom.hugHint.textContent = HUG_HINT_HOLDING;
+    triggerVibrate(25);
+
+    if (hugRafId === null) {
+      hugRafId = window.requestAnimationFrame(stepHugFrame);
+    }
+  }
+
+  function stopHugHold() {
+    if (!hugIsHolding || hugIsCompleted) return;
+    hugIsHolding = false;
+    hugLastTickAt = performance.now();
+    if (dom.hugTrigger) dom.hugTrigger.classList.remove("is-holding");
+    if (dom.hugHint) dom.hugHint.textContent = HUG_HINT_IDLE;
+
+    if (hugProgress > 0 && hugRafId === null) {
+      hugRafId = window.requestAnimationFrame(stepHugFrame);
+    }
+  }
+
+  function handleVoicePlayToggle() {
+    if (!dom.hugAudio || !dom.voicePlayer || (dom.voicePlayBtn && dom.voicePlayBtn.disabled)) return;
+
+    if (dom.hugAudio.paused) {
+      // Pausar la cajita musical de fondo para escuchar la nota de voz con claridad
+      soundEngine.stop();
+      const playPromise = dom.hugAudio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            dom.voicePlayer.classList.add("is-playing");
+            if (dom.voicePlayBtn) dom.voicePlayBtn.setAttribute("aria-label", "Pausar nota de voz");
+          })
+          .catch((err) => {
+            if (err && err.name === "AbortError") return;
+            markAudioUnavailable();
+          });
+      } else {
+        dom.voicePlayer.classList.add("is-playing");
+        if (dom.voicePlayBtn) dom.voicePlayBtn.setAttribute("aria-label", "Pausar nota de voz");
+      }
+    } else {
+      dom.hugAudio.pause();
+      dom.voicePlayer.classList.remove("is-playing");
+      if (dom.voicePlayBtn) dom.voicePlayBtn.setAttribute("aria-label", "Reproducir nota de voz");
+    }
+  }
+
   function openModal(item, triggerEl, isFirstOpen) {
     lastFocusedTrigger = triggerEl;
     clearEnvelopeTimers();
     clearPolaroidTimers();
+    clearHugTimers();
 
     const dayLabelText =
       item.dia === 24
         ? "Día 24 · Nochebuena"
         : `Día ${item.dia} · ${item.dia} de diciembre`;
+
+    // 0. Vista interactiva "Mantén presionado para un abrazo" + Nota de voz (tipoVista: "abrazo")
+    if (isHugView(item) && dom.hugStage) {
+      dom.modal.dataset.mode = "abrazo";
+      dom.modal.setAttribute("aria-labelledby", "hug-card-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      dom.hugStage.hidden = false;
+      resetHugView();
+
+      if (dom.hugDayLabel) dom.hugDayLabel.textContent = dayLabelText;
+      if (dom.hugCardDay) dom.hugCardDay.textContent = dayLabelText;
+      if (dom.hugCardSpecial) dom.hugCardSpecial.hidden = !item.especial;
+
+      if (dom.hugCardType) {
+        if (item.tipo) {
+          dom.hugCardType.textContent = item.tipo;
+          dom.hugCardType.hidden = false;
+        } else {
+          dom.hugCardType.hidden = true;
+        }
+      }
+
+      if (dom.hugCardTitle) dom.hugCardTitle.textContent = item.titulo;
+      if (dom.hugCardMessage) dom.hugCardMessage.textContent = item.mensaje;
+
+      if (item.imagen && dom.hugCardImage && dom.hugCardFigure) {
+        dom.hugCardImage.src = item.imagen;
+        dom.hugCardImage.alt = item.titulo || `Imagen del día ${item.dia}`;
+        dom.hugCardFigure.hidden = false;
+      } else if (dom.hugCardImage && dom.hugCardFigure) {
+        dom.hugCardImage.removeAttribute("src");
+        dom.hugCardImage.alt = "";
+        dom.hugCardFigure.hidden = true;
+      }
+
+      setupVoicePlayer(item.audio);
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.hugCardLink && dom.hugCardLinkWrap) {
+        dom.hugCardLink.href = item.linkUrl;
+        if (dom.hugCardLinkText) {
+          dom.hugCardLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.hugCardLinkWrap.hidden = false;
+      } else if (dom.hugCardLink && dom.hugCardLinkWrap) {
+        dom.hugCardLink.removeAttribute("href");
+        dom.hugCardLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+
+      window.requestAnimationFrame(() => {
+        if (dom.hugTrigger) dom.hugTrigger.focus();
+      });
+      return;
+    }
+
+    if (dom.hugStage) {
+      dom.hugStage.hidden = true;
+    }
 
     // 1. Vista interactiva de Polaroids (tipoVista: "polaroids")
     if (isPolaroidsView(item) && dom.polaroidStage) {
@@ -1052,6 +1467,7 @@
     dom.modalSparkles.innerHTML = "";
     resetEnvelopeView();
     resetPolaroidView();
+    resetHugView();
 
     if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
       lastFocusedTrigger.focus();
@@ -1105,6 +1521,100 @@
     }
     if (dom.polaroidDone) {
       dom.polaroidDone.addEventListener("click", closeModal);
+    }
+
+    // Eventos de la vista de abrazo (mouse, touch y teclado sin menú contextual)
+    if (dom.hugClose) dom.hugClose.addEventListener("click", closeModal);
+    if (dom.hugCardClose) dom.hugCardClose.addEventListener("click", closeModal);
+    if (dom.hugDone) dom.hugDone.addEventListener("click", closeModal);
+
+    if (dom.hugTrigger) {
+      dom.hugTrigger.addEventListener("mousedown", startHugHold);
+      dom.hugTrigger.addEventListener("mouseup", stopHugHold);
+      dom.hugTrigger.addEventListener("mouseleave", stopHugHold);
+      dom.hugTrigger.addEventListener("touchstart", startHugHold, { passive: false });
+      dom.hugTrigger.addEventListener("touchend", stopHugHold);
+      dom.hugTrigger.addEventListener("touchcancel", stopHugHold);
+      dom.hugTrigger.addEventListener("contextmenu", (event) => event.preventDefault());
+      dom.hugTrigger.addEventListener("keydown", (event) => {
+        if ((event.key === " " || event.key === "Enter") && !event.repeat) {
+          event.preventDefault();
+          startHugHold(event);
+        }
+      });
+      dom.hugTrigger.addEventListener("keyup", (event) => {
+        if (event.key === " " || event.key === "Enter") {
+          stopHugHold();
+        }
+      });
+    }
+
+    window.addEventListener("mouseup", stopHugHold);
+    window.addEventListener("blur", stopHugHold);
+
+    if (dom.hugCardImage && dom.hugCardFigure) {
+      dom.hugCardImage.addEventListener("error", () => {
+        dom.hugCardFigure.hidden = true;
+      });
+    }
+
+    // Eventos del reproductor de nota de voz
+    if (dom.voicePlayBtn) {
+      dom.voicePlayBtn.addEventListener("click", handleVoicePlayToggle);
+    }
+
+    if (dom.hugAudio) {
+      const syncAudioDuration = () => {
+        if (dom.voiceDuration && Number.isFinite(dom.hugAudio.duration) && dom.hugAudio.duration > 0) {
+          dom.voiceDuration.textContent = formatAudioTime(dom.hugAudio.duration);
+        }
+        if (dom.voiceUnavailable) dom.voiceUnavailable.hidden = true;
+      };
+
+      dom.hugAudio.addEventListener("loadedmetadata", syncAudioDuration);
+      dom.hugAudio.addEventListener("durationchange", syncAudioDuration);
+
+      dom.hugAudio.addEventListener("timeupdate", () => {
+        if (isSeekingAudio) return;
+        const current = dom.hugAudio.currentTime || 0;
+        const duration = dom.hugAudio.duration || 0;
+        if (dom.voiceCurrent) dom.voiceCurrent.textContent = formatAudioTime(current);
+        if (duration > 0) {
+          if (dom.voiceDuration && dom.voiceDuration.textContent === "--:--") {
+            dom.voiceDuration.textContent = formatAudioTime(duration);
+          }
+          setSeekVisual((current / duration) * 100);
+        }
+      });
+
+      dom.hugAudio.addEventListener("ended", () => {
+        if (dom.voicePlayer) dom.voicePlayer.classList.remove("is-playing");
+        if (dom.voicePlayBtn) dom.voicePlayBtn.setAttribute("aria-label", "Reproducir nota de voz");
+        dom.hugAudio.currentTime = 0;
+        if (dom.voiceCurrent) dom.voiceCurrent.textContent = "0:00";
+        setSeekVisual(0);
+      });
+
+      dom.hugAudio.addEventListener("error", () => {
+        markAudioUnavailable();
+      });
+    }
+
+    if (dom.voiceSeek && dom.hugAudio) {
+      dom.voiceSeek.addEventListener("mousedown", () => { isSeekingAudio = true; });
+      dom.voiceSeek.addEventListener("touchstart", () => { isSeekingAudio = true; }, { passive: true });
+      dom.voiceSeek.addEventListener("mouseup", () => { isSeekingAudio = false; });
+      dom.voiceSeek.addEventListener("touchend", () => { isSeekingAudio = false; });
+      dom.voiceSeek.addEventListener("input", () => {
+        const pct = Number(dom.voiceSeek.value) || 0;
+        setSeekVisual(pct);
+        const duration = dom.hugAudio.duration || 0;
+        if (duration > 0) {
+          const targetTime = (pct / 100) * duration;
+          dom.hugAudio.currentTime = targetTime;
+          if (dom.voiceCurrent) dom.voiceCurrent.textContent = formatAudioTime(targetTime);
+        }
+      });
     }
 
     dom.modalImage.addEventListener("error", () => {
@@ -1223,13 +1733,27 @@
       playBell(329.63, 0.22, 0.028);
     }
 
+    function stop() {
+      if (!isPlaying) return;
+      isPlaying = false;
+      if (stepTimer !== null) {
+        window.clearTimeout(stepTimer);
+        stepTimer = null;
+      }
+      if (dom.soundToggle) {
+        dom.soundToggle.classList.remove("is-playing");
+        dom.soundToggle.setAttribute("aria-pressed", "false");
+        dom.soundToggle.setAttribute("aria-label", "Activar sonido navideño");
+      }
+    }
+
     function playShutterClick() {
       if (!isPlaying) return;
       playBell(1320, 0.06, 0.036);
       window.setTimeout(() => playBell(980, 0.09, 0.03), 45);
     }
 
-    return { toggle, playOpenChime, playLockedTap, playShutterClick };
+    return { toggle, stop, playOpenChime, playLockedTap, playShutterClick };
   })();
 
   function bindSoundButton() {
@@ -1246,7 +1770,7 @@
   }
 
   /* ============================================================
-     FONDO ANIMADO MUY SUTIL DE ESTRELLAS Y NIEVE (CANVAS)
+     FONDO ANIMADO DE ESTRELLITAS DORADAS Y NIEVE (CANVAS)
      ============================================================ */
   function initStarfield() {
     const canvas = document.getElementById("starfield");
@@ -1255,8 +1779,8 @@
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const palette = ["#F5EFE6", "#E5A93C", "#D97706", "#F7D98B"];
-    const FRAME_INTERVAL = 33; // ~30 fps: suave y ligero para batería y GPU
+    const palette = ["#F5ECEB", "#E8D1C9", "#D7B9B5", "#F5ECEB"];
+    const FRAME_INTERVAL = 33; // ~30 fps: suave y fluido para GPU y batería
 
     let width = 0;
     let height = 0;
@@ -1285,15 +1809,17 @@
 
       const starCount = Math.max(28, Math.min(58, Math.floor((width * height) / 22000)));
       stars = Array.from({ length: starCount }, () => {
-        const isGolden = Math.random() < 0.16;
+        const isGolden = Math.random() < 0.55;
         return {
           x: Math.random() * width,
           y: Math.random() * height,
-          radius: isGolden ? 0.9 + Math.random() * 0.9 : 0.45 + Math.random() * 1.0,
-          baseAlpha: isGolden ? 0.24 + Math.random() * 0.24 : 0.14 + Math.random() * 0.3,
+          radius: isGolden ? 0.8 + Math.random() * 0.85 : 0.45 + Math.random() * 0.9,
+          baseAlpha: isGolden ? 0.14 + Math.random() * 0.18 : 0.1 + Math.random() * 0.16,
           twinkleSpeed: 0.4 + Math.random() * 1.0,
           phase: Math.random() * Math.PI * 2,
-          color: isGolden ? palette[3] : palette[Math.floor(Math.random() * 3)]
+          color: isGolden
+            ? palette[Math.random() < 0.5 ? 0 : 1]
+            : palette[Math.random() < 0.5 ? 2 : 3]
         };
       });
 
@@ -1301,12 +1827,12 @@
       snowflakes = Array.from({ length: snowCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        radius: 0.9 + Math.random() * 1.4,
-        speedY: 0.32 + Math.random() * 0.55,
-        swayAmp: 0.16 + Math.random() * 0.32,
-        swaySpeed: 0.45 + Math.random() * 0.75,
+        radius: 0.85 + Math.random() * 1.2,
+        speedY: 0.28 + Math.random() * 0.46,
+        swayAmp: 0.15 + Math.random() * 0.28,
+        swaySpeed: 0.42 + Math.random() * 0.68,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.14 + Math.random() * 0.2
+        alpha: 0.09 + Math.random() * 0.13
       }));
 
       drawFrame(performance.now(), false);
@@ -1326,7 +1852,7 @@
         ctx.fill();
       }
 
-      ctx.fillStyle = "#E5A93C";
+      ctx.fillStyle = "#F5ECEB";
       for (let i = 0; i < snowflakes.length; i += 1) {
         const f = snowflakes[i];
         if (animate) {

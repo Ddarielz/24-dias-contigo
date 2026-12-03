@@ -1,24 +1,40 @@
 /* ============================================================
    HASTA EL 24 — TARJETA FÍSICA DE ADVIENTO (BENTO VERTICAL)
+   PALETA: ROJO PROFUNDO, ROSAS EMPOLVADOS Y CARBÓN CÁLIDO
    ============================================================ */
 
 :root {
-  --bg-deep: #121110;
-  --card-surface: #26201B;
-  --camera-gray: #36322E;
-  --tile-dark: #181614;
-  --topbar-bg: #1D1A17;
+  --bg-deep: #262220;
+  --card-surface: #332E2C;
+  --tile-dark: #2A2523;
+  --topbar-bg: #2C2725;
 
-  --burnt-orange: #D97706;
-  --burnt-deep: #92400E;
-  --kodak-gold: #E5A93C;
-  --accent-yellow: #E5A93C;
-  --accent-gold: #D97706;
-  --cream: #F5EFE6;
+  /* Rojos profundos, rosas empolvados y beige cálido */
+  --red-deep: #8C0A12;
+  --red-heart: #A6121C;
+  --red-warm: #B31B24;
+  --rose-earth: #B88B83;
+  --rose-pale: #D7B9B5;
+  --beige-soft: #E8D1C9;
+  --cream: #F5ECEB;
 
-  --text-primary: #F5EFE6;
-  --text-secondary: #D4C8B8;
-  --text-muted: #9E9183;
+  /* Acentos interactivos */
+  --accent-yellow: #D7B9B5;
+  --accent-gold: #B88B83;
+  --accent-red: #A6121C;
+
+  /* Conservados para detalles retro de la vista Polaroids del Día 2 */
+  --kodak-gold: #D7B9B5;
+  --burnt-orange: #B88B83;
+  --burnt-deep: #8C0A12;
+
+  /* Conservados para el sobre morado del Día 1 */
+  --purple-bright: #6D28D9;
+  --purple-deep: #4C1D95;
+
+  --text-primary: #F5ECEB;
+  --text-secondary: #D7B9B5;
+  --text-muted: #B88B83;
 
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-hand: "Caveat", "Playfair Display", cursive;
@@ -48,9 +64,9 @@ body {
   font-family: var(--font-sans);
   color: var(--text-primary);
   background:
-    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(217, 119, 6, 0.13), transparent 65%),
-    radial-gradient(ellipse 75% 50% at 88% 12%, rgba(229, 169, 60, 0.1), transparent 65%),
-    radial-gradient(ellipse 70% 55% at 50% 100%, rgba(146, 64, 14, 0.16), transparent 72%),
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(140, 10, 18, 0.2), transparent 65%),
+    radial-gradient(ellipse 75% 50% at 88% 12%, rgba(184, 139, 131, 0.14), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 50% 100%, rgba(166, 18, 28, 0.16), transparent 72%),
     var(--bg-deep);
   overflow-x: hidden;
   line-height: 1.5;
@@ -87,7 +103,7 @@ html.skip-intro #gift-intro {
 }
 
 .gift-intro:focus-visible {
-  outline: 3px solid var(--accent-yellow);
+  outline: 3px solid var(--rose-pale);
   outline-offset: -6px;
 }
 
@@ -124,25 +140,25 @@ html.skip-intro #gift-intro {
   --ribbon-scale: 1.09;
 }
 
-/* Dos paneles verticales del papel de regalo Kodak Gold / Cámara Retro */
+/* Dos paneles verticales del papel de regalo carbón cálido y rosa empolvado */
 .gift-intro__panel {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 50.2%;
-  background-color: #1C1815;
+  background-color: var(--bg-deep);
   background-image:
-    radial-gradient(circle, rgba(229, 169, 60, 0.42) 1.3px, transparent 1.9px),
-    radial-gradient(circle, rgba(245, 239, 230, 0.24) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(245, 236, 235, 0.34) 1.2px, transparent 1.8px),
+    radial-gradient(circle, rgba(215, 185, 181, 0.26) 1px, transparent 1.6px),
     repeating-linear-gradient(
       135deg,
-      rgba(217, 119, 6, 0.08) 0px,
-      rgba(217, 119, 6, 0.08) 2px,
+      rgba(184, 139, 131, 0.14) 0px,
+      rgba(184, 139, 131, 0.14) 2px,
       transparent 2px,
       transparent 24px
     ),
-    radial-gradient(ellipse 100% 78% at 50% 42%, rgba(217, 119, 6, 0.32) 0%, rgba(38, 32, 27, 0.94) 52%, rgba(24, 22, 20, 0.99) 92%);
-  background-size: 44px 44px, 32px 32px, 100% 100%, 100% 100%;
+    radial-gradient(ellipse 95% 75% at 50% 42%, rgba(140, 10, 18, 0.36), rgba(51, 46, 44, 0.9) 54%, rgba(38, 34, 32, 0.99) 92%);
+  background-size: 46px 46px, 34px 34px, 100% 100%, 100% 100%;
   background-position: 8px 10px, 22px 26px, 0 0, 0 0;
   contain: strict;
   will-change: transform;
@@ -152,20 +168,20 @@ html.skip-intro #gift-intro {
 
 .gift-intro__panel--left {
   left: 0;
-  border-right: 1px solid rgba(229, 169, 60, 0.24);
+  border-right: 1px solid rgba(184, 139, 131, 0.32);
 }
 
 .gift-intro__panel--right {
   right: 0;
-  border-left: 1px solid rgba(229, 169, 60, 0.24);
+  border-left: 1px solid rgba(184, 139, 131, 0.32);
 }
 
-/* Listones cruzados en amarillo película Kodak (#E5A93C) y naranja quemado (#D97706) */
+/* Listones cruzados en rojo corazón intenso (#A6121C a #8C0A12) con borde rosa palo */
 .gift-intro__ribbon {
   position: absolute;
   z-index: 2;
   pointer-events: none;
-  box-shadow: 0 0 22px rgba(229, 169, 60, 0.34);
+  box-shadow: 0 0 22px rgba(215, 185, 181, 0.28);
   will-change: transform, opacity;
   transition:
     transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
@@ -179,15 +195,14 @@ html.skip-intro #gift-intro {
   width: clamp(32px, 7vw, 48px);
   background: linear-gradient(
     90deg,
-    #92400E 0%,
-    #D97706 20%,
-    #E5A93C 48%,
-    #F5D07B 56%,
-    #D97706 82%,
-    #92400E 100%
+    #6B070E 0%,
+    #8C0A12 24%,
+    #B31B24 50%,
+    #8C0A12 76%,
+    #6B070E 100%
   );
-  border-left: 1.5px solid rgba(245, 239, 230, 0.42);
-  border-right: 1.5px solid rgba(245, 239, 230, 0.42);
+  border-left: 1.5px solid rgba(215, 185, 181, 0.55);
+  border-right: 1.5px solid rgba(215, 185, 181, 0.55);
   transform: translateX(-50%) rotate(var(--ribbon-v-tilt)) scaleX(var(--ribbon-scale));
 }
 
@@ -198,19 +213,18 @@ html.skip-intro #gift-intro {
   height: clamp(32px, 7vw, 48px);
   background: linear-gradient(
     180deg,
-    #92400E 0%,
-    #D97706 20%,
-    #E5A93C 48%,
-    #F5D07B 56%,
-    #D97706 82%,
-    #92400E 100%
+    #6B070E 0%,
+    #8C0A12 24%,
+    #B31B24 50%,
+    #8C0A12 76%,
+    #6B070E 100%
   );
-  border-top: 1.5px solid rgba(245, 239, 230, 0.42);
-  border-bottom: 1.5px solid rgba(245, 239, 230, 0.42);
+  border-top: 1.5px solid rgba(215, 185, 181, 0.55);
+  border-bottom: 1.5px solid rgba(215, 185, 181, 0.55);
   transform: translateY(-50%) rotate(var(--ribbon-h-tilt)) scaleY(var(--ribbon-scale));
 }
 
-/* Contenedor de chispas desde el centro */
+/* Contenedor de chispas en crema rosado desde el centro */
 .gift-intro__sparks {
   position: absolute;
   left: 50%;
@@ -225,15 +239,15 @@ html.skip-intro #gift-intro {
   position: absolute;
   left: 0;
   top: 0;
-  color: var(--accent-yellow);
+  color: var(--cream);
   font-size: var(--size, 16px);
   line-height: 1;
-  text-shadow: 0 0 10px rgba(229, 169, 60, 0.85);
+  text-shadow: 0 0 12px rgba(215, 185, 181, 0.9);
   will-change: transform, opacity;
   animation: sparkFly var(--dur, 720ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Moño SVG grande en el centro */
+/* Moño SVG grande en el centro estilizado en rojo profundo y rosa palo */
 .gift-intro__bow {
   position: absolute;
   left: 50%;
@@ -241,7 +255,7 @@ html.skip-intro #gift-intro {
   z-index: 4;
   width: clamp(152px, 38vw, 212px);
   transform: translate(-50%, -50%) rotate(var(--bow-tilt)) scale(var(--bow-scale));
-  filter: drop-shadow(0 8px 18px rgba(229, 169, 60, 0.42));
+  filter: drop-shadow(0 8px 20px rgba(215, 185, 181, 0.38));
   pointer-events: none;
   will-change: transform, opacity;
   transition:
@@ -253,6 +267,26 @@ html.skip-intro #gift-intro {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.gift-intro__bow svg path {
+  fill: var(--red-heart);
+  stroke: rgba(215, 185, 181, 0.6);
+}
+
+.gift-intro__bow svg path:nth-of-type(4),
+.gift-intro__bow svg path:nth-of-type(6) {
+  fill: #5C060C;
+  stroke: none;
+}
+
+.gift-intro__bow svg rect {
+  fill: var(--red-deep);
+  stroke: rgba(215, 185, 181, 0.72);
+}
+
+.gift-intro__bow svg circle {
+  fill: var(--rose-pale);
 }
 
 .gift-intro__bow.is-bouncing {
@@ -283,8 +317,8 @@ html.skip-intro #gift-intro {
   display: block;
   width: 2px;
   height: 24px;
-  background: linear-gradient(180deg, var(--accent-gold), var(--accent-yellow));
-  box-shadow: 0 0 8px rgba(229, 169, 60, 0.5);
+  background: linear-gradient(180deg, var(--rose-earth), var(--rose-pale));
+  box-shadow: 0 0 8px rgba(215, 185, 181, 0.5);
 }
 
 .gift-intro__tag-card {
@@ -293,13 +327,13 @@ html.skip-intro #gift-intro {
   max-width: min(86vw, 290px);
   padding: 18px 20px 14px;
   border-radius: 14px;
-  background: linear-gradient(180deg, #F5EFE6 0%, #EAE0D0 100%);
-  border: 1.5px solid rgba(229, 169, 60, 0.8);
-  outline: 1px dashed rgba(146, 64, 14, 0.42);
+  background: linear-gradient(180deg, var(--cream) 0%, var(--beige-soft) 100%);
+  border: 1.5px solid var(--rose-earth);
+  outline: 1px dashed rgba(140, 10, 18, 0.34);
   outline-offset: -6px;
   box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.56),
-    0 0 24px rgba(229, 169, 60, 0.24);
+    0 14px 32px rgba(0, 0, 0, 0.52),
+    0 0 22px rgba(215, 185, 181, 0.22);
   text-align: center;
 }
 
@@ -312,7 +346,7 @@ html.skip-intro #gift-intro {
   border-radius: 50%;
   transform: translateX(-50%);
   background: var(--bg-deep);
-  border: 1.5px solid var(--burnt-orange);
+  border: 1.5px solid var(--rose-earth);
 }
 
 .gift-intro__tag-text {
@@ -321,7 +355,7 @@ html.skip-intro #gift-intro {
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  color: var(--tile-dark);
+  color: var(--card-surface);
 }
 
 .gift-intro__tag-to {
@@ -330,13 +364,13 @@ html.skip-intro #gift-intro {
   font-weight: 700;
   font-style: italic;
   line-height: 1.15;
-  color: #181614;
+  color: var(--card-surface);
 }
 
 .gift-intro__tag-dash {
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--accent-gold);
+  color: var(--rose-earth);
   line-height: 1;
 }
 
@@ -345,7 +379,7 @@ html.skip-intro #gift-intro {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #92400E;
+  color: var(--red-deep);
 }
 
 /* Texto guía animado debajo del moño y la etiqueta */
@@ -372,11 +406,11 @@ html.skip-intro #gift-intro {
   font-size: clamp(0.88rem, 3.6vw, 0.98rem);
   font-weight: 600;
   color: var(--cream);
-  background: rgba(38, 32, 27, 0.94);
-  border: 1px solid rgba(229, 169, 60, 0.56);
+  background: rgba(51, 46, 44, 0.94);
+  border: 1px solid rgba(184, 139, 131, 0.65);
   box-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.5),
-    0 0 18px rgba(229, 169, 60, 0.22);
+    0 10px 26px rgba(0, 0, 0, 0.48),
+    0 0 18px rgba(215, 185, 181, 0.22);
   will-change: transform, opacity;
   animation: hintPulse 2.1s ease-in-out infinite;
 }
@@ -395,16 +429,16 @@ html.skip-intro #gift-intro {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(255, 253, 245, 0.24);
-  border: 1px solid rgba(229, 169, 60, 0.35);
+  background: rgba(245, 236, 235, 0.24);
+  border: 1px solid rgba(215, 185, 181, 0.45);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, box-shadow 0.28s ease;
 }
 
 .gift-intro__dot.is-lit {
-  background: var(--accent-yellow);
-  border-color: var(--cream);
+  background: var(--red-heart);
+  border-color: var(--rose-pale);
   transform: scale(1.25);
-  box-shadow: 0 0 12px rgba(229, 169, 60, 0.9);
+  box-shadow: 0 0 12px rgba(215, 185, 181, 0.85);
 }
 
 /* ============================================================
@@ -451,7 +485,7 @@ html.skip-intro #gift-intro {
 }
 
 /* ============================================================
-   FONDO ANIMADO MUY SUTIL DE ESTRELLAS Y NIEVE
+   FONDO DE PARTÍCULAS SUAVES EN CREMA ROSADO (#F5ECEB)
    ============================================================ */
 
 .starfield {
@@ -475,7 +509,7 @@ html.skip-intro #gift-intro {
   height: 520px;
   top: -190px;
   left: -170px;
-  background: radial-gradient(circle, rgba(217, 119, 6, 0.16) 0%, rgba(146, 64, 14, 0.06) 44%, transparent 72%);
+  background: radial-gradient(circle, rgba(140, 10, 18, 0.2) 0%, rgba(184, 139, 131, 0.08) 44%, transparent 72%);
 }
 
 .ambient-glow--blue {
@@ -483,7 +517,7 @@ html.skip-intro #gift-intro {
   height: 540px;
   bottom: -210px;
   right: -180px;
-  background: radial-gradient(circle, rgba(229, 169, 60, 0.14) 0%, rgba(54, 50, 46, 0.08) 44%, transparent 72%);
+  background: radial-gradient(circle, rgba(184, 139, 131, 0.16) 0%, rgba(140, 10, 18, 0.09) 46%, transparent 72%);
 }
 
 /* ============================================================
@@ -496,7 +530,7 @@ html.skip-intro #gift-intro {
   z-index: 30;
   width: 100%;
   background: var(--topbar-bg);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
 }
 
 .topbar__inner {
@@ -544,10 +578,8 @@ html.skip-intro #gift-intro {
   font-size: clamp(1.9rem, 6.6vw, 2.35rem);
   font-weight: 800;
   font-style: italic;
-  background: linear-gradient(135deg, var(--kodak-gold) 0%, var(--burnt-orange) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--rose-pale);
+  text-shadow: 0 0 18px rgba(179, 27, 36, 0.55), 0 0 10px rgba(215, 185, 181, 0.32);
   padding-right: 3px;
 }
 
@@ -555,7 +587,8 @@ html.skip-intro #gift-intro {
   width: clamp(134px, 38vw, 168px);
   height: 10px;
   margin-top: 2px;
-  color: rgba(229, 169, 60, 0.85);
+  color: var(--rose-pale);
+  filter: drop-shadow(0 0 6px rgba(179, 27, 36, 0.45));
 }
 
 .topbar__right {
@@ -564,7 +597,7 @@ html.skip-intro #gift-intro {
   justify-content: flex-end;
 }
 
-/* Borde inferior ondulado / festoneado sutil */
+/* Borde inferior ondulado / festoneado en rosa tierra */
 .topbar__scallop {
   position: absolute;
   left: 0;
@@ -574,7 +607,7 @@ html.skip-intro #gift-intro {
   background-image: radial-gradient(
     circle at 12px 0,
     var(--topbar-bg) 10px,
-    rgba(229, 169, 60, 0.28) 10.6px,
+    rgba(184, 139, 131, 0.38) 10.6px,
     transparent 11.4px
   );
   background-size: 24px 11px;
@@ -590,21 +623,21 @@ html.skip-intro #gift-intro {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(245, 239, 230, 0.16);
-  background: rgba(18, 17, 16, 0.56);
+  border: 1px solid rgba(184, 139, 131, 0.42);
+  background: rgba(38, 34, 32, 0.72);
   color: var(--cream);
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .sound-btn:hover {
-  background: rgba(217, 119, 6, 0.22);
-  border-color: rgba(229, 169, 60, 0.55);
+  background: rgba(140, 10, 18, 0.45);
+  border-color: var(--rose-pale);
   transform: scale(1.04);
 }
 
 .sound-btn:focus-visible {
-  outline: 2px solid var(--kodak-gold);
+  outline: 2px solid var(--rose-pale);
   outline-offset: 2px;
 }
 
@@ -613,10 +646,10 @@ html.skip-intro #gift-intro {
 }
 
 .sound-btn.is-playing {
-  color: #181614;
-  border-color: var(--kodak-gold);
-  background: linear-gradient(135deg, var(--kodak-gold), var(--burnt-orange));
-  box-shadow: 0 0 18px rgba(229, 169, 60, 0.35);
+  color: var(--cream);
+  border-color: var(--rose-pale);
+  background: linear-gradient(135deg, var(--red-heart), var(--red-deep));
+  box-shadow: 0 0 18px rgba(215, 185, 181, 0.45);
 }
 
 .sound-btn.is-playing .sound-btn__icon--off {
@@ -638,9 +671,9 @@ html.skip-intro #gift-intro {
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--kodak-gold);
-  background: rgba(18, 17, 16, 0.72);
-  border: 1px solid rgba(229, 169, 60, 0.45);
+  color: var(--rose-pale);
+  background: rgba(38, 34, 32, 0.8);
+  border: 1px solid rgba(184, 139, 131, 0.56);
   white-space: nowrap;
 }
 
@@ -648,13 +681,13 @@ html.skip-intro #gift-intro {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--kodak-gold);
-  box-shadow: 0 0 6px var(--kodak-gold);
+  background: var(--red-warm);
+  box-shadow: 0 0 7px var(--rose-pale);
   animation: pulseDot 2s ease-in-out infinite;
 }
 
 /* ============================================================
-   TARJETA POSTAL FÍSICA VERTICAL (CAFÉ CUERO & GRIS CÁMARA)
+   TARJETA POSTAL FÍSICA VERTICAL (#332E2C + BORDE FINO #B88B83)
    ============================================================ */
 
 .stage {
@@ -672,31 +705,31 @@ html.skip-intro #gift-intro {
   padding: 10px;
   border-radius: 26px;
   background:
-    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(229, 169, 60, 0.1), transparent 65%),
-    linear-gradient(165deg, var(--card-surface) 0%, #211C18 58%, var(--camera-gray) 100%);
-  border: 1px solid rgba(245, 239, 230, 0.12);
+    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(215, 185, 181, 0.08), transparent 65%),
+    var(--card-surface);
+  border: 1px solid var(--rose-earth);
   box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.64),
-    0 0 36px rgba(217, 119, 6, 0.09),
-    inset 0 1px 0 rgba(245, 239, 230, 0.09);
+    0 24px 60px rgba(0, 0, 0, 0.54),
+    0 0 28px rgba(184, 139, 131, 0.14),
+    inset 0 1px 0 rgba(245, 236, 235, 0.1);
 }
 
-/* Marco interior decorativo punteado */
+/* Marco interior decorativo punteado en rosa tierra */
 .postcard__frame {
   position: relative;
   border-radius: 19px;
   padding: 20px 10px 16px;
-  border: 1.5px dashed rgba(245, 239, 230, 0.26);
+  border: 1.5px dashed rgba(184, 139, 131, 0.42);
   box-shadow:
-    inset 0 0 0 4px rgba(38, 32, 27, 0.9),
-    inset 0 0 0 5px rgba(229, 169, 60, 0.16);
+    inset 0 0 0 4px rgba(51, 46, 44, 0.92),
+    inset 0 0 0 5px rgba(215, 185, 181, 0.18);
 }
 
 .postcard__corner {
   position: absolute;
   width: 54px;
   height: 54px;
-  color: rgba(229, 169, 60, 0.56);
+  color: rgba(215, 185, 181, 0.58);
   pointer-events: none;
 }
 
@@ -739,8 +772,8 @@ html.skip-intro #gift-intro {
   width: 56px;
   height: 27px;
   margin: 0 auto 8px;
-  color: var(--accent-yellow);
-  filter: drop-shadow(0 0 10px rgba(229, 169, 60, 0.32));
+  color: var(--rose-pale);
+  filter: drop-shadow(0 0 10px rgba(179, 27, 36, 0.4));
 }
 
 .dedication__kicker {
@@ -749,7 +782,8 @@ html.skip-intro #gift-intro {
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--cream);
+  opacity: 0.86;
 }
 
 .dedication__name {
@@ -760,7 +794,7 @@ html.skip-intro #gift-intro {
   font-style: italic;
   line-height: 1.08;
   color: var(--cream);
-  text-shadow: 0 4px 20px rgba(229, 169, 60, 0.14);
+  text-shadow: 0 4px 18px rgba(215, 185, 181, 0.18);
 }
 
 .dedication__from {
@@ -769,7 +803,8 @@ html.skip-intro #gift-intro {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--cream);
+  opacity: 0.78;
 }
 
 /* ============================================================
@@ -797,7 +832,7 @@ html.skip-intro #gift-intro {
   aspect-ratio: 1 / 1;
   padding: 0;
   border-radius: 14px;
-  border: 1.5px solid rgba(255, 253, 245, 0.12);
+  border: 1.5px solid rgba(245, 236, 235, 0.14);
   color: var(--cream);
   font-family: inherit;
   text-align: left;
@@ -805,8 +840,8 @@ html.skip-intro #gift-intro {
   overflow: hidden;
   contain: layout paint;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 5px 14px rgba(0, 0, 0, 0.3);
+    inset 0 1px 0 rgba(245, 236, 235, 0.12),
+    0 5px 14px rgba(0, 0, 0, 0.28);
   transition:
     transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.2s ease,
@@ -814,7 +849,7 @@ html.skip-intro #gift-intro {
 }
 
 .bento-tile:focus-visible {
-  outline: 2px solid var(--accent-yellow);
+  outline: 2px solid var(--rose-pale);
   outline-offset: 2px;
 }
 
@@ -835,121 +870,111 @@ html.skip-intro #gift-intro {
 }
 
 /* ============================================================
-   5 ESTILOS DE PAPEL KODAK GOLD / CÁMARA RETRO + DÍA 24
+   5 ESTILOS DE PAPEL (ROJO PROFUNDO, ROSAS EMPOLVADOS Y CARBÓN)
    ============================================================ */
 
-/* 1. Puntitos (polka dots) café espresso / naranja quemado con puntos Kodak Gold */
+/* Estilo 1 (puntitos — OSCURA): rojo profundo (#8C0A12) + puntos sutiles en rosa tierra (#B88B83) */
 .paper--dots {
-  background-color: var(--burnt-deep);
+  background-color: #8C0A12;
   background-image:
-    radial-gradient(circle, rgba(229, 169, 60, 0.5) 2px, transparent 2.4px),
-    radial-gradient(circle, rgba(245, 239, 230, 0.34) 1.6px, transparent 2px),
-    linear-gradient(145deg, #92400E 0%, #59260B 56%, #26201B 100%);
-  background-size: 16px 16px, 16px 16px, 100% 100%;
-  background-position: 0 0, 8px 8px, 0 0;
+    radial-gradient(circle, rgba(184, 139, 131, 0.56) 2px, transparent 2.4px),
+    radial-gradient(circle, rgba(215, 185, 181, 0.34) 1.4px, transparent 1.9px);
+  background-size: 16px 16px, 24px 24px;
+  background-position: 0 0, 8px 8px;
 }
 
-/* 2. Rayas verticales retro: naranja quemado, café cuero, gris cámara y línea Kodak */
+/* Estilo 2 (rayas verticales — CLARA): rosa tierra (#B88B83) y rosa palo (#D7B9B5) */
 .paper--stripes {
-  background-color: var(--card-surface);
-  background-image:
-    linear-gradient(180deg, rgba(245, 239, 230, 0.08), transparent 45%, rgba(18, 17, 16, 0.28)),
-    repeating-linear-gradient(
-      90deg,
-      #92400E 0px,
-      #92400E 11px,
-      #36322E 11px,
-      #36322E 22px,
-      #26201B 22px,
-      #26201B 25px,
-      #D97706 25px,
-      #D97706 27px,
-      #26201B 27px,
-      #26201B 36px
-    );
+  background-color: #D7B9B5;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #B88B83 0px,
+    #B88B83 12px,
+    #D7B9B5 12px,
+    #D7B9B5 24px
+  );
+  border-color: rgba(51, 46, 44, 0.16);
 }
 
-/* 3. Cuadros tipo tartán oscuro en negro mate con líneas naranja quemado, gris cámara y Kodak */
+/* Estilo 3 (cuadros/tartán — OSCURA): carbón cálido (#332E2C) + líneas #8C0A12 y #B88B83 */
 .paper--tartan {
-  background-color: var(--tile-dark);
+  background-color: #332E2C;
   background-image:
     repeating-linear-gradient(
       90deg,
       transparent 0px,
-      transparent 13px,
-      rgba(217, 119, 6, 0.36) 13px,
-      rgba(217, 119, 6, 0.36) 20px,
-      rgba(229, 169, 60, 0.24) 20px,
-      rgba(229, 169, 60, 0.24) 21px,
+      transparent 12px,
+      rgba(140, 10, 18, 0.68) 12px,
+      rgba(140, 10, 18, 0.68) 19px,
+      rgba(184, 139, 131, 0.36) 19px,
+      rgba(184, 139, 131, 0.36) 21px,
       transparent 21px,
-      transparent 28px
+      transparent 29px
     ),
     repeating-linear-gradient(
       0deg,
       transparent 0px,
-      transparent 13px,
-      rgba(96, 88, 80, 0.34) 13px,
-      rgba(96, 88, 80, 0.34) 20px,
-      rgba(229, 169, 60, 0.18) 20px,
-      rgba(229, 169, 60, 0.18) 21px,
+      transparent 12px,
+      rgba(140, 10, 18, 0.64) 12px,
+      rgba(140, 10, 18, 0.64) 19px,
+      rgba(184, 139, 131, 0.32) 19px,
+      rgba(184, 139, 131, 0.32) 21px,
       transparent 21px,
-      transparent 28px
+      transparent 29px
     );
 }
 
-/* 4A. Sólido gris cámara retro */
+/* Estilo 4A (sólido limpio — CLARA, casillas 3, 13, 18 y 19): beige cálido suave (#E8D1C9) */
 .paper--solid-blue,
 .paper--solid-camera {
-  background:
-    radial-gradient(circle at 82% 16%, rgba(245, 239, 230, 0.14), transparent 58%),
-    linear-gradient(145deg, #45403B 0%, #36322E 52%, #26201B 100%);
+  background-color: #E8D1C9;
+  background-image: none;
+  border-color: rgba(51, 46, 44, 0.16);
 }
 
-/* 4B. Sólido naranja quemado / cuero tostado */
+/* Estilo 4B (sólido limpio — OSCURA, casillas 6, 11 y 17): rojo profundo (#8C0A12) uniforme */
 .paper--solid-purple,
 .paper--solid-amber {
-  background:
-    radial-gradient(circle at 82% 16%, rgba(229, 169, 60, 0.26), transparent 58%),
-    linear-gradient(145deg, #D97706 0%, #92400E 65%, #5C2809 100%);
+  background-color: #8C0A12;
+  background-image: none;
 }
 
-/* 5. Sólido negro mate elegante con destellos en amarillo película Kodak */
+/* Estilo 5 (noche cálida — OSCURA): carbón oscuro (#2A2523) + destellos #F5ECEB y #D7B9B5 */
 .paper--noir {
-  background-color: var(--tile-dark);
+  background-color: #2A2523;
   background-image:
-    radial-gradient(circle, rgba(229, 169, 60, 0.54) 1.1px, transparent 1.6px),
-    radial-gradient(circle, rgba(245, 239, 230, 0.34) 0.9px, transparent 1.4px),
-    radial-gradient(circle, rgba(217, 119, 6, 0.38) 0.85px, transparent 1.35px),
-    linear-gradient(145deg, #24201C 0%, var(--tile-dark) 58%, #121110 100%);
-  background-size: 24px 24px, 19px 19px, 31px 31px, 100% 100%;
-  background-position: 4px 5px, 13px 14px, 8px 2px, 0 0;
-  border-color: rgba(229, 169, 60, 0.26);
+    radial-gradient(circle, rgba(245, 236, 235, 0.56) 1.1px, transparent 1.65px),
+    radial-gradient(circle, rgba(215, 185, 181, 0.46) 0.95px, transparent 1.45px),
+    radial-gradient(circle, rgba(184, 139, 131, 0.36) 0.85px, transparent 1.35px);
+  background-size: 24px 24px, 19px 19px, 31px 31px;
+  background-position: 4px 5px, 13px 14px, 8px 2px;
+  border-color: rgba(184, 139, 131, 0.32);
 }
 
-/* Día 24: Degradado amarillo película Kodak (#E5A93C) a naranja quemado (#D97706) */
+/* Día 24 ("Nochebuena" — CLARA): degradado suave beige crema (#E8D1C9) a blanco rosado (#F5ECEB) */
 .paper--nochebuena {
-  background-color: var(--kodak-gold);
+  background-color: #E8D1C9;
   background-image:
     repeating-linear-gradient(
       -34deg,
-      rgba(245, 239, 230, 0.14) 0px,
-      rgba(245, 239, 230, 0.14) 9px,
+      rgba(184, 139, 131, 0.1) 0px,
+      rgba(184, 139, 131, 0.1) 9px,
       transparent 9px,
       transparent 20px
     ),
-    linear-gradient(135deg, #E5A93C 0%, #DF9121 52%, #D97706 100%);
-  border-color: rgba(245, 239, 230, 0.72);
+    linear-gradient(135deg, #F5ECEB 0%, #E8D1C9 100%);
+  border-color: rgba(140, 10, 18, 0.42);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 10px 26px rgba(0, 0, 0, 0.42),
-    0 0 26px rgba(229, 169, 60, 0.34);
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 10px 26px rgba(0, 0, 0, 0.36),
+    0 0 24px rgba(215, 185, 181, 0.34);
 }
 
 /* ============================================================
-   ELEMENTOS INTERNOS DE CADA CASILLA BENTO
+   ELEMENTOS INTERNOS DE CADA CASILLA BENTO (CONTRASTE ADAPTADO)
    ============================================================ */
 
-/* Arriba a la izquierda: pastilla crema/blanco suave con número en serif oscura */
+/* Arriba a la izquierda: pastilla blanco rosado (#F5ECEB) con número en carbón (#332E2C) */
 .bento-tile__num {
   position: absolute;
   top: 6px;
@@ -963,12 +988,13 @@ html.skip-intro #gift-intro {
   padding: 0 8px;
   border-radius: 999px;
   background: var(--cream);
-  color: var(--tile-dark);
+  color: var(--card-surface);
+  border: 1px solid rgba(51, 46, 44, 0.14);
   font-family: var(--font-display);
   font-size: 0.88rem;
   font-weight: 700;
   line-height: 1;
-  box-shadow: 0 2px 7px rgba(11, 13, 20, 0.32);
+  box-shadow: 0 2px 7px rgba(38, 34, 32, 0.24);
 }
 
 .bento-tile--day1 .bento-tile__num {
@@ -986,12 +1012,15 @@ html.skip-intro #gift-intro {
   height: 52px;
   padding: 0 14px;
   border-radius: 15px;
+  background: var(--cream);
+  color: var(--card-surface);
+  border: 1px solid rgba(140, 10, 18, 0.24);
   font-size: clamp(1.75rem, 6.4vw, 2.3rem);
   font-weight: 800;
-  box-shadow: 0 4px 12px rgba(92, 66, 0, 0.24);
+  box-shadow: 0 4px 12px rgba(51, 46, 44, 0.18);
 }
 
-/* Arriba a la derecha: candadito pequeño, estrella de hoy o check dorado */
+/* Arriba a la derecha: candado, estrella o check */
 .bento-tile__status {
   position: absolute;
   top: 6px;
@@ -1010,9 +1039,18 @@ html.skip-intro #gift-intro {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: rgba(11, 13, 20, 0.8);
-  border: 1px solid rgba(255, 253, 245, 0.18);
-  color: rgba(255, 253, 245, 0.9);
+  background: rgba(38, 34, 32, 0.82);
+  border: 1px solid rgba(245, 236, 235, 0.2);
+  color: var(--cream);
+}
+
+/* En casillas claras (rayas rosa, beige sólido y Nochebuena): insignia legible con carbón #332E2C */
+.paper--stripes .bento-tile__badge,
+.paper--solid-blue .bento-tile__badge,
+.paper--nochebuena .bento-tile__badge {
+  background: rgba(245, 236, 235, 0.86);
+  border-color: rgba(51, 46, 44, 0.22);
+  color: #332E2C;
 }
 
 .bento-tile--day24 .bento-tile__status {
@@ -1023,31 +1061,29 @@ html.skip-intro #gift-intro {
 .bento-tile--day24 .bento-tile__badge {
   width: 24px;
   height: 24px;
-  background: rgba(20, 24, 36, 0.78);
-  border-color: rgba(255, 253, 245, 0.24);
 }
 
 .bento-tile.is-opened .bento-tile__badge {
-  background: rgba(11, 13, 20, 0.82);
-  border-color: rgba(229, 169, 60, 0.72);
-  color: var(--accent-yellow);
-  box-shadow: 0 0 10px rgba(229, 169, 60, 0.35);
+  background: rgba(38, 34, 32, 0.86);
+  border-color: var(--rose-pale);
+  color: var(--rose-pale);
+  box-shadow: 0 0 10px rgba(215, 185, 181, 0.35);
 }
 
 .bento-tile.is-today .bento-tile__badge {
-  background: var(--accent-yellow);
-  border-color: var(--cream);
-  color: var(--tile-dark);
-  box-shadow: 0 0 12px rgba(229, 169, 60, 0.7);
+  background: linear-gradient(135deg, var(--red-heart), var(--red-deep));
+  border-color: var(--rose-pale);
+  color: var(--cream);
+  box-shadow: 0 0 12px rgba(215, 185, 181, 0.72);
 }
 
 .bento-tile.is-unlocked:not(.is-opened):not(.is-today) .bento-tile__badge {
-  background: rgba(11, 13, 20, 0.62);
-  border-color: rgba(229, 169, 60, 0.45);
-  color: var(--accent-yellow);
+  background: rgba(140, 10, 18, 0.88);
+  border-color: rgba(215, 185, 181, 0.56);
+  color: var(--cream);
 }
 
-/* Abajo a la derecha: ícono SVG navideño/mágico distinto y minimalista */
+/* Abajo a la derecha: íconos claros (#F5ECEB) en oscuras, oscuros (#332E2C) en claras */
 .bento-tile__art {
   position: absolute;
   right: 7px;
@@ -1055,7 +1091,7 @@ html.skip-intro #gift-intro {
   z-index: 1;
   width: 30px;
   height: 30px;
-  color: rgba(255, 253, 245, 0.94);
+  color: #F5ECEB;
   pointer-events: none;
   transition: transform 0.2s ease;
 }
@@ -1066,8 +1102,15 @@ html.skip-intro #gift-intro {
   height: 100%;
 }
 
+/* Casillas claras -> íconos oscuros #332E2C */
+.paper--stripes .bento-tile__art,
+.paper--solid-blue .bento-tile__art {
+  color: #332E2C;
+}
+
+/* Noche cálida -> íconos en blanco rosado / rosa palo */
 .paper--noir .bento-tile__art {
-  color: var(--accent-yellow);
+  color: #F5ECEB;
 }
 
 .bento-tile--day1 .bento-tile__art {
@@ -1077,12 +1120,13 @@ html.skip-intro #gift-intro {
   height: 44px;
 }
 
+/* Día 24 ("Nochebuena") -> íconos en rojo profundo #8C0A12 */
 .bento-tile--day24 .bento-tile__art {
   right: 14px;
   bottom: 44px;
   width: 58px;
   height: 58px;
-  color: #3B2803;
+  color: #8C0A12;
 }
 
 /* Contador compacto y discreto en la parte inferior si está bloqueada */
@@ -1094,9 +1138,9 @@ html.skip-intro #gift-intro {
   max-width: calc(100% - 36px);
   padding: 2px 5px;
   border-radius: 6px;
-  background: rgba(11, 13, 20, 0.84);
-  border: 1px solid rgba(255, 253, 245, 0.14);
-  color: var(--cream);
+  background: rgba(38, 34, 32, 0.86);
+  border: 1px solid rgba(245, 236, 235, 0.18);
+  color: #F5ECEB;
   font-size: 0.56rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -1107,6 +1151,15 @@ html.skip-intro #gift-intro {
   text-overflow: ellipsis;
 }
 
+/* Contadores con texto oscuro #332E2C en las casillas claras */
+.paper--stripes .bento-tile__countdown,
+.paper--solid-blue .bento-tile__countdown,
+.paper--nochebuena .bento-tile__countdown {
+  background: rgba(245, 236, 235, 0.88);
+  border-color: rgba(51, 46, 44, 0.22);
+  color: #332E2C;
+}
+
 .bento-tile--day1 .bento-tile__countdown {
   left: 8px;
   bottom: 8px;
@@ -1115,18 +1168,15 @@ html.skip-intro #gift-intro {
   font-size: 0.65rem;
 }
 
-/* En el Día 24, el contador se ubica junto al candado para no tapar "Nochebuena" */
 .bento-tile--day24 .bento-tile__countdown {
   position: static;
   max-width: none;
   padding: 3px 7px;
   border-radius: 999px;
-  background: rgba(20, 24, 36, 0.78);
-  border-color: rgba(255, 253, 245, 0.2);
   font-size: 0.64rem;
 }
 
-/* Pastilla oscura "Nochebuena" del Día 24 */
+/* Pastilla "Nochebuena" del Día 24 en rojo profundo (#8C0A12) con texto claro (#F5ECEB) */
 .bento-tile__nochebuena {
   position: absolute;
   left: 10px;
@@ -1138,14 +1188,14 @@ html.skip-intro #gift-intro {
   justify-content: center;
   padding: 5px 12px;
   border-radius: 999px;
-  background: var(--tile-dark);
-  color: var(--cream);
+  background: #8C0A12;
+  color: #F5ECEB;
   font-family: var(--font-display);
   font-style: italic;
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  box-shadow: 0 4px 12px rgba(11, 13, 20, 0.32);
+  box-shadow: 0 4px 12px rgba(140, 10, 18, 0.34);
 }
 
 @media (min-width: 420px) {
@@ -1189,29 +1239,29 @@ html.skip-intro #gift-intro {
 }
 
 /* ============================================================
-   ESTADOS INTERACTIVOS (BLOQUEADO, ESPECIAL, HOY, ABIERTO)
+   ESTADOS INTERACTIVOS (ACENTO ROJO CORAZÓN + RESPLANDOR #D7B9B5)
    ============================================================ */
 
 .bento-tile.is-special:not(.bento-tile--day24) {
-  border-color: rgba(229, 169, 60, 0.45);
+  border-color: rgba(215, 185, 181, 0.52);
   box-shadow:
-    inset 0 1px 0 rgba(229, 169, 60, 0.25),
+    inset 0 1px 0 rgba(245, 236, 235, 0.2),
     0 6px 18px rgba(0, 0, 0, 0.34),
-    0 0 14px rgba(229, 169, 60, 0.14);
+    0 0 14px rgba(215, 185, 181, 0.18);
 }
 
 .bento-tile.is-locked:hover {
   transform: translateY(-1px);
-  border-color: rgba(255, 253, 245, 0.28);
+  border-color: rgba(215, 185, 181, 0.42);
 }
 
 .bento-tile.is-unlocked:hover {
   transform: translateY(-3px) scale(1.02);
-  border-color: rgba(229, 169, 60, 0.72);
+  border-color: var(--rose-pale);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 12px 24px rgba(0, 0, 0, 0.44),
-    0 0 20px rgba(229, 169, 60, 0.24);
+    inset 0 1px 0 rgba(245, 236, 235, 0.24),
+    0 12px 24px rgba(0, 0, 0, 0.42),
+    0 0 20px rgba(215, 185, 181, 0.32);
 }
 
 .bento-tile.is-unlocked:hover .bento-tile__art {
@@ -1222,13 +1272,13 @@ html.skip-intro #gift-intro {
   transform: translateY(-1px) scale(0.98);
 }
 
-/* Disponible HOY: borde luminoso y pulso suave en GPU (solo opacidad) */
+/* Disponible HOY: rojo corazón intenso (#A6121C) con resplandor cálido rosado (#D7B9B5) */
 .bento-tile.is-today {
-  border: 2px solid var(--accent-yellow);
+  border: 2px solid #A6121C;
   box-shadow:
-    inset 0 1px 0 rgba(229, 169, 60, 0.48),
+    inset 0 1px 0 rgba(215, 185, 181, 0.5),
     0 6px 20px rgba(0, 0, 0, 0.4),
-    0 0 18px rgba(229, 169, 60, 0.48);
+    0 0 22px rgba(215, 185, 181, 0.62);
 }
 
 .bento-tile.is-today::after {
@@ -1236,15 +1286,15 @@ html.skip-intro #gift-intro {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  border: 2px solid var(--accent-yellow);
-  box-shadow: inset 0 0 16px rgba(229, 169, 60, 0.45);
+  border: 2px solid #D7B9B5;
+  box-shadow: inset 0 0 18px rgba(166, 18, 28, 0.56);
   pointer-events: none;
-  animation: todayPulse 2.4s ease-in-out infinite;
+  animation: todayPulse 2.2s ease-in-out infinite;
 }
 
-/* Ya abierto: opacidad ligeramente reducida + check dorado */
+/* Ya abierto: opacidad ligeramente reducida + check */
 .bento-tile.is-opened {
-  opacity: 0.76;
+  opacity: 0.78;
 }
 
 .bento-tile.is-opened:hover {
@@ -1265,19 +1315,19 @@ html.skip-intro #gift-intro {
   gap: 8px;
   margin-top: 16px;
   padding-top: 12px;
-  border-top: 1px dashed rgba(255, 253, 245, 0.14);
+  border-top: 1px dashed rgba(184, 139, 131, 0.32);
   font-size: 0.72rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .postcard__progress {
-  color: var(--text-secondary);
+  color: var(--cream);
   font-weight: 600;
 }
 
 .postcard__sep {
-  color: var(--accent-yellow);
+  color: var(--rose-pale);
   font-size: 0.65rem;
 }
 
@@ -1299,11 +1349,11 @@ html.skip-intro #gift-intro {
   font-size: 0.86rem;
   font-weight: 500;
   color: var(--cream);
-  background: linear-gradient(135deg, rgba(38, 32, 27, 0.97), rgba(24, 22, 20, 0.98));
-  border: 1px solid rgba(229, 169, 60, 0.5);
+  background: linear-gradient(135deg, rgba(51, 46, 44, 0.97), rgba(140, 10, 18, 0.94));
+  border: 1px solid rgba(215, 185, 181, 0.56);
   box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.58),
-    0 0 18px rgba(229, 169, 60, 0.16);
+    0 12px 30px rgba(0, 0, 0, 0.54),
+    0 0 18px rgba(215, 185, 181, 0.24);
   pointer-events: none;
   opacity: 0;
   will-change: transform, opacity;
@@ -1317,8 +1367,8 @@ html.skip-intro #gift-intro {
 }
 
 .toast__icon {
-  color: var(--accent-yellow);
-  text-shadow: 0 0 10px rgba(229, 169, 60, 0.7);
+  color: var(--rose-pale);
+  text-shadow: 0 0 10px rgba(215, 185, 181, 0.75);
   flex-shrink: 0;
 }
 
@@ -1327,7 +1377,7 @@ html.skip-intro #gift-intro {
 }
 
 /* ============================================================
-   MODAL ROMÁNTICO DEL DÍA (CONSERVADO Y COORDINADO)
+   MODAL ROMÁNTICO DEL DÍA (CARBÓN ESPRESSO, ROSA TIERRA Y ROJO)
    ============================================================ */
 
 .modal {
@@ -1343,7 +1393,7 @@ html.skip-intro #gift-intro {
 .modal__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(12, 11, 10, 0.88);
+  background: rgba(24, 20, 19, 0.86);
   animation: fadeIn 0.22s ease forwards;
 }
 
@@ -1357,14 +1407,14 @@ html.skip-intro #gift-intro {
   padding: 26px 22px 20px;
   border-radius: 26px;
   background:
-    radial-gradient(circle at 85% 0%, rgba(217, 119, 6, 0.22), transparent 55%),
-    radial-gradient(circle at 12% 100%, rgba(54, 50, 46, 0.34), transparent 55%),
-    linear-gradient(160deg, #26201B 0%, #181614 100%);
-  border: 1px solid rgba(229, 169, 60, 0.34);
+    radial-gradient(circle at 85% 0%, rgba(215, 185, 181, 0.14), transparent 55%),
+    radial-gradient(circle at 12% 100%, rgba(140, 10, 18, 0.26), transparent 55%),
+    linear-gradient(160deg, var(--card-surface) 0%, var(--bg-deep) 100%);
+  border: 1px solid rgba(184, 139, 131, 0.56);
   box-shadow:
-    inset 0 1px 0 rgba(245, 239, 230, 0.1),
-    0 24px 60px rgba(0, 0, 0, 0.72),
-    0 0 36px rgba(217, 119, 6, 0.16);
+    inset 0 1px 0 rgba(245, 236, 235, 0.1),
+    0 24px 60px rgba(0, 0, 0, 0.66),
+    0 0 34px rgba(215, 185, 181, 0.16);
   animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   outline: none;
 }
@@ -1376,23 +1426,23 @@ html.skip-intro #gift-intro {
   right: 0;
   height: 4px;
   border-radius: 26px 26px 0 0;
-  background: linear-gradient(90deg, var(--burnt-deep), var(--burnt-orange) 45%, var(--kodak-gold));
+  background: linear-gradient(90deg, var(--red-deep), var(--rose-earth) 50%, var(--rose-pale));
 }
 
 .modal__panel[data-special="true"] {
-  border-color: rgba(229, 169, 60, 0.62);
+  border-color: rgba(215, 185, 181, 0.72);
   background:
-    radial-gradient(circle at 50% 0%, rgba(229, 169, 60, 0.18), transparent 50%),
-    radial-gradient(circle at 88% 12%, rgba(217, 119, 6, 0.24), transparent 56%),
-    linear-gradient(160deg, #2A221B 0%, #181614 100%);
+    radial-gradient(circle at 50% 0%, rgba(215, 185, 181, 0.16), transparent 50%),
+    radial-gradient(circle at 88% 12%, rgba(166, 18, 28, 0.22), transparent 56%),
+    linear-gradient(160deg, #3A3230 0%, var(--bg-deep) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(229, 169, 60, 0.26),
-    0 24px 64px rgba(0, 0, 0, 0.74),
-    0 0 42px rgba(229, 169, 60, 0.2);
+    inset 0 1px 0 rgba(245, 236, 235, 0.22),
+    0 24px 64px rgba(0, 0, 0, 0.68),
+    0 0 40px rgba(215, 185, 181, 0.22);
 }
 
 .modal__panel[data-special="true"] .modal__ribbon-strip {
-  background: linear-gradient(90deg, var(--burnt-orange), var(--kodak-gold), var(--burnt-orange));
+  background: linear-gradient(90deg, var(--red-heart), var(--rose-pale), var(--red-heart));
 }
 
 .modal__panel::-webkit-scrollbar {
@@ -1400,7 +1450,7 @@ html.skip-intro #gift-intro {
 }
 
 .modal__panel::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: rgba(184, 139, 131, 0.36);
   border-radius: 999px;
 }
 
@@ -1414,10 +1464,10 @@ html.skip-intro #gift-intro {
 
 .modal__sparkle {
   position: absolute;
-  color: var(--accent-yellow);
-  font-size: 0.9rem;
+  color: var(--rose-pale);
+  font-size: 0.95rem;
   opacity: 0;
-  text-shadow: 0 0 10px rgba(229, 169, 60, 0.9);
+  text-shadow: 0 0 12px rgba(215, 185, 181, 0.92);
   animation: sparkleBurst 1.35s ease-out forwards;
 }
 
@@ -1452,9 +1502,9 @@ html.skip-intro #gift-intro {
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #0B0D14;
-  background: var(--accent-yellow);
-  box-shadow: 0 0 14px rgba(229, 169, 60, 0.45);
+  color: var(--cream);
+  background: linear-gradient(135deg, var(--red-heart), var(--red-deep));
+  box-shadow: 0 0 14px rgba(215, 185, 181, 0.38);
 }
 
 .modal__type {
@@ -1465,8 +1515,8 @@ html.skip-intro #gift-intro {
   font-size: 0.74rem;
   font-weight: 600;
   color: var(--cream);
-  background: rgba(217, 119, 6, 0.28);
-  border: 1px solid rgba(229, 169, 60, 0.42);
+  background: rgba(140, 10, 18, 0.65);
+  border: 1px solid rgba(215, 185, 181, 0.42);
 }
 
 .modal__close {
@@ -1476,8 +1526,8 @@ html.skip-intro #gift-intro {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(11, 13, 20, 0.55);
+  border: 1px solid rgba(245, 236, 235, 0.16);
+  background: rgba(38, 34, 32, 0.72);
   color: var(--text-secondary);
   cursor: pointer;
   flex-shrink: 0;
@@ -1485,13 +1535,13 @@ html.skip-intro #gift-intro {
 }
 
 .modal__close:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(140, 10, 18, 0.52);
   color: var(--cream);
-  border-color: rgba(229, 169, 60, 0.4);
+  border-color: var(--rose-pale);
 }
 
 .modal__close:focus-visible {
-  outline: 2px solid var(--accent-yellow);
+  outline: 2px solid var(--rose-pale);
   outline-offset: 2px;
 }
 
@@ -1505,16 +1555,16 @@ html.skip-intro #gift-intro {
 }
 
 .modal__panel[data-special="true"] .modal__title {
-  color: #FFF9C4;
-  text-shadow: 0 0 22px rgba(229, 169, 60, 0.24);
+  color: var(--beige-soft);
+  text-shadow: 0 0 18px rgba(215, 185, 181, 0.28);
 }
 
 .modal__figure {
   margin: 0 0 18px;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(11, 13, 20, 0.65);
+  border: 1px solid rgba(245, 236, 235, 0.14);
+  background: rgba(38, 34, 32, 0.72);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
 }
 
@@ -1528,13 +1578,13 @@ html.skip-intro #gift-intro {
 .modal__message {
   font-size: 0.96rem;
   line-height: 1.72;
-  color: #E2E8F8;
+  color: var(--cream);
   white-space: pre-line;
   word-break: break-word;
   padding: 16px 18px;
   border-radius: 16px;
-  background: rgba(11, 13, 20, 0.48);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(38, 34, 32, 0.62);
+  border: 1px solid rgba(184, 139, 131, 0.24);
 }
 
 .modal__actions {
@@ -1552,20 +1602,21 @@ html.skip-intro #gift-intro {
   font-size: 0.92rem;
   font-weight: 700;
   text-decoration: none;
-  color: #0B0D14;
-  background: linear-gradient(135deg, var(--accent-yellow), var(--accent-gold));
-  box-shadow: 0 8px 24px rgba(229, 169, 60, 0.28);
+  color: var(--cream);
+  background: linear-gradient(135deg, var(--red-heart), var(--red-deep));
+  border: 1px solid rgba(215, 185, 181, 0.45);
+  box-shadow: 0 8px 24px rgba(140, 10, 18, 0.36);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .modal__cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(229, 169, 60, 0.4);
-  filter: brightness(1.04);
+  box-shadow: 0 12px 28px rgba(215, 185, 181, 0.36);
+  filter: brightness(1.06);
 }
 
 .modal__cta:focus-visible {
-  outline: 2px solid #FFFFFF;
+  outline: 2px solid var(--cream);
   outline-offset: 3px;
 }
 
@@ -1575,37 +1626,38 @@ html.skip-intro #gift-intro {
   justify-content: space-between;
   margin-top: 20px;
   padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(245, 236, 235, 0.1);
 }
 
 .modal__ornament {
   font-size: 0.85rem;
   letter-spacing: 0.16em;
-  color: var(--accent-yellow);
-  opacity: 0.85;
-  text-shadow: 0 0 10px rgba(229, 169, 60, 0.5);
+  color: var(--rose-pale);
+  opacity: 0.88;
+  text-shadow: 0 0 10px rgba(215, 185, 181, 0.5);
 }
 
 .modal__done-btn {
   padding: 9px 16px;
   border-radius: 12px;
-  border: 1px solid rgba(229, 169, 60, 0.38);
-  background: rgba(146, 64, 14, 0.36);
+  border: 1px solid rgba(215, 185, 181, 0.48);
+  background: linear-gradient(135deg, var(--red-heart), var(--red-deep));
   color: var(--cream);
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: filter 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .modal__done-btn:hover {
-  background: rgba(217, 119, 6, 0.52);
-  border-color: var(--kodak-gold);
+  filter: brightness(1.08);
+  border-color: var(--cream);
+  transform: translateY(-1px);
 }
 
 .modal__done-btn:focus-visible {
-  outline: 2px solid var(--accent-yellow);
+  outline: 2px solid var(--rose-pale);
   outline-offset: 2px;
 }
 
@@ -1620,11 +1672,23 @@ html.skip-intro #gift-intro {
    ============================================================ */
 
 .modal[data-mode="carta"] .modal__panel,
-.modal[data-mode="polaroids"] .modal__panel {
+.modal[data-mode="polaroids"] .modal__panel,
+.modal[data-mode="abrazo"] .modal__panel {
   display: none;
 }
 
-.modal[data-mode="polaroids"] .letter-stage {
+.modal[data-mode="polaroids"] .letter-stage,
+.modal[data-mode="abrazo"] .letter-stage {
+  display: none;
+}
+
+.modal[data-mode="carta"] .polaroid-stage,
+.modal[data-mode="abrazo"] .polaroid-stage {
+  display: none;
+}
+
+.modal[data-mode="carta"] .hug-stage,
+.modal[data-mode="polaroids"] .hug-stage {
   display: none;
 }
 
@@ -1639,7 +1703,7 @@ html.skip-intro #gift-intro {
   justify-content: center;
 }
 
-/* Contenedor de destellos y corazoncitos sutiles al abrir el sobre */
+/* Contenedor de destellos y corazoncitos al abrir el sobre */
 .letter-burst {
   position: absolute;
   left: 50%;
@@ -1655,8 +1719,8 @@ html.skip-intro #gift-intro {
   left: 0;
   top: 0;
   font-size: var(--size, 15px);
-  color: var(--p-color, var(--accent-yellow));
-  text-shadow: 0 0 12px rgba(255, 238, 85, 0.7);
+  color: var(--p-color, var(--rose-pale));
+  text-shadow: 0 0 12px rgba(215, 185, 181, 0.78);
   will-change: transform, opacity;
   animation: letterFloat var(--dur, 1050ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -1701,21 +1765,21 @@ html.skip-intro #gift-intro {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 253, 245, 0.16);
-  background: rgba(17, 20, 34, 0.76);
+  border: 1px solid rgba(245, 236, 235, 0.18);
+  background: rgba(51, 46, 44, 0.86);
   color: var(--text-secondary);
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .envelope-scene__close:hover {
-  background: rgba(109, 40, 217, 0.34);
+  background: rgba(140, 10, 18, 0.5);
   color: var(--cream);
-  border-color: rgba(255, 238, 85, 0.45);
+  border-color: var(--rose-pale);
 }
 
 .envelope-scene__close:focus-visible {
-  outline: 2px solid var(--accent-yellow);
+  outline: 2px solid var(--rose-pale);
   outline-offset: 2px;
 }
 
@@ -1737,7 +1801,7 @@ html.skip-intro #gift-intro {
 }
 
 .envelope:focus-visible {
-  outline: 2px solid var(--accent-yellow);
+  outline: 2px solid var(--rose-pale);
   outline-offset: 8px;
   border-radius: 18px;
 }
@@ -1749,11 +1813,11 @@ html.skip-intro #gift-intro {
   height: 100%;
   border-radius: 16px;
   background: linear-gradient(160deg, #3B1D6E 0%, #2D1458 100%);
-  border: 1.5px solid rgba(255, 238, 85, 0.56);
+  border: 1.5px solid rgba(255, 238, 85, 0.58);
   box-shadow:
-    0 22px 54px rgba(0, 0, 0, 0.62),
+    0 22px 54px rgba(0, 0, 0, 0.6),
     0 0 34px rgba(109, 40, 217, 0.32),
-    0 0 18px rgba(255, 238, 85, 0.14);
+    0 0 18px rgba(255, 238, 85, 0.16);
   perspective: 1050px;
 }
 
@@ -1788,7 +1852,7 @@ html.skip-intro #gift-intro {
 }
 
 .envelope__paper-heart {
-  color: #6D28D9;
+  color: var(--purple-bright);
   font-size: 0.95rem;
   line-height: 1;
 }
@@ -1866,8 +1930,8 @@ html.skip-intro #gift-intro {
   border-radius: 50%;
   transform: translateX(-50%);
   color: #3B1D6E;
-  background: radial-gradient(circle at 35% 30%, #FFF9B8 0%, #FFEE55 55%, #EAB308 100%);
-  border: 2px solid rgba(255, 253, 245, 0.8);
+  background: radial-gradient(circle at 35% 30%, #FFF9B8 0%, #FFEE55 55%, #FACC15 100%);
+  border: 2px solid rgba(245, 236, 235, 0.8);
   box-shadow:
     0 6px 18px rgba(0, 0, 0, 0.42),
     0 0 22px rgba(255, 238, 85, 0.68);
@@ -1897,7 +1961,7 @@ html.skip-intro #gift-intro {
   transform: translateY(-64%) scale(1.03);
 }
 
-/* Texto guía suave pulsando debajo del sobre */
+/* Texto guía pulsando debajo del sobre */
 .envelope-scene__hint {
   margin: 0;
   padding: 9px 18px;
@@ -1905,9 +1969,9 @@ html.skip-intro #gift-intro {
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--cream);
-  background: rgba(17, 20, 34, 0.78);
-  border: 1px solid rgba(255, 238, 85, 0.42);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), 0 0 18px rgba(255, 238, 85, 0.16);
+  background: rgba(51, 46, 44, 0.92);
+  border: 1px solid rgba(184, 139, 131, 0.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.44), 0 0 18px rgba(215, 185, 181, 0.2);
   animation: hintPulse 2.1s ease-in-out infinite;
   transition: opacity 0.22s ease;
 }
@@ -1930,10 +1994,10 @@ html.skip-intro #gift-intro {
   overflow: hidden;
   background: #FAF6EE;
   color: #1E1B2E;
-  border: 1.5px solid rgba(234, 179, 8, 0.52);
+  border: 1.5px solid rgba(184, 139, 131, 0.65);
   box-shadow:
-    0 26px 68px rgba(0, 0, 0, 0.68),
-    0 0 36px rgba(255, 238, 85, 0.16),
+    0 26px 68px rgba(0, 0, 0, 0.64),
+    0 0 36px rgba(215, 185, 181, 0.18),
     inset 0 0 0 5px rgba(250, 246, 238, 0.95),
     inset 0 0 0 6px rgba(109, 40, 217, 0.12);
   animation: letterExpand 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -1973,7 +2037,7 @@ html.skip-intro #gift-intro {
   border-radius: 999px;
   font-size: 0.7rem;
   font-weight: 700;
-  color: #4C1D95;
+  color: var(--purple-deep);
   background: rgba(255, 238, 85, 0.55);
   border: 1px solid rgba(202, 138, 4, 0.35);
 }
@@ -2003,7 +2067,6 @@ html.skip-intro #gift-intro {
   outline-offset: 2px;
 }
 
-/* Área con líneas tenues tipo libreta y scroll interno */
 .letter-sheet__scroll {
   flex: 1;
   overflow-y: auto;
@@ -2035,7 +2098,7 @@ html.skip-intro #gift-intro {
   justify-content: center;
   gap: 12px;
   margin-bottom: 12px;
-  color: #6D28D9;
+  color: var(--purple-bright);
 }
 
 .letter-sheet__rule {
@@ -2097,7 +2160,7 @@ html.skip-intro #gift-intro {
   font-weight: 700;
   text-decoration: none;
   color: var(--cream);
-  background: linear-gradient(135deg, #4C1D95 0%, #6D28D9 100%);
+  background: linear-gradient(135deg, var(--purple-deep) 0%, var(--purple-bright) 100%);
   border: 1px solid rgba(255, 238, 85, 0.45);
   box-shadow: 0 8px 20px rgba(76, 29, 149, 0.25);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
@@ -2137,7 +2200,7 @@ html.skip-intro #gift-intro {
   border-radius: 11px;
   border: 1px solid rgba(76, 29, 149, 0.24);
   background: #3B1D6E;
-  color: #FFFDF5;
+  color: var(--cream);
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
@@ -2147,7 +2210,7 @@ html.skip-intro #gift-intro {
 }
 
 .letter-sheet__done-btn:hover {
-  background: #4C1D95;
+  background: var(--purple-deep);
   transform: translateY(-1px);
 }
 
@@ -2210,21 +2273,21 @@ html.skip-intro #gift-intro {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(245, 239, 230, 0.16);
-  background: rgba(24, 22, 20, 0.8);
+  border: 1px solid rgba(245, 236, 235, 0.18);
+  background: rgba(51, 46, 44, 0.88);
   color: var(--text-secondary);
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .camera-scene__close:hover {
-  background: rgba(217, 119, 6, 0.28);
+  background: rgba(140, 10, 18, 0.5);
   color: var(--cream);
-  border-color: var(--kodak-gold);
+  border-color: var(--rose-pale);
 }
 
 .camera-scene__close:focus-visible {
-  outline: 2px solid var(--kodak-gold);
+  outline: 2px solid var(--rose-pale);
   outline-offset: 2px;
 }
 
@@ -2245,7 +2308,7 @@ html.skip-intro #gift-intro {
 }
 
 .retro-camera:focus-visible {
-  outline: 2px solid var(--kodak-gold);
+  outline: 2px solid var(--rose-pale);
   outline-offset: 8px;
   border-radius: 24px;
 }
@@ -2254,7 +2317,7 @@ html.skip-intro #gift-intro {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.62));
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.58));
 }
 
 .retro-camera.is-snapping {
@@ -2269,14 +2332,14 @@ html.skip-intro #gift-intro {
   font-size: clamp(0.86rem, 3.6vw, 0.94rem);
   font-weight: 600;
   color: var(--cream);
-  background: rgba(24, 22, 20, 0.88);
-  border: 1px solid rgba(229, 169, 60, 0.48);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(229, 169, 60, 0.18);
+  background: rgba(51, 46, 44, 0.92);
+  border: 1px solid rgba(184, 139, 131, 0.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.44), 0 0 18px rgba(215, 185, 181, 0.2);
   will-change: transform, opacity;
   animation: hintPulse 2.1s ease-in-out infinite;
 }
 
-/* Flash blanco a pantalla completa (~0.4s) */
+/* Flash blanco completo a pantalla completa (~0.42s) */
 .camera-flash {
   position: fixed;
   inset: 0;
@@ -2301,12 +2364,12 @@ html.skip-intro #gift-intro {
   border-radius: 24px;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 85% 40% at 50% 0%, rgba(229, 169, 60, 0.12), transparent 65%),
-    linear-gradient(165deg, #26201B 0%, #181614 100%);
-  border: 1.5px solid rgba(229, 169, 60, 0.42);
+    radial-gradient(ellipse 85% 40% at 50% 0%, rgba(215, 185, 181, 0.14), transparent 65%),
+    linear-gradient(165deg, var(--card-surface) 0%, var(--bg-deep) 100%);
+  border: 1.5px solid rgba(184, 139, 131, 0.56);
   box-shadow:
-    0 26px 68px rgba(0, 0, 0, 0.74),
-    0 0 34px rgba(229, 169, 60, 0.14);
+    0 26px 68px rgba(0, 0, 0, 0.66),
+    0 0 34px rgba(215, 185, 181, 0.16);
   animation: galleryReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   outline: none;
 }
@@ -2317,8 +2380,8 @@ html.skip-intro #gift-intro {
   justify-content: space-between;
   gap: 10px;
   padding: 15px 20px 12px;
-  border-bottom: 1px solid rgba(245, 239, 230, 0.1);
-  background: rgba(24, 22, 20, 0.72);
+  border-bottom: 1px solid rgba(245, 236, 235, 0.1);
+  background: rgba(38, 34, 32, 0.78);
   flex-shrink: 0;
 }
 
@@ -2344,8 +2407,8 @@ html.skip-intro #gift-intro {
   border-radius: 999px;
   font-size: 0.7rem;
   font-weight: 700;
-  color: #181614;
-  background: linear-gradient(135deg, var(--kodak-gold), var(--burnt-orange));
+  color: var(--cream);
+  background: linear-gradient(135deg, var(--red-heart), var(--red-deep));
 }
 
 .polaroid-gallery__type {
@@ -2356,8 +2419,8 @@ html.skip-intro #gift-intro {
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--cream);
-  background: rgba(217, 119, 6, 0.25);
-  border: 1px solid rgba(229, 169, 60, 0.38);
+  background: rgba(140, 10, 18, 0.65);
+  border: 1px solid rgba(215, 185, 181, 0.42);
 }
 
 .polaroid-gallery__close {
@@ -2367,8 +2430,8 @@ html.skip-intro #gift-intro {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(245, 239, 230, 0.14);
-  background: rgba(18, 17, 16, 0.65);
+  border: 1px solid rgba(245, 236, 235, 0.16);
+  background: rgba(38, 34, 32, 0.72);
   color: var(--text-secondary);
   cursor: pointer;
   flex-shrink: 0;
@@ -2376,13 +2439,13 @@ html.skip-intro #gift-intro {
 }
 
 .polaroid-gallery__close:hover {
-  background: rgba(217, 119, 6, 0.28);
+  background: rgba(140, 10, 18, 0.5);
   color: var(--cream);
-  border-color: var(--kodak-gold);
+  border-color: var(--rose-pale);
 }
 
 .polaroid-gallery__close:focus-visible {
-  outline: 2px solid var(--kodak-gold);
+  outline: 2px solid var(--rose-pale);
   outline-offset: 2px;
 }
 
@@ -2397,7 +2460,7 @@ html.skip-intro #gift-intro {
 }
 
 .polaroid-gallery__scroll::-webkit-scrollbar-thumb {
-  background: rgba(229, 169, 60, 0.3);
+  background: rgba(184, 139, 131, 0.36);
   border-radius: 999px;
 }
 
@@ -2465,7 +2528,7 @@ html.skip-intro #gift-intro {
 }
 
 .polaroid-card:focus-visible {
-  outline: 2px solid var(--kodak-gold);
+  outline: 2px solid var(--rose-pale);
   outline-offset: 6px;
   border-radius: 8px;
 }
@@ -2510,14 +2573,14 @@ html.skip-intro #gift-intro {
   border-radius: 5px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.44);
 }
 
-/* Frente: marco Polaroid blanco hueso #F5EFE6 */
+/* Frente: marco Polaroid blanco rosado #F5ECEB */
 .polaroid-card__face--front {
   padding: 11px 11px 14px;
   background: var(--cream);
-  color: #1E1B2E;
+  color: #332E2C;
   border: 1px solid rgba(255, 255, 255, 0.65);
   transform: rotateY(0deg);
 }
@@ -2528,7 +2591,7 @@ html.skip-intro #gift-intro {
   aspect-ratio: 1 / 1;
   border-radius: 2px;
   overflow: hidden;
-  background: linear-gradient(145deg, #2B2520, #181614);
+  background: linear-gradient(145deg, #332E2C, #262220);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2547,13 +2610,13 @@ html.skip-intro #gift-intro {
   align-items: center;
   gap: 6px;
   padding: 16px;
-  color: rgba(245, 239, 230, 0.55);
+  color: rgba(245, 236, 235, 0.6);
   font-size: 0.78rem;
 }
 
 .polaroid-card__placeholder-icon {
   font-size: 1.5rem;
-  color: var(--kodak-gold);
+  color: var(--rose-pale);
 }
 
 .polaroid-card__caption {
@@ -2563,25 +2626,25 @@ html.skip-intro #gift-intro {
   font-size: 1.32rem;
   font-weight: 600;
   line-height: 1.15;
-  color: #1E1B2E;
+  color: #332E2C;
 }
 
 .polaroid-card__hint {
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: rgba(30, 27, 46, 0.52);
+  color: rgba(51, 46, 44, 0.56);
 }
 
-/* Reverso: papel crema cálido con dedicatoria centrada y detalle dorado */
+/* Reverso: papel beige crema con dedicatoria centrada y detalle rojo/rosa */
 .polaroid-card__face--back {
   position: absolute;
   inset: 0;
   padding: 16px 16px 14px;
-  background: #FAF6EE;
-  color: #1E1B2E;
-  border: 1px solid rgba(229, 169, 60, 0.52);
-  outline: 1px dashed rgba(217, 119, 6, 0.34);
+  background: #F5ECEB;
+  color: #332E2C;
+  border: 1px solid var(--rose-earth);
+  outline: 1px dashed rgba(140, 10, 18, 0.34);
   outline-offset: -7px;
   transform: rotateY(180deg);
   justify-content: space-between;
@@ -2596,11 +2659,11 @@ html.skip-intro #gift-intro {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #92400E;
+  color: var(--red-deep);
 }
 
 .polaroid-card__gold-star {
-  color: var(--kodak-gold);
+  color: var(--rose-earth);
   font-size: 0.85rem;
 }
 
@@ -2615,7 +2678,7 @@ html.skip-intro #gift-intro {
   font-size: 0.85rem;
   font-style: italic;
   line-height: 1.46;
-  color: #1E1B2E;
+  color: #332E2C;
   white-space: pre-line;
   word-break: break-word;
 }
@@ -2623,7 +2686,7 @@ html.skip-intro #gift-intro {
 .polaroid-card__back-hint {
   font-size: 0.67rem;
   font-weight: 600;
-  color: rgba(30, 27, 46, 0.5);
+  color: rgba(51, 46, 44, 0.56);
 }
 
 .polaroid-gallery__actions {
@@ -2642,9 +2705,10 @@ html.skip-intro #gift-intro {
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
-  color: #181614;
-  background: linear-gradient(135deg, var(--kodak-gold), var(--burnt-orange));
-  box-shadow: 0 8px 22px rgba(217, 119, 6, 0.3);
+  color: var(--cream);
+  background: linear-gradient(135deg, var(--red-heart), var(--red-deep));
+  border: 1px solid rgba(215, 185, 181, 0.45);
+  box-shadow: 0 8px 22px rgba(140, 10, 18, 0.34);
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 
@@ -2659,8 +2723,8 @@ html.skip-intro #gift-intro {
   justify-content: space-between;
   gap: 12px;
   padding: 13px 20px 15px;
-  border-top: 1px solid rgba(245, 239, 230, 0.1);
-  background: rgba(24, 22, 20, 0.82);
+  border-top: 1px solid rgba(245, 236, 235, 0.1);
+  background: rgba(38, 34, 32, 0.84);
   flex-shrink: 0;
 }
 
@@ -2668,25 +2732,26 @@ html.skip-intro #gift-intro {
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: var(--kodak-gold);
+  color: var(--rose-pale);
 }
 
 .polaroid-gallery__done-btn {
   padding: 9px 18px;
   border-radius: 11px;
-  border: 1px solid rgba(229, 169, 60, 0.45);
-  background: linear-gradient(135deg, var(--kodak-gold), var(--burnt-orange));
-  color: #181614;
+  border: 1px solid rgba(215, 185, 181, 0.5);
+  background: linear-gradient(135deg, var(--red-heart), var(--red-deep));
+  color: var(--cream);
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 6px 18px rgba(140, 10, 18, 0.3);
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .polaroid-gallery__done-btn:hover {
   transform: translateY(-1px);
-  filter: brightness(1.06);
+  filter: brightness(1.08);
 }
 
 .polaroid-gallery__done-btn:focus-visible {
@@ -2695,7 +2760,702 @@ html.skip-intro #gift-intro {
 }
 
 /* ============================================================
-   ANIMACIONES
+   VISTA INTERACTIVA DE ABRAZO (CORAZÓN + ANILLO #A6121C/#8C0A12 + #D7B9B5)
+   ============================================================ */
+
+.hug-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Resplandor cálido rosado al completar los 3 segundos */
+.hug-bloom {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(245, 236, 235, 0.86) 0%,
+    rgba(215, 185, 181, 0.58) 38%,
+    rgba(166, 18, 28, 0.24) 70%,
+    transparent 100%
+  );
+  will-change: opacity, transform;
+}
+
+.hug-bloom.is-blooming {
+  animation: hugBloom 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Contenedor de corazoncitos y destellos flotantes */
+.hug-hearts {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 0;
+  height: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.hug-particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: var(--size, 17px);
+  color: var(--p-color, var(--rose-pale));
+  text-shadow: 0 0 12px rgba(215, 185, 181, 0.78);
+  will-change: transform, opacity;
+  animation: hugHeartFloat var(--dur, 1150ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Estado 1: Escena del corazón para mantener presionado */
+.hug-scene {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: opacity 0.34s ease, transform 0.34s ease;
+}
+
+.hug-scene.is-fading {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.hug-scene__top {
+  width: min(88vw, 340px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hug-scene__day {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.hug-scene__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 236, 235, 0.18);
+  background: rgba(51, 46, 44, 0.88);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.hug-scene__close:hover {
+  background: rgba(140, 10, 18, 0.5);
+  color: var(--cream);
+  border-color: var(--rose-pale);
+}
+
+.hug-scene__close:focus-visible {
+  outline: 2px solid var(--rose-pale);
+  outline-offset: 2px;
+}
+
+.hug-scene__title {
+  margin: 0;
+  padding: 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 5.5vw, 1.9rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--cream);
+}
+
+/* Área circular táctil de 3 segundos */
+.hug-trigger {
+  --hug-progress: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 214px;
+  height: 214px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(140, 10, 18, 0.28) 0%, rgba(51, 46, 44, 0.92) 72%);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.5),
+    0 0 26px rgba(215, 185, 181, 0.24);
+}
+
+.hug-trigger:focus-visible {
+  outline: 2px solid var(--rose-pale);
+  outline-offset: 6px;
+}
+
+/* Resplandor cálido rosado expansivo mientras mantiene presionado */
+.hug-trigger__aura {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(215, 185, 181, 0.58) 0%,
+    rgba(166, 18, 28, 0.34) 46%,
+    transparent 72%
+  );
+  opacity: calc(0.18 + var(--hug-progress) * 0.82);
+  transform: scale(calc(0.9 + var(--hug-progress) * 0.98));
+  will-change: transform, opacity;
+}
+
+.hug-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.hug-ring__track {
+  fill: none;
+  stroke: rgba(215, 185, 181, 0.26);
+  stroke-width: 7;
+}
+
+/* Anillo de progreso en rojo corazón intenso (#A6121C) con glow rosado */
+.hug-ring__progress {
+  fill: none;
+  stroke: #A6121C;
+  stroke-width: 7.5;
+  stroke-linecap: round;
+  stroke-dasharray: 590.62;
+  stroke-dashoffset: 590.62;
+  filter: drop-shadow(0 0 8px rgba(215, 185, 181, 0.65));
+}
+
+/* Corazón central en rojo corazón intenso (#A6121C) con brillo cálido rosado */
+.hug-heart {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 108px;
+  height: 100px;
+  pointer-events: none;
+  will-change: transform;
+  transform: scale(calc(1 + var(--hug-progress) * 0.2));
+  filter: drop-shadow(0 8px 20px rgba(215, 185, 181, 0.45));
+  transition: transform 0.12s linear;
+}
+
+.hug-heart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hug-heart svg path:first-of-type {
+  fill: #A6121C;
+  stroke: rgba(215, 185, 181, 0.72);
+}
+
+.hug-heart svg path:nth-of-type(2) {
+  stroke: rgba(245, 236, 235, 0.55);
+}
+
+.hug-heart svg circle {
+  fill: rgba(245, 236, 235, 0.5);
+}
+
+.hug-trigger.is-holding .hug-heart {
+  animation: hugHeartbeat 0.68s ease-in-out infinite;
+}
+
+.hug-scene__hint {
+  margin: 0;
+  padding: 10px 20px;
+  border-radius: 999px;
+  max-width: min(90vw, 370px);
+  font-size: clamp(0.86rem, 3.6vw, 0.95rem);
+  font-weight: 600;
+  color: var(--cream);
+  background: rgba(51, 46, 44, 0.92);
+  border: 1px solid rgba(184, 139, 131, 0.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.44), 0 0 18px rgba(215, 185, 181, 0.22);
+  will-change: transform, opacity;
+  animation: hintPulse 2.1s ease-in-out infinite;
+}
+
+/* Estado 2: Tarjeta acogedora + reproductor de nota de voz */
+.hug-card {
+  position: relative;
+  width: min(94vw, 520px);
+  max-height: calc(100dvh - 34px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 85% 42% at 50% 0%, rgba(215, 185, 181, 0.14), transparent 65%),
+    linear-gradient(165deg, var(--card-surface) 0%, #2C2725 60%, var(--bg-deep) 100%);
+  border: 1.5px solid rgba(184, 139, 131, 0.62);
+  box-shadow:
+    0 26px 66px rgba(0, 0, 0, 0.66),
+    0 0 36px rgba(215, 185, 181, 0.2);
+  animation: letterExpand 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  outline: none;
+}
+
+.hug-card__ribbon {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--red-deep), var(--red-heart) 45%, var(--rose-pale));
+  flex-shrink: 0;
+}
+
+.hug-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 20px 11px;
+  border-bottom: 1px solid rgba(245, 236, 235, 0.1);
+  background: rgba(38, 34, 32, 0.72);
+  flex-shrink: 0;
+}
+
+.hug-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hug-card__day {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.hug-card__special {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--cream);
+  background: linear-gradient(135deg, var(--red-heart), var(--red-deep));
+}
+
+.hug-card__type {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cream);
+  background: rgba(140, 10, 18, 0.68);
+  border: 1px solid rgba(215, 185, 181, 0.45);
+}
+
+.hug-card__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 236, 235, 0.16);
+  background: rgba(38, 34, 32, 0.72);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.hug-card__close:hover {
+  background: rgba(140, 10, 18, 0.5);
+  color: var(--cream);
+  border-color: var(--rose-pale);
+}
+
+.hug-card__close:focus-visible {
+  outline: 2px solid var(--rose-pale);
+  outline-offset: 2px;
+}
+
+.hug-card__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 22px 24px;
+}
+
+.hug-card__scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hug-card__scroll::-webkit-scrollbar-thumb {
+  background: rgba(184, 139, 131, 0.36);
+  border-radius: 999px;
+}
+
+.hug-card__ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.hug-card__rule {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(215, 185, 181, 0.58), transparent);
+}
+
+.hug-card__title {
+  margin: 0 0 16px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5vw, 1.95rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--cream);
+}
+
+.hug-card__figure {
+  margin: 0 0 18px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 236, 235, 0.14);
+}
+
+.hug-card__image {
+  display: block;
+  width: 100%;
+  max-height: 290px;
+  object-fit: cover;
+}
+
+.hug-card__message {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--cream);
+  white-space: pre-line;
+  word-break: break-word;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(38, 34, 32, 0.62);
+  border: 1px solid rgba(184, 139, 131, 0.24);
+}
+
+/* Reproductor personalizado de nota de voz */
+.voice-player {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(140, 10, 18, 0.32), rgba(38, 34, 32, 0.88));
+  border: 1px solid rgba(184, 139, 131, 0.52);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+}
+
+.voice-player__top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.voice-player__play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(215, 185, 181, 0.6);
+  background: linear-gradient(135deg, var(--red-heart) 0%, var(--red-deep) 100%);
+  color: var(--cream);
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 8px 22px rgba(215, 185, 181, 0.32);
+  transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+}
+
+.voice-player__play:hover:not(:disabled) {
+  transform: scale(1.06);
+  filter: brightness(1.08);
+}
+
+.voice-player__play:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.voice-player__play:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.voice-player__play:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+.voice-player__icon--play {
+  margin-left: 2px;
+}
+
+.voice-player__icon--pause {
+  display: none;
+}
+
+.voice-player.is-playing .voice-player__icon--play {
+  display: none;
+}
+
+.voice-player.is-playing .voice-player__icon--pause {
+  display: block;
+}
+
+.voice-player__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.voice-player__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.voice-player__label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--cream);
+}
+
+/* Ondas de audio animadas cuando está reproduciendo */
+.voice-waves {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+}
+
+.voice-waves__bar {
+  display: block;
+  width: 3px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--rose-pale), var(--red-heart));
+  transform: scaleY(0.28);
+  opacity: 0.58;
+  will-change: transform;
+  transition: opacity 0.2s ease;
+}
+
+.voice-waves__bar:nth-child(2),
+.voice-waves__bar:nth-child(4) {
+  transform: scaleY(0.45);
+}
+
+.voice-waves__bar:nth-child(3) {
+  transform: scaleY(0.6);
+}
+
+.voice-player.is-playing .voice-waves__bar {
+  opacity: 1;
+  animation: voiceWave 0.72s ease-in-out infinite alternate;
+}
+
+.voice-player.is-playing .voice-waves__bar:nth-child(1) { animation-delay: 0s; }
+.voice-player.is-playing .voice-waves__bar:nth-child(2) { animation-delay: 0.14s; }
+.voice-player.is-playing .voice-waves__bar:nth-child(3) { animation-delay: 0.28s; }
+.voice-player.is-playing .voice-waves__bar:nth-child(4) { animation-delay: 0.1s; }
+.voice-player.is-playing .voice-waves__bar:nth-child(5) { animation-delay: 0.22s; }
+
+/* Barra de progreso interactiva */
+.voice-player__seek {
+  --seek-pct: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--red-heart) 0%,
+    var(--rose-pale) var(--seek-pct),
+    rgba(245, 236, 235, 0.2) var(--seek-pct),
+    rgba(245, 236, 235, 0.2) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.voice-player__seek:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.voice-player__seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--red-heart);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.voice-player__seek::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--red-heart);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.voice-player__times {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.voice-player__notice {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  text-align: center;
+  color: var(--text-secondary);
+  background: rgba(38, 34, 32, 0.72);
+  border: 1px dashed rgba(184, 139, 131, 0.45);
+}
+
+.hug-card__actions {
+  margin-top: 18px;
+}
+
+.hug-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 13px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--cream);
+  background: linear-gradient(135deg, var(--red-heart), var(--red-deep));
+  border: 1px solid rgba(215, 185, 181, 0.45);
+  box-shadow: 0 8px 22px rgba(140, 10, 18, 0.32);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.hug-card__cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.hug-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px 15px;
+  border-top: 1px solid rgba(245, 236, 235, 0.1);
+  background: rgba(38, 34, 32, 0.78);
+  flex-shrink: 0;
+}
+
+.hug-card__sign {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.hug-card__done-btn {
+  padding: 9px 18px;
+  border-radius: 11px;
+  border: 1px solid rgba(215, 185, 181, 0.5);
+  background: linear-gradient(135deg, var(--red-heart), var(--red-deep));
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(140, 10, 18, 0.3);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.hug-card__done-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.hug-card__done-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+@media (min-width: 520px) {
+  .hug-card__scroll {
+    padding: 22px 28px 28px;
+  }
+}
+
+/* ============================================================
+   ANIMACIONES COMPLETAS Y EFECTOS BRILLANTES
    ============================================================ */
 
 @keyframes cardShake {
@@ -2857,6 +3617,37 @@ html.skip-intro #gift-intro {
 @keyframes galleryReveal {
   0% { opacity: 0; transform: scale(0.97) translateY(8px); }
   100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes hugHeartbeat {
+  0%, 100% { transform: scale(calc(1 + var(--hug-progress) * 0.2)); }
+  35% { transform: scale(calc(1.09 + var(--hug-progress) * 0.24)); }
+  65% { transform: scale(calc(1.02 + var(--hug-progress) * 0.2)); }
+}
+
+@keyframes hugBloom {
+  0% { opacity: 0; transform: scale(0.85); }
+  28% { opacity: 0.92; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.16); }
+}
+
+@keyframes hugHeartFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -110px))) scale(1.15) rotate(var(--rot, 24deg));
+  }
+}
+
+@keyframes voiceWave {
+  0% { transform: scaleY(0.24); }
+  100% { transform: scaleY(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {

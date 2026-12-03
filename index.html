@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#121110">
-  <meta name="description" content="Calendario de Adviento hasta el 24 — Para Alejandra, de parte de Erick.">
+  <meta name="theme-color" content="#0F1210">
+  <meta name="description" content="Calendario de Adviento hasta el 24 — Para Alejandra, de Erick.">
   <title>hasta el 24 · Para Alejandra</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
     (function () {
       try {
         var p = new URLSearchParams(window.location.search);
-        if (p.get("intro") !== "1" && window.localStorage.getItem("envoltura_abierta_2026_12_02") === "true") {
+        if (p.get("intro") !== "1" && window.localStorage.getItem("envoltura_abierta_2026_12_03") === "true") {
           document.documentElement.classList.add("skip-intro");
         }
       } catch (e) {}
@@ -41,27 +41,27 @@
       <svg viewBox="0 0 220 132" fill="none">
         <defs>
           <linearGradient id="bowGradMain" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#F7D98B"/>
-            <stop offset="48%" stop-color="#E5A93C"/>
-            <stop offset="100%" stop-color="#D97706"/>
+            <stop offset="0%" stop-color="#FFF9B8"/>
+            <stop offset="48%" stop-color="#FFEE55"/>
+            <stop offset="100%" stop-color="#EAB308"/>
           </linearGradient>
           <linearGradient id="bowGradInner" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#92400E"/>
-            <stop offset="100%" stop-color="#5C2809"/>
+            <stop offset="0%" stop-color="#CA8A04"/>
+            <stop offset="100%" stop-color="#854D0E"/>
           </linearGradient>
         </defs>
         <!-- Colas del listón -->
-        <path d="M98 70L54 124L75 117L84 128L109 75Z" fill="url(#bowGradMain)" stroke="#FFFDF5" stroke-opacity="0.45" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M122 70L166 124L145 117L136 128L111 75Z" fill="url(#bowGradMain)" stroke="#FFFDF5" stroke-opacity="0.45" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M98 70L54 124L75 117L84 128L109 75Z" fill="url(#bowGradMain)" stroke="#FFFDF5" stroke-opacity="0.38" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M122 70L166 124L145 117L136 128L111 75Z" fill="url(#bowGradMain)" stroke="#FFFDF5" stroke-opacity="0.38" stroke-width="1.5" stroke-linejoin="round"/>
         <!-- Lazo izquierdo -->
-        <path d="M105 64C76 66 24 72 16 44C9 20 38 6 66 18C88 27 98 46 107 60Z" fill="url(#bowGradMain)" stroke="#FFFDF5" stroke-opacity="0.55" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M105 64C76 66 24 72 16 44C9 20 38 6 66 18C88 27 98 46 107 60Z" fill="url(#bowGradMain)" stroke="#FFFDF5" stroke-opacity="0.45" stroke-width="1.8" stroke-linejoin="round"/>
         <path d="M97 58C75 56 44 54 37 40C33 32 45 24 61 30C76 35 87 47 97 58Z" fill="url(#bowGradInner)" fill-opacity="0.45"/>
         <!-- Lazo derecho -->
-        <path d="M115 64C144 66 196 72 204 44C211 20 182 6 154 18C132 27 122 46 113 60Z" fill="url(#bowGradMain)" stroke="#FFFDF5" stroke-opacity="0.55" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M115 64C144 66 196 72 204 44C211 20 182 6 154 18C132 27 122 46 113 60Z" fill="url(#bowGradMain)" stroke="#FFFDF5" stroke-opacity="0.45" stroke-width="1.8" stroke-linejoin="round"/>
         <path d="M123 58C145 56 176 54 183 40C187 32 175 24 159 30C144 35 133 47 123 58Z" fill="url(#bowGradInner)" fill-opacity="0.45"/>
         <!-- Nudo central -->
-        <rect x="96" y="48" width="28" height="28" rx="11" fill="url(#bowGradMain)" stroke="#FFFDF5" stroke-opacity="0.65" stroke-width="1.8"/>
-        <circle cx="110" cy="62" r="5" fill="#FFFDF5" fill-opacity="0.45"/>
+        <rect x="96" y="48" width="28" height="28" rx="11" fill="url(#bowGradMain)" stroke="#FFFDF5" stroke-opacity="0.52" stroke-width="1.8"/>
+        <circle cx="110" cy="62" r="5" fill="#FFFDF5" fill-opacity="0.35"/>
       </svg>
     </div>
 
@@ -73,7 +73,7 @@
         <p class="gift-intro__tag-text">
           <span class="gift-intro__tag-to">Para Alejandra</span>
           <span class="gift-intro__tag-dash" aria-hidden="true">—</span>
-          <span class="gift-intro__tag-from">De parte de Erick</span>
+          <span class="gift-intro__tag-from">De Erick</span>
         </p>
       </div>
     </div>
@@ -164,7 +164,7 @@
 
           <p class="dedication__kicker">PARA</p>
           <h2 class="dedication__name">Alejandra</h2>
-          <p class="dedication__from">DE PARTE DE ERICK</p>
+          <p class="dedication__from">De Erick</p>
         </header>
 
         <!-- Grid Bento de 4 columnas con números desordenados -->
@@ -499,6 +499,153 @@
         <div class="polaroid-gallery__footer">
           <span class="polaroid-gallery__stamp" aria-hidden="true">KODAK GOLD ✦ RECUERDOS</span>
           <button id="polaroid-done" class="polaroid-gallery__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "Mantén presionado para un abrazo" + Nota de voz (tipoVista: "abrazo") -->
+    <div id="hug-stage" class="hug-stage" hidden>
+      <div id="hug-bloom" class="hug-bloom" aria-hidden="true"></div>
+      <div id="hug-hearts" class="hug-hearts" aria-hidden="true"></div>
+
+      <!-- Estado 1: Corazón interactivo con anillo de progreso circular (3 segundos) -->
+      <div id="hug-scene" class="hug-scene">
+        <div class="hug-scene__top">
+          <span id="hug-day-label" class="hug-scene__day">Día 3 · 3 de diciembre</span>
+          <button id="hug-close" class="hug-scene__close" type="button" aria-label="Cerrar abrazo">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <h2 class="hug-scene__title">Hoy mereces un abrazo gigante</h2>
+
+        <button id="hug-trigger" class="hug-trigger" type="button" aria-label="Mantén presionado 3 segundos para recibir tu abrazo">
+          <span id="hug-aura" class="hug-trigger__aura" aria-hidden="true"></span>
+
+          <!-- Anillo circular de progreso SVG en amarillo luz de vela -->
+          <svg class="hug-ring" viewBox="0 0 220 220" aria-hidden="true">
+            <defs>
+              <linearGradient id="hugRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFEE55"/>
+                <stop offset="100%" stop-color="#FACC15"/>
+              </linearGradient>
+            </defs>
+            <circle class="hug-ring__track" cx="110" cy="110" r="94" />
+            <circle id="hug-progress-circle" class="hug-ring__progress" cx="110" cy="110" r="94" stroke="url(#hugRingGrad)" />
+          </svg>
+
+          <!-- Corazón cálido ilustrado en el centro (amarillo luz de vela) -->
+          <span id="hug-heart" class="hug-heart" aria-hidden="true">
+            <svg viewBox="0 0 120 112" fill="none">
+              <defs>
+                <linearGradient id="hugHeartGrad" x1="16%" y1="10%" x2="86%" y2="92%">
+                  <stop offset="0%" stop-color="#FFF7B2"/>
+                  <stop offset="45%" stop-color="#FFEE55"/>
+                  <stop offset="100%" stop-color="#FACC15"/>
+                </linearGradient>
+              </defs>
+              <path d="M60 100C57.8 100 12 72 12 36.5C12 18.8 25.5 7 41.5 7C51.2 7 56.8 11.8 60 17.5C63.2 11.8 68.8 7 78.5 7C94.5 7 108 18.8 108 36.5C108 72 62.2 100 60 100Z" fill="url(#hugHeartGrad)" stroke="#F7F3E9" stroke-opacity="0.65" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M32 28C36 21 43 18 49 20" stroke="#F7F3E9" stroke-opacity="0.65" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="29" cy="36" r="2.5" fill="#F7F3E9" fill-opacity="0.6"/>
+            </svg>
+          </span>
+        </button>
+
+        <p id="hug-hint" class="hug-scene__hint" aria-live="polite">Mantén presionado 3 segundos para recibirlo 🤍</p>
+      </div>
+
+      <!-- Estado 2: Tarjeta acogedora con mensaje y reproductor de nota de voz -->
+      <article id="hug-card" class="hug-card" tabindex="-1" hidden>
+        <div class="hug-card__ribbon" aria-hidden="true"></div>
+
+        <div class="hug-card__header">
+          <div class="hug-card__meta">
+            <span id="hug-card-day" class="hug-card__day">Día 3 · 3 de diciembre</span>
+            <span id="hug-card-special" class="hug-card__special" hidden>✦ Día especial</span>
+            <span id="hug-card-type" class="hug-card__type">Apapacho</span>
+          </div>
+
+          <button id="hug-card-close" class="hug-card__close" type="button" aria-label="Cerrar tarjeta">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="hug-card__scroll">
+          <div class="hug-card__ornament" aria-hidden="true">
+            <span class="hug-card__rule"></span>
+            <span>🤍</span>
+            <span class="hug-card__rule"></span>
+          </div>
+
+          <h2 id="hug-card-title" class="hug-card__title"></h2>
+
+          <figure id="hug-card-figure" class="hug-card__figure" hidden>
+            <img id="hug-card-image" class="hug-card__image" src="" alt="" loading="lazy" decoding="async">
+          </figure>
+
+          <div id="hug-card-message" class="hug-card__message"></div>
+
+          <!-- Reproductor de nota de voz personalizado -->
+          <div id="voice-player" class="voice-player" hidden>
+            <audio id="hug-audio" preload="metadata"></audio>
+
+            <div class="voice-player__top">
+              <button id="voice-play-btn" class="voice-player__play" type="button" aria-label="Reproducir nota de voz">
+                <svg class="voice-player__icon voice-player__icon--play" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5-11-6.5z"></path>
+                </svg>
+                <svg class="voice-player__icon voice-player__icon--pause" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+                  <rect x="6.5" y="5" width="4" height="14" rx="1.4"></rect>
+                  <rect x="13.5" y="5" width="4" height="14" rx="1.4"></rect>
+                </svg>
+              </button>
+
+              <div class="voice-player__body">
+                <div class="voice-player__head">
+                  <span class="voice-player__label">Nota de voz para ti</span>
+                  <span class="voice-waves" aria-hidden="true">
+                    <span class="voice-waves__bar"></span>
+                    <span class="voice-waves__bar"></span>
+                    <span class="voice-waves__bar"></span>
+                    <span class="voice-waves__bar"></span>
+                    <span class="voice-waves__bar"></span>
+                  </span>
+                </div>
+
+                <input id="voice-seek" class="voice-player__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progreso del audio">
+
+                <div class="voice-player__times">
+                  <span id="voice-current">0:00</span>
+                  <span id="voice-duration">--:--</span>
+                </div>
+              </div>
+            </div>
+
+            <p id="voice-unavailable" class="voice-player__notice" hidden>
+              La nota de voz aún se está subiendo… vuelve en un ratito 🤍
+            </p>
+          </div>
+
+          <div id="hug-card-link-wrap" class="hug-card__actions" hidden>
+            <a id="hug-card-link" class="hug-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="hug-card-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hug-card__footer">
+          <span class="hug-card__sign" aria-hidden="true">Con cobijita y cariño 🤍</span>
+          <button id="hug-done" class="hug-card__done-btn" type="button">Guardar y cerrar</button>
         </div>
       </article>
     </div>

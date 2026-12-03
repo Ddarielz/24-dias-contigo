@@ -75,9 +75,13 @@ Gracias por iluminar mis días como las estrellas en la noche. ¡Feliz 1 de dici
   {
     dia: 3,
     especial: false,
-    titulo: "Sorpresa del día 3",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
+    titulo: "Un abrazo hasta donde estés",
+    tipo: "Apapacho",
+    tipoVista: "abrazo",
+    audio: "audio/dia3.m4a",
+    mensaje: `Sé que estos días han estado pesados y que no te has sentido al cien. Quería que hoy, desde temprano, tuvieras un pedacito de mí contigo.
+
+Dale play cuando tengas un minutito para ti. Y recuerda que en cuanto nos veamos, ese abrazo te lo cobro en persona, con cobijita y cero preocupaciones. Te amo muchísimo.`,
     imagen: "",
     linkTexto: "",
     linkUrl: ""
