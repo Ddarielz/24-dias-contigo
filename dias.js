@@ -9,6 +9,8 @@
  *    - especial:  true para días especiales (1, 7, 14 y 24), false para el resto.
  *    - titulo:    Título que aparece al abrir el regalo.
  *    - tipo:      Etiqueta del regalo (ej. "Carta", "Cupón", "Sorpresa", "Canción", "Recuerdo").
+ *    - tipoVista: (Opcional) "polaroids", "abrazo" o "vinilo" para vistas interactivas especiales.
+ *    - fragmentoVinilo: (Opcional) 1, 2 o 3 para otorgar un fragmento coleccionable rumbo al Día 23.
  *    - mensaje:   Texto del día. Usa comillas invertidas (`...`) para escribir
  *                 varios párrafos o saltos de línea libremente.
  *    - imagen:    (Opcional) Foto guardada en la carpeta "imagenes/" (ej. "imagenes/dia1.jpg")
@@ -89,10 +91,18 @@ Dale play cuando tengas un minutito para ti. Y recuerda que en cuanto nos veamos
   {
     dia: 4,
     especial: false,
-    titulo: "Sorpresa del día 4",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
-    imagen: "",
+    titulo: "Maldita Costumbre",
+    artista: "Morat — Balas Perdidas",
+    tipo: "Canción",
+    tipoVista: "vinilo",
+    fragmentoVinilo: 1,
+    imagen: "imagenes/dia 4.png",
+    audio: "audio/Maldita Costumbre.mp3",
+    mensaje: `Dale play al vinilo antes de leer...
+
+Elegí esta canción porque, aunque a veces nos enredemos o tengamos días complicados, la verdad es que ya te volviste mi costumbre favorita. Me encanta pensarte, buscarte y compartir mis días contigo.
+
+Nunca dudes de que sí quiero estar contigo, hoy y todos los días que vienen. Te amo muchísimo.`,
     linkTexto: "",
     linkUrl: ""
   },

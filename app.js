@@ -52,7 +52,7 @@
   // Todos los días respetan su horario oficial de desbloqueo (06:00:00-07:00)
   const MANUALLY_UNLOCKED_DAYS = new Set([]);
 
-  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_03";
+  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_04";
   const INTRO_REQUIRED_TAPS = 5;
   const INTRO_MESSAGES = [
     "Toca el regalo para abrirlo ✨",
@@ -66,6 +66,9 @@
   const STORAGE_KEY = IS_TEST_MODE
     ? "advent_2026_opened_days_test"
     : "advent_2026_opened_days";
+  const FRAGMENTS_STORAGE_KEY = IS_TEST_MODE
+    ? "vinilo_fragmentos_test"
+    : "vinilo_fragmentos";
 
   /* ============================================================
      ICONOS DE ESTADO Y 24 ÍCONOS NAVIDEÑOS/MÁGICOS DISTINTOS
@@ -240,7 +243,53 @@
     hugCardLinkWrap: document.getElementById("hug-card-link-wrap"),
     hugCardLink: document.getElementById("hug-card-link"),
     hugCardLinkText: document.getElementById("hug-card-link-text"),
-    hugDone: document.getElementById("hug-done")
+    hugDone: document.getElementById("hug-done"),
+    vinylStage: document.getElementById("vinyl-stage"),
+    vinylScene: document.getElementById("vinyl-scene"),
+    vinylSceneDay: document.getElementById("vinyl-scene-day"),
+    vinylSceneClose: document.getElementById("vinyl-scene-close"),
+    vinylDropTrigger: document.getElementById("vinyl-drop-trigger"),
+    vinylPeekDisc: document.getElementById("vinyl-peek-disc"),
+    vinylPeekCover: document.getElementById("vinyl-peek-cover"),
+    vinylPeekFallback: document.getElementById("vinyl-peek-fallback"),
+    vinylSleeveCover: document.getElementById("vinyl-sleeve-cover"),
+    vinylSleeveFallback: document.getElementById("vinyl-sleeve-fallback"),
+    vinylSleeveFallbackTitle: document.getElementById("vinyl-sleeve-fallback-title"),
+    vinylSleeveFallbackArtist: document.getElementById("vinyl-sleeve-fallback-artist"),
+    vinylSceneHint: document.getElementById("vinyl-scene-hint"),
+    vinylCard: document.getElementById("vinyl-card"),
+    vinylScroll: document.querySelector(".vinyl-card__scroll"),
+    vinylDayLabel: document.getElementById("vinyl-day-label"),
+    vinylSpecialPill: document.getElementById("vinyl-special-pill"),
+    vinylTypeBadge: document.getElementById("vinyl-type-badge"),
+    vinylClose: document.getElementById("vinyl-close"),
+    turntable: document.getElementById("turntable"),
+    vinylDiscBtn: document.getElementById("vinyl-disc-btn"),
+    vinylDisc: document.getElementById("vinyl-disc"),
+    vinylCover: document.getElementById("vinyl-cover"),
+    vinylCoverFallback: document.getElementById("vinyl-cover-fallback"),
+    vinylTitle: document.getElementById("vinyl-title"),
+    vinylArtist: document.getElementById("vinyl-artist"),
+    vinylPlayer: document.getElementById("vinyl-player"),
+    vinylAudio: document.getElementById("vinyl-audio"),
+    vinylSeek: document.getElementById("vinyl-seek"),
+    vinylCurrent: document.getElementById("vinyl-current"),
+    vinylDuration: document.getElementById("vinyl-duration"),
+    vinylPlayBtn: document.getElementById("vinyl-play-btn"),
+    vinylUnavailable: document.getElementById("vinyl-unavailable"),
+    vinylMessage: document.getElementById("vinyl-message"),
+    vinylFragmentCard: document.getElementById("vinyl-fragment-card"),
+    vinylFragmentTitle: document.getElementById("vinyl-fragment-title"),
+    vinylPiece1: document.getElementById("vinyl-piece-1"),
+    vinylPiece2: document.getElementById("vinyl-piece-2"),
+    vinylPiece3: document.getElementById("vinyl-piece-3"),
+    vinylSlot1: document.getElementById("vinyl-slot-1"),
+    vinylSlot2: document.getElementById("vinyl-slot-2"),
+    vinylSlot3: document.getElementById("vinyl-slot-3"),
+    vinylLinkWrap: document.getElementById("vinyl-link-wrap"),
+    vinylLink: document.getElementById("vinyl-link"),
+    vinylLinkText: document.getElementById("vinyl-link-text"),
+    vinylDone: document.getElementById("vinyl-done")
   };
 
   /* ============================================================
@@ -251,6 +300,7 @@
     .map((num) => daysByNumber.get(num))
     .filter(Boolean);
   const openedDays = loadOpenedDays();
+  const vinylFragments = loadVinylFragments();
   const cardRefs = new Map();
   let toastTimeoutId = null;
   let lastFocusedTrigger = null;
@@ -265,6 +315,10 @@
   let hugIsCompleted = false;
   let hugLastTickAt = 0;
   let isSeekingAudio = false;
+  let isSeekingVinyl = false;
+  let vinylTimers = [];
+  let isVinylPlacing = false;
+  let currentVinylItem = null;
   let starfieldController = { sync() {} };
 
   /* ============================================================
@@ -292,12 +346,19 @@
     rawList.forEach((item) => {
       const dia = Number(item.dia);
       if (!Number.isInteger(dia) || dia < 1 || dia > 24) return;
+      const rawFragment = Number(item.fragmentoVinilo);
+      const fragmentoVinilo =
+        Number.isInteger(rawFragment) && rawFragment >= 1 && rawFragment <= 3
+          ? rawFragment
+          : null;
       map.set(dia, {
         dia,
         especial: Boolean(item.especial),
         titulo: item.titulo || `Día ${dia}`,
+        artista: typeof item.artista === "string" ? item.artista.trim() : "",
         tipo: item.tipo || "Sorpresa",
         tipoVista: typeof item.tipoVista === "string" ? item.tipoVista.trim() : "",
+        fragmentoVinilo,
         leyenda: typeof item.leyenda === "string" ? item.leyenda.trim() : "",
         polaroids: normalizePolaroids(item.polaroids || item.fotos),
         audio: typeof item.audio === "string" ? item.audio.trim() : "",
@@ -397,6 +458,39 @@
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(ordered));
     } catch {
       // Ignorar si el navegador bloquea localStorage
+    }
+  }
+
+  function loadVinylFragments() {
+    try {
+      const saved = window.localStorage.getItem(FRAGMENTS_STORAGE_KEY);
+      if (!saved) return new Set();
+      const parsed = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return new Set();
+      return new Set(
+        parsed
+          .map(Number)
+          .filter((n) => Number.isInteger(n) && n >= 1 && n <= 3)
+      );
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveVinylFragments() {
+    try {
+      const ordered = Array.from(vinylFragments).sort((a, b) => a - b);
+      window.localStorage.setItem(FRAGMENTS_STORAGE_KEY, JSON.stringify(ordered));
+    } catch {
+      // Ignorar si el navegador bloquea localStorage
+    }
+  }
+
+  function collectVinylFragment(fragmentNum) {
+    if (!Number.isInteger(fragmentNum) || fragmentNum < 1 || fragmentNum > 3) return;
+    if (!vinylFragments.has(fragmentNum)) {
+      vinylFragments.add(fragmentNum);
+      saveVinylFragments();
     }
   }
 
@@ -1044,10 +1138,10 @@
     if (!dom.hugHearts || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const specs = [
-      { glyph: "🤍", color: "#F5ECEB" },
-      { glyph: "♥", color: "#D7B9B5" },
-      { glyph: "✦", color: "#E8D1C9" },
-      { glyph: "♥", color: "#A6121C" }
+      { glyph: "🤍", color: "#FFFFFF" },
+      { glyph: "♥", color: "#FACC15" },
+      { glyph: "✦", color: "#F472B6" },
+      { glyph: "♥", color: "#C4B5FD" }
     ];
     const count = 14;
 
@@ -1204,8 +1298,9 @@
     if (!dom.hugAudio || !dom.voicePlayer || (dom.voicePlayBtn && dom.voicePlayBtn.disabled)) return;
 
     if (dom.hugAudio.paused) {
-      // Pausar la cajita musical de fondo para escuchar la nota de voz con claridad
+      // Pausar otros audios para escuchar la nota de voz con claridad
       soundEngine.stop();
+      stopVinylAudio();
       const playPromise = dom.hugAudio.play();
       if (playPromise && typeof playPromise.then === "function") {
         playPromise
@@ -1228,18 +1323,337 @@
     }
   }
 
+  /* ============================================================
+     VISTA INTERACTIVA DE VINILO / TOCADISCOS (tipoVista: "vinilo")
+     ============================================================ */
+  function isVinylView(item) {
+    return typeof item.tipoVista === "string" && item.tipoVista.trim().toLowerCase() === "vinilo";
+  }
+
+  function clearVinylTimers() {
+    vinylTimers.forEach((id) => window.clearTimeout(id));
+    vinylTimers = [];
+  }
+
+  function setVinylSeekVisual(pct) {
+    if (!dom.vinylSeek) return;
+    const clamped = Math.max(0, Math.min(100, pct));
+    dom.vinylSeek.value = String(clamped);
+    dom.vinylSeek.style.setProperty("--seek-pct", `${clamped.toFixed(2)}%`);
+  }
+
+  function renderVinylFragmentBadge(fragmentNum) {
+    if (!dom.vinylFragmentCard) return;
+    if (!Number.isInteger(fragmentNum) || fragmentNum < 1 || fragmentNum > 3) {
+      dom.vinylFragmentCard.hidden = true;
+      return;
+    }
+
+    dom.vinylFragmentCard.hidden = false;
+    const unlockedCount = vinylFragments.size;
+    if (dom.vinylFragmentTitle) {
+      dom.vinylFragmentTitle.textContent = `Fragmento encontrado (${unlockedCount} de 3)`;
+    }
+
+    const pieces = [dom.vinylPiece1, dom.vinylPiece2, dom.vinylPiece3];
+    const slots = [dom.vinylSlot1, dom.vinylSlot2, dom.vinylSlot3];
+
+    for (let i = 1; i <= 3; i += 1) {
+      const isUnlocked = vinylFragments.has(i);
+      const isCurrent = fragmentNum === i && isUnlocked;
+      const pieceEl = pieces[i - 1];
+      const slotEl = slots[i - 1];
+      if (pieceEl) {
+        pieceEl.classList.toggle("is-unlocked", isUnlocked);
+        pieceEl.classList.toggle("is-current", isCurrent);
+      }
+      if (slotEl) {
+        slotEl.classList.toggle("is-unlocked", isUnlocked);
+        slotEl.classList.toggle("is-current", isCurrent);
+      }
+    }
+  }
+
+  function stopVinylAudio() {
+    if (dom.vinylAudio) {
+      try {
+        dom.vinylAudio.pause();
+        dom.vinylAudio.currentTime = 0;
+      } catch {
+        // Ignorar en entornos sin audio real
+      }
+    }
+    if (dom.turntable) dom.turntable.classList.remove("is-playing");
+    if (dom.vinylPlayer) dom.vinylPlayer.classList.remove("is-playing");
+    if (dom.vinylPlayBtn) dom.vinylPlayBtn.setAttribute("aria-label", "Reproducir canción");
+    if (dom.vinylDiscBtn) dom.vinylDiscBtn.setAttribute("aria-label", "Reproducir vinilo");
+    if (dom.vinylCurrent) dom.vinylCurrent.textContent = "0:00";
+    setVinylSeekVisual(0);
+    isSeekingVinyl = false;
+  }
+
+  function markVinylUnavailable() {
+    if (dom.turntable) dom.turntable.classList.remove("is-playing");
+    if (dom.vinylPlayer) dom.vinylPlayer.classList.remove("is-playing");
+    if (dom.vinylPlayBtn) {
+      dom.vinylPlayBtn.disabled = true;
+      dom.vinylPlayBtn.setAttribute("aria-label", "Canción no disponible todavía");
+    }
+    if (dom.vinylDiscBtn) {
+      dom.vinylDiscBtn.disabled = true;
+      dom.vinylDiscBtn.setAttribute("aria-label", "Canción no disponible todavía");
+    }
+    if (dom.vinylSeek) dom.vinylSeek.disabled = true;
+    if (dom.vinylUnavailable) dom.vinylUnavailable.hidden = false;
+  }
+
+  function setupVinylPlayer(audioSrc) {
+    stopVinylAudio();
+    if (!dom.vinylPlayer || !dom.vinylAudio) return;
+
+    if (!audioSrc) {
+      dom.vinylPlayer.hidden = true;
+      dom.vinylAudio.removeAttribute("src");
+      if (dom.vinylDiscBtn) dom.vinylDiscBtn.disabled = true;
+      return;
+    }
+
+    dom.vinylPlayer.hidden = false;
+    if (dom.vinylUnavailable) dom.vinylUnavailable.hidden = true;
+    if (dom.vinylPlayBtn) dom.vinylPlayBtn.disabled = false;
+    if (dom.vinylDiscBtn) dom.vinylDiscBtn.disabled = false;
+    if (dom.vinylSeek) dom.vinylSeek.disabled = false;
+    if (dom.vinylDuration) dom.vinylDuration.textContent = "--:--";
+
+    dom.vinylAudio.src = audioSrc;
+    if (typeof dom.vinylAudio.load === "function") {
+      dom.vinylAudio.load();
+    }
+  }
+
+  function resetVinylView() {
+    clearVinylTimers();
+    stopVinylAudio();
+    isVinylPlacing = false;
+    currentVinylItem = null;
+
+    if (dom.vinylScene) {
+      dom.vinylScene.classList.remove("is-placing", "is-fading");
+      dom.vinylScene.hidden = false;
+    }
+    if (dom.vinylDropTrigger) {
+      dom.vinylDropTrigger.disabled = false;
+    }
+    if (dom.vinylCard) {
+      dom.vinylCard.hidden = true;
+    }
+  }
+
+  function startVinylPlayback({ silentOnAutoplayBlock = false } = {}) {
+    if (!dom.vinylAudio || !dom.vinylPlayer || (dom.vinylPlayBtn && dom.vinylPlayBtn.disabled)) return;
+    if (!dom.vinylAudio.src) return;
+
+    // Pausar otros audios para escuchar el vinilo sin empalmes
+    soundEngine.stop();
+    stopVoiceAudio();
+
+    const playPromise = dom.vinylAudio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(() => {
+          if (dom.turntable) dom.turntable.classList.add("is-playing");
+          dom.vinylPlayer.classList.add("is-playing");
+          if (dom.vinylPlayBtn) dom.vinylPlayBtn.setAttribute("aria-label", "Pausar canción");
+          if (dom.vinylDiscBtn) dom.vinylDiscBtn.setAttribute("aria-label", "Pausar vinilo");
+        })
+        .catch((err) => {
+          if (err && err.name === "AbortError") return;
+          if (silentOnAutoplayBlock && err && err.name === "NotAllowedError") return;
+          if (!silentOnAutoplayBlock) {
+            markVinylUnavailable();
+          }
+        });
+    } else {
+      if (dom.turntable) dom.turntable.classList.add("is-playing");
+      dom.vinylPlayer.classList.add("is-playing");
+      if (dom.vinylPlayBtn) dom.vinylPlayBtn.setAttribute("aria-label", "Pausar canción");
+      if (dom.vinylDiscBtn) dom.vinylDiscBtn.setAttribute("aria-label", "Pausar vinilo");
+    }
+  }
+
+  function handleVinylPlayToggle() {
+    if (!dom.vinylAudio || !dom.vinylPlayer || (dom.vinylPlayBtn && dom.vinylPlayBtn.disabled)) return;
+
+    if (dom.vinylAudio.paused) {
+      startVinylPlayback({ silentOnAutoplayBlock: false });
+    } else {
+      dom.vinylAudio.pause();
+      if (dom.turntable) dom.turntable.classList.remove("is-playing");
+      dom.vinylPlayer.classList.remove("is-playing");
+      if (dom.vinylPlayBtn) dom.vinylPlayBtn.setAttribute("aria-label", "Reproducir canción");
+      if (dom.vinylDiscBtn) dom.vinylDiscBtn.setAttribute("aria-label", "Reproducir vinilo");
+    }
+  }
+
+  function handleVinylDrop() {
+    if (isVinylPlacing || !dom.vinylScene || !dom.vinylCard) return;
+    isVinylPlacing = true;
+
+    if (dom.vinylDropTrigger) {
+      dom.vinylDropTrigger.disabled = true;
+    }
+
+    // Si este día otorga un fragmento de vinilo (1, 2 o 3), lo guardamos al colocar el disco
+    if (currentVinylItem && currentVinylItem.fragmentoVinilo) {
+      collectVinylFragment(currentVinylItem.fragmentoVinilo);
+      renderVinylFragmentBadge(currentVinylItem.fragmentoVinilo);
+    }
+
+    triggerVibrate(25);
+    soundEngine.playOpenChime();
+
+    // Arrancamos la reproducción dentro del gesto del usuario para compatibilidad con iOS Safari
+    if (currentVinylItem && currentVinylItem.audio) {
+      startVinylPlayback({ silentOnAutoplayBlock: true });
+    }
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      dom.vinylScene.hidden = true;
+      dom.vinylCard.hidden = false;
+      if (dom.vinylScroll) dom.vinylScroll.scrollTop = 0;
+      dom.vinylCard.focus();
+      return;
+    }
+
+    dom.vinylScene.classList.add("is-placing");
+
+    vinylTimers.push(
+      window.setTimeout(() => {
+        if (dom.vinylScene) dom.vinylScene.classList.add("is-fading");
+      }, 560)
+    );
+
+    vinylTimers.push(
+      window.setTimeout(() => {
+        if (dom.vinylScene) dom.vinylScene.hidden = true;
+        dom.vinylCard.hidden = false;
+        if (dom.vinylScroll) dom.vinylScroll.scrollTop = 0;
+        window.requestAnimationFrame(() => {
+          dom.vinylCard.focus();
+        });
+      }, 740)
+    );
+  }
+
+  function applyVinylCoverTarget(imgEl, fallbackEl, src, altText) {
+    if (src && imgEl) {
+      imgEl.hidden = false;
+      if (fallbackEl) fallbackEl.hidden = true;
+      imgEl.src = src;
+      imgEl.alt = altText;
+    } else {
+      if (imgEl) {
+        imgEl.removeAttribute("src");
+        imgEl.alt = "";
+        imgEl.hidden = true;
+      }
+      if (fallbackEl) fallbackEl.hidden = false;
+    }
+  }
+
   function openModal(item, triggerEl, isFirstOpen) {
     lastFocusedTrigger = triggerEl;
     clearEnvelopeTimers();
     clearPolaroidTimers();
     clearHugTimers();
+    stopVoiceAudio();
+    resetVinylView();
 
     const dayLabelText =
       item.dia === 24
         ? "Día 24 · Nochebuena"
         : `Día ${item.dia} · ${item.dia} de diciembre`;
 
-    // 0. Vista interactiva "Mantén presionado para un abrazo" + Nota de voz (tipoVista: "abrazo")
+    // 0a. Vista interactiva de Vinilo / Tocadiscos (tipoVista: "vinilo")
+    if (isVinylView(item) && dom.vinylStage) {
+      dom.modal.dataset.mode = "vinilo";
+      dom.modal.setAttribute("aria-labelledby", "vinyl-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      dom.vinylStage.hidden = false;
+      resetVinylView();
+      currentVinylItem = item;
+
+      if (dom.vinylSceneDay) dom.vinylSceneDay.textContent = dayLabelText;
+      if (dom.vinylDayLabel) dom.vinylDayLabel.textContent = dayLabelText;
+      if (dom.vinylSpecialPill) dom.vinylSpecialPill.hidden = !item.especial;
+
+      if (dom.vinylTypeBadge) {
+        if (item.tipo) {
+          dom.vinylTypeBadge.textContent = item.tipo;
+          dom.vinylTypeBadge.hidden = false;
+        } else {
+          dom.vinylTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.vinylTitle) dom.vinylTitle.textContent = item.titulo;
+      if (dom.vinylArtist) {
+        dom.vinylArtist.textContent = item.artista;
+        dom.vinylArtist.hidden = !item.artista;
+      }
+
+      if (dom.vinylSleeveFallbackTitle) {
+        dom.vinylSleeveFallbackTitle.textContent = item.titulo || "Vinilo especial";
+      }
+      if (dom.vinylSleeveFallbackArtist) {
+        dom.vinylSleeveFallbackArtist.textContent = item.artista || "EDICIÓN ESPECIAL";
+      }
+
+      const coverAlt = item.artista
+        ? `Portada de ${item.titulo} — ${item.artista}`
+        : item.titulo || `Portada del día ${item.dia}`;
+      applyVinylCoverTarget(dom.vinylCover, dom.vinylCoverFallback, item.imagen, coverAlt);
+      applyVinylCoverTarget(dom.vinylPeekCover, dom.vinylPeekFallback, item.imagen, coverAlt);
+      applyVinylCoverTarget(dom.vinylSleeveCover, dom.vinylSleeveFallback, item.imagen, coverAlt);
+
+      if (dom.vinylMessage) {
+        dom.vinylMessage.textContent = item.mensaje;
+        dom.vinylMessage.hidden = !item.mensaje;
+      }
+
+      renderVinylFragmentBadge(item.fragmentoVinilo);
+      setupVinylPlayer(item.audio);
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.vinylLink && dom.vinylLinkWrap) {
+        dom.vinylLink.href = item.linkUrl;
+        if (dom.vinylLinkText) {
+          dom.vinylLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.vinylLinkWrap.hidden = false;
+      } else if (dom.vinylLink && dom.vinylLinkWrap) {
+        dom.vinylLink.removeAttribute("href");
+        dom.vinylLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.vinylScroll) dom.vinylScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.vinylDropTrigger) dom.vinylDropTrigger.focus();
+      });
+      return;
+    }
+
+    if (dom.vinylStage) {
+      dom.vinylStage.hidden = true;
+    }
+
+    // 0b. Vista interactiva "Mantén presionado para un abrazo" + Nota de voz (tipoVista: "abrazo")
     if (isHugView(item) && dom.hugStage) {
       dom.modal.dataset.mode = "abrazo";
       dom.modal.setAttribute("aria-labelledby", "hug-card-title");
@@ -1468,6 +1882,7 @@
     resetEnvelopeView();
     resetPolaroidView();
     resetHugView();
+    resetVinylView();
 
     if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
       lastFocusedTrigger.focus();
@@ -1627,6 +2042,90 @@
       });
     }
 
+    // Eventos de la vista de Vinilo / Tocadiscos (pantalla previa + reproductor)
+    if (dom.vinylSceneClose) dom.vinylSceneClose.addEventListener("click", closeModal);
+    if (dom.vinylDropTrigger) dom.vinylDropTrigger.addEventListener("click", handleVinylDrop);
+    if (dom.vinylClose) dom.vinylClose.addEventListener("click", closeModal);
+    if (dom.vinylDone) dom.vinylDone.addEventListener("click", closeModal);
+    if (dom.vinylPlayBtn) dom.vinylPlayBtn.addEventListener("click", handleVinylPlayToggle);
+    if (dom.vinylDiscBtn) dom.vinylDiscBtn.addEventListener("click", handleVinylPlayToggle);
+
+    if (dom.vinylCover) {
+      dom.vinylCover.addEventListener("error", () => {
+        dom.vinylCover.hidden = true;
+        if (dom.vinylCoverFallback) dom.vinylCoverFallback.hidden = false;
+      });
+    }
+    if (dom.vinylPeekCover) {
+      dom.vinylPeekCover.addEventListener("error", () => {
+        dom.vinylPeekCover.hidden = true;
+        if (dom.vinylPeekFallback) dom.vinylPeekFallback.hidden = false;
+      });
+    }
+    if (dom.vinylSleeveCover) {
+      dom.vinylSleeveCover.addEventListener("error", () => {
+        dom.vinylSleeveCover.hidden = true;
+        if (dom.vinylSleeveFallback) dom.vinylSleeveFallback.hidden = false;
+      });
+    }
+
+    if (dom.vinylAudio) {
+      const syncVinylDuration = () => {
+        if (dom.vinylDuration && Number.isFinite(dom.vinylAudio.duration) && dom.vinylAudio.duration > 0) {
+          dom.vinylDuration.textContent = formatAudioTime(dom.vinylAudio.duration);
+        }
+        if (dom.vinylUnavailable) dom.vinylUnavailable.hidden = true;
+      };
+
+      dom.vinylAudio.addEventListener("loadedmetadata", syncVinylDuration);
+      dom.vinylAudio.addEventListener("durationchange", syncVinylDuration);
+
+      dom.vinylAudio.addEventListener("timeupdate", () => {
+        if (isSeekingVinyl) return;
+        const current = dom.vinylAudio.currentTime || 0;
+        const duration = dom.vinylAudio.duration || 0;
+        if (dom.vinylCurrent) dom.vinylCurrent.textContent = formatAudioTime(current);
+        if (duration > 0) {
+          if (dom.vinylDuration && dom.vinylDuration.textContent === "--:--") {
+            dom.vinylDuration.textContent = formatAudioTime(duration);
+          }
+          setVinylSeekVisual((current / duration) * 100);
+        }
+      });
+
+      dom.vinylAudio.addEventListener("ended", () => {
+        if (dom.turntable) dom.turntable.classList.remove("is-playing");
+        if (dom.vinylPlayer) dom.vinylPlayer.classList.remove("is-playing");
+        if (dom.vinylPlayBtn) dom.vinylPlayBtn.setAttribute("aria-label", "Reproducir canción");
+        if (dom.vinylDiscBtn) dom.vinylDiscBtn.setAttribute("aria-label", "Reproducir vinilo");
+        dom.vinylAudio.currentTime = 0;
+        if (dom.vinylCurrent) dom.vinylCurrent.textContent = "0:00";
+        setVinylSeekVisual(0);
+      });
+
+      dom.vinylAudio.addEventListener("error", () => {
+        markVinylUnavailable();
+      });
+    }
+
+    if (dom.vinylSeek && dom.vinylAudio) {
+      dom.vinylSeek.addEventListener("mousedown", () => { isSeekingVinyl = true; });
+      dom.vinylSeek.addEventListener("touchstart", () => { isSeekingVinyl = true; }, { passive: true });
+      dom.vinylSeek.addEventListener("mouseup", () => { isSeekingVinyl = false; });
+      dom.vinylSeek.addEventListener("touchend", () => { isSeekingVinyl = false; });
+      dom.vinylSeek.addEventListener("change", () => { isSeekingVinyl = false; });
+      dom.vinylSeek.addEventListener("input", () => {
+        const pct = Number(dom.vinylSeek.value) || 0;
+        setVinylSeekVisual(pct);
+        const duration = dom.vinylAudio.duration || 0;
+        if (duration > 0) {
+          const targetTime = (pct / 100) * duration;
+          dom.vinylAudio.currentTime = targetTime;
+          if (dom.vinylCurrent) dom.vinylCurrent.textContent = formatAudioTime(targetTime);
+        }
+      });
+    }
+
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !dom.modal.hidden) {
         closeModal();
@@ -1770,7 +2269,7 @@
   }
 
   /* ============================================================
-     FONDO ANIMADO DE ESTRELLITAS DORADAS Y NIEVE (CANVAS)
+     FONDO ANIMADO "BALAS PERDIDAS": DESTELLOS Y PÉTALOS SUTILES
      ============================================================ */
   function initStarfield() {
     const canvas = document.getElementById("starfield");
@@ -1779,13 +2278,14 @@
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const palette = ["#F5ECEB", "#E8D1C9", "#D7B9B5", "#F5ECEB"];
+    const palette = ["#FFFFFF", "#F472B6", "#FACC15", "#FDE047"];
+    const petalColors = ["#FFFFFF", "#F472B6", "#FACC15", "#F9A8D4"];
     const FRAME_INTERVAL = 33; // ~30 fps: suave y fluido para GPU y batería
 
     let width = 0;
     let height = 0;
     let stars = [];
-    let snowflakes = [];
+    let petals = [];
     let rafId = null;
     let lastFrameAt = 0;
     let resizeTimer = null;
@@ -1809,13 +2309,13 @@
 
       const starCount = Math.max(28, Math.min(58, Math.floor((width * height) / 22000)));
       stars = Array.from({ length: starCount }, () => {
-        const isGolden = Math.random() < 0.55;
+        const isGolden = Math.random() < 0.56;
         return {
           x: Math.random() * width,
           y: Math.random() * height,
-          radius: isGolden ? 0.8 + Math.random() * 0.85 : 0.45 + Math.random() * 0.9,
-          baseAlpha: isGolden ? 0.14 + Math.random() * 0.18 : 0.1 + Math.random() * 0.16,
-          twinkleSpeed: 0.4 + Math.random() * 1.0,
+          radius: isGolden ? 0.75 + Math.random() * 0.85 : 0.45 + Math.random() * 0.85,
+          baseAlpha: isGolden ? 0.14 + Math.random() * 0.16 : 0.11 + Math.random() * 0.14,
+          twinkleSpeed: 0.4 + Math.random() * 0.95,
           phase: Math.random() * Math.PI * 2,
           color: isGolden
             ? palette[Math.random() < 0.5 ? 0 : 1]
@@ -1823,16 +2323,20 @@
         };
       });
 
-      const snowCount = Math.max(10, Math.min(20, Math.floor(width / 56)));
-      snowflakes = Array.from({ length: snowCount }, () => ({
+      const petalCount = Math.max(10, Math.min(18, Math.floor(width / 62)));
+      petals = Array.from({ length: petalCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        radius: 0.85 + Math.random() * 1.2,
-        speedY: 0.28 + Math.random() * 0.46,
-        swayAmp: 0.15 + Math.random() * 0.28,
-        swaySpeed: 0.42 + Math.random() * 0.68,
+        rx: 1.5 + Math.random() * 1.4,
+        ry: 0.8 + Math.random() * 0.75,
+        angle: Math.random() * Math.PI * 2,
+        spinSpeed: (Math.random() - 0.5) * 0.018,
+        speedY: 0.24 + Math.random() * 0.4,
+        swayAmp: 0.16 + Math.random() * 0.3,
+        swaySpeed: 0.38 + Math.random() * 0.62,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.09 + Math.random() * 0.13
+        alpha: 0.11 + Math.random() * 0.14,
+        color: petalColors[Math.floor(Math.random() * petalColors.length)]
       }));
 
       drawFrame(performance.now(), false);
@@ -1852,23 +2356,28 @@
         ctx.fill();
       }
 
-      ctx.fillStyle = "#F5ECEB";
-      for (let i = 0; i < snowflakes.length; i += 1) {
-        const f = snowflakes[i];
+      for (let i = 0; i < petals.length; i += 1) {
+        const p = petals[i];
         if (animate) {
-          f.y += f.speedY;
-          f.x += Math.sin(t * f.swaySpeed + f.phase) * f.swayAmp;
-          if (f.y > height + 6) {
-            f.y = -6;
-            f.x = Math.random() * width;
+          p.y += p.speedY;
+          p.x += Math.sin(t * p.swaySpeed + p.phase) * p.swayAmp;
+          p.angle += p.spinSpeed;
+          if (p.y > height + 8) {
+            p.y = -8;
+            p.x = Math.random() * width;
           }
-          if (f.x < -6) f.x = width + 6;
-          if (f.x > width + 6) f.x = -6;
+          if (p.x < -8) p.x = width + 8;
+          if (p.x > width + 8) p.x = -8;
         }
 
-        ctx.globalAlpha = f.alpha;
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+        if (typeof ctx.ellipse === "function") {
+          ctx.ellipse(p.x, p.y, p.rx, p.ry, p.angle, 0, Math.PI * 2);
+        } else {
+          ctx.arc(p.x, p.y, p.rx * 0.75, 0, Math.PI * 2);
+        }
         ctx.fill();
       }
 

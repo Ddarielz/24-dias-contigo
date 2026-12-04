@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0F1210">
+  <meta name="theme-color" content="#09090B">
   <meta name="description" content="Calendario de Adviento hasta el 24 — Para Alejandra, de Erick.">
   <title>hasta el 24 · Para Alejandra</title>
 
@@ -15,7 +15,7 @@
     (function () {
       try {
         var p = new URLSearchParams(window.location.search);
-        if (p.get("intro") !== "1" && window.localStorage.getItem("envoltura_abierta_2026_12_03") === "true") {
+        if (p.get("intro") !== "1" && window.localStorage.getItem("envoltura_abierta_2026_12_04") === "true") {
           document.documentElement.classList.add("skip-intro");
         }
       } catch (e) {}
@@ -646,6 +646,232 @@
         <div class="hug-card__footer">
           <span class="hug-card__sign" aria-hidden="true">Con cobijita y cariño 🤍</span>
           <button id="hug-done" class="hug-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva de Vinilo / Tocadiscos (tipoVista: "vinilo") -->
+    <div id="vinyl-stage" class="vinyl-stage" hidden>
+      <!-- Estado 1: Pantalla previa interactiva (tocadiscos vacío + vinilo asomándose de su funda) -->
+      <div id="vinyl-scene" class="vinyl-scene">
+        <div class="vinyl-scene__top">
+          <span id="vinyl-scene-day" class="vinyl-scene__day">Día 4 · 4 de diciembre</span>
+          <button id="vinyl-scene-close" class="vinyl-scene__close" type="button" aria-label="Cerrar tocadiscos">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <button id="vinyl-drop-trigger" class="vinyl-drop" type="button" aria-label="Toca el disco para ponerlo en el tocadiscos">
+          <!-- Tocadiscos vintage minimalista (plato vacío esperando el disco) -->
+          <span class="vinyl-deck" aria-hidden="true">
+            <span class="vinyl-deck__led"></span>
+            <span class="vinyl-deck__platter">
+              <span class="vinyl-deck__mat"></span>
+              <span class="vinyl-deck__spindle"></span>
+            </span>
+
+            <span class="vinyl-deck__tonearm">
+              <span class="tonearm__base">
+                <span class="tonearm__pivot"></span>
+              </span>
+              <span class="tonearm__arm">
+                <span class="tonearm__counterweight"></span>
+                <span class="tonearm__tube"></span>
+                <span class="tonearm__headshell">
+                  <span class="tonearm__stylus"></span>
+                </span>
+              </span>
+            </span>
+          </span>
+
+          <!-- Funda del álbum con el vinilo asomándose por arriba -->
+          <span class="vinyl-sleeve-pack" aria-hidden="true">
+            <span id="vinyl-peek-disc" class="vinyl-peek-disc">
+              <span class="vinyl-disc__grooves"></span>
+              <span class="vinyl-disc__label vinyl-disc__label--peek">
+                <img id="vinyl-peek-cover" class="vinyl-disc__cover" src="" alt="" decoding="async">
+                <span id="vinyl-peek-fallback" class="vinyl-disc__fallback" hidden>
+                  <span class="vinyl-disc__fallback-icon">✿</span>
+                  <span class="vinyl-disc__fallback-text">MORAT</span>
+                </span>
+                <span class="vinyl-disc__spindle"></span>
+              </span>
+              <span class="vinyl-disc__sheen"></span>
+            </span>
+
+            <span class="vinyl-sleeve">
+              <img id="vinyl-sleeve-cover" class="vinyl-sleeve__cover" src="" alt="" decoding="async">
+              <span id="vinyl-sleeve-fallback" class="vinyl-sleeve__fallback" hidden>
+                <span class="vinyl-sleeve__floral">✿ ✦ ✿</span>
+                <span id="vinyl-sleeve-fallback-title" class="vinyl-sleeve__fallback-title">Balas Perdidas</span>
+                <span id="vinyl-sleeve-fallback-artist" class="vinyl-sleeve__fallback-artist">MORAT</span>
+              </span>
+              <span class="vinyl-sleeve__shine"></span>
+            </span>
+          </span>
+        </button>
+
+        <p id="vinyl-scene-hint" class="vinyl-scene__hint">Toca el disco para ponerlo en el tocadiscos 🎵</p>
+      </div>
+
+      <!-- Estado 2: Reproductor completo con vinilo girando, dedicatoria y fragmento coleccionable -->
+      <article id="vinyl-card" class="vinyl-card" tabindex="-1" hidden>
+        <div class="vinyl-card__ribbon" aria-hidden="true"></div>
+
+        <div class="vinyl-card__header">
+          <div class="vinyl-card__meta">
+            <span id="vinyl-day-label" class="vinyl-card__day">Día 4 · 4 de diciembre</span>
+            <span id="vinyl-special-pill" class="vinyl-card__special" hidden>✦ Día especial</span>
+            <span id="vinyl-type-badge" class="vinyl-card__type">Canción</span>
+          </div>
+
+          <button id="vinyl-close" class="vinyl-card__close" type="button" aria-label="Cerrar tocadiscos">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="vinyl-card__scroll">
+          <!-- Tocadiscos minimalista centrado -->
+          <div id="turntable" class="turntable">
+            <div class="turntable__platter">
+              <button id="vinyl-disc-btn" class="vinyl-disc-btn" type="button" aria-label="Reproducir o pausar vinilo">
+                <span id="vinyl-disc" class="vinyl-disc" aria-hidden="true">
+                  <span class="vinyl-disc__grooves"></span>
+                  <span class="vinyl-disc__label">
+                    <img id="vinyl-cover" class="vinyl-disc__cover" src="" alt="" decoding="async">
+                    <span id="vinyl-cover-fallback" class="vinyl-disc__fallback" hidden>
+                      <span class="vinyl-disc__fallback-icon">✿</span>
+                      <span class="vinyl-disc__fallback-text">MORAT</span>
+                    </span>
+                    <span class="vinyl-disc__spindle"></span>
+                  </span>
+                </span>
+                <!-- Reflejo diagonal fijo realista sobre el disco -->
+                <span class="vinyl-disc__sheen" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <!-- Brazo / aguja estilizado -->
+            <div class="tonearm" aria-hidden="true">
+              <div class="tonearm__base">
+                <span class="tonearm__pivot"></span>
+              </div>
+              <div class="tonearm__arm">
+                <span class="tonearm__counterweight"></span>
+                <span class="tonearm__tube"></span>
+                <span class="tonearm__headshell">
+                  <span class="tonearm__stylus"></span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canción y artista -->
+          <div class="vinyl-track">
+            <h2 id="vinyl-title" class="vinyl-track__title"></h2>
+            <p id="vinyl-artist" class="vinyl-track__artist"></p>
+          </div>
+
+          <!-- Controles de reproducción limpios -->
+          <div id="vinyl-player" class="vinyl-player">
+            <audio id="vinyl-audio" preload="metadata"></audio>
+
+            <div class="vinyl-player__progress">
+              <input id="vinyl-seek" class="vinyl-player__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progreso de la canción">
+              <div class="vinyl-player__times">
+                <span id="vinyl-current">0:00</span>
+                <span id="vinyl-duration">--:--</span>
+              </div>
+            </div>
+
+            <div class="vinyl-player__controls">
+              <button id="vinyl-play-btn" class="vinyl-player__play" type="button" aria-label="Reproducir canción">
+                <svg class="vinyl-player__icon vinyl-player__icon--play" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5-11-6.5z"></path>
+                </svg>
+                <svg class="vinyl-player__icon vinyl-player__icon--pause" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                  <rect x="6.5" y="5" width="4" height="14" rx="1.4"></rect>
+                  <rect x="13.5" y="5" width="4" height="14" rx="1.4"></rect>
+                </svg>
+              </button>
+            </div>
+
+            <p id="vinyl-unavailable" class="vinyl-player__notice" hidden>
+              El vinilo se está preparando… vuelve en un ratito 🎵
+            </p>
+          </div>
+
+          <!-- Dedicatoria -->
+          <div id="vinyl-message" class="vinyl-card__message"></div>
+
+          <!-- Insignia misteriosa: Fragmento coleccionable (cero spoilers) -->
+          <section id="vinyl-fragment-card" class="vinyl-fragment" aria-live="polite" hidden>
+            <div class="vinyl-fragment__top">
+              <span class="vinyl-fragment__icon" aria-hidden="true">
+                <svg viewBox="0 0 44 44" width="40" height="40" fill="none">
+                  <path d="M22 4C31.94 4 40 12.06 40 22C40 27.62 37.42 32.64 33.38 35.94L28.8 30.8L29.6 27.1L25.4 25.1C26.15 24.25 26.6 23.18 26.6 22C26.6 19.46 24.54 17.4 22 17.4L20.1 13.6L22.4 9.5L22 4Z" fill="#121216" stroke="#FACC15" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M24.2 8.2C30.4 9.2 35.2 14.3 35.8 20.6" stroke="rgba(255, 255, 255, 0.42)" stroke-width="1.1" stroke-linecap="round"/>
+                  <path d="M24.8 12.2C28.8 13.3 31.8 16.8 32.1 21.1" stroke="rgba(250, 204, 21, 0.62)" stroke-width="1.1" stroke-linecap="round"/>
+                  <path d="M22 4L22.4 9.5L20.1 13.6L22 17.4" stroke="#F472B6" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M25.4 25.1L29.6 27.1L28.8 30.8L33.38 35.94" stroke="#F472B6" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="35.5" cy="8.5" r="1.4" fill="#FACC15"/>
+                </svg>
+              </span>
+
+              <div class="vinyl-fragment__copy">
+                <h3 id="vinyl-fragment-title" class="vinyl-fragment__title">Fragmento encontrado (1 de 3)</h3>
+                <p class="vinyl-fragment__subtitle">Guárdalo bien... algo especial se está armando, pero todavía no es momento de saber qué es.</p>
+              </div>
+            </div>
+
+            <div id="vinyl-fragment-pieces" class="vinyl-fragment__pieces">
+              <div class="vinyl-fragment__disc-map" aria-hidden="true">
+                <svg viewBox="0 0 84 84" width="66" height="66" fill="none">
+                  <path id="vinyl-piece-1" class="vinyl-piece" data-fragment="1" d="M44.5 6.1A36 36 0 0 1 74.4 57.8L56.4 49.0A16 16 0 0 0 43.1 26.0Z"/>
+                  <path id="vinyl-piece-2" class="vinyl-piece" data-fragment="2" d="M71.8 62.1A36 36 0 0 1 12.2 62.1L28.7 50.9A16 16 0 0 0 55.3 50.9Z"/>
+                  <path id="vinyl-piece-3" class="vinyl-piece" data-fragment="3" d="M9.6 57.8A36 36 0 0 1 39.5 6.1L40.9 26.0A16 16 0 0 0 27.6 49.0Z"/>
+                  <circle cx="42" cy="42" r="26" stroke="rgba(248, 250, 252, 0.14)" stroke-width="0.9" stroke-dasharray="14 8"/>
+                  <circle cx="42" cy="42" r="5" fill="#08080A" stroke="rgba(226, 232, 240, 0.36)" stroke-width="1.3"/>
+                </svg>
+              </div>
+
+              <div class="vinyl-fragment__slots">
+                <span id="vinyl-slot-1" class="vinyl-slot" data-fragment="1">
+                  <span class="vinyl-slot__dot" aria-hidden="true"></span>
+                  <span>Fragmento I</span>
+                </span>
+                <span id="vinyl-slot-2" class="vinyl-slot" data-fragment="2">
+                  <span class="vinyl-slot__dot" aria-hidden="true"></span>
+                  <span>Fragmento II</span>
+                </span>
+                <span id="vinyl-slot-3" class="vinyl-slot" data-fragment="3">
+                  <span class="vinyl-slot__dot" aria-hidden="true"></span>
+                  <span>Fragmento III</span>
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <div id="vinyl-link-wrap" class="vinyl-card__actions" hidden>
+            <a id="vinyl-link" class="vinyl-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="vinyl-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="vinyl-card__footer">
+          <span class="vinyl-card__stamp" aria-hidden="true">33 RPM ✦ BALAS PERDIDAS</span>
+          <button id="vinyl-done" class="vinyl-card__done-btn" type="button">Guardar y cerrar</button>
         </div>
       </article>
     </div>
