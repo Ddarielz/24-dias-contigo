@@ -52,7 +52,7 @@
   // Todos los días respetan su horario oficial de desbloqueo (06:00:00-07:00)
   const MANUALLY_UNLOCKED_DAYS = new Set([]);
 
-  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_04";
+  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_05";
   const INTRO_REQUIRED_TAPS = 5;
   const INTRO_MESSAGES = [
     "Toca el regalo para abrirlo ✨",
@@ -289,7 +289,35 @@
     vinylLinkWrap: document.getElementById("vinyl-link-wrap"),
     vinylLink: document.getElementById("vinyl-link"),
     vinylLinkText: document.getElementById("vinyl-link-text"),
-    vinylDone: document.getElementById("vinyl-done")
+    vinylDone: document.getElementById("vinyl-done"),
+    jarStage: document.getElementById("jar-stage"),
+    jarCard: document.getElementById("jar-card"),
+    jarScroll: document.querySelector(".jar-card__scroll"),
+    jarDayLabel: document.getElementById("jar-day-label"),
+    jarSpecialPill: document.getElementById("jar-special-pill"),
+    jarTypeBadge: document.getElementById("jar-type-badge"),
+    jarClose: document.getElementById("jar-close"),
+    jarTitle: document.getElementById("jar-title"),
+    jarCounter: document.getElementById("jar-counter"),
+    jarPips: document.getElementById("jar-pips"),
+    jarFlyLayer: document.getElementById("jar-fly-layer"),
+    jarTrigger: document.getElementById("jar-trigger"),
+    jarInnerStars: document.getElementById("jar-inner-stars"),
+    jarHint: document.getElementById("jar-hint"),
+    jarNoteCard: document.getElementById("jar-note-card"),
+    jarNoteIndex: document.getElementById("jar-note-index"),
+    jarNoteText: document.getElementById("jar-note-text"),
+    jarNextStar: document.getElementById("jar-next-star"),
+    jarNav: document.getElementById("jar-nav"),
+    jarPrevBtn: document.getElementById("jar-prev-btn"),
+    jarNavPos: document.getElementById("jar-nav-pos"),
+    jarNextBtn: document.getElementById("jar-next-btn"),
+    jarFinalCard: document.getElementById("jar-final-card"),
+    jarFinalMessage: document.getElementById("jar-final-message"),
+    jarLinkWrap: document.getElementById("jar-link-wrap"),
+    jarLink: document.getElementById("jar-link"),
+    jarLinkText: document.getElementById("jar-link-text"),
+    jarDone: document.getElementById("jar-done")
   };
 
   /* ============================================================
@@ -319,6 +347,11 @@
   let vinylTimers = [];
   let isVinylPlacing = false;
   let currentVinylItem = null;
+  let jarTimers = [];
+  let jarNotes = [];
+  let jarFinalText = "";
+  let jarDiscoveredCount = 0;
+  let jarCurrentIndex = -1;
   let starfieldController = { sync() {} };
 
   /* ============================================================
@@ -361,6 +394,10 @@
         fragmentoVinilo,
         leyenda: typeof item.leyenda === "string" ? item.leyenda.trim() : "",
         polaroids: normalizePolaroids(item.polaroids || item.fotos),
+        notas: Array.isArray(item.notas)
+          ? item.notas.map((n) => String(n || "").trim()).filter(Boolean)
+          : [],
+        mensajeFinal: typeof item.mensajeFinal === "string" ? item.mensajeFinal.trim() : "",
         audio: typeof item.audio === "string" ? item.audio.trim() : "",
         mensaje: typeof item.mensaje === "string" ? item.mensaje : "",
         imagen: typeof item.imagen === "string" ? item.imagen.trim() : "",
@@ -1138,10 +1175,10 @@
     if (!dom.hugHearts || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const specs = [
-      { glyph: "🤍", color: "#FFFFFF" },
+      { glyph: "🤍", color: "#F8FAFC" },
       { glyph: "♥", color: "#FACC15" },
-      { glyph: "✦", color: "#F472B6" },
-      { glyph: "♥", color: "#C4B5FD" }
+      { glyph: "✦", color: "#E2E8F0" },
+      { glyph: "♥", color: "#FEF08A" }
     ];
     const count = 14;
 
@@ -1562,6 +1599,222 @@
     }
   }
 
+  /* ============================================================
+     VISTA INTERACTIVA "FRASCO DE ESTRELLAS" (tipoVista: "frasco")
+     ============================================================ */
+  function isJarView(item) {
+    return typeof item.tipoVista === "string" && item.tipoVista.trim().toLowerCase() === "frasco";
+  }
+
+  function clearJarTimers() {
+    jarTimers.forEach((id) => window.clearTimeout(id));
+    jarTimers = [];
+  }
+
+  function buildJarPips(total) {
+    if (!dom.jarPips) return;
+    dom.jarPips.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < total; i += 1) {
+      const pip = document.createElement("span");
+      pip.className = "jar-pip";
+      pip.textContent = "★";
+      fragment.appendChild(pip);
+    }
+    dom.jarPips.appendChild(fragment);
+  }
+
+  function updateJarInnerStars(discoveredCount) {
+    if (!dom.jarInnerStars || !dom.jarInnerStars.children) return;
+    const items = Array.from(dom.jarInnerStars.children);
+    items.forEach((el) => {
+      const num = Number(el.getAttribute ? el.getAttribute("data-jar-star") : 0);
+      if (Number.isInteger(num) && num >= 1) {
+        el.classList.toggle("is-pulled", num <= discoveredCount);
+      }
+    });
+  }
+
+  function triggerJarShake() {
+    if (!dom.jarTrigger || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    dom.jarTrigger.classList.remove("is-shaking");
+    void dom.jarTrigger.offsetWidth;
+    dom.jarTrigger.classList.add("is-shaking");
+    jarTimers.push(
+      window.setTimeout(() => {
+        if (dom.jarTrigger) dom.jarTrigger.classList.remove("is-shaking");
+      }, 580)
+    );
+  }
+
+  function spawnJarFlyingStars() {
+    if (!dom.jarFlyLayer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const specs = [
+      { glyph: "★", color: "#FEF08A", size: 28, dx: 0, dy: -136, rot: 36, dur: 940 },
+      { glyph: "✦", color: "#FACC15", size: 16, dx: -36, dy: -108, rot: -48, dur: 820 },
+      { glyph: "✧", color: "#E2E8F0", size: 15, dx: 38, dy: -112, rot: 54, dur: 860 },
+      { glyph: "★", color: "#FACC15", size: 12, dx: 12, dy: -152, rot: -26, dur: 980 }
+    ];
+
+    specs.forEach((spec) => {
+      const el = document.createElement("span");
+      el.className = "jar-flying-star";
+      el.textContent = spec.glyph;
+      const jitterX = Math.round((Math.random() - 0.5) * 18);
+      el.style.setProperty("--dx", `${spec.dx + jitterX}px`);
+      el.style.setProperty("--dy", `${spec.dy}px`);
+      el.style.setProperty("--rot", `${spec.rot}deg`);
+      el.style.setProperty("--size", `${spec.size}px`);
+      el.style.setProperty("--dur", `${spec.dur}ms`);
+      el.style.setProperty("--p-color", spec.color);
+
+      const cleanup = () => {
+        if (el.parentNode) el.remove();
+      };
+      el.addEventListener("animationend", cleanup);
+      jarTimers.push(window.setTimeout(cleanup, spec.dur + 120));
+      dom.jarFlyLayer.appendChild(el);
+    });
+  }
+
+  function animateJarNoteCard() {
+    if (!dom.jarNoteCard || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    dom.jarNoteCard.classList.remove("is-entering");
+    void dom.jarNoteCard.offsetWidth;
+    dom.jarNoteCard.classList.add("is-entering");
+  }
+
+  function renderJarState({ animateCard = false } = {}) {
+    const total = jarNotes.length;
+    const allDiscovered = total > 0 && jarDiscoveredCount >= total;
+
+    if (dom.jarCounter) {
+      dom.jarCounter.textContent = `${jarDiscoveredCount} de ${total} estrellas descubiertas`;
+    }
+
+    if (dom.jarPips && dom.jarPips.children) {
+      Array.from(dom.jarPips.children).forEach((pip, idx) => {
+        pip.classList.toggle("is-found", idx < jarDiscoveredCount);
+        pip.classList.toggle("is-active", idx === jarCurrentIndex);
+      });
+    }
+
+    updateJarInnerStars(jarDiscoveredCount);
+
+    if (dom.jarHint) {
+      if (jarDiscoveredCount === 0) {
+        dom.jarHint.textContent = "Toca el frasco para sacar una estrella ✨";
+        dom.jarHint.classList.remove("is-complete");
+      } else if (!allDiscovered) {
+        dom.jarHint.textContent = "Toca el frasco para sacar otra estrella ✨";
+        dom.jarHint.classList.remove("is-complete");
+      } else {
+        dom.jarHint.textContent = "¡Descubriste todas las estrellas! ✨";
+        dom.jarHint.classList.add("is-complete");
+      }
+    }
+
+    if (dom.jarNoteCard) {
+      if (jarCurrentIndex < 0 || total === 0) {
+        dom.jarNoteCard.hidden = true;
+      } else {
+        dom.jarNoteCard.hidden = false;
+        if (dom.jarNoteIndex) {
+          dom.jarNoteIndex.textContent = `✦ Estrella ${jarCurrentIndex + 1} de ${total}`;
+        }
+        if (dom.jarNoteText) {
+          dom.jarNoteText.textContent = jarNotes[jarCurrentIndex] || "";
+        }
+        if (animateCard) {
+          animateJarNoteCard();
+        }
+      }
+    }
+
+    if (dom.jarNextStar) {
+      dom.jarNextStar.hidden = allDiscovered || jarDiscoveredCount === 0;
+    }
+
+    if (dom.jarNav) {
+      dom.jarNav.hidden = jarDiscoveredCount <= 1;
+    }
+    if (dom.jarNavPos && jarDiscoveredCount > 0) {
+      dom.jarNavPos.textContent = `${jarCurrentIndex + 1} / ${jarDiscoveredCount}`;
+    }
+    if (dom.jarPrevBtn) {
+      dom.jarPrevBtn.disabled = jarCurrentIndex <= 0;
+    }
+    if (dom.jarNextBtn) {
+      dom.jarNextBtn.disabled = jarCurrentIndex >= jarDiscoveredCount - 1;
+    }
+
+    if (dom.jarFinalCard) {
+      const showFinal = allDiscovered && Boolean(jarFinalText);
+      dom.jarFinalCard.hidden = !showFinal;
+      if (showFinal && dom.jarFinalMessage) {
+        dom.jarFinalMessage.textContent = jarFinalText;
+      }
+    }
+
+    if (dom.jarDone) {
+      dom.jarDone.classList.toggle("is-highlighted", allDiscovered);
+    }
+  }
+
+  function handleJarPull() {
+    if (jarNotes.length === 0) return;
+
+    triggerJarShake();
+    spawnJarFlyingStars();
+    soundEngine.playOpenChime();
+
+    if (jarDiscoveredCount < jarNotes.length) {
+      jarDiscoveredCount += 1;
+      jarCurrentIndex = jarDiscoveredCount - 1;
+      triggerVibrate(jarDiscoveredCount === jarNotes.length ? [35, 45, 75] : 20);
+      renderJarState({ animateCard: true });
+      return;
+    }
+
+    // Si ya descubrió todas, tocar el frasco vuelve a recorrerlas con brillo
+    jarCurrentIndex = (jarCurrentIndex + 1) % jarNotes.length;
+    triggerVibrate(15);
+    renderJarState({ animateCard: true });
+  }
+
+  function handleJarPrev() {
+    if (jarCurrentIndex <= 0) return;
+    jarCurrentIndex -= 1;
+    soundEngine.playOpenChime();
+    renderJarState({ animateCard: true });
+  }
+
+  function handleJarNext() {
+    if (jarCurrentIndex >= jarDiscoveredCount - 1) return;
+    jarCurrentIndex += 1;
+    soundEngine.playOpenChime();
+    renderJarState({ animateCard: true });
+  }
+
+  function resetJarView() {
+    clearJarTimers();
+    jarNotes = [];
+    jarFinalText = "";
+    jarDiscoveredCount = 0;
+    jarCurrentIndex = -1;
+
+    if (dom.jarTrigger) dom.jarTrigger.classList.remove("is-shaking");
+    if (dom.jarFlyLayer) dom.jarFlyLayer.innerHTML = "";
+    if (dom.jarNoteCard) {
+      dom.jarNoteCard.classList.remove("is-entering");
+      dom.jarNoteCard.hidden = true;
+    }
+    if (dom.jarFinalCard) dom.jarFinalCard.hidden = true;
+    if (dom.jarDone) dom.jarDone.classList.remove("is-highlighted");
+    if (dom.jarHint) dom.jarHint.classList.remove("is-complete");
+    updateJarInnerStars(0);
+  }
+
   function openModal(item, triggerEl, isFirstOpen) {
     lastFocusedTrigger = triggerEl;
     clearEnvelopeTimers();
@@ -1569,11 +1822,73 @@
     clearHugTimers();
     stopVoiceAudio();
     resetVinylView();
+    resetJarView();
 
     const dayLabelText =
       item.dia === 24
         ? "Día 24 · Nochebuena"
         : `Día ${item.dia} · ${item.dia} de diciembre`;
+
+    // 00. Vista interactiva "Frasco de Estrellas" (tipoVista: "frasco")
+    if (isJarView(item) && dom.jarStage) {
+      dom.modal.dataset.mode = "frasco";
+      dom.modal.setAttribute("aria-labelledby", "jar-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      dom.jarStage.hidden = false;
+      resetJarView();
+
+      if (dom.jarDayLabel) dom.jarDayLabel.textContent = dayLabelText;
+      if (dom.jarSpecialPill) dom.jarSpecialPill.hidden = !item.especial;
+
+      if (dom.jarTypeBadge) {
+        if (item.tipo) {
+          dom.jarTypeBadge.textContent = item.tipo;
+          dom.jarTypeBadge.hidden = false;
+        } else {
+          dom.jarTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.jarTitle) dom.jarTitle.textContent = item.titulo || "Frasco de estrellas";
+
+      jarNotes = item.notas.length > 0
+        ? item.notas.slice()
+        : (item.mensaje ? [item.mensaje] : []);
+      jarFinalText = item.mensajeFinal || "";
+      jarDiscoveredCount = 0;
+      jarCurrentIndex = -1;
+
+      buildJarPips(jarNotes.length);
+      renderJarState({ animateCard: false });
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.jarLink && dom.jarLinkWrap) {
+        dom.jarLink.href = item.linkUrl;
+        if (dom.jarLinkText) {
+          dom.jarLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.jarLinkWrap.hidden = false;
+      } else if (dom.jarLink && dom.jarLinkWrap) {
+        dom.jarLink.removeAttribute("href");
+        dom.jarLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.jarScroll) dom.jarScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.jarTrigger) dom.jarTrigger.focus();
+      });
+      return;
+    }
+
+    if (dom.jarStage) {
+      dom.jarStage.hidden = true;
+    }
 
     // 0a. Vista interactiva de Vinilo / Tocadiscos (tipoVista: "vinilo")
     if (isVinylView(item) && dom.vinylStage) {
@@ -1883,6 +2198,7 @@
     resetPolaroidView();
     resetHugView();
     resetVinylView();
+    resetJarView();
 
     if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
       lastFocusedTrigger.focus();
@@ -2126,6 +2442,14 @@
       });
     }
 
+    // Eventos de la vista "Frasco de Estrellas" (tipoVista: "frasco")
+    if (dom.jarClose) dom.jarClose.addEventListener("click", closeModal);
+    if (dom.jarDone) dom.jarDone.addEventListener("click", closeModal);
+    if (dom.jarTrigger) dom.jarTrigger.addEventListener("click", handleJarPull);
+    if (dom.jarNextStar) dom.jarNextStar.addEventListener("click", handleJarPull);
+    if (dom.jarPrevBtn) dom.jarPrevBtn.addEventListener("click", handleJarPrev);
+    if (dom.jarNextBtn) dom.jarNextBtn.addEventListener("click", handleJarNext);
+
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !dom.modal.hidden) {
         closeModal();
@@ -2269,7 +2593,7 @@
   }
 
   /* ============================================================
-     FONDO ANIMADO "BALAS PERDIDAS": DESTELLOS Y PÉTALOS SUTILES
+     FONDO ANIMADO "NOCHE ESTRELLADA": ESTRELLAS EN PLATEADO Y AMARILLO SUAVE
      ============================================================ */
   function initStarfield() {
     const canvas = document.getElementById("starfield");
@@ -2278,14 +2602,14 @@
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const palette = ["#FFFFFF", "#F472B6", "#FACC15", "#FDE047"];
-    const petalColors = ["#FFFFFF", "#F472B6", "#FACC15", "#F9A8D4"];
+    const palette = ["#E2E8F0", "#CBD5E1", "#FEF08A", "#FACC15"];
+    const driftColors = ["#E2E8F0", "#FEF08A", "#F8FAFC", "#FACC15"];
     const FRAME_INTERVAL = 33; // ~30 fps: suave y fluido para GPU y batería
 
     let width = 0;
     let height = 0;
     let stars = [];
-    let petals = [];
+    let drifters = [];
     let rafId = null;
     let lastFrameAt = 0;
     let resizeTimer = null;
@@ -2307,36 +2631,33 @@
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const starCount = Math.max(28, Math.min(58, Math.floor((width * height) / 22000)));
+      const starCount = Math.max(36, Math.min(72, Math.floor((width * height) / 18000)));
       stars = Array.from({ length: starCount }, () => {
-        const isGolden = Math.random() < 0.56;
+        const isSilver = Math.random() < 0.58;
         return {
           x: Math.random() * width,
           y: Math.random() * height,
-          radius: isGolden ? 0.75 + Math.random() * 0.85 : 0.45 + Math.random() * 0.85,
-          baseAlpha: isGolden ? 0.14 + Math.random() * 0.16 : 0.11 + Math.random() * 0.14,
-          twinkleSpeed: 0.4 + Math.random() * 0.95,
+          radius: isSilver ? 0.65 + Math.random() * 0.95 : 0.75 + Math.random() * 1.0,
+          baseAlpha: isSilver ? 0.22 + Math.random() * 0.36 : 0.24 + Math.random() * 0.34,
+          twinkleSpeed: 0.45 + Math.random() * 1.15,
           phase: Math.random() * Math.PI * 2,
-          color: isGolden
-            ? palette[Math.random() < 0.5 ? 0 : 1]
-            : palette[Math.random() < 0.5 ? 2 : 3]
+          color: isSilver
+            ? palette[Math.random() < 0.6 ? 0 : 1]
+            : palette[Math.random() < 0.65 ? 2 : 3]
         };
       });
 
-      const petalCount = Math.max(10, Math.min(18, Math.floor(width / 62)));
-      petals = Array.from({ length: petalCount }, () => ({
+      const driftCount = Math.max(10, Math.min(18, Math.floor(width / 62)));
+      drifters = Array.from({ length: driftCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        rx: 1.5 + Math.random() * 1.4,
-        ry: 0.8 + Math.random() * 0.75,
-        angle: Math.random() * Math.PI * 2,
-        spinSpeed: (Math.random() - 0.5) * 0.018,
-        speedY: 0.24 + Math.random() * 0.4,
-        swayAmp: 0.16 + Math.random() * 0.3,
-        swaySpeed: 0.38 + Math.random() * 0.62,
+        radius: 0.9 + Math.random() * 1.15,
+        speedY: 0.2 + Math.random() * 0.36,
+        swayAmp: 0.14 + Math.random() * 0.26,
+        swaySpeed: 0.38 + Math.random() * 0.6,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.11 + Math.random() * 0.14,
-        color: petalColors[Math.floor(Math.random() * petalColors.length)]
+        alpha: 0.16 + Math.random() * 0.22,
+        color: driftColors[Math.floor(Math.random() * driftColors.length)]
       }));
 
       drawFrame(performance.now(), false);
@@ -2348,7 +2669,7 @@
 
       for (let i = 0; i < stars.length; i += 1) {
         const s = stars[i];
-        const twinkle = animate ? 0.55 + 0.45 * Math.sin(t * s.twinkleSpeed + s.phase) : 0.85;
+        const twinkle = animate ? 0.48 + 0.52 * Math.sin(t * s.twinkleSpeed + s.phase) : 0.85;
         ctx.globalAlpha = s.baseAlpha * twinkle;
         ctx.fillStyle = s.color;
         ctx.beginPath();
@@ -2356,28 +2677,23 @@
         ctx.fill();
       }
 
-      for (let i = 0; i < petals.length; i += 1) {
-        const p = petals[i];
+      for (let i = 0; i < drifters.length; i += 1) {
+        const d = drifters[i];
         if (animate) {
-          p.y += p.speedY;
-          p.x += Math.sin(t * p.swaySpeed + p.phase) * p.swayAmp;
-          p.angle += p.spinSpeed;
-          if (p.y > height + 8) {
-            p.y = -8;
-            p.x = Math.random() * width;
+          d.y += d.speedY;
+          d.x += Math.sin(t * d.swaySpeed + d.phase) * d.swayAmp;
+          if (d.y > height + 8) {
+            d.y = -8;
+            d.x = Math.random() * width;
           }
-          if (p.x < -8) p.x = width + 8;
-          if (p.x > width + 8) p.x = -8;
+          if (d.x < -8) d.x = width + 8;
+          if (d.x > width + 8) d.x = -8;
         }
 
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
+        ctx.globalAlpha = d.alpha;
+        ctx.fillStyle = d.color;
         ctx.beginPath();
-        if (typeof ctx.ellipse === "function") {
-          ctx.ellipse(p.x, p.y, p.rx, p.ry, p.angle, 0, Math.PI * 2);
-        } else {
-          ctx.arc(p.x, p.y, p.rx * 0.75, 0, Math.PI * 2);
-        }
+        ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2);
         ctx.fill();
       }
 

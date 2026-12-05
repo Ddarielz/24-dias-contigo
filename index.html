@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090B">
+  <meta name="theme-color" content="#070B19">
   <meta name="description" content="Calendario de Adviento hasta el 24 — Para Alejandra, de Erick.">
   <title>hasta el 24 · Para Alejandra</title>
 
@@ -15,7 +15,7 @@
     (function () {
       try {
         var p = new URLSearchParams(window.location.search);
-        if (p.get("intro") !== "1" && window.localStorage.getItem("envoltura_abierta_2026_12_04") === "true") {
+        if (p.get("intro") !== "1" && window.localStorage.getItem("envoltura_abierta_2026_12_05") === "true") {
           document.documentElement.classList.add("skip-intro");
         }
       } catch (e) {}
@@ -872,6 +872,190 @@
         <div class="vinyl-card__footer">
           <span class="vinyl-card__stamp" aria-hidden="true">33 RPM ✦ BALAS PERDIDAS</span>
           <button id="vinyl-done" class="vinyl-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "Frasco de Estrellas" (tipoVista: "frasco") -->
+    <div id="jar-stage" class="jar-stage" hidden>
+      <article id="jar-card" class="jar-card" tabindex="-1">
+        <div class="jar-card__ribbon" aria-hidden="true"></div>
+
+        <div class="jar-card__header">
+          <div class="jar-card__meta">
+            <span id="jar-day-label" class="jar-card__day">Día 5 · 5 de diciembre</span>
+            <span id="jar-special-pill" class="jar-card__special" hidden>✦ Día especial</span>
+            <span id="jar-type-badge" class="jar-card__type">Cumplidos</span>
+          </div>
+
+          <button id="jar-close" class="jar-card__close" type="button" aria-label="Cerrar frasco de estrellas">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="jar-card__scroll">
+          <div class="jar-card__intro">
+            <h2 id="jar-title" class="jar-card__title">Frasco de estrellas</h2>
+            <p id="jar-counter" class="jar-card__counter" aria-live="polite">0 de 7 estrellas descubiertas</p>
+            <div id="jar-pips" class="jar-pips" aria-hidden="true"></div>
+          </div>
+
+          <!-- Frasco de vidrio ilustrado interactivo -->
+          <div class="jar-arena">
+            <div id="jar-fly-layer" class="jar-fly-layer" aria-hidden="true"></div>
+
+            <button id="jar-trigger" class="star-jar" type="button" aria-label="Toca el frasco para sacar una estrella">
+              <span class="star-jar__halo" aria-hidden="true"></span>
+
+              <svg class="star-jar__svg" viewBox="0 0 220 248" fill="none" aria-hidden="true">
+                <defs>
+                  <!-- Tapa metálica plateada + brillo suave -->
+                  <linearGradient id="jarLidGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#64748B"/>
+                    <stop offset="28%" stop-color="#E2E8F0"/>
+                    <stop offset="56%" stop-color="#CBD5E1"/>
+                    <stop offset="82%" stop-color="#94A3B8"/>
+                    <stop offset="100%" stop-color="#475569"/>
+                  </linearGradient>
+                  <!-- Interior del frasco de vidrio nocturno -->
+                  <radialGradient id="jarInnerGlow" cx="50%" cy="62%" r="54%">
+                    <stop offset="0%" stop-color="#FACC15" stop-opacity="0.22"/>
+                    <stop offset="48%" stop-color="#3B1E54" stop-opacity="0.46"/>
+                    <stop offset="100%" stop-color="#0A1024" stop-opacity="0.82"/>
+                  </radialGradient>
+                  <!-- Vidrio translúcido -->
+                  <linearGradient id="jarGlassSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.26"/>
+                    <stop offset="18%" stop-color="#E2E8F0" stop-opacity="0.06"/>
+                    <stop offset="82%" stop-color="#E2E8F0" stop-opacity="0.04"/>
+                    <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.2"/>
+                  </linearGradient>
+                  <!-- Brillo interior cálido para estrellitas -->
+                  <radialGradient id="jarStarGold" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FEF9C3"/>
+                    <stop offset="55%" stop-color="#FACC15"/>
+                    <stop offset="100%" stop-color="#EAB308"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Sombra suave debajo del frasco -->
+                <ellipse cx="110" cy="236" rx="64" ry="8" fill="#03050C" fill-opacity="0.65"/>
+
+                <!-- Tapa plateada/corcho metálica -->
+                <rect x="66" y="16" width="88" height="20" rx="6" fill="url(#jarLidGrad)" stroke="#F8FAFC" stroke-opacity="0.55" stroke-width="1.3"/>
+                <line x1="72" y1="22" x2="148" y2="22" stroke="#0F172A" stroke-opacity="0.28" stroke-width="1.2"/>
+                <line x1="72" y1="29" x2="148" y2="29" stroke="#0F172A" stroke-opacity="0.25" stroke-width="1.2"/>
+
+                <!-- Cuello de vidrio -->
+                <path d="M74 36H146V52C146 57 154 64 162 72C172 82 178 95 178 112V196C178 214 164 228 146 228H74C56 228 42 214 42 196V112C42 95 48 82 58 72C66 64 74 57 74 52V36Z" fill="url(#jarInnerGlow)"/>
+
+                <!-- Cuerpo de vidrio con reflejo -->
+                <path d="M74 36H146V52C146 57 154 64 162 72C172 82 178 95 178 112V196C178 214 164 228 146 228H74C56 228 42 214 42 196V112C42 95 48 82 58 72C66 64 74 57 74 52V36Z" fill="url(#jarGlassSheen)" stroke="#CBD5E1" stroke-opacity="0.58" stroke-width="2"/>
+
+                <!-- Anillo plateado en el cuello + dije de estrella -->
+                <rect x="70" y="47" width="80" height="7" rx="3.5" fill="#1E2952" stroke="#E2E8F0" stroke-opacity="0.7" stroke-width="1.2"/>
+                <path d="M110 54V66" stroke="#E2E8F0" stroke-opacity="0.72" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M110 64L112.1 68.4L116.8 69.1L113.4 72.3L114.2 77L110 74.8L105.8 77L106.6 72.3L103.2 69.1L107.9 68.4L110 64Z" fill="#FACC15" stroke="#FEF08A" stroke-width="0.7"/>
+
+                <!-- Estrellitas y papelitos luminosos flotando dentro del frasco -->
+                <g id="jar-inner-stars" class="jar-inner-stars">
+                  <!-- Papelitos doblados estelares en la base -->
+                  <g class="jar-float jar-float--a" data-jar-star="1">
+                    <path d="M74 176L77.2 182.6L84.4 183.6L79.2 188.6L80.4 195.8L74 192.4L67.6 195.8L68.8 188.6L63.6 183.6L70.8 182.6L74 176Z" fill="url(#jarStarGold)"/>
+                  </g>
+                  <g class="jar-float jar-float--b" data-jar-star="2">
+                    <path d="M138 170L141.4 177L149 178L143.5 183.3L144.8 190.8L138 187.2L131.2 190.8L132.5 183.3L127 178L134.6 177L138 170Z" fill="#FEF08A"/>
+                  </g>
+                  <g class="jar-float jar-float--c" data-jar-star="3">
+                    <rect x="96" y="188" width="24" height="16" rx="4" transform="rotate(-8 96 188)" fill="#E2E8F0" fill-opacity="0.22" stroke="#FACC15" stroke-opacity="0.82" stroke-width="1.2"/>
+                    <path d="M108 191L109.6 194.2L113.1 194.7L110.5 197.1L111.1 200.6L108 198.9L104.9 200.6L105.5 197.1L102.9 194.7L106.4 194.2L108 191Z" fill="#FACC15"/>
+                  </g>
+                  <g class="jar-float jar-float--d" data-jar-star="4">
+                    <path d="M84 128L87.8 135.7L96.2 136.9L90.1 142.8L91.5 151.2L84 147.2L76.5 151.2L77.9 142.8L71.8 136.9L80.2 135.7L84 128Z" fill="url(#jarStarGold)"/>
+                  </g>
+                  <g class="jar-float jar-float--e" data-jar-star="5">
+                    <path d="M142 122L144.8 127.8L151.2 128.7L146.6 133.2L147.7 139.5L142 136.5L136.3 139.5L137.4 133.2L132.8 128.7L139.2 127.8L142 122Z" fill="#E2E8F0"/>
+                  </g>
+                  <g class="jar-float jar-float--f" data-jar-star="6">
+                    <path d="M112 146L116 154.2L125 155.5L118.5 161.8L120 170.8L112 166.5L104 170.8L105.5 161.8L99 155.5L108 154.2L112 146Z" fill="url(#jarStarGold)"/>
+                  </g>
+                  <g class="jar-float jar-float--g" data-jar-star="7">
+                    <path d="M110 98L113.4 105L121 106.1L115.5 111.4L116.8 119L110 115.4L103.2 119L104.5 111.4L99 106.1L106.6 105L110 98Z" fill="#FEF08A"/>
+                  </g>
+
+                  <!-- Polvo estelar diminuto -->
+                  <circle cx="66" cy="156" r="2" fill="#E2E8F0" fill-opacity="0.72"/>
+                  <circle cx="154" cy="154" r="2.1" fill="#FACC15" fill-opacity="0.75"/>
+                  <circle cx="94" cy="112" r="1.6" fill="#FEF08A" fill-opacity="0.8"/>
+                  <circle cx="128" cy="108" r="1.8" fill="#E2E8F0" fill-opacity="0.72"/>
+                  <circle cx="124" cy="182" r="1.7" fill="#FACC15" fill-opacity="0.7"/>
+                  <circle cx="72" cy="204" r="1.5" fill="#CBD5E1" fill-opacity="0.68"/>
+                </g>
+
+                <!-- Reflejos especulares del cristal -->
+                <path d="M56 108C56 96 60 88 66 82" stroke="#F8FAFC" stroke-opacity="0.46" stroke-width="3" stroke-linecap="round"/>
+                <path d="M56 122V188" stroke="#F8FAFC" stroke-opacity="0.28" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M164 114V186" stroke="#E2E8F0" stroke-opacity="0.16" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M68 216H152" stroke="#CBD5E1" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <p id="jar-hint" class="jar-hint">Toca el frasco para sacar una estrella ✨</p>
+
+          <!-- Tarjeta estelar con el cumplido actual -->
+          <section id="jar-note-card" class="jar-note" aria-live="polite" hidden>
+            <div class="jar-note__top">
+              <span id="jar-note-index" class="jar-note__index">✦ Estrella 1 de 7</span>
+              <span class="jar-note__spark" aria-hidden="true">✧</span>
+            </div>
+
+            <p id="jar-note-text" class="jar-note__text"></p>
+
+            <div class="jar-note__actions">
+              <button id="jar-next-star" class="jar-next-btn" type="button">Sacar otra estrella ✨</button>
+
+              <div id="jar-nav" class="jar-nav" hidden>
+                <button id="jar-prev-btn" class="jar-nav__btn" type="button" aria-label="Estrella anterior">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                  <span>Anterior</span>
+                </button>
+                <span id="jar-nav-pos" class="jar-nav__pos">1 / 7</span>
+                <button id="jar-next-btn" class="jar-nav__btn" type="button" aria-label="Siguiente estrella">
+                  <span>Siguiente</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Mensaje de cierre al descubrir todas las estrellas -->
+          <section id="jar-final-card" class="jar-final" aria-live="polite" hidden>
+            <div class="jar-final__badge" aria-hidden="true">✦ Todas las estrellas descubiertas ✦</div>
+            <p id="jar-final-message" class="jar-final__text"></p>
+          </section>
+
+          <div id="jar-link-wrap" class="jar-card__actions" hidden>
+            <a id="jar-link" class="jar-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="jar-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="jar-card__footer">
+          <span class="jar-card__stamp" aria-hidden="true">NOCHE ESTRELLADA ✦ PARA TI</span>
+          <button id="jar-done" class="jar-card__done-btn" type="button">Guardar y cerrar</button>
         </div>
       </article>
     </div>

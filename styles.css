@@ -1,48 +1,53 @@
 /* ============================================================
    HASTA EL 24 — TARJETA FÍSICA DE ADVIENTO (BENTO VERTICAL)
-   PALETA: BALAS PERDIDAS FLORAL (NEGRO, BLANCO, ROSA, LAVANDA Y AMARILLO)
+   PALETA: NOCHE ESTRELLADA (AZUL MEDIANOCHE, MORADO, PLATEADO Y AMARILLO)
    ============================================================ */
 
 :root {
-  --bg-deep: #09090B;
-  --card-surface: #121216;
-  --tile-dark: #111114;
-  --topbar-bg: #0D0D11;
+  --bg-deep: #070B19;
+  --card-surface: #0F172A;
+  --tile-dark: #0A1024;
+  --topbar-bg: #080D1E;
 
-  /* Colores florales (sin verdes): negro, blanco, rosa, lavanda y amarillo */
-  --lavender-soft: #C4B5FD;
-  --lavender-dot: #C084FC;
-  --lavender-dark: #3B2854;
-  --lavender-dusty: #4C2A4F;
-  --petal-deep: #9D174D;
-  --petal-bright: #DB2777;
-  --petal-dark: #7E2250;
-  --petal-soft: #F472B6;
-  --petal-pink: #F472B6;
-  --porcelain-border: #C4B5FD;
+  /* Colores Noche Estrellada: azul medianoche, índigo, morado nocturno y plateado */
+  --midnight-blue: #111C38;
+  --indigo-night: #1E2952;
+  --indigo-deep: #1E3A5F;
+  --purple-night: #3B1E54;
+  --purple-deep-star: #2A143D;
+  --purple-stellar: #432366;
+  --silver-bright: #E2E8F0;
+  --silver-dot: #CBD5E1;
+  --silver-border: #94A3B8;
+  --porcelain-border: #94A3B8;
 
-  /* Acento amarillo pétalo cálido (#FACC15 a #F59E0B) + blanco puro (#FFFFFF) */
+  /* Variables auxiliares para coherencia de cintas y detalles en vistas previas */
+  --lavender-soft: #94A3B8;
+  --petal-deep: #3B1E54;
+  --petal-soft: #CBD5E1;
+
+  /* Acento amarillo estrella cálido (#FACC15 a #EAB308) + plateado (#E2E8F0) */
   --sunflower: #FACC15;
-  --sunflower-deep: #F59E0B;
+  --sunflower-deep: #EAB308;
   --sunflower-dot: #FACC15;
-  --spark-yellow: #FDE047;
+  --spark-yellow: #FEF08A;
   --accent-yellow: #FACC15;
-  --accent-gold: #F59E0B;
-  --pure-white: #FFFFFF;
-  --cream: #FAF8FC;
+  --accent-gold: #EAB308;
+  --pure-white: #F8FAFC;
+  --cream: #F8FAFC;
 
   /* Conservados para detalles retro de la vista Polaroids del Día 2 */
   --kodak-gold: #FACC15;
-  --burnt-orange: #F59E0B;
+  --burnt-orange: #EAB308;
   --burnt-deep: #92400E;
 
   /* Conservados para el sobre morado del Día 1 */
   --purple-bright: #6D28D9;
   --purple-deep: #4C1D95;
 
-  --text-primary: #FAF8FC;
-  --text-secondary: #DDD6FE;
-  --text-muted: #A79BB8;
+  --text-primary: #F8FAFC;
+  --text-secondary: #E2E8F0;
+  --text-muted: #94A3B8;
 
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-hand: "Caveat", "Playfair Display", cursive;
@@ -72,9 +77,9 @@ body {
   font-family: var(--font-sans);
   color: var(--text-primary);
   background:
-    radial-gradient(ellipse 80% 50% at 14% 0%, rgba(192, 132, 252, 0.16), transparent 65%),
-    radial-gradient(ellipse 75% 50% at 88% 12%, rgba(157, 23, 77, 0.22), transparent 65%),
-    radial-gradient(ellipse 70% 55% at 50% 100%, rgba(59, 40, 84, 0.28), transparent 72%),
+    radial-gradient(ellipse 80% 50% at 14% 0%, rgba(59, 30, 84, 0.34), transparent 65%),
+    radial-gradient(ellipse 75% 50% at 88% 12%, rgba(30, 58, 95, 0.34), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 50% 100%, rgba(42, 20, 61, 0.34), transparent 72%),
     var(--bg-deep);
   overflow-x: hidden;
   line-height: 1.5;
@@ -156,16 +161,16 @@ html.skip-intro #gift-intro {
   width: 50.2%;
   background-color: var(--bg-deep);
   background-image:
-    radial-gradient(circle, rgba(250, 204, 21, 0.36) 1.2px, transparent 1.8px),
-    radial-gradient(circle, rgba(244, 114, 182, 0.28) 1.05px, transparent 1.65px),
+    radial-gradient(circle, rgba(254, 240, 138, 0.44) 1.2px, transparent 1.8px),
+    radial-gradient(circle, rgba(226, 232, 240, 0.36) 1.05px, transparent 1.65px),
     repeating-linear-gradient(
       135deg,
-      rgba(196, 181, 253, 0.1) 0px,
-      rgba(196, 181, 253, 0.1) 2px,
+      rgba(148, 163, 184, 0.11) 0px,
+      rgba(148, 163, 184, 0.11) 2px,
       transparent 2px,
       transparent 26px
     ),
-    radial-gradient(ellipse 95% 75% at 50% 42%, rgba(76, 42, 79, 0.44), rgba(59, 40, 84, 0.3) 52%, rgba(9, 9, 11, 0.99) 92%);
+    radial-gradient(ellipse 95% 75% at 50% 42%, rgba(59, 30, 84, 0.46), rgba(30, 41, 82, 0.38) 52%, rgba(7, 11, 25, 0.99) 92%);
   background-size: 46px 46px, 34px 34px, 100% 100%, 100% 100%;
   background-position: 8px 10px, 22px 26px, 0 0, 0 0;
   contain: strict;
@@ -317,7 +322,7 @@ html.skip-intro #gift-intro {
   border-radius: 14px;
   background: linear-gradient(180deg, #F8FAFC 0%, #EEF2F6 100%);
   border: 1.5px solid rgba(242, 201, 76, 0.8);
-  outline: 1px dashed rgba(107, 29, 66, 0.38);
+  outline: 1px dashed rgba(30, 58, 95, 0.38);
   outline-offset: -6px;
   box-shadow:
     0 14px 32px rgba(0, 0, 0, 0.62),
@@ -497,7 +502,7 @@ html.skip-intro #gift-intro {
   height: 520px;
   top: -190px;
   left: -170px;
-  background: radial-gradient(circle, rgba(192, 132, 252, 0.18) 0%, rgba(76, 42, 79, 0.14) 44%, transparent 72%);
+  background: radial-gradient(circle, rgba(67, 35, 102, 0.28) 0%, rgba(59, 30, 84, 0.14) 44%, transparent 72%);
 }
 
 .ambient-glow--blue {
@@ -505,7 +510,7 @@ html.skip-intro #gift-intro {
   height: 540px;
   bottom: -210px;
   right: -180px;
-  background: radial-gradient(circle, rgba(157, 23, 77, 0.24) 0%, rgba(59, 40, 84, 0.14) 46%, transparent 72%);
+  background: radial-gradient(circle, rgba(30, 58, 95, 0.3) 0%, rgba(17, 28, 56, 0.16) 46%, transparent 72%);
 }
 
 /* ============================================================
@@ -621,7 +626,7 @@ html.skip-intro #gift-intro {
 }
 
 .sound-btn:hover {
-  background: rgba(107, 29, 66, 0.42);
+  background: rgba(59, 30, 84, 0.56);
   border-color: var(--sunflower);
   transform: scale(1.04);
 }
@@ -695,24 +700,24 @@ html.skip-intro #gift-intro {
   padding: 10px;
   border-radius: 26px;
   background:
-    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(196, 181, 253, 0.08), transparent 65%),
+    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(226, 232, 240, 0.08), transparent 65%),
     var(--card-surface);
-  border: 1px solid rgba(196, 181, 253, 0.42);
+  border: 1px solid rgba(148, 163, 184, 0.52);
   box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.76),
-    0 0 28px rgba(196, 181, 253, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 24px 64px rgba(3, 5, 14, 0.78),
+    0 0 28px rgba(148, 163, 184, 0.16),
+    inset 0 1px 0 rgba(226, 232, 240, 0.18);
 }
 
-/* Marco interior decorativo punteado lavanda suave (#C4B5FD) y amarillo */
+/* Marco interior decorativo punteado plateado (#94A3B8) y destello estelar */
 .postcard__frame {
   position: relative;
   border-radius: 19px;
   padding: 20px 10px 16px;
-  border: 1.5px dashed rgba(196, 181, 253, 0.34);
+  border: 1.5px dashed rgba(148, 163, 184, 0.42);
   box-shadow:
-    inset 0 0 0 4px rgba(18, 18, 22, 0.94),
-    inset 0 0 0 5px rgba(250, 204, 21, 0.2);
+    inset 0 0 0 4px rgba(15, 23, 42, 0.94),
+    inset 0 0 0 5px rgba(250, 204, 21, 0.22);
 }
 
 .postcard__corner {
@@ -858,48 +863,48 @@ html.skip-intro #gift-intro {
 }
 
 /* ============================================================
-   5 ESTILOS DE PAPEL "BALAS PERDIDAS FLORAL" (NEGRO, BLANCO, ROSA, LAVANDA Y AMARILLO)
+   5 ESTILOS DE PAPEL "NOCHE ESTRELLADA" (AZUL MEDIANOCHE, MORADO, PLATEADO Y AMARILLO)
    ============================================================ */
 
-/* Estilo 1 (puntitos): negro carbón (#16151C) con puntos en lavanda (#C084FC) y amarillo (#FACC15) */
+/* Estilo 1 (puntitos): azul medianoche (#111C38) con puntos en plateado (#CBD5E1) y amarillo estrella (#FACC15) */
 .paper--dots {
-  background-color: #16151C;
+  background-color: #111C38;
   background-image:
-    radial-gradient(circle, #C084FC 2px, transparent 2.4px),
+    radial-gradient(circle, #CBD5E1 2px, transparent 2.4px),
     radial-gradient(circle, #FACC15 1.85px, transparent 2.25px),
-    linear-gradient(145deg, #1B1924 0%, #16151C 100%);
+    linear-gradient(145deg, #162447 0%, #111C38 100%);
   background-size: 20px 20px, 16px 16px, 100% 100%;
   background-position: 0 0, 9px 9px, 0 0;
 }
 
-/* Estilo 2 (rayas verticales): rosa pétalo (#9D174D / #DB2777) y negro profundo (#141218) */
+/* Estilo 2 (rayas verticales): morado nocturno (#3B1E54) y azul índigo (#1E2952) */
 .paper--stripes {
-  background-color: #141218;
+  background-color: #1E2952;
   background-image: repeating-linear-gradient(
     90deg,
-    #141218 0px,
-    #141218 11px,
-    #9D174D 11px,
-    #9D174D 21px,
-    #DB2777 21px,
-    #DB2777 23px,
-    #141218 23px,
-    #141218 34px
+    #1E2952 0px,
+    #1E2952 12px,
+    #3B1E54 12px,
+    #3B1E54 24px,
+    rgba(226, 232, 240, 0.18) 24px,
+    rgba(226, 232, 240, 0.18) 25.5px,
+    #1E2952 25.5px,
+    #1E2952 36px
   );
 }
 
-/* Estilo 3 (cuadros/tartán): lavanda oscuro (#3B2854) con líneas en rosa suave (#F472B6) y blanco (#F8FAFC) */
+/* Estilo 3 (cuadros/tartán): morado profundo (#2A143D) con líneas en plateado (#94A3B8) y azul noche (#0F172A) */
 .paper--tartan {
-  background-color: #3B2854;
+  background-color: #2A143D;
   background-image:
     repeating-linear-gradient(
       90deg,
       transparent 0px,
       transparent 12px,
-      rgba(244, 114, 182, 0.44) 12px,
-      rgba(244, 114, 182, 0.44) 17.5px,
-      rgba(248, 250, 252, 0.34) 17.5px,
-      rgba(248, 250, 252, 0.34) 19px,
+      rgba(15, 23, 42, 0.56) 12px,
+      rgba(15, 23, 42, 0.56) 17.5px,
+      rgba(148, 163, 184, 0.42) 17.5px,
+      rgba(148, 163, 184, 0.42) 19px,
       transparent 19px,
       transparent 29px
     ),
@@ -907,57 +912,57 @@ html.skip-intro #gift-intro {
       0deg,
       transparent 0px,
       transparent 12px,
-      rgba(244, 114, 182, 0.38) 12px,
-      rgba(244, 114, 182, 0.38) 17.5px,
-      rgba(248, 250, 252, 0.28) 17.5px,
-      rgba(248, 250, 252, 0.28) 19px,
+      rgba(15, 23, 42, 0.5) 12px,
+      rgba(15, 23, 42, 0.5) 17.5px,
+      rgba(148, 163, 184, 0.36) 17.5px,
+      rgba(148, 163, 184, 0.36) 19px,
       transparent 19px,
       transparent 29px
     );
 }
 
-/* Estilo 4A (sólido limpio — casillas 3, 13, 18 y 19): rosa empolvado/lavanda (#4C2A4F) uniforme */
+/* Estilo 4A (sólido limpio — casillas 3, 13, 18 y 19): azul índigo profundo (#1E3A5F) uniforme */
 .paper--solid-blue,
 .paper--solid-camera {
-  background-color: #4C2A4F;
+  background-color: #1E3A5F;
   background-image: none;
 }
 
-/* Estilo 4B (sólido limpio — casillas 6, 11 y 17): rosa vino floral (#7E2250) uniforme */
+/* Estilo 4B (sólido limpio — casillas 6, 11 y 17): morado estelar (#432366) uniforme */
 .paper--solid-purple,
 .paper--solid-amber {
-  background-color: #7E2250;
+  background-color: #432366;
   background-image: none;
 }
 
-/* Estilo 5 (noche floral): negro mate (#111114) con destellos sutiles en blanco (#FFFFFF) y amarillo (#FDE047) */
+/* Estilo 5 (noche estrellada): azul casi negro (#0A1024) con constelaciones/estrellitas en plateado y amarillo */
 .paper--noir {
-  background-color: #111114;
+  background-color: #0A1024;
   background-image:
-    radial-gradient(circle, rgba(255, 255, 255, 0.56) 1.05px, transparent 1.6px),
-    radial-gradient(circle, rgba(253, 224, 71, 0.68) 1.15px, transparent 1.7px),
-    radial-gradient(circle, rgba(196, 181, 253, 0.36) 0.9px, transparent 1.4px);
+    radial-gradient(circle, rgba(226, 232, 240, 0.72) 1.1px, transparent 1.65px),
+    radial-gradient(circle, rgba(250, 204, 21, 0.74) 1.2px, transparent 1.75px),
+    radial-gradient(circle, rgba(254, 240, 138, 0.52) 0.9px, transparent 1.4px);
   background-size: 24px 24px, 19px 19px, 31px 31px;
   background-position: 4px 5px, 13px 14px, 8px 2px;
-  border-color: rgba(196, 181, 253, 0.28);
+  border-color: rgba(148, 163, 184, 0.34);
 }
 
-/* Día 24 ("Nochebuena"): amarillo pétalo cálido (#FACC15 a #F59E0B) + detalles #FFFFFF y #121216 */
+/* Día 24 ("Nochebuena"): amarillo estrella cálido (#FACC15 a #EAB308) + detalles en plateado (#E2E8F0) */
 .paper--nochebuena {
   background-color: #FACC15;
   background-image:
     repeating-linear-gradient(
       -34deg,
-      rgba(255, 255, 255, 0.2) 0px,
-      rgba(255, 255, 255, 0.2) 9px,
+      rgba(226, 232, 240, 0.22) 0px,
+      rgba(226, 232, 240, 0.22) 9px,
       transparent 9px,
       transparent 20px
     ),
-    linear-gradient(135deg, #FACC15 0%, #F7B510 52%, #F59E0B 100%);
-  border-color: #FFFFFF;
+    linear-gradient(135deg, #FACC15 0%, #F4BF10 52%, #EAB308 100%);
+  border-color: #E2E8F0;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    0 10px 26px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(248, 250, 252, 0.74),
+    0 10px 26px rgba(3, 5, 14, 0.52),
     0 0 26px rgba(250, 204, 21, 0.44);
 }
 
@@ -965,7 +970,7 @@ html.skip-intro #gift-intro {
    ELEMENTOS INTERNOS DE CADA CASILLA BENTO
    ============================================================ */
 
-/* Arriba a la izquierda: pastilla blanco porcelana (#FFFFFF) con número en negro (#121216) */
+/* Arriba a la izquierda: pastilla blanco plateado (#F8FAFC) con número oscuro (#0F172A) */
 .bento-tile__num {
   position: absolute;
   top: 6px;
@@ -978,13 +983,13 @@ html.skip-intro #gift-intro {
   height: 22px;
   padding: 0 8px;
   border-radius: 999px;
-  background: #FFFFFF;
-  color: #121216;
+  background: #F8FAFC;
+  color: #0F172A;
   font-family: var(--font-display);
   font-size: 0.88rem;
   font-weight: 700;
   line-height: 1;
-  box-shadow: 0 2px 7px rgba(9, 9, 11, 0.38);
+  box-shadow: 0 2px 7px rgba(7, 11, 25, 0.4);
 }
 
 .bento-tile--day1 .bento-tile__num {
@@ -1002,11 +1007,11 @@ html.skip-intro #gift-intro {
   height: 52px;
   padding: 0 14px;
   border-radius: 15px;
-  background: #FFFFFF;
-  color: #121216;
+  background: #F8FAFC;
+  color: #0F172A;
   font-size: clamp(1.75rem, 6.4vw, 2.3rem);
   font-weight: 800;
-  box-shadow: 0 4px 12px rgba(18, 18, 22, 0.28);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
 }
 
 /* Arriba a la derecha: candado, estrella o check dorado */
@@ -1065,7 +1070,7 @@ html.skip-intro #gift-intro {
   color: var(--sunflower);
 }
 
-/* Abajo a la derecha: ícono SVG navideño/mágico minimalista (#FAF8FC en casillas oscuras) */
+/* Abajo a la derecha: ícono SVG navideño/mágico minimalista (#F8FAFC en casillas oscuras) */
 .bento-tile__art {
   position: absolute;
   right: 7px;
@@ -1073,7 +1078,7 @@ html.skip-intro #gift-intro {
   z-index: 1;
   width: 30px;
   height: 30px;
-  color: #FAF8FC;
+  color: #F8FAFC;
   pointer-events: none;
   transition: transform 0.2s ease;
 }
@@ -1095,13 +1100,13 @@ html.skip-intro #gift-intro {
   height: 44px;
 }
 
-/* Casilla 24 clara (amarillo pétalo): ícono oscuro #121216 para máximo contraste */
+/* Casilla 24 clara (amarillo estrella): ícono oscuro #0F172A para máximo contraste */
 .bento-tile--day24 .bento-tile__art {
   right: 14px;
   bottom: 44px;
   width: 58px;
   height: 58px;
-  color: #121216;
+  color: #0F172A;
 }
 
 /* Contador compacto y discreto si está bloqueada */
@@ -1144,7 +1149,7 @@ html.skip-intro #gift-intro {
   font-size: 0.64rem;
 }
 
-/* Pastilla oscura "Nochebuena" del Día 24 en negro #121216 con blanco puro #FFFFFF */
+/* Pastilla oscura "Nochebuena" del Día 24 en azul noche #0F172A con blanco plateado #F8FAFC */
 .bento-tile__nochebuena {
   position: absolute;
   left: 10px;
@@ -1156,9 +1161,9 @@ html.skip-intro #gift-intro {
   justify-content: center;
   padding: 5px 12px;
   border-radius: 999px;
-  background: #121216;
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: #0F172A;
+  color: #F8FAFC;
+  border: 1px solid rgba(226, 232, 240, 0.36);
   font-family: var(--font-display);
   font-style: italic;
   font-size: 0.9rem;
@@ -1318,8 +1323,8 @@ html.skip-intro #gift-intro {
   font-size: 0.86rem;
   font-weight: 500;
   color: var(--cream);
-  background: linear-gradient(135deg, rgba(17, 17, 20, 0.97), rgba(88, 28, 60, 0.94));
-  border: 1px solid rgba(242, 201, 76, 0.56);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.97), rgba(59, 30, 84, 0.94));
+  border: 1px solid rgba(250, 204, 21, 0.56);
   box-shadow:
     0 12px 30px rgba(0, 0, 0, 0.64),
     0 0 20px rgba(242, 201, 76, 0.2);
@@ -1376,10 +1381,10 @@ html.skip-intro #gift-intro {
   padding: 26px 22px 20px;
   border-radius: 26px;
   background:
-    radial-gradient(circle at 85% 0%, rgba(242, 201, 76, 0.14), transparent 55%),
-    radial-gradient(circle at 12% 100%, rgba(107, 29, 66, 0.26), transparent 55%),
-    linear-gradient(160deg, var(--card-surface) 0%, #09090C 100%);
-  border: 1px solid rgba(226, 232, 240, 0.26);
+    radial-gradient(circle at 85% 0%, rgba(250, 204, 21, 0.14), transparent 55%),
+    radial-gradient(circle at 12% 100%, rgba(59, 30, 84, 0.32), transparent 55%),
+    linear-gradient(160deg, var(--card-surface) 0%, #070B19 100%);
+  border: 1px solid rgba(148, 163, 184, 0.36);
   box-shadow:
     inset 0 1px 0 rgba(248, 250, 252, 0.1),
     0 24px 60px rgba(0, 0, 0, 0.78),
@@ -1401,9 +1406,9 @@ html.skip-intro #gift-intro {
 .modal__panel[data-special="true"] {
   border-color: rgba(242, 201, 76, 0.65);
   background:
-    radial-gradient(circle at 50% 0%, rgba(242, 201, 76, 0.16), transparent 50%),
-    radial-gradient(circle at 88% 12%, rgba(217, 70, 143, 0.18), transparent 56%),
-    linear-gradient(160deg, #17151B 0%, #09090C 100%);
+    radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.16), transparent 50%),
+    radial-gradient(circle at 88% 12%, rgba(67, 35, 102, 0.28), transparent 56%),
+    linear-gradient(160deg, #131D36 0%, #070B19 100%);
   box-shadow:
     inset 0 1px 0 rgba(242, 201, 76, 0.26),
     0 24px 64px rgba(0, 0, 0, 0.78),
@@ -1484,8 +1489,8 @@ html.skip-intro #gift-intro {
   font-size: 0.74rem;
   font-weight: 600;
   color: var(--cream);
-  background: rgba(107, 29, 66, 0.56);
-  border: 1px solid rgba(242, 201, 76, 0.42);
+  background: rgba(59, 30, 84, 0.66);
+  border: 1px solid rgba(250, 204, 21, 0.44);
 }
 
 .modal__close {
@@ -1495,8 +1500,8 @@ html.skip-intro #gift-intro {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid rgba(226, 232, 240, 0.2);
-  background: rgba(8, 8, 10, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(7, 11, 25, 0.78);
   color: var(--text-secondary);
   cursor: pointer;
   flex-shrink: 0;
@@ -1504,7 +1509,7 @@ html.skip-intro #gift-intro {
 }
 
 .modal__close:hover {
-  background: rgba(107, 29, 66, 0.48);
+  background: rgba(59, 30, 84, 0.62);
   color: var(--cream);
   border-color: var(--sunflower);
 }
@@ -1635,38 +1640,51 @@ html.skip-intro #gift-intro {
 }
 
 /* ============================================================
-   CONTROL DE MODOS DEL MODAL (ESTÁNDAR / CARTA / POLAROIDS / ABRAZO / VINILO)
+   CONTROL DE MODOS DEL MODAL (ESTÁNDAR / CARTA / POLAROIDS / ABRAZO / VINILO / FRASCO)
    ============================================================ */
 
 .modal[data-mode="carta"] .modal__panel,
 .modal[data-mode="polaroids"] .modal__panel,
 .modal[data-mode="abrazo"] .modal__panel,
-.modal[data-mode="vinilo"] .modal__panel {
+.modal[data-mode="vinilo"] .modal__panel,
+.modal[data-mode="frasco"] .modal__panel {
   display: none;
 }
 
 .modal[data-mode="polaroids"] .letter-stage,
 .modal[data-mode="abrazo"] .letter-stage,
-.modal[data-mode="vinilo"] .letter-stage {
+.modal[data-mode="vinilo"] .letter-stage,
+.modal[data-mode="frasco"] .letter-stage {
   display: none;
 }
 
 .modal[data-mode="carta"] .polaroid-stage,
 .modal[data-mode="abrazo"] .polaroid-stage,
-.modal[data-mode="vinilo"] .polaroid-stage {
+.modal[data-mode="vinilo"] .polaroid-stage,
+.modal[data-mode="frasco"] .polaroid-stage {
   display: none;
 }
 
 .modal[data-mode="carta"] .hug-stage,
 .modal[data-mode="polaroids"] .hug-stage,
-.modal[data-mode="vinilo"] .hug-stage {
+.modal[data-mode="vinilo"] .hug-stage,
+.modal[data-mode="frasco"] .hug-stage {
   display: none;
 }
 
 .modal[data-mode="standard"] .vinyl-stage,
 .modal[data-mode="carta"] .vinyl-stage,
 .modal[data-mode="polaroids"] .vinyl-stage,
-.modal[data-mode="abrazo"] .vinyl-stage {
+.modal[data-mode="abrazo"] .vinyl-stage,
+.modal[data-mode="frasco"] .vinyl-stage {
+  display: none;
+}
+
+.modal[data-mode="standard"] .jar-stage,
+.modal[data-mode="carta"] .jar-stage,
+.modal[data-mode="polaroids"] .jar-stage,
+.modal[data-mode="abrazo"] .jar-stage,
+.modal[data-mode="vinilo"] .jar-stage {
   display: none;
 }
 
@@ -2249,7 +2267,7 @@ html.skip-intro #gift-intro {
 }
 
 .camera-scene__close:hover {
-  background: rgba(107, 29, 66, 0.5);
+  background: rgba(59, 30, 84, 0.54);
   color: var(--cream);
   border-color: var(--sunflower);
 }
@@ -2385,7 +2403,7 @@ html.skip-intro #gift-intro {
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--cream);
-  background: rgba(107, 29, 66, 0.56);
+  background: rgba(59, 30, 84, 0.56);
   border: 1px solid rgba(242, 201, 76, 0.44);
 }
 
@@ -2405,7 +2423,7 @@ html.skip-intro #gift-intro {
 }
 
 .polaroid-gallery__close:hover {
-  background: rgba(107, 29, 66, 0.5);
+  background: rgba(59, 30, 84, 0.54);
   color: var(--cream);
   border-color: var(--sunflower);
 }
@@ -2745,7 +2763,7 @@ html.skip-intro #gift-intro {
     circle at 50% 48%,
     rgba(248, 250, 252, 0.86) 0%,
     rgba(242, 201, 76, 0.56) 38%,
-    rgba(244, 114, 182, 0.22) 70%,
+    rgba(148, 163, 184, 0.28) 70%,
     transparent 100%
   );
   will-change: opacity, transform;
@@ -2827,7 +2845,7 @@ html.skip-intro #gift-intro {
 }
 
 .hug-scene__close:hover {
-  background: rgba(107, 29, 66, 0.5);
+  background: rgba(59, 30, 84, 0.54);
   color: var(--cream);
   border-color: var(--sunflower);
 }
@@ -2859,7 +2877,7 @@ html.skip-intro #gift-intro {
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(107, 29, 66, 0.42) 0%, rgba(17, 17, 20, 0.94) 72%);
+  background: radial-gradient(circle, rgba(59, 30, 84, 0.48) 0%, rgba(17, 17, 20, 0.94) 72%);
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
@@ -2884,7 +2902,7 @@ html.skip-intro #gift-intro {
   background: radial-gradient(
     circle,
     rgba(242, 201, 76, 0.52) 0%,
-    rgba(244, 114, 182, 0.24) 48%,
+    rgba(148, 163, 184, 0.28) 48%,
     transparent 72%
   );
   opacity: calc(0.18 + var(--hug-progress) * 0.82);
@@ -3025,7 +3043,7 @@ html.skip-intro #gift-intro {
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--cream);
-  background: rgba(107, 29, 66, 0.56);
+  background: rgba(59, 30, 84, 0.56);
   border: 1px solid rgba(242, 201, 76, 0.42);
 }
 
@@ -3045,7 +3063,7 @@ html.skip-intro #gift-intro {
 }
 
 .hug-card__close:hover {
-  background: rgba(107, 29, 66, 0.5);
+  background: rgba(59, 30, 84, 0.54);
   color: var(--cream);
   border-color: var(--sunflower);
 }
@@ -3455,7 +3473,7 @@ html.skip-intro #gift-intro {
 }
 
 .vinyl-scene__close:hover {
-  background: rgba(107, 29, 66, 0.5);
+  background: rgba(59, 30, 84, 0.54);
   color: var(--cream);
   border-color: var(--sunflower);
 }
@@ -3669,8 +3687,8 @@ html.skip-intro #gift-intro {
   padding: 14px;
   background:
     radial-gradient(circle at 22% 22%, rgba(250, 204, 21, 0.26), transparent 48%),
-    radial-gradient(circle at 80% 78%, rgba(244, 114, 182, 0.3), transparent 52%),
-    linear-gradient(155deg, #3B2854 0%, #121216 54%, #7E2250 100%);
+    radial-gradient(circle at 80% 78%, rgba(148, 163, 184, 0.28), transparent 52%),
+    linear-gradient(155deg, #3B1E54 0%, #0F172A 54%, #1E3A5F 100%);
 }
 
 .vinyl-sleeve__floral {
@@ -3740,7 +3758,7 @@ html.skip-intro #gift-intro {
   overflow: hidden;
   background:
     radial-gradient(ellipse 85% 36% at 50% 0%, rgba(242, 201, 76, 0.14), transparent 65%),
-    radial-gradient(circle at 12% 88%, rgba(107, 29, 66, 0.22), transparent 55%),
+    radial-gradient(circle at 12% 88%, rgba(59, 30, 84, 0.3), transparent 55%),
     linear-gradient(165deg, var(--card-surface) 0%, #09090C 100%);
   border: 1px solid rgba(226, 232, 240, 0.28);
   box-shadow:
@@ -3822,7 +3840,7 @@ html.skip-intro #gift-intro {
 }
 
 .vinyl-card__close:hover {
-  background: rgba(107, 29, 66, 0.5);
+  background: rgba(59, 30, 84, 0.54);
   color: var(--cream);
   border-color: var(--sunflower);
 }
@@ -3991,7 +4009,7 @@ html.skip-intro #gift-intro {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #9D174D 0%, #3B2854 65%, #121216 100%);
+  background: radial-gradient(circle at 35% 30%, #432366 0%, #1E2952 65%, #0F172A 100%);
   color: var(--sunflower);
 }
 
@@ -4302,7 +4320,7 @@ html.skip-intro #gift-intro {
   padding: 16px;
   border-radius: 18px;
   background:
-    radial-gradient(ellipse 85% 65% at 10% 0%, rgba(157, 23, 77, 0.32), transparent 64%),
+    radial-gradient(ellipse 85% 65% at 10% 0%, rgba(67, 35, 102, 0.34), transparent 64%),
     radial-gradient(ellipse 70% 60% at 92% 100%, rgba(250, 204, 21, 0.14), transparent 64%),
     linear-gradient(155deg, rgba(22, 21, 28, 0.96) 0%, rgba(12, 12, 16, 0.98) 100%);
   border: 1px solid rgba(196, 181, 253, 0.42);
@@ -4509,6 +4527,564 @@ html.skip-intro #gift-intro {
 }
 
 /* ============================================================
+   VISTA INTERACTIVA "FRASCO DE ESTRELLAS" (tipoVista: "frasco")
+   ============================================================ */
+
+.jar-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.jar-card {
+  position: relative;
+  width: min(94vw, 520px);
+  max-height: calc(100dvh - 30px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 88% 38% at 50% 0%, rgba(250, 204, 21, 0.14), transparent 65%),
+    radial-gradient(circle at 14% 86%, rgba(67, 35, 102, 0.32), transparent 55%),
+    linear-gradient(165deg, var(--card-surface) 0%, #070B19 100%);
+  border: 1px solid rgba(148, 163, 184, 0.44);
+  box-shadow:
+    0 26px 68px rgba(3, 5, 14, 0.84),
+    0 0 38px rgba(250, 204, 21, 0.14);
+  animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  outline: none;
+}
+
+.jar-card__ribbon {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #3B1E54, #94A3B8 30%, #FACC15 55%, #E2E8F0 80%, #1E3A5F);
+  flex-shrink: 0;
+}
+
+.jar-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 20px 11px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(7, 11, 25, 0.76);
+  flex-shrink: 0;
+}
+
+.jar-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jar-card__day {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.jar-card__special {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #070B19;
+  background: linear-gradient(135deg, var(--sunflower), var(--sunflower-deep));
+}
+
+.jar-card__type {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cream);
+  background: rgba(59, 30, 84, 0.72);
+  border: 1px solid rgba(250, 204, 21, 0.48);
+}
+
+.jar-card__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(7, 11, 25, 0.74);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.jar-card__close:hover {
+  background: rgba(59, 30, 84, 0.65);
+  color: var(--cream);
+  border-color: var(--sunflower);
+}
+
+.jar-card__close:focus-visible {
+  outline: 2px solid var(--sunflower);
+  outline-offset: 2px;
+}
+
+.jar-card__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 20px 24px;
+  text-align: center;
+}
+
+.jar-card__scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.jar-card__scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.36);
+  border-radius: 999px;
+}
+
+.jar-card__intro {
+  margin-bottom: 10px;
+}
+
+.jar-card__title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5.2vw, 1.92rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.18;
+  color: var(--cream);
+  text-shadow: 0 2px 16px rgba(250, 204, 21, 0.2);
+}
+
+.jar-card__counter {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--silver-dot);
+}
+
+.jar-pips {
+  margin-top: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.jar-pip {
+  font-size: 0.82rem;
+  line-height: 1;
+  color: rgba(148, 163, 184, 0.34);
+  transition: color 0.32s ease, transform 0.32s ease, text-shadow 0.32s ease;
+}
+
+.jar-pip.is-found {
+  color: var(--sunflower);
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+}
+
+.jar-pip.is-active {
+  color: var(--spark-yellow);
+  transform: scale(1.3);
+  text-shadow: 0 0 14px rgba(254, 240, 138, 0.95);
+}
+
+/* Escena centrada del frasco interactivo */
+.jar-arena {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px auto 8px;
+  min-height: 222px;
+}
+
+.jar-fly-layer {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 0;
+  height: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.jar-flying-star {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: var(--size, 26px);
+  color: var(--p-color, #FEF08A);
+  text-shadow:
+    0 0 14px rgba(250, 204, 21, 0.95),
+    0 0 28px rgba(254, 240, 138, 0.6);
+  will-change: transform, opacity;
+  animation: jarStarRise var(--dur, 920ms) cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
+}
+
+.star-jar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(56vw, 204px);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.star-jar:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.star-jar:active {
+  transform: scale(0.97);
+}
+
+.star-jar:focus-visible {
+  outline: 2px solid var(--sunflower);
+  outline-offset: 6px;
+  border-radius: 24px;
+}
+
+.star-jar__halo {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(250, 204, 21, 0.26) 0%,
+    rgba(67, 35, 102, 0.22) 48%,
+    transparent 74%
+  );
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.star-jar.is-shaking .star-jar__halo {
+  transform: scale(1.24);
+  opacity: 1;
+}
+
+.star-jar__svg {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 28px rgba(3, 5, 14, 0.72));
+}
+
+.star-jar.is-shaking .star-jar__svg {
+  animation: jarShake 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jar-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.45s ease;
+}
+
+.jar-float--a { animation: jarFloatA 3.4s ease-in-out infinite; }
+.jar-float--b { animation: jarFloatB 3.9s ease-in-out infinite 0.3s; }
+.jar-float--c { animation: jarFloatA 4.2s ease-in-out infinite 0.7s; }
+.jar-float--d { animation: jarFloatB 3.6s ease-in-out infinite 0.4s; }
+.jar-float--e { animation: jarFloatA 4.1s ease-in-out infinite 1.1s; }
+.jar-float--f { animation: jarFloatB 3.5s ease-in-out infinite 0.2s; }
+.jar-float--g { animation: jarFloatA 3.8s ease-in-out infinite 0.9s; }
+
+.jar-float.is-pulled {
+  opacity: 0.2;
+}
+
+.jar-hint {
+  margin: 0 auto 14px;
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: clamp(0.82rem, 3.4vw, 0.9rem);
+  font-weight: 600;
+  color: var(--cream);
+  background: rgba(10, 16, 36, 0.9);
+  border: 1px solid rgba(250, 204, 21, 0.52);
+  box-shadow: 0 8px 20px rgba(3, 5, 14, 0.45), 0 0 16px rgba(250, 204, 21, 0.16);
+  will-change: transform, opacity;
+  animation: hintPulse 2.2s ease-in-out infinite;
+}
+
+.jar-hint.is-complete {
+  animation: none;
+  border-color: rgba(148, 163, 184, 0.45);
+  color: var(--silver-bright);
+  box-shadow: none;
+}
+
+/* Tarjetita elegante estilo papel estelar */
+.jar-note {
+  margin: 8px auto 0;
+  padding: 18px 18px 16px;
+  border-radius: 20px;
+  text-align: left;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(250, 204, 21, 0.16), transparent 46%),
+    radial-gradient(circle at 8% 92%, rgba(67, 35, 102, 0.34), transparent 52%),
+    linear-gradient(155deg, rgba(17, 28, 56, 0.95) 0%, rgba(10, 16, 36, 0.98) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(248, 250, 252, 0.14),
+    0 14px 32px rgba(3, 5, 14, 0.54);
+}
+
+.jar-note.is-entering {
+  animation: jarNoteIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.jar-note__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.jar-note__index {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--sunflower);
+}
+
+.jar-note__spark {
+  font-size: 0.92rem;
+  color: var(--silver-bright);
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.6);
+}
+
+.jar-note__text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 4vw, 1.2rem);
+  font-style: italic;
+  line-height: 1.56;
+  color: var(--cream);
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.jar-note__actions {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jar-next-btn {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 13px;
+  border: 1px solid rgba(254, 240, 138, 0.65);
+  background: linear-gradient(135deg, var(--sunflower) 0%, var(--sunflower-deep) 100%);
+  color: #070B19;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(250, 204, 21, 0.32);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.jar-next-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.jar-next-btn:active {
+  transform: scale(0.98);
+}
+
+.jar-next-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+.jar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jar-nav__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  background: rgba(7, 11, 25, 0.72);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.jar-nav__btn:hover:not(:disabled) {
+  background: rgba(59, 30, 84, 0.65);
+  border-color: var(--sunflower);
+}
+
+.jar-nav__btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.jar-nav__btn:focus-visible {
+  outline: 2px solid var(--sunflower);
+  outline-offset: 2px;
+}
+
+.jar-nav__pos {
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--silver-dot);
+}
+
+/* Mensaje de cierre al descubrir todas las estrellas */
+.jar-final {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 0%, rgba(250, 204, 21, 0.2), transparent 65%),
+    linear-gradient(155deg, rgba(42, 20, 61, 0.92), rgba(15, 23, 42, 0.96));
+  border: 1px solid rgba(250, 204, 21, 0.56);
+  box-shadow: 0 12px 28px rgba(3, 5, 14, 0.5), 0 0 22px rgba(250, 204, 21, 0.16);
+  animation: jarNoteIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.jar-final__badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sunflower);
+  margin-bottom: 8px;
+}
+
+.jar-final__text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--cream);
+  white-space: pre-line;
+}
+
+.jar-card__actions {
+  margin-top: 16px;
+}
+
+.jar-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 13px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #070B19;
+  background: linear-gradient(135deg, var(--sunflower), var(--sunflower-deep));
+  box-shadow: 0 8px 22px rgba(250, 204, 21, 0.3);
+}
+
+.jar-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px 15px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(7, 11, 25, 0.86);
+  flex-shrink: 0;
+}
+
+.jar-card__stamp {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--silver-dot);
+}
+
+.jar-card__done-btn {
+  padding: 9px 18px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(30, 41, 82, 0.85);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.jar-card__done-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--sunflower);
+}
+
+.jar-card__done-btn.is-highlighted {
+  border-color: #FEF08A;
+  background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%);
+  color: #070B19;
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.58);
+  animation: jarDoneGlow 2s ease-in-out infinite;
+}
+
+.jar-card__done-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+@media (min-width: 520px) {
+  .jar-card__scroll {
+    padding: 22px 28px 28px;
+  }
+}
+
+/* ============================================================
    ANIMACIONES COMPLETAS Y GIRO CONTINUO DEL VINILO
    ============================================================ */
 
@@ -4707,6 +5283,57 @@ html.skip-intro #gift-intro {
 @keyframes voiceWave {
   0% { transform: scaleY(0.24); }
   100% { transform: scaleY(1); }
+}
+
+@keyframes jarFloatA {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-4.5px) rotate(4deg); }
+}
+
+@keyframes jarFloatB {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5.5px) rotate(-5deg); }
+}
+
+@keyframes jarShake {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); filter: drop-shadow(0 16px 28px rgba(3, 5, 14, 0.72)); }
+  20% { transform: translateY(-4px) rotate(-4deg) scale(1.03); filter: drop-shadow(0 0 24px rgba(250, 204, 21, 0.65)); }
+  45% { transform: translateY(-2px) rotate(4deg) scale(1.02); filter: drop-shadow(0 0 26px rgba(254, 240, 138, 0.72)); }
+  70% { transform: translateY(-1px) rotate(-2deg) scale(1.01); }
+}
+
+@keyframes jarStarRise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.45) rotate(-18deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), var(--dy, -130px)) scale(1.25) rotate(var(--rot, 42deg));
+  }
+}
+
+@keyframes jarNoteIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes jarDoneGlow {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(254, 240, 138, 0.85);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

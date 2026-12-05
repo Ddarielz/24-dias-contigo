@@ -9,7 +9,7 @@
  *    - especial:  true para días especiales (1, 7, 14 y 24), false para el resto.
  *    - titulo:    Título que aparece al abrir el regalo.
  *    - tipo:      Etiqueta del regalo (ej. "Carta", "Cupón", "Sorpresa", "Canción", "Recuerdo").
- *    - tipoVista: (Opcional) "polaroids", "abrazo" o "vinilo" para vistas interactivas especiales.
+ *    - tipoVista: (Opcional) "polaroids", "abrazo", "vinilo" o "frasco" para vistas interactivas especiales.
  *    - fragmentoVinilo: (Opcional) 1, 2 o 3 para otorgar un fragmento coleccionable rumbo al Día 23.
  *    - mensaje:   Texto del día. Usa comillas invertidas (`...`) para escribir
  *                 varios párrafos o saltos de línea libremente.
@@ -109,9 +109,20 @@ Nunca dudes de que sí quiero estar contigo, hoy y todos los días que vienen. T
   {
     dia: 5,
     especial: false,
-    titulo: "Sorpresa del día 5",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
+    titulo: "Frasco de estrellas",
+    tipo: "Cumplidos",
+    tipoVista: "frasco",
+    notas: [
+      "Me encanta cómo se te iluminan los ojos cuando me cuentas algo que te emociona.",
+      "Amo tu risa, sobre todo cuando nos reímos de puras tonterías que nadie más entendería.",
+      "Me fascina cómo haces que hasta un plan improvisado en el carro se vuelva mi momento favorito de la semana.",
+      "Me encanta la paz que siento cuando simplemente estamos juntos, aunque no estemos diciendo nada.",
+      "Admiro muchísimo lo fuerte que eres, incluso en los días en los que sientes que no puedes con todo.",
+      "Me encanta tu pelo precioso y rojo, eres mi rosita fresita, mi niña.",
+      "Y aunque sé que a veces te hago enojar y luego reír, eres lo mejor que me ha pasado en la vida y agradezco cada segundo, minuto y momento que paso contigo, mi amor."
+    ],
+    mensajeFinal: "Estas son solo 7, pero la verdad es que me faltaría un frasco gigante para meter todo lo que me encanta de ti. Te amo muchísimo.",
+    mensaje: "",
     imagen: "",
     linkTexto: "",
     linkUrl: ""
