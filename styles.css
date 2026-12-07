@@ -1,53 +1,56 @@
 /* ============================================================
    HASTA EL 24 — TARJETA FÍSICA DE ADVIENTO (BENTO VERTICAL)
-   PALETA: NOCHE ESTRELLADA (AZUL MEDIANOCHE, MORADO, PLATEADO Y AMARILLO)
+   PALETA: PANADERÍA DE JENGIBRE (CÁLIDA, DULCE Y NAVIDEÑA)
    ============================================================ */
 
 :root {
-  --bg-deep: #070B19;
-  --card-surface: #0F172A;
-  --tile-dark: #0A1024;
-  --topbar-bg: #080D1E;
+  --bg-deep: #160E0A;
+  --card-surface: #211510;
+  --tile-dark: #1A100C;
+  --topbar-bg: #1B110C;
 
-  /* Colores Noche Estrellada: azul medianoche, índigo, morado nocturno y plateado */
-  --midnight-blue: #111C38;
-  --indigo-night: #1E2952;
-  --indigo-deep: #1E3A5F;
-  --purple-night: #3B1E54;
-  --purple-deep-star: #2A143D;
-  --purple-stellar: #432366;
-  --silver-bright: #E2E8F0;
-  --silver-dot: #CBD5E1;
-  --silver-border: #94A3B8;
-  --porcelain-border: #94A3B8;
+  /* Colores Panadería de Jengibre: chocolate, café galleta, caramelo y glaseado */
+  --cookie-brown: #6B3E26;
+  --cookie-cinnamon: #8A4F2B;
+  --cookie-choco: #3B2316;
+  --cinnamon-line: #B86B35;
+  --candy-red: #C83232;
+  --candy-sweet: #9E2A2B;
+  --candy-solid: #8E2424;
+  --icing-cream: #EAD7C3;
+  --icing-border: #F5E6D3;
+  --icing-white: #FFF8F0;
+  --porcelain-border: #F5E6D3;
 
   /* Variables auxiliares para coherencia de cintas y detalles en vistas previas */
-  --lavender-soft: #94A3B8;
-  --petal-deep: #3B1E54;
-  --petal-soft: #CBD5E1;
+  --lavender-soft: #F5E6D3;
+  --petal-deep: #9E2A2B;
+  --petal-soft: #F4A261;
+  --silver-bright: #FFF8F0;
+  --silver-dot: #EAD7C3;
 
-  /* Acento amarillo estrella cálido (#FACC15 a #EAB308) + plateado (#E2E8F0) */
-  --sunflower: #FACC15;
-  --sunflower-deep: #EAB308;
-  --sunflower-dot: #FACC15;
-  --spark-yellow: #FEF08A;
-  --accent-yellow: #FACC15;
-  --accent-gold: #EAB308;
-  --pure-white: #F8FAFC;
-  --cream: #F8FAFC;
+  /* Acento dorado miel/canela (#F4A261 a #E07A2F) + blanco glaseado (#FFF8F0) */
+  --sunflower: #F4A261;
+  --sunflower-deep: #E07A2F;
+  --sunflower-dot: #F4A261;
+  --spark-yellow: #F4A261;
+  --accent-yellow: #F4A261;
+  --accent-gold: #E07A2F;
+  --pure-white: #FFF8F0;
+  --cream: #FFF8F0;
 
   /* Conservados para detalles retro de la vista Polaroids del Día 2 */
-  --kodak-gold: #FACC15;
-  --burnt-orange: #EAB308;
-  --burnt-deep: #92400E;
+  --kodak-gold: #F4A261;
+  --burnt-orange: #E07A2F;
+  --burnt-deep: #8A4F2B;
 
   /* Conservados para el sobre morado del Día 1 */
   --purple-bright: #6D28D9;
   --purple-deep: #4C1D95;
 
-  --text-primary: #F8FAFC;
-  --text-secondary: #E2E8F0;
-  --text-muted: #94A3B8;
+  --text-primary: #FFF8F0;
+  --text-secondary: #EAD7C3;
+  --text-muted: #BDA38D;
 
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-hand: "Caveat", "Playfair Display", cursive;
@@ -77,9 +80,9 @@ body {
   font-family: var(--font-sans);
   color: var(--text-primary);
   background:
-    radial-gradient(ellipse 80% 50% at 14% 0%, rgba(59, 30, 84, 0.34), transparent 65%),
-    radial-gradient(ellipse 75% 50% at 88% 12%, rgba(30, 58, 95, 0.34), transparent 65%),
-    radial-gradient(ellipse 70% 55% at 50% 100%, rgba(42, 20, 61, 0.34), transparent 72%),
+    radial-gradient(ellipse 80% 50% at 14% 0%, rgba(138, 79, 43, 0.3), transparent 65%),
+    radial-gradient(ellipse 75% 50% at 88% 12%, rgba(158, 42, 43, 0.2), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 50% 100%, rgba(244, 162, 97, 0.14), transparent 72%),
     var(--bg-deep);
   overflow-x: hidden;
   line-height: 1.5;
@@ -161,16 +164,16 @@ html.skip-intro #gift-intro {
   width: 50.2%;
   background-color: var(--bg-deep);
   background-image:
-    radial-gradient(circle, rgba(254, 240, 138, 0.44) 1.2px, transparent 1.8px),
-    radial-gradient(circle, rgba(226, 232, 240, 0.36) 1.05px, transparent 1.65px),
+    radial-gradient(circle, rgba(255, 248, 240, 0.38) 1.2px, transparent 1.8px),
+    radial-gradient(circle, rgba(244, 162, 97, 0.34) 1.05px, transparent 1.65px),
     repeating-linear-gradient(
       135deg,
-      rgba(148, 163, 184, 0.11) 0px,
-      rgba(148, 163, 184, 0.11) 2px,
+      rgba(245, 230, 211, 0.1) 0px,
+      rgba(245, 230, 211, 0.1) 2px,
       transparent 2px,
       transparent 26px
     ),
-    radial-gradient(ellipse 95% 75% at 50% 42%, rgba(59, 30, 84, 0.46), rgba(30, 41, 82, 0.38) 52%, rgba(7, 11, 25, 0.99) 92%);
+    radial-gradient(ellipse 95% 75% at 50% 42%, rgba(107, 62, 38, 0.56), rgba(59, 35, 22, 0.48) 52%, rgba(22, 14, 10, 0.99) 92%);
   background-size: 46px 46px, 34px 34px, 100% 100%, 100% 100%;
   background-position: 8px 10px, 22px 26px, 0 0, 0 0;
   contain: strict;
@@ -322,7 +325,7 @@ html.skip-intro #gift-intro {
   border-radius: 14px;
   background: linear-gradient(180deg, #F8FAFC 0%, #EEF2F6 100%);
   border: 1.5px solid rgba(242, 201, 76, 0.8);
-  outline: 1px dashed rgba(30, 58, 95, 0.38);
+  outline: 1px dashed rgba(122, 18, 28, 0.42);
   outline-offset: -6px;
   box-shadow:
     0 14px 32px rgba(0, 0, 0, 0.62),
@@ -502,7 +505,7 @@ html.skip-intro #gift-intro {
   height: 520px;
   top: -190px;
   left: -170px;
-  background: radial-gradient(circle, rgba(67, 35, 102, 0.28) 0%, rgba(59, 30, 84, 0.14) 44%, transparent 72%);
+  background: radial-gradient(circle, rgba(138, 79, 43, 0.28) 0%, rgba(107, 62, 38, 0.14) 44%, transparent 72%);
 }
 
 .ambient-glow--blue {
@@ -510,7 +513,7 @@ html.skip-intro #gift-intro {
   height: 540px;
   bottom: -210px;
   right: -180px;
-  background: radial-gradient(circle, rgba(30, 58, 95, 0.3) 0%, rgba(17, 28, 56, 0.16) 46%, transparent 72%);
+  background: radial-gradient(circle, rgba(158, 42, 43, 0.22) 0%, rgba(244, 162, 97, 0.12) 46%, transparent 72%);
 }
 
 /* ============================================================
@@ -626,7 +629,7 @@ html.skip-intro #gift-intro {
 }
 
 .sound-btn:hover {
-  background: rgba(59, 30, 84, 0.56);
+  background: rgba(122, 18, 28, 0.6);
   border-color: var(--sunflower);
   transform: scale(1.04);
 }
@@ -700,24 +703,24 @@ html.skip-intro #gift-intro {
   padding: 10px;
   border-radius: 26px;
   background:
-    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(226, 232, 240, 0.08), transparent 65%),
+    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(244, 162, 97, 0.12), transparent 65%),
     var(--card-surface);
-  border: 1px solid rgba(148, 163, 184, 0.52);
+  border: 1px solid #F5E6D3;
   box-shadow:
-    0 24px 64px rgba(3, 5, 14, 0.78),
-    0 0 28px rgba(148, 163, 184, 0.16),
-    inset 0 1px 0 rgba(226, 232, 240, 0.18);
+    0 24px 64px rgba(10, 6, 4, 0.8),
+    0 0 28px rgba(244, 162, 97, 0.14),
+    inset 0 1px 0 rgba(255, 248, 240, 0.16);
 }
 
-/* Marco interior decorativo punteado plateado (#94A3B8) y destello estelar */
+/* Marco interior decorativo punteado blanco glaseado (#F5E6D3) */
 .postcard__frame {
   position: relative;
   border-radius: 19px;
   padding: 20px 10px 16px;
-  border: 1.5px dashed rgba(148, 163, 184, 0.42);
+  border: 1.5px dashed rgba(245, 230, 211, 0.44);
   box-shadow:
-    inset 0 0 0 4px rgba(15, 23, 42, 0.94),
-    inset 0 0 0 5px rgba(250, 204, 21, 0.22);
+    inset 0 0 0 4px rgba(33, 21, 16, 0.94),
+    inset 0 0 0 5px rgba(244, 162, 97, 0.24);
 }
 
 .postcard__corner {
@@ -863,48 +866,48 @@ html.skip-intro #gift-intro {
 }
 
 /* ============================================================
-   5 ESTILOS DE PAPEL "NOCHE ESTRELLADA" (AZUL MEDIANOCHE, MORADO, PLATEADO Y AMARILLO)
+   5 ESTILOS DE PAPEL "PANADERÍA DE JENGIBRE" (CÁLIDA, DULCE Y NAVIDEÑA)
    ============================================================ */
 
-/* Estilo 1 (puntitos): azul medianoche (#111C38) con puntos en plateado (#CBD5E1) y amarillo estrella (#FACC15) */
+/* Estilo 1 (puntitos): café galleta (#6B3E26) con puntos en blanco glaseado (#FFF8F0) y rojo caramelo (#C83232) */
 .paper--dots {
-  background-color: #111C38;
+  background-color: #6B3E26;
   background-image:
-    radial-gradient(circle, #CBD5E1 2px, transparent 2.4px),
-    radial-gradient(circle, #FACC15 1.85px, transparent 2.25px),
-    linear-gradient(145deg, #162447 0%, #111C38 100%);
-  background-size: 20px 20px, 16px 16px, 100% 100%;
-  background-position: 0 0, 9px 9px, 0 0;
+    radial-gradient(circle, #FFF8F0 2px, transparent 2.4px),
+    radial-gradient(circle, #C83232 2px, transparent 2.4px),
+    linear-gradient(145deg, #79482D 0%, #6B3E26 100%);
+  background-size: 20px 20px, 18px 18px, 100% 100%;
+  background-position: 0 0, 10px 10px, 0 0;
 }
 
-/* Estilo 2 (rayas verticales): morado nocturno (#3B1E54) y azul índigo (#1E2952) */
+/* Estilo 2 (rayas verticales): bastón de caramelo elegante entre rojo dulce (#9E2A2B) y crema (#EAD7C3) con líneas finas café */
 .paper--stripes {
-  background-color: #1E2952;
+  background-color: #9E2A2B;
   background-image: repeating-linear-gradient(
     90deg,
-    #1E2952 0px,
-    #1E2952 12px,
-    #3B1E54 12px,
-    #3B1E54 24px,
-    rgba(226, 232, 240, 0.18) 24px,
-    rgba(226, 232, 240, 0.18) 25.5px,
-    #1E2952 25.5px,
-    #1E2952 36px
+    #9E2A2B 0px,
+    #9E2A2B 12px,
+    #3B2316 12px,
+    #3B2316 13.5px,
+    #EAD7C3 13.5px,
+    #EAD7C3 23.5px,
+    #3B2316 23.5px,
+    #3B2316 25px
   );
 }
 
-/* Estilo 3 (cuadros/tartán): morado profundo (#2A143D) con líneas en plateado (#94A3B8) y azul noche (#0F172A) */
+/* Estilo 3 (cuadros/tartán): café chocolate (#3B2316) con líneas en canela (#B86B35) y crema (#FFF8F0) */
 .paper--tartan {
-  background-color: #2A143D;
+  background-color: #3B2316;
   background-image:
     repeating-linear-gradient(
       90deg,
       transparent 0px,
       transparent 12px,
-      rgba(15, 23, 42, 0.56) 12px,
-      rgba(15, 23, 42, 0.56) 17.5px,
-      rgba(148, 163, 184, 0.42) 17.5px,
-      rgba(148, 163, 184, 0.42) 19px,
+      rgba(184, 107, 53, 0.56) 12px,
+      rgba(184, 107, 53, 0.56) 17.5px,
+      rgba(255, 248, 240, 0.42) 17.5px,
+      rgba(255, 248, 240, 0.42) 19px,
       transparent 19px,
       transparent 29px
     ),
@@ -912,65 +915,65 @@ html.skip-intro #gift-intro {
       0deg,
       transparent 0px,
       transparent 12px,
-      rgba(15, 23, 42, 0.5) 12px,
-      rgba(15, 23, 42, 0.5) 17.5px,
-      rgba(148, 163, 184, 0.36) 17.5px,
-      rgba(148, 163, 184, 0.36) 19px,
+      rgba(184, 107, 53, 0.48) 12px,
+      rgba(184, 107, 53, 0.48) 17.5px,
+      rgba(255, 248, 240, 0.34) 17.5px,
+      rgba(255, 248, 240, 0.34) 19px,
       transparent 19px,
       transparent 29px
     );
 }
 
-/* Estilo 4A (sólido limpio — casillas 3, 13, 18 y 19): azul índigo profundo (#1E3A5F) uniforme */
+/* Estilo 4A (sólido limpio — casillas 3, 13, 18 y 19): galleta canela (#8A4F2B) uniforme */
 .paper--solid-blue,
 .paper--solid-camera {
-  background-color: #1E3A5F;
+  background-color: #8A4F2B;
   background-image: none;
 }
 
-/* Estilo 4B (sólido limpio — casillas 6, 11 y 17): morado estelar (#432366) uniforme */
+/* Estilo 4B (sólido limpio — casillas 6, 11 y 17): rojo caramelo (#8E2424) uniforme */
 .paper--solid-purple,
 .paper--solid-amber {
-  background-color: #432366;
+  background-color: #8E2424;
   background-image: none;
 }
 
-/* Estilo 5 (noche estrellada): azul casi negro (#0A1024) con constelaciones/estrellitas en plateado y amarillo */
+/* Estilo 5 (noche de horno): chocolate muy oscuro (#1A100C) con destellos cálidos en azúcar glass y dorado (#F4A261) */
 .paper--noir {
-  background-color: #0A1024;
+  background-color: #1A100C;
   background-image:
-    radial-gradient(circle, rgba(226, 232, 240, 0.72) 1.1px, transparent 1.65px),
-    radial-gradient(circle, rgba(250, 204, 21, 0.74) 1.2px, transparent 1.75px),
-    radial-gradient(circle, rgba(254, 240, 138, 0.52) 0.9px, transparent 1.4px);
+    radial-gradient(circle, rgba(255, 248, 240, 0.72) 1.1px, transparent 1.65px),
+    radial-gradient(circle, rgba(244, 162, 97, 0.82) 1.25px, transparent 1.8px),
+    radial-gradient(circle, rgba(224, 122, 47, 0.52) 0.9px, transparent 1.4px);
   background-size: 24px 24px, 19px 19px, 31px 31px;
   background-position: 4px 5px, 13px 14px, 8px 2px;
-  border-color: rgba(148, 163, 184, 0.34);
+  border-color: rgba(245, 230, 211, 0.34);
 }
 
-/* Día 24 ("Nochebuena"): amarillo estrella cálido (#FACC15 a #EAB308) + detalles en plateado (#E2E8F0) */
+/* Día 24 ("Nochebuena"): dorado miel/canela (#F4A261 a #E07A2F) + detalles blanco glaseado (#FFF8F0) */
 .paper--nochebuena {
-  background-color: #FACC15;
+  background-color: #F4A261;
   background-image:
     repeating-linear-gradient(
       -34deg,
-      rgba(226, 232, 240, 0.22) 0px,
-      rgba(226, 232, 240, 0.22) 9px,
+      rgba(255, 248, 240, 0.24) 0px,
+      rgba(255, 248, 240, 0.24) 9px,
       transparent 9px,
       transparent 20px
     ),
-    linear-gradient(135deg, #FACC15 0%, #F4BF10 52%, #EAB308 100%);
-  border-color: #E2E8F0;
+    linear-gradient(135deg, #F4A261 0%, #EA8E48 52%, #E07A2F 100%);
+  border-color: #FFF8F0;
   box-shadow:
-    inset 0 1px 0 rgba(248, 250, 252, 0.74),
-    0 10px 26px rgba(3, 5, 14, 0.52),
-    0 0 26px rgba(250, 204, 21, 0.44);
+    inset 0 1px 0 rgba(255, 248, 240, 0.76),
+    0 10px 26px rgba(10, 6, 4, 0.56),
+    0 0 28px rgba(244, 162, 97, 0.48);
 }
 
 /* ============================================================
    ELEMENTOS INTERNOS DE CADA CASILLA BENTO
    ============================================================ */
 
-/* Arriba a la izquierda: pastilla blanco plateado (#F8FAFC) con número oscuro (#0F172A) */
+/* Arriba a la izquierda: pastilla blanco glaseado (#FFF8F0) con número en chocolate oscuro (#211510) */
 .bento-tile__num {
   position: absolute;
   top: 6px;
@@ -983,13 +986,13 @@ html.skip-intro #gift-intro {
   height: 22px;
   padding: 0 8px;
   border-radius: 999px;
-  background: #F8FAFC;
-  color: #0F172A;
+  background: #FFF8F0;
+  color: #211510;
   font-family: var(--font-display);
   font-size: 0.88rem;
   font-weight: 700;
   line-height: 1;
-  box-shadow: 0 2px 7px rgba(7, 11, 25, 0.4);
+  box-shadow: 0 2px 7px rgba(22, 14, 10, 0.42);
 }
 
 .bento-tile--day1 .bento-tile__num {
@@ -1007,11 +1010,11 @@ html.skip-intro #gift-intro {
   height: 52px;
   padding: 0 14px;
   border-radius: 15px;
-  background: #F8FAFC;
-  color: #0F172A;
+  background: #FFF8F0;
+  color: #211510;
   font-size: clamp(1.75rem, 6.4vw, 2.3rem);
   font-weight: 800;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+  box-shadow: 0 4px 12px rgba(33, 21, 16, 0.3);
 }
 
 /* Arriba a la derecha: candado, estrella o check dorado */
@@ -1070,7 +1073,7 @@ html.skip-intro #gift-intro {
   color: var(--sunflower);
 }
 
-/* Abajo a la derecha: ícono SVG navideño/mágico minimalista (#F8FAFC en casillas oscuras) */
+/* Abajo a la derecha: ícono SVG navideño/mágico minimalista (#FFF8F0 en casillas oscuras) */
 .bento-tile__art {
   position: absolute;
   right: 7px;
@@ -1078,9 +1081,14 @@ html.skip-intro #gift-intro {
   z-index: 1;
   width: 30px;
   height: 30px;
-  color: #F8FAFC;
+  color: #FFF8F0;
   pointer-events: none;
   transition: transform 0.2s ease;
+}
+
+.paper--stripes .bento-tile__art {
+  color: #FFF8F0;
+  filter: drop-shadow(0 1px 3px rgba(33, 21, 16, 0.78));
 }
 
 .bento-tile__art svg {
@@ -1090,7 +1098,7 @@ html.skip-intro #gift-intro {
 }
 
 .paper--noir .bento-tile__art {
-  color: var(--spark-yellow);
+  color: #F4A261;
 }
 
 .bento-tile--day1 .bento-tile__art {
@@ -1100,13 +1108,13 @@ html.skip-intro #gift-intro {
   height: 44px;
 }
 
-/* Casilla 24 clara (amarillo estrella): ícono oscuro #0F172A para máximo contraste */
+/* Casilla 24 clara (dorado miel/canela): ícono chocolate oscuro #211510 para máximo contraste */
 .bento-tile--day24 .bento-tile__art {
   right: 14px;
   bottom: 44px;
   width: 58px;
   height: 58px;
-  color: #0F172A;
+  color: #211510;
 }
 
 /* Contador compacto y discreto si está bloqueada */
@@ -1149,7 +1157,7 @@ html.skip-intro #gift-intro {
   font-size: 0.64rem;
 }
 
-/* Pastilla oscura "Nochebuena" del Día 24 en azul noche #0F172A con blanco plateado #F8FAFC */
+/* Pastilla "Nochebuena" del Día 24 en chocolate oscuro (#211510) con blanco glaseado (#FFF8F0) */
 .bento-tile__nochebuena {
   position: absolute;
   left: 10px;
@@ -1161,9 +1169,9 @@ html.skip-intro #gift-intro {
   justify-content: center;
   padding: 5px 12px;
   border-radius: 999px;
-  background: #0F172A;
-  color: #F8FAFC;
-  border: 1px solid rgba(226, 232, 240, 0.36);
+  background: #211510;
+  color: #FFF8F0;
+  border: 1px solid rgba(255, 248, 240, 0.45);
   font-family: var(--font-display);
   font-style: italic;
   font-size: 0.9rem;
@@ -1323,8 +1331,8 @@ html.skip-intro #gift-intro {
   font-size: 0.86rem;
   font-weight: 500;
   color: var(--cream);
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.97), rgba(59, 30, 84, 0.94));
-  border: 1px solid rgba(250, 204, 21, 0.56);
+  background: linear-gradient(135deg, rgba(33, 21, 16, 0.97), rgba(107, 62, 38, 0.94));
+  border: 1px solid rgba(244, 162, 97, 0.65);
   box-shadow:
     0 12px 30px rgba(0, 0, 0, 0.64),
     0 0 20px rgba(242, 201, 76, 0.2);
@@ -1381,10 +1389,10 @@ html.skip-intro #gift-intro {
   padding: 26px 22px 20px;
   border-radius: 26px;
   background:
-    radial-gradient(circle at 85% 0%, rgba(250, 204, 21, 0.14), transparent 55%),
-    radial-gradient(circle at 12% 100%, rgba(59, 30, 84, 0.32), transparent 55%),
-    linear-gradient(160deg, var(--card-surface) 0%, #070B19 100%);
-  border: 1px solid rgba(148, 163, 184, 0.36);
+    radial-gradient(circle at 85% 0%, rgba(244, 162, 97, 0.16), transparent 55%),
+    radial-gradient(circle at 12% 100%, rgba(107, 62, 38, 0.34), transparent 55%),
+    linear-gradient(160deg, var(--card-surface) 0%, #160E0A 100%);
+  border: 1px solid rgba(245, 230, 211, 0.42);
   box-shadow:
     inset 0 1px 0 rgba(248, 250, 252, 0.1),
     0 24px 60px rgba(0, 0, 0, 0.78),
@@ -1406,9 +1414,9 @@ html.skip-intro #gift-intro {
 .modal__panel[data-special="true"] {
   border-color: rgba(242, 201, 76, 0.65);
   background:
-    radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.16), transparent 50%),
-    radial-gradient(circle at 88% 12%, rgba(67, 35, 102, 0.28), transparent 56%),
-    linear-gradient(160deg, #131D36 0%, #070B19 100%);
+    radial-gradient(circle at 50% 0%, rgba(244, 162, 97, 0.2), transparent 50%),
+    radial-gradient(circle at 88% 12%, rgba(158, 42, 43, 0.24), transparent 56%),
+    linear-gradient(160deg, #2A1B14 0%, #160E0A 100%);
   box-shadow:
     inset 0 1px 0 rgba(242, 201, 76, 0.26),
     0 24px 64px rgba(0, 0, 0, 0.78),
@@ -1489,8 +1497,8 @@ html.skip-intro #gift-intro {
   font-size: 0.74rem;
   font-weight: 600;
   color: var(--cream);
-  background: rgba(59, 30, 84, 0.66);
-  border: 1px solid rgba(250, 204, 21, 0.44);
+  background: rgba(122, 18, 28, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.54);
 }
 
 .modal__close {
@@ -1500,8 +1508,8 @@ html.skip-intro #gift-intro {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  background: rgba(7, 11, 25, 0.78);
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  background: rgba(11, 9, 10, 0.78);
   color: var(--text-secondary);
   cursor: pointer;
   flex-shrink: 0;
@@ -1509,7 +1517,7 @@ html.skip-intro #gift-intro {
 }
 
 .modal__close:hover {
-  background: rgba(59, 30, 84, 0.62);
+  background: rgba(122, 18, 28, 0.65);
   color: var(--cream);
   border-color: var(--sunflower);
 }
@@ -1640,35 +1648,43 @@ html.skip-intro #gift-intro {
 }
 
 /* ============================================================
-   CONTROL DE MODOS DEL MODAL (ESTÁNDAR / CARTA / POLAROIDS / ABRAZO / VINILO / FRASCO)
+   CONTROL DE MODOS DEL MODAL (ESTÁNDAR / CARTA / POLAROIDS / ABRAZO / VINILO / FRASCO / TRAGAPERRAS / JENGIBRE)
    ============================================================ */
 
 .modal[data-mode="carta"] .modal__panel,
 .modal[data-mode="polaroids"] .modal__panel,
 .modal[data-mode="abrazo"] .modal__panel,
 .modal[data-mode="vinilo"] .modal__panel,
-.modal[data-mode="frasco"] .modal__panel {
+.modal[data-mode="frasco"] .modal__panel,
+.modal[data-mode="tragaperras"] .modal__panel,
+.modal[data-mode="jengibre"] .modal__panel {
   display: none;
 }
 
 .modal[data-mode="polaroids"] .letter-stage,
 .modal[data-mode="abrazo"] .letter-stage,
 .modal[data-mode="vinilo"] .letter-stage,
-.modal[data-mode="frasco"] .letter-stage {
+.modal[data-mode="frasco"] .letter-stage,
+.modal[data-mode="tragaperras"] .letter-stage,
+.modal[data-mode="jengibre"] .letter-stage {
   display: none;
 }
 
 .modal[data-mode="carta"] .polaroid-stage,
 .modal[data-mode="abrazo"] .polaroid-stage,
 .modal[data-mode="vinilo"] .polaroid-stage,
-.modal[data-mode="frasco"] .polaroid-stage {
+.modal[data-mode="frasco"] .polaroid-stage,
+.modal[data-mode="tragaperras"] .polaroid-stage,
+.modal[data-mode="jengibre"] .polaroid-stage {
   display: none;
 }
 
 .modal[data-mode="carta"] .hug-stage,
 .modal[data-mode="polaroids"] .hug-stage,
 .modal[data-mode="vinilo"] .hug-stage,
-.modal[data-mode="frasco"] .hug-stage {
+.modal[data-mode="frasco"] .hug-stage,
+.modal[data-mode="tragaperras"] .hug-stage,
+.modal[data-mode="jengibre"] .hug-stage {
   display: none;
 }
 
@@ -1676,7 +1692,9 @@ html.skip-intro #gift-intro {
 .modal[data-mode="carta"] .vinyl-stage,
 .modal[data-mode="polaroids"] .vinyl-stage,
 .modal[data-mode="abrazo"] .vinyl-stage,
-.modal[data-mode="frasco"] .vinyl-stage {
+.modal[data-mode="frasco"] .vinyl-stage,
+.modal[data-mode="tragaperras"] .vinyl-stage,
+.modal[data-mode="jengibre"] .vinyl-stage {
   display: none;
 }
 
@@ -1684,7 +1702,29 @@ html.skip-intro #gift-intro {
 .modal[data-mode="carta"] .jar-stage,
 .modal[data-mode="polaroids"] .jar-stage,
 .modal[data-mode="abrazo"] .jar-stage,
-.modal[data-mode="vinilo"] .jar-stage {
+.modal[data-mode="vinilo"] .jar-stage,
+.modal[data-mode="tragaperras"] .jar-stage,
+.modal[data-mode="jengibre"] .jar-stage {
+  display: none;
+}
+
+.modal[data-mode="standard"] .slot-stage,
+.modal[data-mode="carta"] .slot-stage,
+.modal[data-mode="polaroids"] .slot-stage,
+.modal[data-mode="abrazo"] .slot-stage,
+.modal[data-mode="vinilo"] .slot-stage,
+.modal[data-mode="frasco"] .slot-stage,
+.modal[data-mode="jengibre"] .slot-stage {
+  display: none;
+}
+
+.modal[data-mode="standard"] .ginger-stage,
+.modal[data-mode="carta"] .ginger-stage,
+.modal[data-mode="polaroids"] .ginger-stage,
+.modal[data-mode="abrazo"] .ginger-stage,
+.modal[data-mode="vinilo"] .ginger-stage,
+.modal[data-mode="frasco"] .ginger-stage,
+.modal[data-mode="tragaperras"] .ginger-stage {
   display: none;
 }
 
@@ -2267,7 +2307,7 @@ html.skip-intro #gift-intro {
 }
 
 .camera-scene__close:hover {
-  background: rgba(59, 30, 84, 0.54);
+  background: rgba(122, 18, 28, 0.54);
   color: var(--cream);
   border-color: var(--sunflower);
 }
@@ -2403,7 +2443,7 @@ html.skip-intro #gift-intro {
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--cream);
-  background: rgba(59, 30, 84, 0.56);
+  background: rgba(122, 18, 28, 0.56);
   border: 1px solid rgba(242, 201, 76, 0.44);
 }
 
@@ -2423,7 +2463,7 @@ html.skip-intro #gift-intro {
 }
 
 .polaroid-gallery__close:hover {
-  background: rgba(59, 30, 84, 0.54);
+  background: rgba(122, 18, 28, 0.54);
   color: var(--cream);
   border-color: var(--sunflower);
 }
@@ -2845,7 +2885,7 @@ html.skip-intro #gift-intro {
 }
 
 .hug-scene__close:hover {
-  background: rgba(59, 30, 84, 0.54);
+  background: rgba(122, 18, 28, 0.54);
   color: var(--cream);
   border-color: var(--sunflower);
 }
@@ -2877,7 +2917,7 @@ html.skip-intro #gift-intro {
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(59, 30, 84, 0.48) 0%, rgba(17, 17, 20, 0.94) 72%);
+  background: radial-gradient(circle, rgba(122, 18, 28, 0.48) 0%, rgba(17, 17, 20, 0.94) 72%);
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
@@ -3043,7 +3083,7 @@ html.skip-intro #gift-intro {
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--cream);
-  background: rgba(59, 30, 84, 0.56);
+  background: rgba(122, 18, 28, 0.56);
   border: 1px solid rgba(242, 201, 76, 0.42);
 }
 
@@ -3063,7 +3103,7 @@ html.skip-intro #gift-intro {
 }
 
 .hug-card__close:hover {
-  background: rgba(59, 30, 84, 0.54);
+  background: rgba(122, 18, 28, 0.54);
   color: var(--cream);
   border-color: var(--sunflower);
 }
@@ -3473,7 +3513,7 @@ html.skip-intro #gift-intro {
 }
 
 .vinyl-scene__close:hover {
-  background: rgba(59, 30, 84, 0.54);
+  background: rgba(122, 18, 28, 0.54);
   color: var(--cream);
   border-color: var(--sunflower);
 }
@@ -3758,7 +3798,7 @@ html.skip-intro #gift-intro {
   overflow: hidden;
   background:
     radial-gradient(ellipse 85% 36% at 50% 0%, rgba(242, 201, 76, 0.14), transparent 65%),
-    radial-gradient(circle at 12% 88%, rgba(59, 30, 84, 0.3), transparent 55%),
+    radial-gradient(circle at 12% 88%, rgba(122, 18, 28, 0.3), transparent 55%),
     linear-gradient(165deg, var(--card-surface) 0%, #09090C 100%);
   border: 1px solid rgba(226, 232, 240, 0.28);
   box-shadow:
@@ -3840,7 +3880,7 @@ html.skip-intro #gift-intro {
 }
 
 .vinyl-card__close:hover {
-  background: rgba(59, 30, 84, 0.54);
+  background: rgba(122, 18, 28, 0.54);
   color: var(--cream);
   border-color: var(--sunflower);
 }
@@ -5085,6 +5125,1423 @@ html.skip-intro #gift-intro {
 }
 
 /* ============================================================
+   VISTA INTERACTIVA "MÁQUINA TRAGAPERRAS" (tipoVista: "tragaperras")
+   ============================================================ */
+
+.slot-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.slot-card {
+  position: relative;
+  width: min(94vw, 520px);
+  max-height: calc(100dvh - 30px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 86% 36% at 50% 0%, rgba(250, 204, 21, 0.16), transparent 65%),
+    radial-gradient(circle at 12% 88%, rgba(122, 18, 28, 0.34), transparent 56%),
+    linear-gradient(165deg, #1A1315 0%, #0B090A 100%);
+  border: 1.5px solid #D4AF37;
+  box-shadow:
+    0 26px 68px rgba(0, 0, 0, 0.86),
+    0 0 42px rgba(212, 175, 55, 0.22);
+  animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  outline: none;
+}
+
+.slot-confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.slot-confetti-piece {
+  position: absolute;
+  top: -14px;
+  left: var(--x, 50%);
+  width: var(--w, 9px);
+  height: var(--h, 14px);
+  border-radius: var(--r, 2px);
+  background: var(--c, #FACC15);
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.45);
+  will-change: transform, opacity;
+  animation: slotConfettiFall var(--dur, 1800ms) cubic-bezier(0.18, 0.62, 0.38, 1) var(--delay, 0ms) forwards;
+}
+
+.slot-card__ribbon {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #7A121C, #D4AF37 28%, #FACC15 50%, #123524 74%, #7A121C);
+  flex-shrink: 0;
+}
+
+.slot-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 20px 11px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+  background: rgba(11, 9, 10, 0.8);
+  flex-shrink: 0;
+}
+
+.slot-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.slot-card__day {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.slot-card__special {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #161113;
+  background: linear-gradient(135deg, var(--sunflower), var(--sunflower-deep));
+}
+
+.slot-card__type {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cream);
+  background: rgba(122, 18, 28, 0.78);
+  border: 1px solid rgba(212, 175, 55, 0.56);
+}
+
+.slot-card__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  background: rgba(11, 9, 10, 0.78);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.slot-card__close:hover {
+  background: rgba(122, 18, 28, 0.72);
+  color: var(--cream);
+  border-color: var(--sunflower);
+}
+
+.slot-card__close:focus-visible {
+  outline: 2px solid var(--sunflower);
+  outline-offset: 2px;
+}
+
+.slot-card__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 18px 24px;
+  text-align: center;
+}
+
+.slot-card__scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.slot-card__scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.38);
+  border-radius: 999px;
+}
+
+.slot-card__intro {
+  margin-bottom: 14px;
+}
+
+.slot-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5.2vw, 1.95rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.18;
+  color: var(--cream);
+  text-shadow: 0 2px 18px rgba(250, 204, 21, 0.25);
+}
+
+/* Gabinete retro elegante de la máquina tragaperras */
+.slot-machine {
+  --reel-h: 76px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  padding-right: 26px;
+}
+
+.slot-cabinet {
+  position: relative;
+  width: min(76vw, 316px);
+  padding: 12px 12px 14px;
+  border-radius: 24px 24px 18px 18px;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(250, 204, 21, 0.22), transparent 65%),
+    linear-gradient(160deg, #8C1824 0%, #5F0D15 58%, #3B070C 100%);
+  border: 2.5px solid #D4AF37;
+  box-shadow:
+    inset 0 2px 0 rgba(250, 243, 224, 0.36),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.55),
+    0 18px 38px rgba(0, 0, 0, 0.72),
+    0 0 26px rgba(212, 175, 55, 0.2);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.slot-machine.is-jackpot .slot-cabinet {
+  border-color: #FACC15;
+  box-shadow:
+    inset 0 2px 0 rgba(250, 243, 224, 0.52),
+    0 18px 42px rgba(0, 0, 0, 0.72),
+    0 0 42px rgba(250, 204, 21, 0.62);
+}
+
+/* Marquesina superior con focos dorados */
+.slot-marquee {
+  padding: 6px 10px 7px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #1A1214 0%, #0E0A0B 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.78);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.slot-marquee__bulbs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.slot-marquee__bulbs span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FACC15;
+  box-shadow: 0 0 7px rgba(250, 204, 21, 0.9);
+  animation: slotBulbBlink 1.5s ease-in-out infinite;
+}
+
+.slot-marquee__bulbs span:nth-child(even) {
+  animation-delay: 0.75s;
+}
+
+.slot-machine.is-spinning .slot-marquee__bulbs span,
+.slot-machine.is-jackpot .slot-marquee__bulbs span {
+  animation-duration: 0.45s;
+}
+
+.slot-marquee__text {
+  margin: 4px 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #FACC15;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.65);
+}
+
+.slot-machine.is-jackpot .slot-marquee__text {
+  font-size: 0.86rem;
+  color: #FEF08A;
+  text-shadow: 0 0 16px rgba(250, 204, 21, 0.95);
+  animation: slotJackpotPulse 0.8s ease-in-out infinite;
+}
+
+/* Marco dorado y ventana de los 3 rodillos */
+.slot-bezel {
+  padding: 6px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #F5C542 0%, #B8860B 48%, #FACC15 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(250, 243, 224, 0.6),
+    0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+.slot-window {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 5px;
+  border-radius: 11px;
+  background: #140E10;
+  overflow: hidden;
+}
+
+/* Línea central de premio (payline) */
+.slot-payline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.85), rgba(250, 204, 21, 0.35), rgba(220, 38, 38, 0.85));
+  opacity: 0.48;
+}
+
+.slot-machine.is-jackpot .slot-payline {
+  opacity: 1;
+  height: 2.5px;
+  background: linear-gradient(90deg, #FACC15, #FAF3E0, #FACC15);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
+}
+
+/* Cada rodillo individual */
+.slot-reel {
+  position: relative;
+  height: var(--reel-h);
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #D6C6A8 0%,
+    #FAF3E0 22%,
+    #FFFDF7 50%,
+    #FAF3E0 78%,
+    #D6C6A8 100%
+  );
+  box-shadow:
+    inset 0 8px 12px rgba(22, 17, 19, 0.36),
+    inset 0 -8px 12px rgba(22, 17, 19, 0.36),
+    inset 0 0 0 1px rgba(212, 175, 55, 0.55);
+}
+
+.slot-reel__strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transform: translateY(0px);
+}
+
+.slot-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--reel-h);
+  flex-shrink: 0;
+  font-size: clamp(2.15rem, 8.2vw, 2.65rem);
+  line-height: 1;
+  user-select: none;
+  filter: drop-shadow(0 2px 3px rgba(22, 17, 19, 0.18));
+}
+
+.slot-tray {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.slot-tray__slot {
+  width: 68%;
+  height: 9px;
+  border-radius: 999px;
+  background: #0B090A;
+  border: 1px solid rgba(212, 175, 55, 0.56);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Palanca lateral derecha animada */
+.slot-lever {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-48%);
+  width: 30px;
+  height: 112px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.slot-lever:disabled {
+  cursor: not-allowed;
+}
+
+.slot-lever__mount {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 28px;
+  border-radius: 0 7px 7px 0;
+  background: linear-gradient(180deg, #F5C542, #9A7209, #D4AF37);
+  border: 1px solid rgba(250, 243, 224, 0.45);
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.slot-lever__arm {
+  position: absolute;
+  left: 8px;
+  bottom: 50%;
+  width: 22px;
+  height: 54px;
+  transform-origin: left bottom;
+  transform: rotate(8deg);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slot-lever.is-pulling .slot-lever__arm {
+  animation: slotLeverPull 0.64s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slot-lever__rod {
+  position: absolute;
+  left: 6px;
+  bottom: 0;
+  width: 5px;
+  height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #9A7209, #FAF3E0, #D4AF37);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.slot-lever__knob {
+  position: absolute;
+  left: 0;
+  top: -4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #FF6B7A 0%, #B91C1C 45%, #5F0D15 100%);
+  border: 1.5px solid #F5C542;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65), 0 0 10px rgba(250, 204, 21, 0.35);
+}
+
+/* Espacio de estado debajo de los rodillos */
+.slot-status {
+  margin: 2px auto 14px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 16px;
+  border-radius: 999px;
+  max-width: 100%;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--cream);
+  background: rgba(11, 9, 10, 0.82);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.slot-status.is-jackpot {
+  color: #161113;
+  font-weight: 800;
+  background: linear-gradient(135deg, #FEF08A 0%, #FACC15 55%, #D97706 100%);
+  border-color: #FAF3E0;
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.65);
+}
+
+.slot-controls {
+  margin-bottom: 4px;
+}
+
+/* Botón grande estilo palanca */
+.slot-pull-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(100%, 280px);
+  padding: 13px 22px;
+  border-radius: 15px;
+  border: 1.5px solid #FAF3E0;
+  background: linear-gradient(135deg, #FACC15 0%, #D4AF37 52%, #D97706 100%);
+  color: #161113;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 10px 26px rgba(250, 204, 21, 0.36);
+  transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+}
+
+.slot-pull-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.slot-pull-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.slot-pull-btn:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
+.slot-pull-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+/* Boleto Dorado VIP desplegable al ganar el JACKPOT */
+.vip-ticket {
+  position: relative;
+  margin-top: 16px;
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 251, 235, 0.5), transparent 46%),
+    radial-gradient(circle at 88% 100%, rgba(180, 123, 20, 0.38), transparent 52%),
+    linear-gradient(145deg, #FDE68A 0%, #FACC15 34%, #D4AF37 72%, #B47B14 100%);
+  color: #161113;
+  border: 2px solid #FAF3E0;
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.65),
+    0 0 34px rgba(250, 204, 21, 0.45);
+  animation: vipTicketReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Muescas laterales estilo boleto VIP físico */
+.vip-ticket::before,
+.vip-ticket::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #110C0E;
+  border: 1.5px solid #D4AF37;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.vip-ticket::before {
+  left: -12px;
+}
+
+.vip-ticket::after {
+  right: -12px;
+}
+
+.vip-ticket__banner {
+  padding: 8px 14px;
+  background: linear-gradient(90deg, #5F0D15, #8C1824 50%, #5F0D15);
+  color: #FEF08A;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid rgba(250, 243, 224, 0.5);
+}
+
+.vip-ticket__body {
+  padding: 18px 20px 14px;
+  border: 1.5px dashed rgba(22, 17, 19, 0.28);
+  margin: 10px 12px 12px;
+  border-radius: 13px;
+  background: rgba(255, 252, 240, 0.24);
+}
+
+.vip-ticket__kicker {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #5F0D15;
+}
+
+.vip-ticket__prize {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 4.4vw, 1.42rem);
+  font-weight: 800;
+  line-height: 1.22;
+  color: #161113;
+}
+
+.vip-ticket__divider {
+  width: 72%;
+  height: 1px;
+  margin: 12px auto;
+  background: linear-gradient(90deg, transparent, rgba(22, 17, 19, 0.42), transparent);
+}
+
+.vip-ticket__message {
+  margin: 0;
+  font-size: 0.91rem;
+  font-weight: 600;
+  line-height: 1.58;
+  color: #24171A;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.vip-ticket__meta {
+  margin-top: 12px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(22, 17, 19, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #5F0D15;
+}
+
+.vip-ticket__claim-wrap {
+  padding: 0 14px 14px;
+}
+
+.vip-ticket__whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 13px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #FAF3E0;
+  background: linear-gradient(135deg, #161113 0%, #7A121C 100%);
+  border: 1.5px solid rgba(250, 243, 224, 0.72);
+  box-shadow: 0 8px 20px rgba(22, 17, 19, 0.42);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.vip-ticket__whatsapp:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.vip-ticket__whatsapp:focus-visible {
+  outline: 2px solid #161113;
+  outline-offset: 2px;
+}
+
+.slot-card__actions {
+  margin-top: 14px;
+}
+
+.slot-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 13px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #161113;
+  background: linear-gradient(135deg, var(--sunflower), var(--sunflower-deep));
+}
+
+.slot-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px 15px;
+  border-top: 1px solid rgba(212, 175, 55, 0.24);
+  background: rgba(11, 9, 10, 0.88);
+  flex-shrink: 0;
+}
+
+.slot-card__stamp {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #D4AF37;
+}
+
+.slot-card__done-btn {
+  padding: 9px 18px;
+  border-radius: 11px;
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  background: rgba(30, 25, 27, 0.92);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.slot-card__done-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--sunflower);
+}
+
+.slot-card__done-btn.is-highlighted {
+  border-color: #FAF3E0;
+  background: linear-gradient(135deg, #FACC15 0%, #D97706 100%);
+  color: #161113;
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.56);
+  animation: jarDoneGlow 2s ease-in-out infinite;
+}
+
+.slot-card__done-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+@media (min-width: 520px) {
+  .slot-card__scroll {
+    padding: 22px 26px 28px;
+  }
+}
+
+/* ============================================================
+   VISTA INTERACTIVA "CASITA DE JENGIBRE ARMABLE" (tipoVista: "jengibre")
+   ============================================================ */
+
+.ginger-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ginger-card {
+  position: relative;
+  width: min(94vw, 520px);
+  max-height: calc(100dvh - 30px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 86% 36% at 50% 0%, rgba(244, 162, 97, 0.16), transparent 65%),
+    radial-gradient(circle at 12% 88%, rgba(107, 62, 38, 0.34), transparent 56%),
+    linear-gradient(165deg, #251711 0%, #160E0A 100%);
+  border: 1.5px solid rgba(245, 230, 211, 0.56);
+  box-shadow:
+    0 26px 68px rgba(10, 6, 4, 0.86),
+    0 0 38px rgba(244, 162, 97, 0.16);
+  animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  outline: none;
+}
+
+.ginger-card__ribbon {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #9E2A2B, #FFF8F0 28%, #F4A261 52%, #8A4F2B 78%, #9E2A2B);
+  flex-shrink: 0;
+}
+
+.ginger-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 20px 11px;
+  border-bottom: 1px solid rgba(245, 230, 211, 0.18);
+  background: rgba(22, 14, 10, 0.8);
+  flex-shrink: 0;
+}
+
+.ginger-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ginger-card__day {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.ginger-card__special {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #211510;
+  background: linear-gradient(135deg, var(--sunflower), var(--sunflower-deep));
+}
+
+.ginger-card__type {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cream);
+  background: rgba(158, 42, 43, 0.72);
+  border: 1px solid rgba(245, 230, 211, 0.48);
+}
+
+.ginger-card__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 230, 211, 0.28);
+  background: rgba(22, 14, 10, 0.78);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ginger-card__close:hover {
+  background: rgba(158, 42, 43, 0.65);
+  color: var(--cream);
+  border-color: var(--sunflower);
+}
+
+.ginger-card__close:focus-visible {
+  outline: 2px solid var(--sunflower);
+  outline-offset: 2px;
+}
+
+.ginger-card__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 18px 24px;
+  text-align: center;
+}
+
+.ginger-card__scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ginger-card__scroll::-webkit-scrollbar-thumb {
+  background: rgba(244, 162, 97, 0.36);
+  border-radius: 999px;
+}
+
+.ginger-card__intro {
+  margin-bottom: 12px;
+}
+
+.ginger-card__title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 5vw, 1.88rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.18;
+  color: var(--cream);
+  text-shadow: 0 2px 16px rgba(244, 162, 97, 0.24);
+}
+
+.ginger-card__progress {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sunflower);
+}
+
+/* Lienzo nevado centrado donde se arma la casita */
+.ginger-scene {
+  position: relative;
+  width: min(100%, 340px);
+  margin: 0 auto 12px;
+  padding: 10px 10px 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 78%, rgba(244, 162, 97, 0.14), transparent 58%),
+    linear-gradient(180deg, #1B1210 0%, #2B1B15 62%, #3A251B 100%);
+  border: 1.5px solid rgba(245, 230, 211, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 240, 0.14),
+    0 16px 34px rgba(10, 6, 4, 0.62);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.ginger-scene.is-drag-active {
+  border-color: rgba(244, 162, 97, 0.72);
+  box-shadow:
+    inset 0 0 24px rgba(244, 162, 97, 0.18),
+    0 16px 36px rgba(10, 6, 4, 0.64),
+    0 0 28px rgba(244, 162, 97, 0.28);
+}
+
+.ginger-scene.is-drop-near {
+  border-color: #FFF8F0;
+  transform: scale(1.018);
+  box-shadow:
+    inset 0 0 34px rgba(254, 240, 138, 0.26),
+    0 18px 38px rgba(10, 6, 4, 0.66),
+    0 0 38px rgba(244, 162, 97, 0.52);
+}
+
+.ginger-guide {
+  opacity: 0.78;
+  transition: opacity 0.35s ease, filter 0.25s ease;
+}
+
+.ginger-scene.is-drag-active .ginger-guide {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(244, 162, 97, 0.55));
+}
+
+.ginger-scene.is-drop-near .ginger-guide {
+  opacity: 1;
+  filter: drop-shadow(0 0 11px rgba(254, 240, 138, 0.88));
+}
+
+.ginger-scene.is-ready .ginger-guide {
+  opacity: 0;
+}
+
+.ginger-scene__sky-stars {
+  position: absolute;
+  inset: 0 0 30% 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 248, 240, 0.75) 1.2px, transparent 1.7px),
+    radial-gradient(circle, rgba(244, 162, 97, 0.72) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(255, 248, 240, 0.5) 0.9px, transparent 1.4px);
+  background-size: 64px 52px, 48px 44px, 38px 36px;
+  background-position: 10px 12px, 28px 6px, 16px 26px;
+  opacity: 0.78;
+}
+
+.ginger-sparkles {
+  position: absolute;
+  left: 50%;
+  bottom: 42px;
+  width: 0;
+  height: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.ginger-sparkle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: var(--size, 18px);
+  color: var(--c, #FEF08A);
+  text-shadow: 0 0 12px rgba(244, 162, 97, 0.9);
+  will-change: transform, opacity;
+  animation: gingerSparkleFly var(--dur, 950ms) cubic-bezier(0.18, 0.84, 0.32, 1) forwards;
+}
+
+/* Contenedor de coordenadas exactas 280x224 para alinear SVG + puerta 3D */
+.ginger-house {
+  position: relative;
+  width: 280px;
+  height: 224px;
+  margin: 0 auto;
+}
+
+.ginger-house__svg {
+  display: block;
+  width: 280px;
+  height: 224px;
+}
+
+/* Capas armables de la casita */
+.ginger-layer {
+  opacity: 0;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.ginger-layer.is-visible {
+  opacity: 1;
+}
+
+.ginger-layer--paredes.is-visible {
+  animation: gingerWallPop 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ginger-layer--techo.is-visible {
+  transform-origin: center top;
+  animation: gingerRoofDrop 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ginger-layer--puerta.is-visible {
+  transform-origin: center center;
+  animation: gingerFadePop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ginger-layer--dulces.is-visible {
+  transform-origin: center center;
+  animation: gingerCandyBounce 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ginger-layer--luces.is-visible {
+  animation: fadeIn 0.45s ease forwards;
+}
+
+/* Ventanas apagadas vs iluminadas cálidamente al encender Luces cálidas */
+.ginger-window-glass {
+  fill: #2A1914;
+  transition: fill 0.5s ease, filter 0.5s ease;
+}
+
+.ginger-scene.has-lights .ginger-window-glass {
+  fill: #FDE68A;
+  filter: drop-shadow(0 0 8px rgba(244, 162, 97, 0.92));
+}
+
+.ginger-snow-glow {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.ginger-scene.has-lights .ginger-snow-glow,
+.ginger-scene.is-door-open .ginger-snow-glow {
+  opacity: 0.72;
+}
+
+.ginger-smoke {
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+.ginger-scene.has-lights .ginger-smoke {
+  opacity: 1;
+  animation: gingerSmokeFloat 3.4s ease-in-out infinite;
+}
+
+.ginger-bulb--a {
+  animation: gingerBulbGlow 2s ease-in-out infinite;
+}
+
+.ginger-bulb--b {
+  animation: gingerBulbGlow 2s ease-in-out infinite 1s;
+}
+
+/* Puerta central interactiva con apertura 3D (rotateY) */
+.ginger-door {
+  position: absolute;
+  left: 118px;
+  top: 133px;
+  width: 44px;
+  height: 65px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 22px 22px 2px 2px;
+  cursor: default;
+  perspective: 440px;
+  z-index: 6;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ginger-scene.is-ready .ginger-door {
+  cursor: pointer;
+}
+
+.ginger-door:focus-visible {
+  outline: 2px solid var(--sunflower);
+  outline-offset: 4px;
+}
+
+.ginger-door__interior {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px 22px 2px 2px;
+  background: radial-gradient(circle at 50% 62%, #FFFBEB 0%, #FDE68A 42%, #E07A2F 100%);
+  overflow: visible;
+  box-shadow: inset 0 0 12px rgba(224, 122, 47, 0.75);
+}
+
+.ginger-door__glow {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.45);
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(254, 240, 138, 0.88) 0%,
+    rgba(244, 162, 97, 0.45) 45%,
+    transparent 74%
+  );
+  transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ginger-scene.is-door-open .ginger-door__glow {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.ginger-door__leaf {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px 22px 2px 2px;
+  background: linear-gradient(155deg, #7C4321 0%, #562B14 100%);
+  border: 2px solid #FFF8F0;
+  box-shadow: inset 0 0 0 2px rgba(200, 50, 50, 0.45);
+  transform-origin: left center;
+  transform: rotateY(0deg);
+  backface-visibility: visible;
+  transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.ginger-scene.is-ready:not(.is-door-open) .ginger-door__leaf {
+  box-shadow:
+    inset 0 0 0 2px rgba(244, 162, 97, 0.7),
+    0 0 18px rgba(254, 240, 138, 0.85);
+  animation: gingerDoorInvite 1.9s ease-in-out infinite;
+}
+
+.ginger-scene.is-door-open .ginger-door__leaf {
+  transform: rotateY(-112deg);
+  animation: none;
+}
+
+.ginger-door__heart {
+  font-size: 0.9rem;
+  color: #FFF8F0;
+  text-shadow: 0 1px 4px rgba(33, 21, 16, 0.65);
+  transform: translateY(-4px);
+}
+
+.ginger-door__knob {
+  position: absolute;
+  right: 6px;
+  top: 56%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFF8F0, #F4A261 65%, #B86B35);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Aviso suave debajo de la casita */
+.ginger-hint {
+  margin: 0 auto 12px;
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  max-width: 100%;
+  font-size: clamp(0.82rem, 3.4vw, 0.9rem);
+  font-weight: 600;
+  color: var(--cream);
+  background: rgba(22, 14, 10, 0.86);
+  border: 1px solid rgba(245, 230, 211, 0.34);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.ginger-hint.is-ready {
+  color: #211510;
+  font-weight: 700;
+  background: linear-gradient(135deg, #F4A261 0%, #E07A2F 100%);
+  border-color: #FFF8F0;
+  box-shadow: 0 0 22px rgba(244, 162, 97, 0.56);
+  animation: hintPulse 2s ease-in-out infinite;
+}
+
+.ginger-hint.is-opened {
+  animation: none;
+  border-color: rgba(244, 162, 97, 0.52);
+  color: var(--sunflower);
+}
+
+/* Bandeja inferior de 5 piezas arrastrables ilustradas en SVG */
+.ginger-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px;
+  border-radius: 18px;
+  background: rgba(16, 10, 7, 0.56);
+  border: 1px dashed rgba(245, 230, 211, 0.24);
+}
+
+.ginger-piece-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: calc(33.333% - 6px);
+  min-width: 96px;
+  max-width: 136px;
+  padding: 9px 7px 8px;
+  border-radius: 15px;
+  border: 1.5px solid rgba(245, 230, 211, 0.3);
+  background: linear-gradient(155deg, rgba(59, 35, 22, 0.88) 0%, rgba(33, 21, 16, 0.96) 100%);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 240, 0.16),
+    0 6px 14px rgba(10, 6, 4, 0.45);
+  transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+}
+
+.ginger-piece-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--sunflower);
+  box-shadow: 0 8px 18px rgba(244, 162, 97, 0.24);
+}
+
+.ginger-piece-btn:active {
+  cursor: grabbing;
+}
+
+.ginger-piece-btn:focus-visible {
+  outline: 2px solid var(--sunflower);
+  outline-offset: 2px;
+}
+
+/* Guía sutil para la siguiente pieza recomendada (sin bloquear las demás) */
+.ginger-piece-btn.is-suggested {
+  border-color: rgba(244, 162, 97, 0.84);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 240, 0.22),
+    0 0 16px rgba(244, 162, 97, 0.32);
+}
+
+.ginger-piece-btn.is-dragging-source {
+  opacity: 0.22;
+  transform: scale(0.95);
+}
+
+.ginger-piece-btn__art {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 38px;
+  pointer-events: none;
+}
+
+.ginger-piece-btn__art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 5px rgba(10, 6, 4, 0.55));
+}
+
+.ginger-piece-btn__label {
+  line-height: 1.18;
+  pointer-events: none;
+}
+
+/* Pieza flotante que sigue al dedo o cursor con zoom y sombra */
+.ginger-drag-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 260;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 10px 8px;
+  border-radius: 16px;
+  border: 1.5px solid #FFF8F0;
+  background: linear-gradient(155deg, rgba(107, 62, 38, 0.96) 0%, rgba(33, 21, 16, 0.98) 100%);
+  color: #FFF8F0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+  box-shadow:
+    0 20px 38px rgba(0, 0, 0, 0.65),
+    0 0 26px rgba(244, 162, 97, 0.48);
+  will-change: transform, opacity;
+}
+
+.ginger-drag-ghost.is-over-target {
+  border-color: #FEF08A;
+  box-shadow:
+    0 22px 42px rgba(0, 0, 0, 0.68),
+    0 0 34px rgba(254, 240, 138, 0.72);
+}
+
+/* Tarjeta con dedicatoria al abrir la puerta 3D */
+.ginger-letter {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 20px;
+  text-align: left;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 0%, rgba(244, 162, 97, 0.22), transparent 65%),
+    linear-gradient(155deg, rgba(59, 35, 22, 0.94) 0%, rgba(33, 21, 16, 0.98) 100%);
+  border: 1.5px solid rgba(245, 230, 211, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 240, 0.18),
+    0 14px 32px rgba(10, 6, 4, 0.56),
+    0 0 26px rgba(244, 162, 97, 0.18);
+  animation: vipTicketReveal 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ginger-letter__badge {
+  margin-bottom: 10px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sunflower);
+}
+
+.ginger-letter__message {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--cream);
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.ginger-card__actions {
+  margin-top: 14px;
+}
+
+.ginger-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 13px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #211510;
+  background: linear-gradient(135deg, var(--sunflower), var(--sunflower-deep));
+}
+
+.ginger-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px 15px;
+  border-top: 1px solid rgba(245, 230, 211, 0.18);
+  background: rgba(22, 14, 10, 0.88);
+  flex-shrink: 0;
+}
+
+.ginger-card__stamp {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+}
+
+.ginger-card__done-btn {
+  padding: 9px 18px;
+  border-radius: 11px;
+  border: 1px solid rgba(245, 230, 211, 0.42);
+  background: rgba(59, 35, 22, 0.92);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.ginger-card__done-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--sunflower);
+}
+
+.ginger-card__done-btn.is-highlighted {
+  border-color: #FFF8F0;
+  background: linear-gradient(135deg, #F4A261 0%, #E07A2F 100%);
+  color: #211510;
+  box-shadow: 0 0 22px rgba(244, 162, 97, 0.56);
+  animation: jarDoneGlow 2s ease-in-out infinite;
+}
+
+.ginger-card__done-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+@media (min-width: 520px) {
+  .ginger-card__scroll {
+    padding: 22px 26px 28px;
+  }
+}
+
+/* ============================================================
    ANIMACIONES COMPLETAS Y GIRO CONTINUO DEL VINILO
    ============================================================ */
 
@@ -5333,6 +6790,103 @@ html.skip-intro #gift-intro {
   }
   50% {
     box-shadow: 0 0 28px rgba(254, 240, 138, 0.85);
+  }
+}
+
+@keyframes slotBulbBlink {
+  0%, 100% { opacity: 0.35; transform: scale(0.88); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes slotLeverPull {
+  0% { transform: rotate(8deg); }
+  38% { transform: rotate(126deg); }
+  74% { transform: rotate(-4deg); }
+  100% { transform: rotate(8deg); }
+}
+
+@keyframes slotJackpotPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes slotConfettiFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 0px), 520px, 0) rotate(var(--spin, 520deg));
+  }
+}
+
+@keyframes vipTicketReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gingerWallPop {
+  0% { opacity: 0; transform: translateY(16px) scaleY(0.86); }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+@keyframes gingerRoofDrop {
+  0% { opacity: 0; transform: translateY(-28px) scale(0.96); }
+  72% { opacity: 1; transform: translateY(3px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes gingerFadePop {
+  0% { opacity: 0; transform: scale(0.86); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gingerCandyBounce {
+  0% { opacity: 0; transform: scale(0.75); }
+  65% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gingerBulbGlow {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+@keyframes gingerSmokeFloat {
+  0%, 100% { transform: translateY(0px); opacity: 0.75; }
+  50% { transform: translateY(-5px); opacity: 1; }
+}
+
+@keyframes gingerDoorInvite {
+  0%, 100% {
+    box-shadow: inset 0 0 0 2px rgba(244, 162, 97, 0.65), 0 0 12px rgba(254, 240, 138, 0.55);
+  }
+  50% {
+    box-shadow: inset 0 0 0 2px rgba(255, 248, 240, 0.9), 0 0 24px rgba(244, 162, 97, 0.95);
+  }
+}
+
+@keyframes gingerSparkleFly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.4) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), var(--dy, -95px)) scale(1.15) rotate(var(--rot, 40deg));
   }
 }
 

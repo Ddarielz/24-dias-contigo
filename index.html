@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#070B19">
+  <meta name="theme-color" content="#160E0A">
   <meta name="description" content="Calendario de Adviento hasta el 24 — Para Alejandra, de Erick.">
   <title>hasta el 24 · Para Alejandra</title>
 
@@ -15,7 +15,7 @@
     (function () {
       try {
         var p = new URLSearchParams(window.location.search);
-        if (p.get("intro") !== "1" && window.localStorage.getItem("envoltura_abierta_2026_12_05") === "true") {
+        if (p.get("intro") !== "1" && window.localStorage.getItem("envoltura_abierta_2026_12_07") === "true") {
           document.documentElement.classList.add("skip-intro");
         }
       } catch (e) {}
@@ -1056,6 +1056,432 @@
         <div class="jar-card__footer">
           <span class="jar-card__stamp" aria-hidden="true">NOCHE ESTRELLADA ✦ PARA TI</span>
           <button id="jar-done" class="jar-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "Máquina Tragaperras" (tipoVista: "tragaperras") -->
+    <div id="slot-stage" class="slot-stage" hidden>
+      <article id="slot-card" class="slot-card" tabindex="-1">
+        <!-- Capa de confeti dorado y rojo terciopelo para el JACKPOT -->
+        <div id="slot-confetti" class="slot-confetti" aria-hidden="true"></div>
+
+        <div class="slot-card__ribbon" aria-hidden="true"></div>
+
+        <div class="slot-card__header">
+          <div class="slot-card__meta">
+            <span id="slot-day-label" class="slot-card__day">Día 6 · 6 de diciembre</span>
+            <span id="slot-special-pill" class="slot-card__special" hidden>✦ Día especial</span>
+            <span id="slot-type-badge" class="slot-card__type">Juego</span>
+          </div>
+
+          <button id="slot-close" class="slot-card__close" type="button" aria-label="Cerrar máquina tragaperras">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="slot-card__scroll">
+          <div class="slot-card__intro">
+            <h2 id="slot-title" class="slot-card__title">Tu suerte hoy</h2>
+          </div>
+
+          <!-- Máquina tragaperras retro elegante (marco dorado y rojo terciopelo) -->
+          <div id="slot-machine" class="slot-machine">
+            <div class="slot-cabinet">
+              <!-- Marquesina superior con focos dorados -->
+              <div class="slot-marquee">
+                <div class="slot-marquee__bulbs" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div id="slot-marquee-text" class="slot-marquee__text">✦ CASINO DEL AMOR ✦</div>
+                <div class="slot-marquee__bulbs" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <!-- Ventana de los 3 rodillos -->
+              <div class="slot-bezel">
+                <div class="slot-window" aria-label="Rodillos de la máquina tragaperras">
+                  <span class="slot-payline" aria-hidden="true"></span>
+
+                  <div id="slot-reel-1" class="slot-reel">
+                    <div id="slot-strip-1" class="slot-reel__strip">
+                      <span class="slot-symbol">🍓</span>
+                    </div>
+                  </div>
+
+                  <div id="slot-reel-2" class="slot-reel">
+                    <div id="slot-strip-2" class="slot-reel__strip">
+                      <span class="slot-symbol">💎</span>
+                    </div>
+                  </div>
+
+                  <div id="slot-reel-3" class="slot-reel">
+                    <div id="slot-strip-3" class="slot-reel__strip">
+                      <span class="slot-symbol">⭐</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Base decorativa con ranura dorada -->
+              <div class="slot-tray" aria-hidden="true">
+                <span class="slot-tray__slot"></span>
+              </div>
+            </div>
+
+            <!-- Palanca lateral animada -->
+            <button id="slot-lever" class="slot-lever" type="button" aria-label="Jalar palanca de la máquina">
+              <span class="slot-lever__mount" aria-hidden="true"></span>
+              <span class="slot-lever__arm" aria-hidden="true">
+                <span class="slot-lever__rod"></span>
+                <span class="slot-lever__knob"></span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Letrero de estado / premio -->
+          <p id="slot-status" class="slot-status" aria-live="polite">¡Prueba tu suerte! Jala la palanca 🎰</p>
+
+          <!-- Botón grande estilo palanca -->
+          <div id="slot-controls" class="slot-controls">
+            <button id="slot-pull-btn" class="slot-pull-btn" type="button">🎰 Jalar palanca</button>
+          </div>
+
+          <!-- Boleto Dorado VIP (se despliega al sacar JACKPOT en el tiro 3) -->
+          <section id="slot-ticket" class="vip-ticket" aria-live="polite" hidden>
+            <div class="vip-ticket__banner">🎉 ¡JACKPOT! 🎉</div>
+
+            <div class="vip-ticket__body">
+              <span class="vip-ticket__kicker">BOLETO DORADO VIP · EDICIÓN OFICIAL</span>
+              <h3 id="slot-prize-title" class="vip-ticket__prize">✨ VALE POR 1 DESEO LIBRE ✨</h3>
+              <div class="vip-ticket__divider" aria-hidden="true"></div>
+              <p id="slot-message" class="vip-ticket__message"></p>
+              <div class="vip-ticket__meta" aria-hidden="true">
+                <span>N° 006 · VÁLIDO SIEMPRE</span>
+                <span>♥ DE ERICK</span>
+              </div>
+            </div>
+
+            <div id="slot-whatsapp-wrap" class="vip-ticket__claim-wrap" hidden>
+              <a id="slot-whatsapp-btn" class="vip-ticket__whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+                <span>Reclamar mi deseo por WhatsApp 💛</span>
+              </a>
+            </div>
+          </section>
+
+          <div id="slot-link-wrap" class="slot-card__actions" hidden>
+            <a id="slot-link" class="slot-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="slot-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="slot-card__footer">
+          <span class="slot-card__stamp" aria-hidden="true">CASINO ELEGANTE ✦ VIP</span>
+          <button id="slot-done" class="slot-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "Casita de Jengibre Armable" (tipoVista: "jengibre") -->
+    <div id="ginger-stage" class="ginger-stage" hidden>
+      <article id="ginger-card" class="ginger-card" tabindex="-1">
+        <div class="ginger-card__ribbon" aria-hidden="true"></div>
+
+        <div class="ginger-card__header">
+          <div class="ginger-card__meta">
+            <span id="ginger-day-label" class="ginger-card__day">Día 7 · 7 de diciembre</span>
+            <span id="ginger-special-pill" class="ginger-card__special" hidden>✦ Día especial</span>
+            <span id="ginger-type-badge" class="ginger-card__type">Interactivo</span>
+          </div>
+
+          <button id="ginger-close" class="ginger-card__close" type="button" aria-label="Cerrar casita de jengibre">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="ginger-card__scroll">
+          <div class="ginger-card__intro">
+            <h2 id="ginger-title" class="ginger-card__title">Nuestra casita de jengibre</h2>
+            <p id="ginger-progress" class="ginger-card__progress" aria-live="polite">0 de 5 piezas armadas</p>
+          </div>
+
+          <!-- Escena nevada donde se arma la casita de jengibre -->
+          <div id="ginger-scene" class="ginger-scene">
+            <div class="ginger-scene__sky-stars" aria-hidden="true"></div>
+            <div id="ginger-sparkles" class="ginger-sparkles" aria-hidden="true"></div>
+
+            <div class="ginger-house">
+              <svg class="ginger-house__svg" viewBox="0 0 280 224" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gingerWallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#A66134"/>
+                    <stop offset="55%" stop-color="#8A4F2B"/>
+                    <stop offset="100%" stop-color="#6B3E26"/>
+                  </linearGradient>
+                  <linearGradient id="gingerRoofGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#6B3E26"/>
+                    <stop offset="100%" stop-color="#482818"/>
+                  </linearGradient>
+                  <linearGradient id="gingerSnowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFF8F0"/>
+                    <stop offset="100%" stop-color="#EAD7C3"/>
+                  </linearGradient>
+                  <radialGradient id="gingerLightHalo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/>
+                    <stop offset="45%" stop-color="#F4A261" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#F4A261" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Base nevada y pinitos dulces de fondo (siempre visibles) -->
+                <g class="ginger-base-env">
+                  <!-- Pinito izquierdo -->
+                  <path d="M30 144L44 166H36L48 186H12L24 166H16L30 144Z" fill="#2A4032" stroke="#FFF8F0" stroke-opacity="0.35" stroke-width="1"/>
+                  <!-- Pinito derecho -->
+                  <path d="M250 142L264 165H256L268 186H232L244 165H236L250 142Z" fill="#2A4032" stroke="#FFF8F0" stroke-opacity="0.35" stroke-width="1"/>
+                  <!-- Resplandor en la nieve cuando las luces o la puerta están encendidas -->
+                  <ellipse class="ginger-snow-glow" cx="140" cy="200" rx="92" ry="18" fill="url(#gingerLightHalo)"/>
+                  <!-- Colina nevada -->
+                  <path d="M0 198Q70 184 140 192Q210 200 280 188V224H0Z" fill="url(#gingerSnowGrad)"/>
+                  <path d="M0 204Q90 194 172 202Q228 206 280 198V224H0Z" fill="#FFF8F0" fill-opacity="0.65"/>
+                </g>
+
+                <!-- Silueta punteada y tenue indicando dónde van las piezas -->
+                <g id="ginger-guide" class="ginger-guide">
+                  <!-- Silueta paredes -->
+                  <path d="M56 108L140 42L224 108V198H56V108Z" fill="rgba(255, 248, 240, 0.04)" stroke="#FFF8F0" stroke-opacity="0.34" stroke-width="1.6" stroke-dasharray="5 5" stroke-linejoin="round"/>
+                  <!-- Silueta techo y chimenea -->
+                  <path d="M36 112L140 28L244 112" fill="none" stroke="#F4A261" stroke-opacity="0.4" stroke-width="1.7" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="183" y="42" width="24" height="36" rx="3" fill="none" stroke="#FFF8F0" stroke-opacity="0.28" stroke-width="1.4" stroke-dasharray="4 4"/>
+                  <!-- Silueta ventanas y puerta -->
+                  <path d="M116 198V154C116 140 126.5 131 140 131C153.5 131 164 140 164 154V198" fill="none" stroke="#FFF8F0" stroke-opacity="0.28" stroke-width="1.4" stroke-dasharray="4 4"/>
+                  <path d="M70 146C70 137 76.5 131 85 131C93.5 131 100 137 100 146V165H70V146Z" fill="none" stroke="#FFF8F0" stroke-opacity="0.24" stroke-width="1.3" stroke-dasharray="3 4"/>
+                  <path d="M180 146C180 137 186.5 131 195 131C203.5 131 210 137 210 146V165H180V146Z" fill="none" stroke="#FFF8F0" stroke-opacity="0.24" stroke-width="1.3" stroke-dasharray="3 4"/>
+                </g>
+
+                <!-- PIEZA 1: Paredes de galleta con borde de glaseado -->
+                <g id="ginger-layer-paredes" class="ginger-layer ginger-layer--paredes">
+                  <!-- Sombra en la nieve -->
+                  <ellipse cx="140" cy="199" rx="88" ry="8" fill="#211510" fill-opacity="0.32"/>
+                  <!-- Cuerpo de galleta -->
+                  <path d="M56 108L140 42L224 108V198H56V108Z" fill="url(#gingerWallGrad)" stroke="#522D1A" stroke-width="2" stroke-linejoin="round"/>
+                  <!-- Miga/textura suave de galleta -->
+                  <circle cx="76" cy="120" r="1.4" fill="#522D1A" fill-opacity="0.35"/>
+                  <circle cx="204" cy="122" r="1.4" fill="#522D1A" fill-opacity="0.35"/>
+                  <circle cx="94" cy="184" r="1.3" fill="#522D1A" fill-opacity="0.3"/>
+                  <circle cx="188" cy="186" r="1.3" fill="#522D1A" fill-opacity="0.3"/>
+                  <circle cx="140" cy="112" r="1.5" fill="#522D1A" fill-opacity="0.3"/>
+                  <!-- Glaseado blanco decorativo en las esquinas y base -->
+                  <path d="M56 108V198M224 108V198" stroke="#FFF8F0" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 7"/>
+                  <path d="M54 197C62 191 70 199 78 197C86 191 94 199 102 197C110 191 118 199 126 197C134 191 142 199 150 197C158 191 166 199 174 197C182 191 190 199 198 197C206 191 214 199 226 197" stroke="#FFF8F0" stroke-width="5" stroke-linecap="round"/>
+                </g>
+
+                <!-- PIEZA 2: Techo nevado con glaseado ondulado y chimenea -->
+                <g id="ginger-layer-techo" class="ginger-layer ginger-layer--techo">
+                  <!-- Humito cálido de la chimenea (visible al encender luces) -->
+                  <g class="ginger-smoke">
+                    <circle cx="195" cy="28" r="4.5" fill="#FFF8F0" fill-opacity="0.45"/>
+                    <circle cx="201" cy="18" r="6" fill="#FFF8F0" fill-opacity="0.3"/>
+                    <circle cx="196" cy="9" r="4.5" fill="#FFF8F0" fill-opacity="0.2"/>
+                  </g>
+                  <!-- Chimenea de galleta -->
+                  <rect x="183" y="42" width="24" height="40" rx="3" fill="#7C4321" stroke="#482818" stroke-width="1.8"/>
+                  <path d="M180 44C180 38 187 36 195 36C203 36 210 38 210 44C210 48 205 49 201 47C197 50 191 50 187 47C183 49 180 48 180 44Z" fill="#FFF8F0"/>
+                  <!-- Paneles del techo -->
+                  <path d="M36 112L140 30L244 112L232 122L140 50L48 122Z" fill="url(#gingerRoofGrad)" stroke="#3B2316" stroke-width="2" stroke-linejoin="round"/>
+                  <!-- Glaseado/nieve ondulada cayendo por el techo -->
+                  <path d="M34 110L140 26L246 110C248 114 242 122 234 118C228 123 220 118 215 111C208 116 200 110 194 103C187 108 179 102 173 95C166 100 158 94 152 87C146 92 140 88 140 82C140 88 134 92 128 87C122 94 114 100 107 95C101 102 93 108 86 103C80 110 72 116 65 111C60 118 52 123 46 118C38 122 32 114 34 110Z" fill="url(#gingerSnowGrad)" stroke="#FFF8F0" stroke-width="1.5" stroke-linejoin="round"/>
+                </g>
+
+                <!-- PIEZA 3: Ventanas y marco de puerta con caramelo -->
+                <g id="ginger-layer-puerta" class="ginger-layer ginger-layer--puerta">
+                  <!-- Ventana corazón del ático -->
+                  <path class="ginger-window-glass" d="M140 94C138.8 94 126 85.4 126 77.6C126 73.2 129.4 70 133.5 70C136.3 70 138.5 71.5 140 73.6C141.5 71.5 143.7 70 146.5 70C150.6 70 154 73.2 154 77.6C154 85.4 141.2 94 140 94Z"/>
+                  <path d="M140 94C138.8 94 126 85.4 126 77.6C126 73.2 129.4 70 133.5 70C136.3 70 138.5 71.5 140 73.6C141.5 71.5 143.7 70 146.5 70C150.6 70 154 73.2 154 77.6C154 85.4 141.2 94 140 94Z" stroke="#FFF8F0" stroke-width="2.6" stroke-linejoin="round"/>
+
+                  <!-- Ventana izquierda -->
+                  <path class="ginger-window-glass" d="M70 146C70 137 76.5 131 85 131C93.5 131 100 137 100 146V165H70V146Z"/>
+                  <path d="M70 146C70 137 76.5 131 85 131C93.5 131 100 137 100 146V165H70V146Z" stroke="#FFF8F0" stroke-width="2.6" stroke-linejoin="round"/>
+                  <path d="M85 131V165M70 149H100" stroke="#FFF8F0" stroke-width="2.1"/>
+                  <rect x="66" y="164" width="38" height="5" rx="2.5" fill="#FFF8F0"/>
+
+                  <!-- Ventana derecha -->
+                  <path class="ginger-window-glass" d="M180 146C180 137 186.5 131 195 131C203.5 131 210 137 210 146V165H180V146Z"/>
+                  <path d="M180 146C180 137 186.5 131 195 131C203.5 131 210 137 210 146V165H180V146Z" stroke="#FFF8F0" stroke-width="2.6" stroke-linejoin="round"/>
+                  <path d="M195 131V165M180 149H210" stroke="#FFF8F0" stroke-width="2.1"/>
+                  <rect x="176" y="164" width="38" height="5" rx="2.5" fill="#FFF8F0"/>
+
+                  <!-- Marco de caramelo alrededor de la puerta central -->
+                  <path d="M114 198V154C114 139 125.5 129 140 129C154.5 129 166 139 166 154V198" stroke="#FFF8F0" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M114 198V154C114 139 125.5 129 140 129C154.5 129 166 139 166 154V198" stroke="#C83232" stroke-width="4.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+                </g>
+
+                <!-- PIEZA 4: Dulces, bastones de caramelo y gomitas -->
+                <g id="ginger-layer-dulces" class="ginger-layer ginger-layer--dulces">
+                  <!-- Caramelo de menta en la punta del techo -->
+                  <circle cx="140" cy="48" r="10.5" fill="#FFF8F0" stroke="#C83232" stroke-width="2"/>
+                  <path d="M140 38.5C143 42 143 46 140 48C137 50 137 54 140 57.5M130.5 48C134 45 138 45 140 48C142 51 146 51 149.5 48" stroke="#C83232" stroke-width="2.3" stroke-linecap="round"/>
+
+                  <!-- Gomitas de colores en el borde del techo -->
+                  <circle cx="62" cy="103" r="5" fill="#C83232" stroke="#FFF8F0" stroke-width="1"/>
+                  <circle cx="84" cy="86" r="5" fill="#5CC4A0" stroke="#FFF8F0" stroke-width="1"/>
+                  <circle cx="106" cy="69" r="5" fill="#F4A261" stroke="#FFF8F0" stroke-width="1"/>
+                  <circle cx="174" cy="69" r="5" fill="#F4A261" stroke="#FFF8F0" stroke-width="1"/>
+                  <circle cx="196" cy="86" r="5" fill="#5CC4A0" stroke="#FFF8F0" stroke-width="1"/>
+                  <circle cx="218" cy="103" r="5" fill="#C83232" stroke="#FFF8F0" stroke-width="1"/>
+
+                  <!-- Bastón de caramelo izquierdo junto a la puerta -->
+                  <path d="M104 198V176C104 171 96 171 96 176" stroke="#FFF8F0" stroke-width="5.2" stroke-linecap="round"/>
+                  <path d="M104 198V176C104 171 96 171 96 176" stroke="#C83232" stroke-width="4.4" stroke-dasharray="4 4" stroke-linecap="round"/>
+
+                  <!-- Bastón de caramelo derecho junto a la puerta -->
+                  <path d="M176 198V176C176 171 184 171 184 176" stroke="#FFF8F0" stroke-width="5.2" stroke-linecap="round"/>
+                  <path d="M176 198V176C176 171 184 171 184 176" stroke="#C83232" stroke-width="4.4" stroke-dasharray="4 4" stroke-linecap="round"/>
+
+                  <!-- Gomitas dulces en la nieve -->
+                  <ellipse cx="66" cy="197" rx="5.5" ry="4.5" fill="#E8799B" stroke="#FFF8F0" stroke-width="0.9"/>
+                  <ellipse cx="82" cy="199" rx="5" ry="4.2" fill="#5CC4A0" stroke="#FFF8F0" stroke-width="0.9"/>
+                  <ellipse cx="198" cy="199" rx="5" ry="4.2" fill="#F4A261" stroke="#FFF8F0" stroke-width="0.9"/>
+                  <ellipse cx="214" cy="197" rx="5.5" ry="4.5" fill="#C83232" stroke="#FFF8F0" stroke-width="0.9"/>
+
+                  <!-- Guirnalda de glaseado -->
+                  <path d="M62 114Q100 126 140 114Q180 126 218 114" stroke="#FFF8F0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                </g>
+
+                <!-- PIEZA 5: Luces cálidas navideñas -->
+                <g id="ginger-layer-luces" class="ginger-layer ginger-layer--luces">
+                  <!-- Cable sutil de luces en el borde del alero -->
+                  <path d="M46 115Q92 126 140 116Q188 126 234 115" stroke="#211510" stroke-opacity="0.7" stroke-width="1.5" fill="none"/>
+                  <!-- Focos con halo cálido -->
+                  <g class="ginger-bulb ginger-bulb--a"><circle cx="52" cy="117" r="10" fill="url(#gingerLightHalo)"/><circle cx="52" cy="117" r="3.4" fill="#FEF08A"/></g>
+                  <g class="ginger-bulb ginger-bulb--b"><circle cx="76" cy="121" r="10" fill="url(#gingerLightHalo)"/><circle cx="76" cy="121" r="3.4" fill="#F4A261"/></g>
+                  <g class="ginger-bulb ginger-bulb--a"><circle cx="102" cy="121" r="10" fill="url(#gingerLightHalo)"/><circle cx="102" cy="121" r="3.4" fill="#FEF08A"/></g>
+                  <g class="ginger-bulb ginger-bulb--b"><circle cx="126" cy="118" r="10" fill="url(#gingerLightHalo)"/><circle cx="126" cy="118" r="3.4" fill="#FFD166"/></g>
+                  <g class="ginger-bulb ginger-bulb--a"><circle cx="154" cy="118" r="10" fill="url(#gingerLightHalo)"/><circle cx="154" cy="118" r="3.4" fill="#FEF08A"/></g>
+                  <g class="ginger-bulb ginger-bulb--b"><circle cx="178" cy="121" r="10" fill="url(#gingerLightHalo)"/><circle cx="178" cy="121" r="3.4" fill="#F4A261"/></g>
+                  <g class="ginger-bulb ginger-bulb--a"><circle cx="204" cy="121" r="10" fill="url(#gingerLightHalo)"/><circle cx="204" cy="121" r="3.4" fill="#FEF08A"/></g>
+                  <g class="ginger-bulb ginger-bulb--b"><circle cx="228" cy="117" r="10" fill="url(#gingerLightHalo)"/><circle cx="228" cy="117" r="3.4" fill="#FFD166"/></g>
+                  <!-- Lucecitas extra a lo largo del techo -->
+                  <g class="ginger-bulb ginger-bulb--b"><circle cx="96" cy="76" r="9" fill="url(#gingerLightHalo)"/><circle cx="96" cy="76" r="3" fill="#FEF08A"/></g>
+                  <g class="ginger-bulb ginger-bulb--a"><circle cx="140" cy="36" r="11" fill="url(#gingerLightHalo)"/><circle cx="140" cy="36" r="3.5" fill="#FEF08A"/></g>
+                  <g class="ginger-bulb ginger-bulb--b"><circle cx="184" cy="76" r="9" fill="url(#gingerLightHalo)"/><circle cx="184" cy="76" r="3" fill="#FEF08A"/></g>
+                </g>
+              </svg>
+
+              <!-- Puerta interactiva 3D (superpuesta con precisión sobre el marco de caramelo) -->
+              <button id="ginger-door-btn" class="ginger-door" type="button" aria-label="Puerta de la casita de jengibre" hidden>
+                <span class="ginger-door__interior" aria-hidden="true">
+                  <span class="ginger-door__glow"></span>
+                </span>
+                <span class="ginger-door__leaf" aria-hidden="true">
+                  <span class="ginger-door__heart">♥</span>
+                  <span class="ginger-door__knob"></span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <p id="ginger-hint" class="ginger-hint" aria-live="polite">Arrastra las piezas hacia la casita para armarla 🍪</p>
+
+          <!-- Bandeja inferior: 5 piezas ilustradas en SVG listas para arrastrar -->
+          <div id="ginger-pieces" class="ginger-pieces" role="group" aria-label="Bandeja de piezas arrastrables para la casita de jengibre">
+            <button id="ginger-btn-paredes" class="ginger-piece-btn" type="button" data-ginger-piece="paredes" aria-label="Arrastrar Paredes de galleta a la casita">
+              <span class="ginger-piece-btn__art" aria-hidden="true">
+                <svg viewBox="0 0 56 44" width="44" height="35" fill="none">
+                  <path d="M10 18L28 5L46 18V39H10V18Z" fill="#8A4F2B" stroke="#522D1A" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M10 18V39M46 18V39" stroke="#FFF8F0" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 5"/>
+                  <path d="M9 38C14 34 18 40 23 38C28 34 33 40 38 38C42 35 45 38 47 38" stroke="#FFF8F0" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="ginger-piece-btn__label">Paredes de galleta</span>
+            </button>
+
+            <button id="ginger-btn-techo" class="ginger-piece-btn" type="button" data-ginger-piece="techo" aria-label="Arrastrar Techo nevado a la casita">
+              <span class="ginger-piece-btn__art" aria-hidden="true">
+                <svg viewBox="0 0 56 44" width="44" height="35" fill="none">
+                  <rect x="37" y="10" width="7" height="12" rx="1.5" fill="#7C4321" stroke="#3B2316" stroke-width="1.3"/>
+                  <ellipse cx="40.5" cy="10" rx="5" ry="2.6" fill="#FFF8F0"/>
+                  <path d="M5 32L28 11L51 32L46 36L28 19L10 36Z" fill="#5A301B" stroke="#3B2316" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M4 31L28 9L52 31C50 35 45 34 42 31C38 34 33 32 28 28C23 32 18 34 14 31C11 34 6 35 4 31Z" fill="#FFF8F0"/>
+                </svg>
+              </span>
+              <span class="ginger-piece-btn__label">Techo nevado</span>
+            </button>
+
+            <button id="ginger-btn-puerta" class="ginger-piece-btn" type="button" data-ginger-piece="puerta" aria-label="Arrastrar Ventanas y puerta a la casita">
+              <span class="ginger-piece-btn__art" aria-hidden="true">
+                <svg viewBox="0 0 56 44" width="44" height="35" fill="none">
+                  <path d="M7 18C7 14 10 11 14 11C18 11 21 14 21 18V28H7V18Z" fill="#3B2316" stroke="#FFF8F0" stroke-width="1.8"/>
+                  <path d="M14 11V28M7 20H21" stroke="#FFF8F0" stroke-width="1.4"/>
+                  <path d="M29 38V18C29 12 33.5 8 39 8C44.5 8 49 12 49 18V38Z" fill="#6B3E26" stroke="#FFF8F0" stroke-width="2.6"/>
+                  <path d="M29 38V18C29 12 33.5 8 39 8C44.5 8 49 12 49 18V38" stroke="#C83232" stroke-width="2" stroke-dasharray="3.5 3.5"/>
+                  <circle cx="44" cy="25" r="2" fill="#F4A261"/>
+                </svg>
+              </span>
+              <span class="ginger-piece-btn__label">Ventanas y puerta</span>
+            </button>
+
+            <button id="ginger-btn-dulces" class="ginger-piece-btn" type="button" data-ginger-piece="dulces" aria-label="Arrastrar Dulces y gomitas a la casita">
+              <span class="ginger-piece-btn__art" aria-hidden="true">
+                <svg viewBox="0 0 56 44" width="44" height="35" fill="none">
+                  <path d="M16 37V15C16 10 8 10 8 15" stroke="#FFF8F0" stroke-width="4.2" stroke-linecap="round"/>
+                  <path d="M16 37V15C16 10 8 10 8 15" stroke="#C83232" stroke-width="3.6" stroke-dasharray="3.5 3.5" stroke-linecap="round"/>
+                  <circle cx="34" cy="16" r="8.5" fill="#FFF8F0" stroke="#C83232" stroke-width="1.6"/>
+                  <path d="M34 8.5C36.5 11.5 36.5 14.5 34 16C31.5 17.5 31.5 20.5 34 23.5M26.5 16C29.5 13.5 32.5 13.5 34 16C35.5 18.5 38.5 18.5 41.5 16" stroke="#C83232" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="29" cy="34" r="4.5" fill="#5CC4A0" stroke="#FFF8F0" stroke-width="1"/>
+                  <circle cx="40" cy="34" r="4.5" fill="#F4A261" stroke="#FFF8F0" stroke-width="1"/>
+                  <circle cx="48" cy="28" r="4" fill="#E8799B" stroke="#FFF8F0" stroke-width="1"/>
+                </svg>
+              </span>
+              <span class="ginger-piece-btn__label">Dulces y gomitas</span>
+            </button>
+
+            <button id="ginger-btn-luces" class="ginger-piece-btn" type="button" data-ginger-piece="luces" aria-label="Arrastrar Luces cálidas a la casita">
+              <span class="ginger-piece-btn__art" aria-hidden="true">
+                <svg viewBox="0 0 56 44" width="44" height="35" fill="none">
+                  <path d="M5 18Q18 30 28 20Q38 10 51 22" stroke="#EAD7C3" stroke-opacity="0.7" stroke-width="1.6" fill="none"/>
+                  <circle cx="12" cy="23" r="6" fill="#F4A261" fill-opacity="0.35"/><circle cx="12" cy="23" r="3" fill="#FEF08A"/>
+                  <circle cx="23" cy="24" r="6" fill="#F4A261" fill-opacity="0.35"/><circle cx="23" cy="24" r="3" fill="#F4A261"/>
+                  <circle cx="34" cy="17" r="6" fill="#F4A261" fill-opacity="0.35"/><circle cx="34" cy="17" r="3" fill="#FEF08A"/>
+                  <circle cx="45" cy="20" r="6" fill="#F4A261" fill-opacity="0.35"/><circle cx="45" cy="20" r="3" fill="#FFD166"/>
+                </svg>
+              </span>
+              <span class="ginger-piece-btn__label">Luces cálidas</span>
+            </button>
+          </div>
+
+          <!-- Tarjeta de dedicatoria desplegada al abrir la puerta 3D -->
+          <section id="ginger-letter-card" class="ginger-letter" aria-live="polite" hidden>
+            <div class="ginger-letter__badge" aria-hidden="true">🏡 Adentro de nuestra casita 🍪</div>
+            <p id="ginger-message" class="ginger-letter__message"></p>
+          </section>
+
+          <div id="ginger-link-wrap" class="ginger-card__actions" hidden>
+            <a id="ginger-link" class="ginger-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="ginger-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="ginger-card__footer">
+          <span class="ginger-card__stamp" aria-hidden="true">PANADERÍA DE JENGIBRE ✦ DÍA 7</span>
+          <button id="ginger-done" class="ginger-card__done-btn" type="button">Guardar y cerrar</button>
         </div>
       </article>
     </div>

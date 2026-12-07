@@ -9,7 +9,7 @@
  *    - especial:  true para días especiales (1, 7, 14 y 24), false para el resto.
  *    - titulo:    Título que aparece al abrir el regalo.
  *    - tipo:      Etiqueta del regalo (ej. "Carta", "Cupón", "Sorpresa", "Canción", "Recuerdo").
- *    - tipoVista: (Opcional) "polaroids", "abrazo", "vinilo" o "frasco" para vistas interactivas especiales.
+ *    - tipoVista: (Opcional) "polaroids", "abrazo", "vinilo", "frasco", "tragaperras" o "jengibre" para vistas interactivas especiales.
  *    - fragmentoVinilo: (Opcional) 1, 2 o 3 para otorgar un fragmento coleccionable rumbo al Día 23.
  *    - mensaje:   Texto del día. Usa comillas invertidas (`...`) para escribir
  *                 varios párrafos o saltos de línea libremente.
@@ -130,19 +130,28 @@ Nunca dudes de que sí quiero estar contigo, hoy y todos los días que vienen. T
   {
     dia: 6,
     especial: false,
-    titulo: "Sorpresa del día 6",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
+    titulo: "Tu suerte hoy",
+    tipo: "Juego",
+    tipoVista: "tragaperras",
+    premioTitulo: "✨ VALE POR 1 DESEO LIBRE ✨",
+    mensaje: "JACKPOT: Ganaste 1 deseo oficial, sin preguntas y sin fecha de caducidad. Puedes canjearlo cuando quieras por un favor, un antojo, un masaje o una escapada improvisada. ¡Felicidades, mi ludópata favorita! Te amo.",
+    whatsapp: "526624628209",
+    textoWhatsapp: "¡Amor! Acabo de sacar el JACKPOT en el Día 6 🎉✨ Vengo a reclamar mi deseo libre 💛",
     imagen: "",
     linkTexto: "",
     linkUrl: ""
   },
   {
     dia: 7,
-    especial: true, // ⭐ Día especial
-    titulo: "Sorpresa del día 7",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
+    especial: false,
+    titulo: "Nuestra casita de jengibre",
+    tipo: "Interactivo",
+    tipoVista: "jengibre",
+    mensaje: `¡Bienvenida adentro! 🍪✨
+
+Quise hacerte esta casita porque estar contigo se siente justo así: calientito, dulce y como en casa. 
+
+Gracias por esta primera semana de diciembre juntos, por cada risa y por hacer mis días mucho más bonitos. Ojalá algún día armemos una de verdad (aunque nos comamos la mitad de los dulces antes de terminar). Te amo muchísimo, mi niña.`,
     imagen: "",
     linkTexto: "",
     linkUrl: ""

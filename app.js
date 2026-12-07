@@ -52,7 +52,7 @@
   // Todos los días respetan su horario oficial de desbloqueo (06:00:00-07:00)
   const MANUALLY_UNLOCKED_DAYS = new Set([]);
 
-  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_05";
+  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_07";
   const INTRO_REQUIRED_TAPS = 5;
   const INTRO_MESSAGES = [
     "Toca el regalo para abrirlo ✨",
@@ -317,7 +317,64 @@
     jarLinkWrap: document.getElementById("jar-link-wrap"),
     jarLink: document.getElementById("jar-link"),
     jarLinkText: document.getElementById("jar-link-text"),
-    jarDone: document.getElementById("jar-done")
+    jarDone: document.getElementById("jar-done"),
+    slotStage: document.getElementById("slot-stage"),
+    slotCard: document.getElementById("slot-card"),
+    slotScroll: document.querySelector(".slot-card__scroll"),
+    slotConfetti: document.getElementById("slot-confetti"),
+    slotDayLabel: document.getElementById("slot-day-label"),
+    slotSpecialPill: document.getElementById("slot-special-pill"),
+    slotTypeBadge: document.getElementById("slot-type-badge"),
+    slotClose: document.getElementById("slot-close"),
+    slotTitle: document.getElementById("slot-title"),
+    slotMachine: document.getElementById("slot-machine"),
+    slotMarqueeText: document.getElementById("slot-marquee-text"),
+    slotStrip1: document.getElementById("slot-strip-1"),
+    slotStrip2: document.getElementById("slot-strip-2"),
+    slotStrip3: document.getElementById("slot-strip-3"),
+    slotLever: document.getElementById("slot-lever"),
+    slotStatus: document.getElementById("slot-status"),
+    slotControls: document.getElementById("slot-controls"),
+    slotPullBtn: document.getElementById("slot-pull-btn"),
+    slotTicket: document.getElementById("slot-ticket"),
+    slotPrizeTitle: document.getElementById("slot-prize-title"),
+    slotMessage: document.getElementById("slot-message"),
+    slotWhatsappWrap: document.getElementById("slot-whatsapp-wrap"),
+    slotWhatsappBtn: document.getElementById("slot-whatsapp-btn"),
+    slotLinkWrap: document.getElementById("slot-link-wrap"),
+    slotLink: document.getElementById("slot-link"),
+    slotLinkText: document.getElementById("slot-link-text"),
+    slotDone: document.getElementById("slot-done"),
+    gingerStage: document.getElementById("ginger-stage"),
+    gingerCard: document.getElementById("ginger-card"),
+    gingerScroll: document.querySelector(".ginger-card__scroll"),
+    gingerDayLabel: document.getElementById("ginger-day-label"),
+    gingerSpecialPill: document.getElementById("ginger-special-pill"),
+    gingerTypeBadge: document.getElementById("ginger-type-badge"),
+    gingerClose: document.getElementById("ginger-close"),
+    gingerTitle: document.getElementById("ginger-title"),
+    gingerProgress: document.getElementById("ginger-progress"),
+    gingerScene: document.getElementById("ginger-scene"),
+    gingerSparkles: document.getElementById("ginger-sparkles"),
+    gingerLayerParedes: document.getElementById("ginger-layer-paredes"),
+    gingerLayerTecho: document.getElementById("ginger-layer-techo"),
+    gingerLayerPuerta: document.getElementById("ginger-layer-puerta"),
+    gingerLayerDulces: document.getElementById("ginger-layer-dulces"),
+    gingerLayerLuces: document.getElementById("ginger-layer-luces"),
+    gingerDoorBtn: document.getElementById("ginger-door-btn"),
+    gingerHint: document.getElementById("ginger-hint"),
+    gingerPieces: document.getElementById("ginger-pieces"),
+    gingerBtnParedes: document.getElementById("ginger-btn-paredes"),
+    gingerBtnTecho: document.getElementById("ginger-btn-techo"),
+    gingerBtnPuerta: document.getElementById("ginger-btn-puerta"),
+    gingerBtnDulces: document.getElementById("ginger-btn-dulces"),
+    gingerBtnLuces: document.getElementById("ginger-btn-luces"),
+    gingerLetterCard: document.getElementById("ginger-letter-card"),
+    gingerMessage: document.getElementById("ginger-message"),
+    gingerLinkWrap: document.getElementById("ginger-link-wrap"),
+    gingerLink: document.getElementById("ginger-link"),
+    gingerLinkText: document.getElementById("ginger-link-text"),
+    gingerDone: document.getElementById("ginger-done")
   };
 
   /* ============================================================
@@ -352,6 +409,15 @@
   let jarFinalText = "";
   let jarDiscoveredCount = 0;
   let jarCurrentIndex = -1;
+  let slotTimers = [];
+  let slotSpinCount = 0;
+  let isSlotSpinning = false;
+  let isSlotWon = false;
+  let slotCurrentSymbols = ["🍓", "💎", "⭐"];
+  const gingerBuiltPieces = new Set();
+  let gingerTimers = [];
+  let isGingerDoorOpen = false;
+  let activeGingerDrag = null;
   let starfieldController = { sync() {} };
 
   /* ============================================================
@@ -398,6 +464,9 @@
           ? item.notas.map((n) => String(n || "").trim()).filter(Boolean)
           : [],
         mensajeFinal: typeof item.mensajeFinal === "string" ? item.mensajeFinal.trim() : "",
+        premioTitulo: typeof item.premioTitulo === "string" ? item.premioTitulo.trim() : "",
+        whatsapp: typeof item.whatsapp === "string" ? item.whatsapp.trim() : "",
+        textoWhatsapp: typeof item.textoWhatsapp === "string" ? item.textoWhatsapp.trim() : "",
         audio: typeof item.audio === "string" ? item.audio.trim() : "",
         mensaje: typeof item.mensaje === "string" ? item.mensaje : "",
         imagen: typeof item.imagen === "string" ? item.imagen.trim() : "",
@@ -1175,10 +1244,10 @@
     if (!dom.hugHearts || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const specs = [
-      { glyph: "🤍", color: "#F8FAFC" },
-      { glyph: "♥", color: "#FACC15" },
-      { glyph: "✦", color: "#E2E8F0" },
-      { glyph: "♥", color: "#FEF08A" }
+      { glyph: "🤍", color: "#FFF8F0" },
+      { glyph: "♥", color: "#F4A261" },
+      { glyph: "✦", color: "#F5E6D3" },
+      { glyph: "♥", color: "#E07A2F" }
     ];
     const count = 14;
 
@@ -1815,6 +1884,606 @@
     updateJarInnerStars(0);
   }
 
+  /* ============================================================
+     VISTA INTERACTIVA "MÁQUINA TRAGAPERRAS" (tipoVista: "tragaperras")
+     ============================================================ */
+  const SLOT_SYMBOLS = ["🍓", "💎", "⭐", "🍀", "🍒", "❤️"];
+  const SLOT_REEL_HEIGHT = 76;
+  const SLOT_SCRIPT = [
+    {
+      reels: ["🍓", "💎", "⭐"],
+      message: "Casi... ¡intenta otra vez! 😉",
+      isJackpot: false
+    },
+    {
+      reels: ["❤️", "❤️", "🍒"],
+      message: "Uff, ¡por poquito! Un giro más, tú puedes 🎰",
+      isJackpot: false
+    },
+    {
+      reels: ["❤️", "❤️", "❤️"],
+      message: "🎉 ¡JACKPOT! 🎉",
+      isJackpot: true
+    }
+  ];
+
+  function isSlotView(item) {
+    return typeof item.tipoVista === "string" && item.tipoVista.trim().toLowerCase() === "tragaperras";
+  }
+
+  function clearSlotTimers() {
+    slotTimers.forEach((id) => window.clearTimeout(id));
+    slotTimers = [];
+  }
+
+  function buildWhatsAppUrl(phone, text) {
+    if (!phone) return "";
+    const cleanPhone = String(phone).replace(/[\s+\-()]/g, "");
+    if (!cleanPhone) return "";
+    const base = `https://wa.me/${encodeURIComponent(cleanPhone)}`;
+    return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+  }
+
+  function getSlotStrips() {
+    return [dom.slotStrip1, dom.slotStrip2, dom.slotStrip3];
+  }
+
+  function renderSlotStaticReels(symbols) {
+    const strips = getSlotStrips();
+    strips.forEach((strip, idx) => {
+      if (!strip) return;
+      strip.innerHTML = "";
+      const cell = document.createElement("span");
+      cell.className = "slot-symbol";
+      cell.textContent = symbols[idx] || SLOT_SYMBOLS[idx % SLOT_SYMBOLS.length];
+      strip.appendChild(cell);
+      strip.style.transition = "none";
+      strip.style.transform = "translateY(0px)";
+    });
+  }
+
+  function animateSlotReel(stripEl, startSymbol, targetSymbol, totalSteps, durationMs) {
+    if (!stripEl) return;
+    stripEl.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+    const sequence = [startSymbol];
+
+    for (let i = 1; i < totalSteps; i += 1) {
+      const prev = sequence[i - 1];
+      let next = SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)];
+      if (next === prev) {
+        next = SLOT_SYMBOLS[(SLOT_SYMBOLS.indexOf(prev) + 1) % SLOT_SYMBOLS.length];
+      }
+      sequence.push(next);
+    }
+    sequence.push(targetSymbol);
+
+    sequence.forEach((sym) => {
+      const cell = document.createElement("span");
+      cell.className = "slot-symbol";
+      cell.textContent = sym;
+      fragment.appendChild(cell);
+    });
+
+    stripEl.appendChild(fragment);
+    stripEl.style.transition = "none";
+    stripEl.style.transform = "translateY(0px)";
+    void stripEl.offsetWidth;
+
+    const finalOffset = (sequence.length - 1) * SLOT_REEL_HEIGHT;
+    stripEl.style.transition = `transform ${durationMs}ms cubic-bezier(0.14, 0.86, 0.24, 1)`;
+    stripEl.style.transform = `translateY(-${finalOffset}px)`;
+  }
+
+  function spawnSlotConfetti() {
+    if (!dom.slotConfetti || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    dom.slotConfetti.innerHTML = "";
+    const colors = ["#FACC15", "#D4AF37", "#FAF3E0", "#DC2626", "#7A121C", "#F5C542"];
+    const count = 34;
+
+    for (let i = 0; i < count; i += 1) {
+      const piece = document.createElement("span");
+      piece.className = "slot-confetti-piece";
+      const color = colors[i % colors.length];
+      const leftPct = Math.round(4 + Math.random() * 92);
+      const width = Math.round(6 + Math.random() * 6);
+      const height = Math.round(9 + Math.random() * 9);
+      const drift = Math.round((Math.random() - 0.5) * 110);
+      const spin = Math.round((Math.random() < 0.5 ? -1 : 1) * (280 + Math.random() * 440));
+      const dur = Math.round(1400 + Math.random() * 900);
+      const delay = Math.round(Math.random() * 320);
+
+      piece.style.setProperty("--x", `${leftPct}%`);
+      piece.style.setProperty("--w", `${width}px`);
+      piece.style.setProperty("--h", `${height}px`);
+      piece.style.setProperty("--r", i % 3 === 0 ? "50%" : "2px");
+      piece.style.setProperty("--c", color);
+      piece.style.setProperty("--drift", `${drift}px`);
+      piece.style.setProperty("--spin", `${spin}deg`);
+      piece.style.setProperty("--dur", `${dur}ms`);
+      piece.style.setProperty("--delay", `${delay}ms`);
+
+      const cleanup = () => {
+        if (piece.parentNode) piece.remove();
+      };
+      piece.addEventListener("animationend", cleanup);
+      slotTimers.push(window.setTimeout(cleanup, dur + delay + 160));
+      dom.slotConfetti.appendChild(piece);
+    }
+  }
+
+  function resetSlotView() {
+    clearSlotTimers();
+    slotSpinCount = 0;
+    isSlotSpinning = false;
+    isSlotWon = false;
+    slotCurrentSymbols = ["🍓", "💎", "⭐"];
+
+    renderSlotStaticReels(slotCurrentSymbols);
+
+    if (dom.slotMachine) {
+      dom.slotMachine.classList.remove("is-spinning", "is-jackpot");
+    }
+    if (dom.slotMarqueeText) {
+      dom.slotMarqueeText.textContent = "✦ CASINO DEL AMOR ✦";
+    }
+    if (dom.slotLever) {
+      dom.slotLever.classList.remove("is-pulling");
+      dom.slotLever.disabled = false;
+    }
+    if (dom.slotStatus) {
+      dom.slotStatus.classList.remove("is-jackpot");
+      dom.slotStatus.textContent = "¡Prueba tu suerte! Jala la palanca 🎰";
+    }
+    if (dom.slotControls) {
+      dom.slotControls.hidden = false;
+    }
+    if (dom.slotPullBtn) {
+      dom.slotPullBtn.disabled = false;
+      dom.slotPullBtn.textContent = "🎰 Jalar palanca";
+    }
+    if (dom.slotTicket) {
+      dom.slotTicket.hidden = true;
+    }
+    if (dom.slotConfetti) {
+      dom.slotConfetti.innerHTML = "";
+    }
+    if (dom.slotDone) {
+      dom.slotDone.classList.remove("is-highlighted");
+    }
+  }
+
+  function handleSlotPull() {
+    if (isSlotSpinning || isSlotWon) return;
+    isSlotSpinning = true;
+
+    const outcome = SLOT_SCRIPT[Math.min(slotSpinCount, SLOT_SCRIPT.length - 1)];
+    slotSpinCount += 1;
+
+    if (dom.slotPullBtn) dom.slotPullBtn.disabled = true;
+    if (dom.slotLever) {
+      dom.slotLever.disabled = true;
+      dom.slotLever.classList.remove("is-pulling");
+      void dom.slotLever.offsetWidth;
+      dom.slotLever.classList.add("is-pulling");
+    }
+    if (dom.slotMachine) dom.slotMachine.classList.add("is-spinning");
+    if (dom.slotStatus) {
+      dom.slotStatus.classList.remove("is-jackpot");
+      dom.slotStatus.textContent = "Girando los rodillos... 🍀";
+    }
+
+    triggerVibrate(22);
+    soundEngine.playOpenChime();
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const strips = getSlotStrips();
+    const durations = prefersReducedMotion ? [140, 180, 220] : [900, 1420, 1980];
+    const stepCounts = [14, 19, 25];
+
+    if (prefersReducedMotion) {
+      renderSlotStaticReels(outcome.reels);
+    } else {
+      strips.forEach((strip, idx) => {
+        animateSlotReel(
+          strip,
+          slotCurrentSymbols[idx] || SLOT_SYMBOLS[idx],
+          outcome.reels[idx],
+          stepCounts[idx],
+          durations[idx]
+        );
+      });
+
+      slotTimers.push(
+        window.setTimeout(() => {
+          triggerVibrate(12);
+          soundEngine.playLockedTap();
+        }, durations[0])
+      );
+      slotTimers.push(
+        window.setTimeout(() => {
+          triggerVibrate(12);
+          soundEngine.playLockedTap();
+        }, durations[1])
+      );
+    }
+
+    slotTimers.push(
+      window.setTimeout(() => {
+        isSlotSpinning = false;
+        slotCurrentSymbols = outcome.reels.slice();
+        renderSlotStaticReels(slotCurrentSymbols);
+
+        if (dom.slotMachine) dom.slotMachine.classList.remove("is-spinning");
+        if (dom.slotLever) dom.slotLever.classList.remove("is-pulling");
+        if (dom.slotStatus) dom.slotStatus.textContent = outcome.message;
+
+        if (!outcome.isJackpot) {
+          if (dom.slotPullBtn) dom.slotPullBtn.disabled = false;
+          if (dom.slotLever) dom.slotLever.disabled = false;
+          return;
+        }
+
+        // ¡JACKPOT en el Tiro 3!
+        isSlotWon = true;
+        if (dom.slotMachine) dom.slotMachine.classList.add("is-jackpot");
+        if (dom.slotMarqueeText) dom.slotMarqueeText.textContent = "🎉 ¡JACKPOT! 🎉";
+        if (dom.slotStatus) dom.slotStatus.classList.add("is-jackpot");
+        if (dom.slotControls) dom.slotControls.hidden = true;
+        if (dom.slotTicket) dom.slotTicket.hidden = false;
+        if (dom.slotDone) dom.slotDone.classList.add("is-highlighted");
+
+        spawnSlotConfetti();
+        triggerVibrate([50, 50, 90, 50, 120]);
+        soundEngine.playOpenChime();
+      }, durations[2] + 40)
+    );
+  }
+
+  /* ============================================================
+     VISTA INTERACTIVA "CASITA DE JENGIBRE ARMABLE" (DRAG & DROP TÁCTIL)
+     ============================================================ */
+  const GINGER_PIECE_IDS = ["paredes", "techo", "puerta", "dulces", "luces"];
+  const GINGER_MAGNET_PAD = 44;
+
+  function isGingerView(item) {
+    return typeof item.tipoVista === "string" && item.tipoVista.trim().toLowerCase() === "jengibre";
+  }
+
+  function clearGingerTimers() {
+    gingerTimers.forEach((id) => window.clearTimeout(id));
+    gingerTimers = [];
+  }
+
+  function getGingerPieceMap() {
+    return {
+      paredes: { layerEl: dom.gingerLayerParedes, btnEl: dom.gingerBtnParedes },
+      techo: { layerEl: dom.gingerLayerTecho, btnEl: dom.gingerBtnTecho },
+      puerta: { layerEl: dom.gingerLayerPuerta, btnEl: dom.gingerBtnPuerta },
+      dulces: { layerEl: dom.gingerLayerDulces, btnEl: dom.gingerBtnDulces },
+      luces: { layerEl: dom.gingerLayerLuces, btnEl: dom.gingerBtnLuces }
+    };
+  }
+
+  function cleanupGingerDrag() {
+    if (!activeGingerDrag) return;
+    const drag = activeGingerDrag;
+    activeGingerDrag = null;
+
+    window.removeEventListener("pointermove", drag.onMove);
+    window.removeEventListener("pointerup", drag.onUp);
+    window.removeEventListener("pointercancel", drag.onUp);
+
+    if (drag.btnEl) {
+      drag.btnEl.classList.remove("is-dragging-source");
+      if (typeof drag.btnEl.releasePointerCapture === "function") {
+        try {
+          drag.btnEl.releasePointerCapture(drag.pointerId);
+        } catch {
+          // Ignorar si ya fue liberado
+        }
+      }
+    }
+    if (drag.ghostEl && drag.ghostEl.parentNode) {
+      drag.ghostEl.remove();
+    }
+    if (dom.gingerScene) {
+      dom.gingerScene.classList.remove("is-drag-active", "is-drop-near");
+    }
+  }
+
+  function isPointInGingerDropZone(clientX, clientY) {
+    if (!dom.gingerScene || typeof dom.gingerScene.getBoundingClientRect !== "function") {
+      return false;
+    }
+    const rect = dom.gingerScene.getBoundingClientRect();
+    return (
+      clientX >= rect.left - GINGER_MAGNET_PAD &&
+      clientX <= rect.right + GINGER_MAGNET_PAD &&
+      clientY >= rect.top - GINGER_MAGNET_PAD &&
+      clientY <= rect.bottom + GINGER_MAGNET_PAD
+    );
+  }
+
+  function spawnGingerSparkles(count = 10) {
+    if (!dom.gingerSparkles || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const specs = [
+      { glyph: "✦", color: "#FEF08A" },
+      { glyph: "✧", color: "#FFF8F0" },
+      { glyph: "♥", color: "#F4A261" },
+      { glyph: "✦", color: "#E07A2F" }
+    ];
+
+    for (let i = 0; i < count; i += 1) {
+      const sp = document.createElement("span");
+      const spec = specs[i % specs.length];
+      sp.className = "ginger-sparkle";
+      sp.textContent = spec.glyph;
+
+      const angle = -Math.PI * 0.9 + (Math.PI * 0.8 * i) / Math.max(1, count - 1) + (Math.random() - 0.5) * 0.25;
+      const dist = 54 + Math.random() * 82;
+      const dx = Math.round(Math.cos(angle) * dist);
+      const dy = Math.round(Math.sin(angle) * dist - 14);
+      const rot = Math.round((Math.random() - 0.5) * 90);
+      const size = Math.round(12 + Math.random() * 10);
+      const dur = Math.round(780 + Math.random() * 380);
+
+      sp.style.setProperty("--dx", `${dx}px`);
+      sp.style.setProperty("--dy", `${dy}px`);
+      sp.style.setProperty("--rot", `${rot}deg`);
+      sp.style.setProperty("--size", `${size}px`);
+      sp.style.setProperty("--dur", `${dur}ms`);
+      sp.style.setProperty("--c", spec.color);
+
+      const cleanup = () => {
+        if (sp.parentNode) sp.remove();
+      };
+      sp.addEventListener("animationend", cleanup);
+      gingerTimers.push(window.setTimeout(cleanup, dur + 120));
+      dom.gingerSparkles.appendChild(sp);
+    }
+  }
+
+  function renderGingerState() {
+    const builtCount = gingerBuiltPieces.size;
+    const total = GINGER_PIECE_IDS.length;
+    const allBuilt = builtCount >= total;
+    const pieceMap = getGingerPieceMap();
+    const nextSuggestedId = GINGER_PIECE_IDS.find((id) => !gingerBuiltPieces.has(id)) || null;
+
+    if (dom.gingerProgress) {
+      dom.gingerProgress.textContent = `${builtCount} de ${total} piezas armadas`;
+    }
+
+    GINGER_PIECE_IDS.forEach((id) => {
+      const entry = pieceMap[id];
+      const isBuilt = gingerBuiltPieces.has(id);
+      if (entry.layerEl) {
+        entry.layerEl.classList.toggle("is-visible", isBuilt);
+      }
+      if (entry.btnEl) {
+        entry.btnEl.hidden = isBuilt;
+        entry.btnEl.classList.toggle("is-suggested", !isBuilt && id === nextSuggestedId);
+      }
+    });
+
+    if (dom.gingerPieces) {
+      dom.gingerPieces.hidden = allBuilt;
+    }
+
+    if (dom.gingerDoorBtn) {
+      dom.gingerDoorBtn.hidden = !gingerBuiltPieces.has("puerta");
+      if (allBuilt && !isGingerDoorOpen) {
+        dom.gingerDoorBtn.setAttribute("aria-label", "¡Lista! Toca la puerta para entrar");
+      } else if (isGingerDoorOpen) {
+        dom.gingerDoorBtn.setAttribute("aria-label", "Puerta abierta");
+      } else {
+        dom.gingerDoorBtn.setAttribute("aria-label", "Completa las 5 piezas para abrir la puerta");
+      }
+    }
+
+    if (dom.gingerScene) {
+      dom.gingerScene.classList.toggle("has-lights", gingerBuiltPieces.has("luces") || allBuilt);
+      dom.gingerScene.classList.toggle("is-ready", allBuilt);
+      dom.gingerScene.classList.toggle("is-door-open", isGingerDoorOpen);
+    }
+
+    if (dom.gingerHint) {
+      dom.gingerHint.classList.toggle("is-ready", allBuilt && !isGingerDoorOpen);
+      dom.gingerHint.classList.toggle("is-opened", isGingerDoorOpen);
+
+      if (isGingerDoorOpen) {
+        dom.gingerHint.textContent = "¡Bienvenida a nuestra casita! 🏡💛";
+      } else if (allBuilt) {
+        dom.gingerHint.textContent = "¡Lista! Toca la puerta para entrar 🚪✨";
+      } else if (builtCount === 0) {
+        dom.gingerHint.textContent = "Arrastra las piezas hacia la casita para armarla 🍪";
+      } else {
+        const remaining = total - builtCount;
+        dom.gingerHint.textContent = remaining === 1
+          ? "¡Ya casi! Arrastra la última pieza 🍪"
+          : `¡Qué bonita va quedando! Faltan ${remaining} piezas 🍪`;
+      }
+    }
+
+    if (dom.gingerLetterCard) {
+      dom.gingerLetterCard.hidden = !isGingerDoorOpen;
+    }
+
+    if (dom.gingerDone) {
+      dom.gingerDone.classList.toggle("is-highlighted", isGingerDoorOpen);
+    }
+  }
+
+  function placeGingerPiece(pieceId) {
+    if (!GINGER_PIECE_IDS.includes(pieceId) || gingerBuiltPieces.has(pieceId)) return;
+    gingerBuiltPieces.add(pieceId);
+
+    const allBuilt = gingerBuiltPieces.size >= GINGER_PIECE_IDS.length;
+    triggerVibrate(allBuilt ? [30, 40, 65] : 22);
+    soundEngine.playOpenChime();
+    renderGingerState();
+    spawnGingerSparkles(allBuilt ? 12 : 7);
+  }
+
+  function startGingerDrag(pieceId, btnEl, event) {
+    if (gingerBuiltPieces.has(pieceId) || activeGingerDrag) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    if (typeof event.preventDefault === "function") {
+      event.preventDefault();
+    }
+
+    const rect = typeof btnEl.getBoundingClientRect === "function"
+      ? btnEl.getBoundingClientRect()
+      : { left: 0, top: 0, width: 108, height: 74 };
+    const width = rect.width || 108;
+    const height = rect.height || 74;
+    const offsetX = width / 2;
+    const offsetY = height / 2;
+    const startX = typeof event.clientX === "number" ? event.clientX : rect.left + offsetX;
+    const startY = typeof event.clientY === "number" ? event.clientY : rect.top + offsetY;
+    const pointerId = event.pointerId !== undefined ? event.pointerId : 1;
+
+    const ghostEl = document.createElement("div");
+    ghostEl.className = "ginger-drag-ghost";
+    ghostEl.innerHTML = btnEl.innerHTML;
+    ghostEl.style.width = `${width}px`;
+    ghostEl.style.height = `${height}px`;
+    ghostEl.style.transform = `translate3d(${startX - offsetX}px, ${startY - offsetY}px, 0) scale(1.12) rotate(-3deg)`;
+    document.body.appendChild(ghostEl);
+
+    btnEl.classList.add("is-dragging-source");
+    if (dom.gingerScene) {
+      dom.gingerScene.classList.add("is-drag-active");
+    }
+
+    if (typeof btnEl.setPointerCapture === "function") {
+      try {
+        btnEl.setPointerCapture(pointerId);
+      } catch {
+        // Ignorar en entornos sin pointer capture
+      }
+    }
+
+    let maxMoveDist = 0;
+
+    const onMove = (ev) => {
+      if (!activeGingerDrag) return;
+      if (ev.pointerId !== undefined && ev.pointerId !== pointerId) return;
+      if (typeof ev.preventDefault === "function") ev.preventDefault();
+
+      const cx = typeof ev.clientX === "number" ? ev.clientX : startX;
+      const cy = typeof ev.clientY === "number" ? ev.clientY : startY;
+      maxMoveDist = Math.max(maxMoveDist, Math.hypot(cx - startX, cy - startY));
+
+      ghostEl.style.transform = `translate3d(${cx - offsetX}px, ${cy - offsetY}px, 0) scale(1.12) rotate(-3deg)`;
+
+      const over = isPointInGingerDropZone(cx, cy);
+      ghostEl.classList.toggle("is-over-target", over);
+      if (dom.gingerScene) {
+        dom.gingerScene.classList.toggle("is-drop-near", over);
+      }
+    };
+
+    const onUp = (ev) => {
+      if (!activeGingerDrag) return;
+      if (ev.pointerId !== undefined && ev.pointerId !== pointerId) return;
+
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+      activeGingerDrag = null;
+
+      if (typeof btnEl.releasePointerCapture === "function") {
+        try {
+          btnEl.releasePointerCapture(pointerId);
+        } catch {
+          // Ignorar
+        }
+      }
+
+      if (dom.gingerScene) {
+        dom.gingerScene.classList.remove("is-drag-active", "is-drop-near");
+      }
+
+      const cx = typeof ev.clientX === "number" ? ev.clientX : startX;
+      const cy = typeof ev.clientY === "number" ? ev.clientY : startY;
+      const droppedInside = ev.type !== "pointercancel" && isPointInGingerDropZone(cx, cy);
+
+      if (droppedInside) {
+        // Efecto imán: encaja hacia el centro de la casita y desaparece de la bandeja
+        const sceneRect = dom.gingerScene && typeof dom.gingerScene.getBoundingClientRect === "function"
+          ? dom.gingerScene.getBoundingClientRect()
+          : { left: cx, top: cy, width: 0, height: 0 };
+        const targetX = sceneRect.left + sceneRect.width / 2 - offsetX;
+        const targetY = sceneRect.top + sceneRect.height / 2 - offsetY;
+
+        ghostEl.style.transition = "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
+        ghostEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) scale(0.55) rotate(0deg)`;
+        ghostEl.style.opacity = "0";
+        btnEl.classList.remove("is-dragging-source");
+
+        placeGingerPiece(pieceId);
+
+        gingerTimers.push(
+          window.setTimeout(() => {
+            if (ghostEl.parentNode) ghostEl.remove();
+          }, 240)
+        );
+        return;
+      }
+
+      // Soltada lejos de la casita: regresa suavemente a la bandeja
+      const backRect = typeof btnEl.getBoundingClientRect === "function"
+        ? btnEl.getBoundingClientRect()
+        : rect;
+      ghostEl.style.transition = "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease";
+      ghostEl.style.transform = `translate3d(${backRect.left}px, ${backRect.top}px, 0) scale(1) rotate(0deg)`;
+      ghostEl.style.opacity = "0.85";
+
+      if (ev.type !== "pointercancel" && maxMoveDist < 8 && dom.gingerHint && gingerBuiltPieces.size < GINGER_PIECE_IDS.length) {
+        dom.gingerHint.textContent = "Mantén y arrastra la pieza hasta la casita 🍪";
+      }
+
+      gingerTimers.push(
+        window.setTimeout(() => {
+          if (ghostEl.parentNode) ghostEl.remove();
+          btnEl.classList.remove("is-dragging-source");
+        }, 285)
+      );
+    };
+
+    activeGingerDrag = { pieceId, btnEl, ghostEl, pointerId, onMove, onUp };
+    window.addEventListener("pointermove", onMove, { passive: false });
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+  }
+
+  function handleGingerDoorOpen() {
+    if (isGingerDoorOpen) return;
+    if (gingerBuiltPieces.size < GINGER_PIECE_IDS.length) {
+      triggerVibrate(15);
+      showToast("Primero arrastra las 5 piezas a la casita 🍪");
+      return;
+    }
+
+    isGingerDoorOpen = true;
+    renderGingerState();
+    spawnGingerSparkles(14);
+    triggerVibrate([40, 50, 85]);
+    soundEngine.playOpenChime();
+  }
+
+  function resetGingerView() {
+    cleanupGingerDrag();
+    clearGingerTimers();
+    gingerBuiltPieces.clear();
+    isGingerDoorOpen = false;
+    if (dom.gingerSparkles) dom.gingerSparkles.innerHTML = "";
+    renderGingerState();
+  }
+
   function openModal(item, triggerEl, isFirstOpen) {
     lastFocusedTrigger = triggerEl;
     clearEnvelopeTimers();
@@ -1823,11 +2492,132 @@
     stopVoiceAudio();
     resetVinylView();
     resetJarView();
+    resetSlotView();
+    resetGingerView();
 
     const dayLabelText =
       item.dia === 24
         ? "Día 24 · Nochebuena"
         : `Día ${item.dia} · ${item.dia} de diciembre`;
+
+    // 0000. Vista interactiva "Casita de Jengibre Armable" (tipoVista: "jengibre")
+    if (isGingerView(item) && dom.gingerStage) {
+      dom.modal.dataset.mode = "jengibre";
+      dom.modal.setAttribute("aria-labelledby", "ginger-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      if (dom.slotStage) dom.slotStage.hidden = true;
+      dom.gingerStage.hidden = false;
+      resetGingerView();
+
+      if (dom.gingerDayLabel) dom.gingerDayLabel.textContent = dayLabelText;
+      if (dom.gingerSpecialPill) dom.gingerSpecialPill.hidden = !item.especial;
+
+      if (dom.gingerTypeBadge) {
+        if (item.tipo) {
+          dom.gingerTypeBadge.textContent = item.tipo;
+          dom.gingerTypeBadge.hidden = false;
+        } else {
+          dom.gingerTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.gingerTitle) dom.gingerTitle.textContent = item.titulo || "Nuestra casita de jengibre";
+      if (dom.gingerMessage) dom.gingerMessage.textContent = item.mensaje;
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.gingerLink && dom.gingerLinkWrap) {
+        dom.gingerLink.href = item.linkUrl;
+        if (dom.gingerLinkText) {
+          dom.gingerLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.gingerLinkWrap.hidden = false;
+      } else if (dom.gingerLink && dom.gingerLinkWrap) {
+        dom.gingerLink.removeAttribute("href");
+        dom.gingerLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.gingerScroll) dom.gingerScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.gingerBtnParedes) dom.gingerBtnParedes.focus();
+      });
+      return;
+    }
+
+    if (dom.gingerStage) {
+      dom.gingerStage.hidden = true;
+    }
+
+    // 000. Vista interactiva "Máquina Tragaperras" (tipoVista: "tragaperras")
+    if (isSlotView(item) && dom.slotStage) {
+      dom.modal.dataset.mode = "tragaperras";
+      dom.modal.setAttribute("aria-labelledby", "slot-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      dom.slotStage.hidden = false;
+      resetSlotView();
+
+      if (dom.slotDayLabel) dom.slotDayLabel.textContent = dayLabelText;
+      if (dom.slotSpecialPill) dom.slotSpecialPill.hidden = !item.especial;
+
+      if (dom.slotTypeBadge) {
+        if (item.tipo) {
+          dom.slotTypeBadge.textContent = item.tipo;
+          dom.slotTypeBadge.hidden = false;
+        } else {
+          dom.slotTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.slotTitle) dom.slotTitle.textContent = item.titulo || "Tu suerte hoy";
+      if (dom.slotPrizeTitle) {
+        dom.slotPrizeTitle.textContent = item.premioTitulo || "✨ VALE POR 1 DESEO LIBRE ✨";
+      }
+      if (dom.slotMessage) dom.slotMessage.textContent = item.mensaje;
+
+      const waUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+      if (waUrl && dom.slotWhatsappBtn && dom.slotWhatsappWrap) {
+        dom.slotWhatsappBtn.href = waUrl;
+        dom.slotWhatsappWrap.hidden = false;
+      } else if (dom.slotWhatsappBtn && dom.slotWhatsappWrap) {
+        dom.slotWhatsappBtn.removeAttribute("href");
+        dom.slotWhatsappWrap.hidden = true;
+      }
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.slotLink && dom.slotLinkWrap) {
+        dom.slotLink.href = item.linkUrl;
+        if (dom.slotLinkText) {
+          dom.slotLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.slotLinkWrap.hidden = false;
+      } else if (dom.slotLink && dom.slotLinkWrap) {
+        dom.slotLink.removeAttribute("href");
+        dom.slotLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.slotScroll) dom.slotScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.slotPullBtn) dom.slotPullBtn.focus();
+      });
+      return;
+    }
+
+    if (dom.slotStage) {
+      dom.slotStage.hidden = true;
+    }
 
     // 00. Vista interactiva "Frasco de Estrellas" (tipoVista: "frasco")
     if (isJarView(item) && dom.jarStage) {
@@ -2199,6 +2989,8 @@
     resetHugView();
     resetVinylView();
     resetJarView();
+    resetSlotView();
+    resetGingerView();
 
     if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
       lastFocusedTrigger.focus();
@@ -2450,6 +3242,36 @@
     if (dom.jarPrevBtn) dom.jarPrevBtn.addEventListener("click", handleJarPrev);
     if (dom.jarNextBtn) dom.jarNextBtn.addEventListener("click", handleJarNext);
 
+    // Eventos de la vista "Máquina Tragaperras" (tipoVista: "tragaperras")
+    if (dom.slotClose) dom.slotClose.addEventListener("click", closeModal);
+    if (dom.slotDone) dom.slotDone.addEventListener("click", closeModal);
+    if (dom.slotPullBtn) dom.slotPullBtn.addEventListener("click", handleSlotPull);
+    if (dom.slotLever) dom.slotLever.addEventListener("click", handleSlotPull);
+
+    // Eventos de la vista "Casita de Jengibre Armable" (tipoVista: "jengibre")
+    if (dom.gingerClose) dom.gingerClose.addEventListener("click", closeModal);
+    if (dom.gingerDone) dom.gingerDone.addEventListener("click", closeModal);
+    if (dom.gingerDoorBtn) dom.gingerDoorBtn.addEventListener("click", handleGingerDoorOpen);
+
+    const gingerButtons = [
+      ["paredes", dom.gingerBtnParedes],
+      ["techo", dom.gingerBtnTecho],
+      ["puerta", dom.gingerBtnPuerta],
+      ["dulces", dom.gingerBtnDulces],
+      ["luces", dom.gingerBtnLuces]
+    ];
+    gingerButtons.forEach(([pieceId, btn]) => {
+      if (btn) {
+        btn.addEventListener("pointerdown", (event) => startGingerDrag(pieceId, btn, event));
+        btn.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            placeGingerPiece(pieceId);
+          }
+        });
+      }
+    });
+
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !dom.modal.hidden) {
         closeModal();
@@ -2593,7 +3415,7 @@
   }
 
   /* ============================================================
-     FONDO ANIMADO "NOCHE ESTRELLADA": ESTRELLAS EN PLATEADO Y AMARILLO SUAVE
+     FONDO ANIMADO "PANADERÍA DE JENGIBRE": AZÚCAR GLASS Y DORADO CANELA
      ============================================================ */
   function initStarfield() {
     const canvas = document.getElementById("starfield");
@@ -2602,8 +3424,8 @@
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const palette = ["#E2E8F0", "#CBD5E1", "#FEF08A", "#FACC15"];
-    const driftColors = ["#E2E8F0", "#FEF08A", "#F8FAFC", "#FACC15"];
+    const palette = ["#FFF8F0", "#F5E6D3", "#F4A261", "#E07A2F"];
+    const driftColors = ["#FFF8F0", "#F5E6D3", "#F4A261", "#EAD7C3"];
     const FRAME_INTERVAL = 33; // ~30 fps: suave y fluido para GPU y batería
 
     let width = 0;
