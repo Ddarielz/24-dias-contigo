@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#160E0A">
+  <meta name="theme-color" content="#0C131C">
   <meta name="description" content="Calendario de Adviento hasta el 24 — Para Alejandra, de Erick.">
   <title>hasta el 24 · Para Alejandra</title>
 
@@ -15,7 +15,7 @@
     (function () {
       try {
         var p = new URLSearchParams(window.location.search);
-        if (p.get("intro") !== "1" && window.localStorage.getItem("envoltura_abierta_2026_12_07") === "true") {
+        if (p.get("intro") !== "1" && window.localStorage.getItem("envoltura_abierta_2026_12_08") === "true") {
           document.documentElement.classList.add("skip-intro");
         }
       } catch (e) {}
@@ -1482,6 +1482,103 @@
         <div class="ginger-card__footer">
           <span class="ginger-card__stamp" aria-hidden="true">PANADERÍA DE JENGIBRE ✦ DÍA 7</span>
           <button id="ginger-done" class="ginger-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "Ventana Empañada" con Canvas táctil (tipoVista: "ventana") -->
+    <div id="window-stage" class="window-stage" hidden>
+      <article id="window-card" class="window-card" tabindex="-1">
+        <div class="window-card__ribbon" aria-hidden="true"></div>
+
+        <div class="window-card__header">
+          <div class="window-card__meta">
+            <span id="window-day-label" class="window-card__day">Día 8 · 8 de diciembre</span>
+            <span id="window-special-pill" class="window-card__special" hidden>✦ Día especial</span>
+            <span id="window-type-badge" class="window-card__type">Interactivo</span>
+          </div>
+
+          <button id="window-close" class="window-card__close" type="button" aria-label="Cerrar ventana empañada">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="window-card__scroll">
+          <!-- Indicador discreto de progreso de limpieza -->
+          <div class="window-meter">
+            <div class="window-meter__top">
+              <span id="window-progress-label" class="window-meter__label" aria-live="polite">Escarcha limpia: 0%</span>
+              <span class="window-meter__icon" aria-hidden="true">❄️</span>
+            </div>
+            <div class="window-meter__track" aria-hidden="true">
+              <div id="window-progress-fill" class="window-meter__fill"></div>
+            </div>
+          </div>
+
+          <!-- Marco de ventana acogedor centrado -->
+          <div id="frost-window" class="frost-window">
+            <div id="frost-pane" class="frost-window__pane">
+              <!-- Capa inferior (detrás del vidrio): bokeh cálido ámbar + nieve + mensaje -->
+              <div class="frost-window__scene">
+                <div class="frost-bokeh" aria-hidden="true">
+                  <span class="frost-bokeh__orb frost-bokeh__orb--1"></span>
+                  <span class="frost-bokeh__orb frost-bokeh__orb--2"></span>
+                  <span class="frost-bokeh__orb frost-bokeh__orb--3"></span>
+                  <span class="frost-bokeh__orb frost-bokeh__orb--4"></span>
+                  <span class="frost-bokeh__orb frost-bokeh__orb--5"></span>
+                  <span class="frost-bokeh__orb frost-bokeh__orb--6"></span>
+                  <span class="frost-bokeh__orb frost-bokeh__orb--7"></span>
+                  <span class="frost-bokeh__orb frost-bokeh__orb--8"></span>
+                </div>
+
+                <div class="frost-snow" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+                <!-- Divisiones sutiles de cristal detrás del texto para no tapar la lectura -->
+                <div class="frost-window__muntins" aria-hidden="true">
+                  <span class="frost-window__bar frost-window__bar--v"></span>
+                  <span class="frost-window__bar frost-window__bar--h"></span>
+                </div>
+
+                <div class="frost-window__content">
+                  <span class="frost-window__ornament" aria-hidden="true">✦ ❄ ✦</span>
+                  <h2 id="window-title" class="frost-window__title">Detrás de la escarcha</h2>
+                  <p id="window-message" class="frost-window__message"></p>
+                </div>
+              </div>
+
+              <!-- Capa superior: Canvas interactivo con vaho y escarcha borrable -->
+              <canvas id="frost-canvas" class="frost-canvas" tabindex="0" role="img" aria-label="Vidrio empañado con escarcha. Frota con tu dedo o pulsa Enter para limpiarlo."></canvas>
+
+              <!-- Aviso flotante sobre la escarcha (desaparece en cuanto empieza a frotar) -->
+              <div id="window-overlay-hint" class="frost-overlay-hint" aria-hidden="true">
+                <span class="frost-overlay-hint__pill">Frota el vidrio con tu dedo para limpiar la escarcha ❄️</span>
+              </div>
+            </div>
+
+            <!-- Alféizar inferior del marco de ventana -->
+            <div class="frost-window__sill" aria-hidden="true"></div>
+          </div>
+
+          <div id="window-link-wrap" class="window-card__actions" hidden>
+            <a id="window-link" class="window-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="window-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="window-card__footer">
+          <span class="window-card__stamp" aria-hidden="true">ESCARCHA &amp; CALIDEZ ✦ DÍA 8</span>
+          <button id="window-done" class="window-card__done-btn" type="button">Guardar y cerrar</button>
         </div>
       </article>
     </div>

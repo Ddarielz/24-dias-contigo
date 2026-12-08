@@ -52,7 +52,7 @@
   // Todos los días respetan su horario oficial de desbloqueo (06:00:00-07:00)
   const MANUALLY_UNLOCKED_DAYS = new Set([]);
 
-  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_07";
+  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_08";
   const INTRO_REQUIRED_TAPS = 5;
   const INTRO_MESSAGES = [
     "Toca el regalo para abrirlo ✨",
@@ -374,7 +374,26 @@
     gingerLinkWrap: document.getElementById("ginger-link-wrap"),
     gingerLink: document.getElementById("ginger-link"),
     gingerLinkText: document.getElementById("ginger-link-text"),
-    gingerDone: document.getElementById("ginger-done")
+    gingerDone: document.getElementById("ginger-done"),
+    windowStage: document.getElementById("window-stage"),
+    windowCard: document.getElementById("window-card"),
+    windowScroll: document.querySelector(".window-card__scroll"),
+    windowDayLabel: document.getElementById("window-day-label"),
+    windowSpecialPill: document.getElementById("window-special-pill"),
+    windowTypeBadge: document.getElementById("window-type-badge"),
+    windowClose: document.getElementById("window-close"),
+    windowProgressLabel: document.getElementById("window-progress-label"),
+    windowProgressFill: document.getElementById("window-progress-fill"),
+    frostWindow: document.getElementById("frost-window"),
+    frostPane: document.getElementById("frost-pane"),
+    windowTitle: document.getElementById("window-title"),
+    windowMessage: document.getElementById("window-message"),
+    frostCanvas: document.getElementById("frost-canvas"),
+    windowOverlayHint: document.getElementById("window-overlay-hint"),
+    windowLinkWrap: document.getElementById("window-link-wrap"),
+    windowLink: document.getElementById("window-link"),
+    windowLinkText: document.getElementById("window-link-text"),
+    windowDone: document.getElementById("window-done")
   };
 
   /* ============================================================
@@ -418,6 +437,16 @@
   let gingerTimers = [];
   let isGingerDoorOpen = false;
   let activeGingerDrag = null;
+  let frostGrid = null;
+  let frostClearedCount = 0;
+  let isFrostWiping = false;
+  let isFrostCleared = false;
+  let frostActivePointerId = null;
+  let frostLastPt = null;
+  let frostWidth = 0;
+  let frostHeight = 0;
+  let frostBrushRadius = 38;
+  let frostRafResizeId = null;
   let starfieldController = { sync() {} };
 
   /* ============================================================
@@ -1244,10 +1273,10 @@
     if (!dom.hugHearts || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const specs = [
-      { glyph: "🤍", color: "#FFF8F0" },
-      { glyph: "♥", color: "#F4A261" },
-      { glyph: "✦", color: "#F5E6D3" },
-      { glyph: "♥", color: "#E07A2F" }
+      { glyph: "🤍", color: "#F8FAFC" },
+      { glyph: "♥", color: "#FDE047" },
+      { glyph: "❄", color: "#7DD3FC" },
+      { glyph: "♥", color: "#F59E0B" }
     ];
     const count = 14;
 
@@ -2484,6 +2513,386 @@
     renderGingerState();
   }
 
+  /* ============================================================
+     VISTA INTERACTIVA "VENTANA EMPAÑADA" (tipoVista: "ventana")
+     ============================================================ */
+  const FROST_GRID_COLS = 24;
+  const FROST_GRID_ROWS = 28;
+  const FROST_CLEAR_THRESHOLD = 0.55;
+
+  function isWindowView(item) {
+    return Boolean(item && item.tipoVista && item.tipoVista.toLowerCase() === "ventana");
+  }
+
+  function drawFrostCornerCrystal(ctx, originX, originY, dirX, dirY, scale) {
+    ctx.save();
+    ctx.translate(originX, originY);
+    ctx.scale(dirX * scale, dirY * scale);
+    ctx.lineCap = "round";
+
+    const mainBranches = [
+      { angle: 0.22, len: 74, width: 1.45, alpha: 0.56 },
+      { angle: 0.62, len: 88, width: 1.65, alpha: 0.62 },
+      { angle: 1.04, len: 78, width: 1.45, alpha: 0.54 },
+      { angle: 1.38, len: 62, width: 1.25, alpha: 0.44 }
+    ];
+
+    mainBranches.forEach((branch) => {
+      const endX = Math.cos(branch.angle) * branch.len;
+      const endY = Math.sin(branch.angle) * branch.len;
+
+      ctx.strokeStyle = `rgba(248, 250, 252, ${branch.alpha})`;
+      ctx.lineWidth = branch.width;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(endX, endY);
+      ctx.stroke();
+
+      for (let t = 0.28; t <= 0.86; t += 0.22) {
+        const bx = endX * t;
+        const by = endY * t;
+        const twigLen = (1 - t * 0.45) * 20;
+
+        [-0.56, 0.56].forEach((offset) => {
+          const twigAngle = branch.angle + offset;
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.48)";
+          ctx.lineWidth = 0.95;
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.lineTo(
+            bx + Math.cos(twigAngle) * twigLen,
+            by + Math.sin(twigAngle) * twigLen
+          );
+          ctx.stroke();
+        });
+      }
+    });
+
+    ctx.restore();
+  }
+
+  function paintFrostSurface(ctx, width, height) {
+    ctx.save();
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, width, height);
+
+    // 1. Capa base translúcida de vaho y escarcha fría
+    const baseGrad = ctx.createLinearGradient(0, 0, width, height);
+    baseGrad.addColorStop(0, "rgba(232, 244, 253, 0.96)");
+    baseGrad.addColorStop(0.45, "rgba(206, 231, 249, 0.93)");
+    baseGrad.addColorStop(1, "rgba(182, 217, 243, 0.96)");
+    ctx.fillStyle = baseGrad;
+    ctx.fillRect(0, 0, width, height);
+
+    // 2. Nubes suaves orgánicas de condensación
+    const fogClouds = [
+      { rx: 0.18, ry: 0.22, rr: 0.42, c: "rgba(255, 255, 255, 0.46)" },
+      { rx: 0.82, ry: 0.2, rr: 0.38, c: "rgba(186, 230, 253, 0.36)" },
+      { rx: 0.5, ry: 0.48, rr: 0.48, c: "rgba(240, 249, 255, 0.44)" },
+      { rx: 0.24, ry: 0.78, rr: 0.42, c: "rgba(147, 197, 253, 0.32)" },
+      { rx: 0.78, ry: 0.76, rr: 0.44, c: "rgba(255, 255, 255, 0.42)" },
+      { rx: 0.45, ry: 0.14, rr: 0.34, c: "rgba(224, 242, 254, 0.36)" },
+      { rx: 0.58, ry: 0.88, rr: 0.36, c: "rgba(248, 250, 252, 0.38)" }
+    ];
+
+    const minDim = Math.min(width, height);
+    fogClouds.forEach((cloud) => {
+      const cx = cloud.rx * width;
+      const cy = cloud.ry * height;
+      const r = cloud.rr * minDim;
+      const g = ctx.createRadialGradient(cx, cy, r * 0.06, cx, cy, r);
+      g.addColorStop(0, cloud.c);
+      g.addColorStop(1, "rgba(224, 242, 254, 0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, width, height);
+    });
+
+    // 3. Viñeta blanca escarchada en los bordes del marco
+    const edgeGrad = ctx.createRadialGradient(
+      width * 0.5,
+      height * 0.5,
+      minDim * 0.22,
+      width * 0.5,
+      height * 0.5,
+      Math.max(width, height) * 0.72
+    );
+    edgeGrad.addColorStop(0, "rgba(255, 255, 255, 0)");
+    edgeGrad.addColorStop(0.7, "rgba(224, 242, 254, 0.18)");
+    edgeGrad.addColorStop(1, "rgba(248, 250, 252, 0.52)");
+    ctx.fillStyle = edgeGrad;
+    ctx.fillRect(0, 0, width, height);
+
+    // 4. Cristales de hielo y helechos de escarcha en las 4 esquinas
+    const crystalScale = Math.max(0.72, Math.min(1.15, minDim / 330));
+    drawFrostCornerCrystal(ctx, 4, 4, 1, 1, crystalScale);
+    drawFrostCornerCrystal(ctx, width - 4, 4, -1, 1, crystalScale);
+    drawFrostCornerCrystal(ctx, 4, height - 4, 1, -1, crystalScale);
+    drawFrostCornerCrystal(ctx, width - 4, height - 4, -1, -1, crystalScale);
+
+    // 5. Microgotas y destellos sutiles de hielo sobre el cristal
+    for (let i = 0; i < 42; i += 1) {
+      const px = ((i * 73.13 + 17) % 100) / 100 * width;
+      const py = ((i * 41.79 + 29) % 100) / 100 * height;
+      const radius = 0.8 + (i % 4) * 0.55;
+      ctx.fillStyle = i % 3 === 0 ? "rgba(255, 255, 255, 0.58)" : "rgba(186, 230, 253, 0.48)";
+      ctx.beginPath();
+      ctx.arc(px, py, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  function updateWindowProgressUI(ratio) {
+    const clampedRatio = Math.max(0, Math.min(1, ratio));
+    const visualPercent = isFrostCleared
+      ? 100
+      : Math.min(99, Math.round((clampedRatio / FROST_CLEAR_THRESHOLD) * 100));
+
+    if (dom.windowProgressFill) {
+      dom.windowProgressFill.style.width = `${visualPercent}%`;
+    }
+    if (dom.windowProgressLabel) {
+      dom.windowProgressLabel.textContent = isFrostCleared
+        ? "¡Cristal despejado! ✨"
+        : `Escarcha limpia: ${visualPercent}%`;
+    }
+  }
+
+  function initFrostCanvas() {
+    if (!dom.frostCanvas) return;
+    const ctx = dom.frostCanvas.getContext("2d");
+    if (!ctx) return;
+
+    const host = dom.frostPane || dom.frostCanvas;
+    const rect = typeof host.getBoundingClientRect === "function"
+      ? host.getBoundingClientRect()
+      : { width: 320, height: 360 };
+
+    const width = Math.max(240, Math.round(rect.width || 320));
+    const height = Math.max(320, Math.round(rect.height || 360));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    frostWidth = width;
+    frostHeight = height;
+    frostBrushRadius = Math.max(32, Math.min(44, Math.round(Math.min(width, height) * 0.125)));
+
+    dom.frostCanvas.width = Math.round(width * dpr);
+    dom.frostCanvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    frostGrid = new Uint8Array(FROST_GRID_COLS * FROST_GRID_ROWS);
+    frostClearedCount = 0;
+    isFrostWiping = false;
+    isFrostCleared = false;
+    frostActivePointerId = null;
+    frostLastPt = null;
+
+    paintFrostSurface(ctx, width, height);
+
+    if (dom.frostCanvas) dom.frostCanvas.classList.remove("is-cleared");
+    if (dom.frostWindow) dom.frostWindow.classList.remove("is-cleared");
+    if (dom.windowOverlayHint) dom.windowOverlayHint.classList.remove("is-hidden");
+    if (dom.windowDone) dom.windowDone.classList.remove("is-highlighted");
+    updateWindowProgressUI(0);
+  }
+
+  function completeFrostClear() {
+    if (isFrostCleared) return;
+    isFrostCleared = true;
+    isFrostWiping = false;
+    frostActivePointerId = null;
+    frostLastPt = null;
+
+    if (dom.windowOverlayHint) dom.windowOverlayHint.classList.add("is-hidden");
+    if (dom.frostCanvas) dom.frostCanvas.classList.add("is-cleared");
+    if (dom.frostWindow) dom.frostWindow.classList.add("is-cleared");
+    if (dom.windowDone) dom.windowDone.classList.add("is-highlighted");
+    updateWindowProgressUI(1);
+
+    triggerVibrate([30, 45, 65]);
+    soundEngine.playOpenChime();
+  }
+
+  function getFrostLocalPoint(event) {
+    if (!dom.frostCanvas) return { x: 0, y: 0 };
+    const rect = typeof dom.frostCanvas.getBoundingClientRect === "function"
+      ? dom.frostCanvas.getBoundingClientRect()
+      : { left: 0, top: 0, width: frostWidth || 320, height: frostHeight || 360 };
+
+    const safeW = rect.width > 0 ? rect.width : (frostWidth || 320);
+    const safeH = rect.height > 0 ? rect.height : (frostHeight || 360);
+    const scaleX = (frostWidth || safeW) / safeW;
+    const scaleY = (frostHeight || safeH) / safeH;
+
+    const rawX = (event.clientX - rect.left) * scaleX;
+    const rawY = (event.clientY - rect.top) * scaleY;
+    return {
+      x: Math.max(0, Math.min(frostWidth || safeW, rawX)),
+      y: Math.max(0, Math.min(frostHeight || safeH, rawY))
+    };
+  }
+
+  function wipeFrostAt(x, y) {
+    if (!dom.frostCanvas || isFrostCleared) return;
+    const ctx = dom.frostCanvas.getContext("2d");
+    if (!ctx) return;
+
+    const r = frostBrushRadius;
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-out";
+    const grad = ctx.createRadialGradient(x, y, r * 0.22, x, y, r);
+    grad.addColorStop(0, "rgba(0, 0, 0, 1)");
+    grad.addColorStop(0.58, "rgba(0, 0, 0, 0.92)");
+    grad.addColorStop(0.85, "rgba(0, 0, 0, 0.45)");
+    grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    if (!frostGrid || !frostWidth || !frostHeight) return;
+
+    const cellW = frostWidth / FROST_GRID_COLS;
+    const cellH = frostHeight / FROST_GRID_ROWS;
+    const hitRadius = r * 0.88;
+    const hitRadiusSq = hitRadius * hitRadius;
+
+    const minCol = Math.max(0, Math.floor((x - hitRadius) / cellW));
+    const maxCol = Math.min(FROST_GRID_COLS - 1, Math.floor((x + hitRadius) / cellW));
+    const minRow = Math.max(0, Math.floor((y - hitRadius) / cellH));
+    const maxRow = Math.min(FROST_GRID_ROWS - 1, Math.floor((y + hitRadius) / cellH));
+
+    for (let row = minRow; row <= maxRow; row += 1) {
+      const cy = (row + 0.5) * cellH;
+      const dy = cy - y;
+      const dySq = dy * dy;
+      const rowOffset = row * FROST_GRID_COLS;
+
+      for (let col = minCol; col <= maxCol; col += 1) {
+        const idx = rowOffset + col;
+        if (frostGrid[idx]) continue;
+        const cx = (col + 0.5) * cellW;
+        const dx = cx - x;
+        if (dx * dx + dySq <= hitRadiusSq) {
+          frostGrid[idx] = 1;
+          frostClearedCount += 1;
+        }
+      }
+    }
+  }
+
+  function wipeFrostStroke(x0, y0, x1, y1) {
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    const dist = Math.hypot(dx, dy);
+    const step = Math.max(8, frostBrushRadius * 0.26);
+    const steps = Math.max(1, Math.ceil(dist / step));
+
+    for (let i = 1; i <= steps; i += 1) {
+      const t = i / steps;
+      wipeFrostAt(x0 + dx * t, y0 + dy * t);
+    }
+
+    const ratio = frostGrid && frostGrid.length > 0
+      ? frostClearedCount / frostGrid.length
+      : 0;
+    if (ratio >= FROST_CLEAR_THRESHOLD) {
+      completeFrostClear();
+    } else {
+      updateWindowProgressUI(ratio);
+    }
+  }
+
+  function handleFrostPointerDown(event) {
+    if (isFrostCleared || !dom.frostCanvas) return;
+    if (typeof event.button === "number" && event.button > 0) return;
+
+    event.preventDefault();
+    if (dom.windowOverlayHint) {
+      dom.windowOverlayHint.classList.add("is-hidden");
+    }
+
+    isFrostWiping = true;
+    frostActivePointerId = event.pointerId !== undefined ? event.pointerId : 1;
+
+    if (typeof dom.frostCanvas.setPointerCapture === "function" && event.pointerId !== undefined) {
+      try {
+        dom.frostCanvas.setPointerCapture(event.pointerId);
+      } catch {
+        // Ignorar si no soporta capture
+      }
+    }
+
+    const pt = getFrostLocalPoint(event);
+    frostLastPt = pt;
+    wipeFrostAt(pt.x, pt.y);
+
+    const ratio = frostGrid && frostGrid.length > 0
+      ? frostClearedCount / frostGrid.length
+      : 0;
+    if (ratio >= FROST_CLEAR_THRESHOLD) {
+      completeFrostClear();
+    } else {
+      updateWindowProgressUI(ratio);
+    }
+  }
+
+  function handleFrostPointerMove(event) {
+    if (!isFrostWiping || isFrostCleared || !dom.frostCanvas) return;
+    if (event.pointerId !== undefined && event.pointerId !== frostActivePointerId) return;
+
+    event.preventDefault();
+    const pt = getFrostLocalPoint(event);
+    const from = frostLastPt || pt;
+    wipeFrostStroke(from.x, from.y, pt.x, pt.y);
+    frostLastPt = pt;
+  }
+
+  function handleFrostPointerUp(event) {
+    if (!isFrostWiping) return;
+    if (event && event.pointerId !== undefined && event.pointerId !== frostActivePointerId) return;
+
+    if (
+      dom.frostCanvas &&
+      typeof dom.frostCanvas.releasePointerCapture === "function" &&
+      event &&
+      event.pointerId !== undefined
+    ) {
+      try {
+        dom.frostCanvas.releasePointerCapture(event.pointerId);
+      } catch {
+        // Ignorar
+      }
+    }
+
+    isFrostWiping = false;
+    frostActivePointerId = null;
+    frostLastPt = null;
+  }
+
+  function resetWindowView() {
+    if (frostRafResizeId !== null) {
+      window.cancelAnimationFrame(frostRafResizeId);
+      frostRafResizeId = null;
+    }
+    isFrostWiping = false;
+    isFrostCleared = false;
+    frostActivePointerId = null;
+    frostLastPt = null;
+    frostClearedCount = 0;
+    frostGrid = null;
+
+    if (dom.frostCanvas) dom.frostCanvas.classList.remove("is-cleared");
+    if (dom.frostWindow) dom.frostWindow.classList.remove("is-cleared");
+    if (dom.windowOverlayHint) dom.windowOverlayHint.classList.remove("is-hidden");
+    if (dom.windowDone) dom.windowDone.classList.remove("is-highlighted");
+    if (dom.windowProgressFill) dom.windowProgressFill.style.width = "0%";
+    if (dom.windowProgressLabel) dom.windowProgressLabel.textContent = "Escarcha limpia: 0%";
+  }
+
   function openModal(item, triggerEl, isFirstOpen) {
     lastFocusedTrigger = triggerEl;
     clearEnvelopeTimers();
@@ -2494,11 +2903,85 @@
     resetJarView();
     resetSlotView();
     resetGingerView();
+    resetWindowView();
 
     const dayLabelText =
       item.dia === 24
         ? "Día 24 · Nochebuena"
         : `Día ${item.dia} · ${item.dia} de diciembre`;
+
+    // 00000. Vista interactiva "Ventana Empañada" con Canvas táctil (tipoVista: "ventana")
+    if (isWindowView(item) && dom.windowStage) {
+      dom.modal.dataset.mode = "ventana";
+      dom.modal.setAttribute("aria-labelledby", "window-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      if (dom.slotStage) dom.slotStage.hidden = true;
+      if (dom.gingerStage) dom.gingerStage.hidden = true;
+      dom.windowStage.hidden = false;
+      resetWindowView();
+
+      if (dom.windowDayLabel) dom.windowDayLabel.textContent = dayLabelText;
+      if (dom.windowSpecialPill) dom.windowSpecialPill.hidden = !item.especial;
+
+      if (dom.windowTypeBadge) {
+        if (item.tipo) {
+          dom.windowTypeBadge.textContent = item.tipo;
+          dom.windowTypeBadge.hidden = false;
+        } else {
+          dom.windowTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.windowTitle) dom.windowTitle.textContent = item.titulo || "Detrás de la escarcha";
+      if (dom.windowMessage) dom.windowMessage.textContent = item.mensaje;
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.windowLink && dom.windowLinkWrap) {
+        dom.windowLink.href = item.linkUrl;
+        if (dom.windowLinkText) {
+          dom.windowLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.windowLinkWrap.hidden = false;
+      } else if (dom.windowLink && dom.windowLinkWrap) {
+        dom.windowLink.removeAttribute("href");
+        dom.windowLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.windowScroll) dom.windowScroll.scrollTop = 0;
+
+      initFrostCanvas();
+
+      frostRafResizeId = window.requestAnimationFrame(() => {
+        frostRafResizeId = null;
+        if (dom.modal.hidden || dom.modal.dataset.mode !== "ventana") return;
+        if (!isFrostWiping && !isFrostCleared && frostClearedCount === 0 && dom.frostPane) {
+          const rect = typeof dom.frostPane.getBoundingClientRect === "function"
+            ? dom.frostPane.getBoundingClientRect()
+            : null;
+          if (
+            rect &&
+            rect.width > 0 &&
+            rect.height > 0 &&
+            (Math.abs(Math.round(rect.width) - frostWidth) > 2 ||
+              Math.abs(Math.round(rect.height) - frostHeight) > 2)
+          ) {
+            initFrostCanvas();
+          }
+        }
+        if (dom.frostCanvas) dom.frostCanvas.focus();
+      });
+      return;
+    }
+
+    if (dom.windowStage) {
+      dom.windowStage.hidden = true;
+    }
 
     // 0000. Vista interactiva "Casita de Jengibre Armable" (tipoVista: "jengibre")
     if (isGingerView(item) && dom.gingerStage) {
@@ -2991,6 +3474,7 @@
     resetJarView();
     resetSlotView();
     resetGingerView();
+    resetWindowView();
 
     if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
       lastFocusedTrigger.focus();
@@ -3272,6 +3756,37 @@
       }
     });
 
+    // Eventos de la vista "Ventana Empañada" (tipoVista: "ventana")
+    if (dom.windowClose) dom.windowClose.addEventListener("click", closeModal);
+    if (dom.windowDone) dom.windowDone.addEventListener("click", closeModal);
+
+    if (dom.frostCanvas) {
+      dom.frostCanvas.addEventListener("pointerdown", handleFrostPointerDown, { passive: false });
+      dom.frostCanvas.addEventListener("pointermove", handleFrostPointerMove, { passive: false });
+      dom.frostCanvas.addEventListener("pointerup", handleFrostPointerUp);
+      dom.frostCanvas.addEventListener("pointercancel", handleFrostPointerUp);
+      dom.frostCanvas.addEventListener("lostpointercapture", handleFrostPointerUp);
+      dom.frostCanvas.addEventListener("contextmenu", (event) => event.preventDefault());
+      dom.frostCanvas.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          completeFrostClear();
+        }
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      if (
+        !dom.modal.hidden &&
+        dom.modal.dataset.mode === "ventana" &&
+        !isFrostWiping &&
+        !isFrostCleared &&
+        frostClearedCount === 0
+      ) {
+        initFrostCanvas();
+      }
+    });
+
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !dom.modal.hidden) {
         closeModal();
@@ -3415,7 +3930,7 @@
   }
 
   /* ============================================================
-     FONDO ANIMADO "PANADERÍA DE JENGIBRE": AZÚCAR GLASS Y DORADO CANELA
+     FONDO ANIMADO "ESCARCHA & CALIDEZ": COPOS BLANCO HIELO Y LUZ ÁMBAR
      ============================================================ */
   function initStarfield() {
     const canvas = document.getElementById("starfield");
@@ -3424,8 +3939,8 @@
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const palette = ["#FFF8F0", "#F5E6D3", "#F4A261", "#E07A2F"];
-    const driftColors = ["#FFF8F0", "#F5E6D3", "#F4A261", "#EAD7C3"];
+    const palette = ["#E0F2FE", "#F0F9FF", "#7DD3FC", "#FBBF24"];
+    const driftColors = ["#E0F2FE", "#F0F9FF", "#BAE6FD", "#F8FAFC"];
     const FRAME_INTERVAL = 33; // ~30 fps: suave y fluido para GPU y batería
 
     let width = 0;
