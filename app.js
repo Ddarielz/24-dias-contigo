@@ -52,7 +52,7 @@
   // Todos los días respetan su horario oficial de desbloqueo (06:00:00-07:00)
   const MANUALLY_UNLOCKED_DAYS = new Set([]);
 
-  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_08";
+  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_09";
   const INTRO_REQUIRED_TAPS = 5;
   const INTRO_MESSAGES = [
     "Toca el regalo para abrirlo ✨",
@@ -393,7 +393,44 @@
     windowLinkWrap: document.getElementById("window-link-wrap"),
     windowLink: document.getElementById("window-link"),
     windowLinkText: document.getElementById("window-link-text"),
-    windowDone: document.getElementById("window-done")
+    windowDone: document.getElementById("window-done"),
+    snowmanStage: document.getElementById("snowman-stage"),
+    snowmanCard: document.getElementById("snowman-card"),
+    snowmanScroll: document.querySelector(".snowman-card__scroll"),
+    snowmanConfetti: document.getElementById("snowman-confetti"),
+    snowmanDayLabel: document.getElementById("snowman-day-label"),
+    snowmanSpecialPill: document.getElementById("snowman-special-pill"),
+    snowmanTypeBadge: document.getElementById("snowman-type-badge"),
+    snowmanClose: document.getElementById("snowman-close"),
+    snowmanTitle: document.getElementById("snowman-title"),
+    snowmanProgress: document.getElementById("snowman-progress"),
+    snowmanScene: document.getElementById("snowman-scene"),
+    snowmanSparkles: document.getElementById("snowman-sparkles"),
+    snowmanLayerBase: document.getElementById("snowman-layer-base"),
+    snowmanLayerPecho: document.getElementById("snowman-layer-pecho"),
+    snowmanLayerCabeza: document.getElementById("snowman-layer-cabeza"),
+    snowmanLayerCara: document.getElementById("snowman-layer-cara"),
+    snowmanLayerBufanda: document.getElementById("snowman-layer-bufanda"),
+    snowmanLayerSombrero: document.getElementById("snowman-layer-sombrero"),
+    snowmanLayerSombreroArms: document.getElementById("snowman-layer-sombrero-arms"),
+    snowmanChestBtn: document.getElementById("snowman-chest-btn"),
+    snowmanHint: document.getElementById("snowman-hint"),
+    snowmanPieces: document.getElementById("snowman-pieces"),
+    snowmanBtnBase: document.getElementById("snowman-btn-base"),
+    snowmanBtnPecho: document.getElementById("snowman-btn-pecho"),
+    snowmanBtnCabeza: document.getElementById("snowman-btn-cabeza"),
+    snowmanBtnCara: document.getElementById("snowman-btn-cara"),
+    snowmanBtnBufanda: document.getElementById("snowman-btn-bufanda"),
+    snowmanBtnSombrero: document.getElementById("snowman-btn-sombrero"),
+    snowmanTicket: document.getElementById("snowman-ticket"),
+    snowmanPrizeTitle: document.getElementById("snowman-prize-title"),
+    snowmanMessage: document.getElementById("snowman-message"),
+    snowmanWhatsappWrap: document.getElementById("snowman-whatsapp-wrap"),
+    snowmanWhatsappBtn: document.getElementById("snowman-whatsapp-btn"),
+    snowmanLinkWrap: document.getElementById("snowman-link-wrap"),
+    snowmanLink: document.getElementById("snowman-link"),
+    snowmanLinkText: document.getElementById("snowman-link-text"),
+    snowmanDone: document.getElementById("snowman-done")
   };
 
   /* ============================================================
@@ -447,6 +484,10 @@
   let frostHeight = 0;
   let frostBrushRadius = 38;
   let frostRafResizeId = null;
+  const snowmanBuiltPieces = new Set();
+  let snowmanTimers = [];
+  let isSnowmanTicketOpen = false;
+  let activeSnowmanDrag = null;
   let starfieldController = { sync() {} };
 
   /* ============================================================
@@ -1274,9 +1315,9 @@
 
     const specs = [
       { glyph: "🤍", color: "#F8FAFC" },
-      { glyph: "♥", color: "#FDE047" },
+      { glyph: "♥", color: "#FACC15" },
       { glyph: "❄", color: "#7DD3FC" },
-      { glyph: "♥", color: "#F59E0B" }
+      { glyph: "♥", color: "#DC2626" }
     ];
     const count = 14;
 
@@ -2893,6 +2934,373 @@
     if (dom.windowProgressLabel) dom.windowProgressLabel.textContent = "Escarcha limpia: 0%";
   }
 
+  /* ============================================================
+     VISTA INTERACTIVA "MUÑECO DE NIEVE ARMABLE" (tipoVista: "muneco")
+     ============================================================ */
+  const SNOWMAN_PIECE_IDS = ["base", "pecho", "cabeza", "cara", "bufanda", "sombrero"];
+
+  function isSnowmanView(item) {
+    return Boolean(item && item.tipoVista && item.tipoVista.toLowerCase() === "muneco");
+  }
+
+  function clearSnowmanTimers() {
+    snowmanTimers.forEach((id) => window.clearTimeout(id));
+    snowmanTimers = [];
+  }
+
+  function cleanupSnowmanDrag() {
+    if (!activeSnowmanDrag) return;
+    window.removeEventListener("pointermove", activeSnowmanDrag.onMove);
+    window.removeEventListener("pointerup", activeSnowmanDrag.onUp);
+    window.removeEventListener("pointercancel", activeSnowmanDrag.onUp);
+    if (activeSnowmanDrag.ghostEl && activeSnowmanDrag.ghostEl.parentNode) {
+      activeSnowmanDrag.ghostEl.remove();
+    }
+    if (activeSnowmanDrag.btnEl) {
+      activeSnowmanDrag.btnEl.classList.remove("is-dragging-source");
+    }
+    if (dom.snowmanScene) {
+      dom.snowmanScene.classList.remove("is-drag-active", "is-drop-near");
+    }
+    activeSnowmanDrag = null;
+  }
+
+  function getSnowmanPieceConfig(pieceId) {
+    switch (pieceId) {
+      case "base":
+        return { layers: [dom.snowmanLayerBase], btn: dom.snowmanBtnBase };
+      case "pecho":
+        return { layers: [dom.snowmanLayerPecho], btn: dom.snowmanBtnPecho };
+      case "cabeza":
+        return { layers: [dom.snowmanLayerCabeza], btn: dom.snowmanBtnCabeza };
+      case "cara":
+        return { layers: [dom.snowmanLayerCara], btn: dom.snowmanBtnCara };
+      case "bufanda":
+        return { layers: [dom.snowmanLayerBufanda], btn: dom.snowmanBtnBufanda };
+      case "sombrero":
+        return {
+          layers: [dom.snowmanLayerSombrero, dom.snowmanLayerSombreroArms],
+          btn: dom.snowmanBtnSombrero
+        };
+      default:
+        return { layers: [], btn: null };
+    }
+  }
+
+  function spawnSnowmanSparkles(count = 8) {
+    if (!dom.snowmanSparkles || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const glyphs = ["✦", "❄", "★", "✧"];
+    const colors = ["#FACC15", "#F8FAFC", "#7DD3FC", "#FEF08A"];
+
+    for (let i = 0; i < count; i += 1) {
+      const sp = document.createElement("span");
+      sp.className = "snowman-sparkle";
+      sp.textContent = glyphs[i % glyphs.length];
+
+      const dx = Math.round((Math.random() - 0.5) * 190);
+      const dy = Math.round(-25 - Math.random() * 115);
+      const rot = Math.round((Math.random() - 0.5) * 160);
+      const size = Math.round(11 + Math.random() * 10);
+      const dur = Math.round(620 + Math.random() * 340);
+
+      sp.style.setProperty("--dx", `${dx}px`);
+      sp.style.setProperty("--dy", `${dy}px`);
+      sp.style.setProperty("--rot", `${rot}deg`);
+      sp.style.setProperty("--size", `${size}px`);
+      sp.style.setProperty("--dur", `${dur}ms`);
+      sp.style.setProperty("--sp-c", colors[i % colors.length]);
+
+      const removeSp = () => {
+        if (sp.parentNode) sp.remove();
+      };
+      sp.addEventListener("animationend", removeSp);
+      snowmanTimers.push(window.setTimeout(removeSp, dur + 120));
+      dom.snowmanSparkles.appendChild(sp);
+    }
+  }
+
+  function spawnSnowmanConfetti(count = 28) {
+    if (!dom.snowmanConfetti || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const colors = ["#FACC15", "#FEF08A", "#D97706", "#F8FAFC", "#DC2626", "#7DD3FC"];
+    for (let i = 0; i < count; i += 1) {
+      const piece = document.createElement("span");
+      piece.className = "snowman-confetti__piece";
+      piece.style.left = `${4 + Math.random() * 92}%`;
+      piece.style.setProperty("--c", colors[i % colors.length]);
+      piece.style.setProperty("--w", `${6 + Math.round(Math.random() * 5)}px`);
+      piece.style.setProperty("--h", `${9 + Math.round(Math.random() * 7)}px`);
+      piece.style.setProperty("--drift", `${Math.round((Math.random() - 0.5) * 120)}px`);
+      piece.style.setProperty("--spin", `${Math.round((Math.random() - 0.5) * 720)}deg`);
+      piece.style.setProperty("--dur", `${(1.5 + Math.random() * 1.1).toFixed(2)}s`);
+      piece.style.setProperty("--delay", `${(Math.random() * 0.35).toFixed(2)}s`);
+
+      const cleanup = () => {
+        if (piece.parentNode) piece.remove();
+      };
+      piece.addEventListener("animationend", cleanup);
+      snowmanTimers.push(window.setTimeout(cleanup, 3100));
+      dom.snowmanConfetti.appendChild(piece);
+    }
+  }
+
+  function renderSnowmanState() {
+    const builtCount = snowmanBuiltPieces.size;
+    const total = SNOWMAN_PIECE_IDS.length;
+    const allReady = builtCount === total;
+    const nextSuggestedId = SNOWMAN_PIECE_IDS.find((id) => !snowmanBuiltPieces.has(id)) || null;
+
+    if (dom.snowmanProgress) {
+      dom.snowmanProgress.textContent = allReady
+        ? "¡Muñeco listo! ⛄✨"
+        : `${builtCount} de ${total} piezas`;
+    }
+
+    SNOWMAN_PIECE_IDS.forEach((id) => {
+      const isPlaced = snowmanBuiltPieces.has(id);
+      const { layers, btn } = getSnowmanPieceConfig(id);
+      layers.forEach((layer) => {
+        if (layer) layer.classList.toggle("is-visible", isPlaced);
+      });
+      if (btn) {
+        btn.hidden = isPlaced;
+        btn.classList.toggle("is-suggested", !isPlaced && id === nextSuggestedId);
+      }
+    });
+
+    if (dom.snowmanPieces) {
+      dom.snowmanPieces.hidden = allReady;
+    }
+
+    if (dom.snowmanScene) {
+      dom.snowmanScene.classList.toggle("is-ready", allReady);
+      dom.snowmanScene.classList.toggle("is-ticket-open", isSnowmanTicketOpen);
+    }
+
+    if (dom.snowmanChestBtn) {
+      dom.snowmanChestBtn.hidden = !allReady || isSnowmanTicketOpen;
+    }
+
+    if (dom.snowmanHint) {
+      if (isSnowmanTicketOpen) {
+        dom.snowmanHint.textContent = "¡Encontraste el boleto secreto! 🎫🍫";
+        dom.snowmanHint.classList.add("is-ready");
+      } else if (allReady) {
+        dom.snowmanHint.textContent = "¡Listo! Algo brilla en su pecho... tócalo para ver qué es ✨";
+        dom.snowmanHint.classList.add("is-ready");
+      } else {
+        dom.snowmanHint.textContent = "Arrastra cada pieza al paisaje nevado para armarlo ⛄";
+        dom.snowmanHint.classList.remove("is-ready");
+      }
+    }
+
+    if (dom.snowmanTicket) {
+      dom.snowmanTicket.hidden = !isSnowmanTicketOpen;
+    }
+
+    if (dom.snowmanDone) {
+      dom.snowmanDone.classList.toggle("is-highlighted", isSnowmanTicketOpen);
+    }
+  }
+
+  function placeSnowmanPiece(pieceId) {
+    if (isSnowmanTicketOpen || snowmanBuiltPieces.has(pieceId)) return;
+
+    snowmanBuiltPieces.add(pieceId);
+    renderSnowmanState();
+
+    const allReady = snowmanBuiltPieces.size === SNOWMAN_PIECE_IDS.length;
+    spawnSnowmanSparkles(allReady ? 14 : 8);
+
+    if (allReady) {
+      triggerVibrate([30, 40, 75]);
+      soundEngine.playOpenChime();
+    } else {
+      triggerVibrate(18);
+    }
+  }
+
+  function isPointInSnowmanDropZone(clientX, clientY) {
+    if (!dom.snowmanScene || typeof dom.snowmanScene.getBoundingClientRect !== "function") {
+      return true;
+    }
+    const rect = dom.snowmanScene.getBoundingClientRect();
+    const pad = 44;
+    return (
+      clientX >= rect.left - pad &&
+      clientX <= rect.right + pad &&
+      clientY >= rect.top - pad &&
+      clientY <= rect.bottom + pad
+    );
+  }
+
+  function startSnowmanDrag(pieceId, btnEl, event) {
+    if (isSnowmanTicketOpen || snowmanBuiltPieces.has(pieceId) || activeSnowmanDrag) return;
+    if (typeof event.button === "number" && event.button > 0) return;
+
+    event.preventDefault();
+
+    const rect = typeof btnEl.getBoundingClientRect === "function"
+      ? btnEl.getBoundingClientRect()
+      : { left: 0, top: 0, width: 96, height: 74 };
+
+    const startX = typeof event.clientX === "number" ? event.clientX : rect.left + rect.width / 2;
+    const startY = typeof event.clientY === "number" ? event.clientY : rect.top + rect.height / 2;
+    const offsetX = startX - rect.left;
+    const offsetY = startY - rect.top;
+    const pointerId = event.pointerId !== undefined ? event.pointerId : 1;
+
+    if (typeof btnEl.setPointerCapture === "function") {
+      try {
+        btnEl.setPointerCapture(pointerId);
+      } catch {
+        // Ignorar si no soporta capture
+      }
+    }
+
+    const ghostEl = document.createElement("div");
+    ghostEl.className = "snowman-drag-ghost";
+    ghostEl.innerHTML = btnEl.innerHTML;
+    ghostEl.style.width = `${Math.max(82, Math.round(rect.width))}px`;
+    ghostEl.style.height = `${Math.max(66, Math.round(rect.height))}px`;
+    ghostEl.style.transform = `translate3d(${rect.left}px, ${rect.top}px, 0) scale(1.1) rotate(-3deg)`;
+    document.body.appendChild(ghostEl);
+
+    btnEl.classList.add("is-dragging-source");
+    if (dom.snowmanScene) dom.snowmanScene.classList.add("is-drag-active");
+    triggerVibrate(12);
+
+    let maxMoveDist = 0;
+
+    const onMove = (ev) => {
+      if (!activeSnowmanDrag) return;
+      if (ev.pointerId !== undefined && ev.pointerId !== pointerId) return;
+      ev.preventDefault();
+
+      const cx = typeof ev.clientX === "number" ? ev.clientX : startX;
+      const cy = typeof ev.clientY === "number" ? ev.clientY : startY;
+      maxMoveDist = Math.max(maxMoveDist, Math.hypot(cx - startX, cy - startY));
+
+      ghostEl.style.transform = `translate3d(${cx - offsetX}px, ${cy - offsetY}px, 0) scale(1.12) rotate(-3deg)`;
+
+      const over = isPointInSnowmanDropZone(cx, cy);
+      ghostEl.classList.toggle("is-over-target", over);
+      if (dom.snowmanScene) {
+        dom.snowmanScene.classList.toggle("is-drop-near", over);
+      }
+    };
+
+    const onUp = (ev) => {
+      if (!activeSnowmanDrag) return;
+      if (ev.pointerId !== undefined && ev.pointerId !== pointerId) return;
+
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+      activeSnowmanDrag = null;
+
+      if (typeof btnEl.releasePointerCapture === "function") {
+        try {
+          btnEl.releasePointerCapture(pointerId);
+        } catch {
+          // Ignorar
+        }
+      }
+
+      if (dom.snowmanScene) {
+        dom.snowmanScene.classList.remove("is-drag-active", "is-drop-near");
+      }
+
+      const cx = typeof ev.clientX === "number" ? ev.clientX : startX;
+      const cy = typeof ev.clientY === "number" ? ev.clientY : startY;
+      const droppedInside = ev.type !== "pointercancel" && isPointInSnowmanDropZone(cx, cy);
+
+      if (droppedInside) {
+        const sceneRect = dom.snowmanScene && typeof dom.snowmanScene.getBoundingClientRect === "function"
+          ? dom.snowmanScene.getBoundingClientRect()
+          : { left: cx, top: cy, width: 0, height: 0 };
+        const targetX = sceneRect.left + sceneRect.width / 2 - offsetX;
+        const targetY = sceneRect.top + sceneRect.height / 2 - offsetY;
+
+        ghostEl.style.transition = "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
+        ghostEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) scale(0.55) rotate(0deg)`;
+        ghostEl.style.opacity = "0";
+        btnEl.classList.remove("is-dragging-source");
+
+        placeSnowmanPiece(pieceId);
+
+        snowmanTimers.push(
+          window.setTimeout(() => {
+            if (ghostEl.parentNode) ghostEl.remove();
+          }, 240)
+        );
+        return;
+      }
+
+      const backRect = typeof btnEl.getBoundingClientRect === "function"
+        ? btnEl.getBoundingClientRect()
+        : rect;
+      ghostEl.style.transition = "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease";
+      ghostEl.style.transform = `translate3d(${backRect.left}px, ${backRect.top}px, 0) scale(1) rotate(0deg)`;
+      ghostEl.style.opacity = "0.85";
+
+      if (ev.type !== "pointercancel" && maxMoveDist < 8 && dom.snowmanHint && snowmanBuiltPieces.size < SNOWMAN_PIECE_IDS.length) {
+        dom.snowmanHint.textContent = "Mantén y arrastra la pieza hasta el muñeco de nieve ⛄";
+      }
+
+      snowmanTimers.push(
+        window.setTimeout(() => {
+          if (ghostEl.parentNode) ghostEl.remove();
+          btnEl.classList.remove("is-dragging-source");
+        }, 285)
+      );
+    };
+
+    activeSnowmanDrag = { pieceId, btnEl, ghostEl, pointerId, onMove, onUp };
+    window.addEventListener("pointermove", onMove, { passive: false });
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+  }
+
+  function handleSnowmanChestOpen() {
+    if (isSnowmanTicketOpen) return;
+    if (snowmanBuiltPieces.size < SNOWMAN_PIECE_IDS.length) {
+      triggerVibrate(15);
+      showToast("Primero arrastra las 6 piezas para armar el muñeco ⛄");
+      return;
+    }
+
+    isSnowmanTicketOpen = true;
+    renderSnowmanState();
+    spawnSnowmanSparkles(14);
+    spawnSnowmanConfetti(28);
+    triggerVibrate([40, 50, 85]);
+    soundEngine.playOpenChime();
+
+    if (dom.snowmanTicket && typeof dom.snowmanTicket.scrollIntoView === "function") {
+      snowmanTimers.push(
+        window.setTimeout(() => {
+          try {
+            dom.snowmanTicket.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch {
+            // Ignorar
+          }
+        }, 120)
+      );
+    }
+  }
+
+  function resetSnowmanView() {
+    cleanupSnowmanDrag();
+    clearSnowmanTimers();
+    snowmanBuiltPieces.clear();
+    isSnowmanTicketOpen = false;
+    if (dom.snowmanSparkles) dom.snowmanSparkles.innerHTML = "";
+    if (dom.snowmanConfetti) dom.snowmanConfetti.innerHTML = "";
+    renderSnowmanState();
+  }
+
   function openModal(item, triggerEl, isFirstOpen) {
     lastFocusedTrigger = triggerEl;
     clearEnvelopeTimers();
@@ -2904,11 +3312,80 @@
     resetSlotView();
     resetGingerView();
     resetWindowView();
+    resetSnowmanView();
 
     const dayLabelText =
       item.dia === 24
         ? "Día 24 · Nochebuena"
         : `Día ${item.dia} · ${item.dia} de diciembre`;
+
+    // 000000. Vista interactiva "Muñeco de Nieve Armable" (tipoVista: "muneco")
+    if (isSnowmanView(item) && dom.snowmanStage) {
+      dom.modal.dataset.mode = "muneco";
+      dom.modal.setAttribute("aria-labelledby", "snowman-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      if (dom.slotStage) dom.slotStage.hidden = true;
+      if (dom.gingerStage) dom.gingerStage.hidden = true;
+      if (dom.windowStage) dom.windowStage.hidden = true;
+      dom.snowmanStage.hidden = false;
+      resetSnowmanView();
+
+      if (dom.snowmanDayLabel) dom.snowmanDayLabel.textContent = dayLabelText;
+      if (dom.snowmanSpecialPill) dom.snowmanSpecialPill.hidden = !item.especial;
+
+      if (dom.snowmanTypeBadge) {
+        if (item.tipo) {
+          dom.snowmanTypeBadge.textContent = item.tipo;
+          dom.snowmanTypeBadge.hidden = false;
+        } else {
+          dom.snowmanTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.snowmanTitle) dom.snowmanTitle.textContent = item.titulo || "Arma tu muñeco de nieve";
+      if (dom.snowmanPrizeTitle) {
+        dom.snowmanPrizeTitle.textContent = item.premioTitulo || "🎫 BOLETO SECRETO ENCONTRADO 🍫";
+      }
+      if (dom.snowmanMessage) dom.snowmanMessage.textContent = item.mensaje;
+
+      const waUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+      if (waUrl && dom.snowmanWhatsappBtn && dom.snowmanWhatsappWrap) {
+        dom.snowmanWhatsappBtn.href = waUrl;
+        dom.snowmanWhatsappWrap.hidden = false;
+      } else if (dom.snowmanWhatsappBtn && dom.snowmanWhatsappWrap) {
+        dom.snowmanWhatsappBtn.removeAttribute("href");
+        dom.snowmanWhatsappWrap.hidden = true;
+      }
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.snowmanLink && dom.snowmanLinkWrap) {
+        dom.snowmanLink.href = item.linkUrl;
+        if (dom.snowmanLinkText) {
+          dom.snowmanLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.snowmanLinkWrap.hidden = false;
+      } else if (dom.snowmanLink && dom.snowmanLinkWrap) {
+        dom.snowmanLink.removeAttribute("href");
+        dom.snowmanLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.snowmanScroll) dom.snowmanScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.snowmanBtnBase) dom.snowmanBtnBase.focus();
+      });
+      return;
+    }
+
+    if (dom.snowmanStage) {
+      dom.snowmanStage.hidden = true;
+    }
 
     // 00000. Vista interactiva "Ventana Empañada" con Canvas táctil (tipoVista: "ventana")
     if (isWindowView(item) && dom.windowStage) {
@@ -3475,6 +3952,7 @@
     resetSlotView();
     resetGingerView();
     resetWindowView();
+    resetSnowmanView();
 
     if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
       lastFocusedTrigger.focus();
@@ -3787,6 +4265,31 @@
       }
     });
 
+    // Eventos de la vista "Muñeco de Nieve Armable" (tipoVista: "muneco")
+    if (dom.snowmanClose) dom.snowmanClose.addEventListener("click", closeModal);
+    if (dom.snowmanDone) dom.snowmanDone.addEventListener("click", closeModal);
+    if (dom.snowmanChestBtn) dom.snowmanChestBtn.addEventListener("click", handleSnowmanChestOpen);
+
+    const snowmanButtons = [
+      ["base", dom.snowmanBtnBase],
+      ["pecho", dom.snowmanBtnPecho],
+      ["cabeza", dom.snowmanBtnCabeza],
+      ["cara", dom.snowmanBtnCara],
+      ["bufanda", dom.snowmanBtnBufanda],
+      ["sombrero", dom.snowmanBtnSombrero]
+    ];
+    snowmanButtons.forEach(([pieceId, btn]) => {
+      if (btn) {
+        btn.addEventListener("pointerdown", (event) => startSnowmanDrag(pieceId, btn, event));
+        btn.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            placeSnowmanPiece(pieceId);
+          }
+        });
+      }
+    });
+
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !dom.modal.hidden) {
         closeModal();
@@ -3930,7 +4433,7 @@
   }
 
   /* ============================================================
-     FONDO ANIMADO "ESCARCHA & CALIDEZ": COPOS BLANCO HIELO Y LUZ ÁMBAR
+     FONDO ANIMADO "NIEVE & BUFANDA": COPOS BLANCO NIEVE (#F8FAFC) Y DORADO
      ============================================================ */
   function initStarfield() {
     const canvas = document.getElementById("starfield");
@@ -3939,8 +4442,8 @@
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const palette = ["#E0F2FE", "#F0F9FF", "#7DD3FC", "#FBBF24"];
-    const driftColors = ["#E0F2FE", "#F0F9FF", "#BAE6FD", "#F8FAFC"];
+    const palette = ["#F8FAFC", "#FFFFFF", "#7DD3FC", "#FACC15"];
+    const driftColors = ["#F8FAFC", "#FFFFFF", "#E0F2FE", "#F8FAFC"];
     const FRAME_INTERVAL = 33; // ~30 fps: suave y fluido para GPU y batería
 
     let width = 0;

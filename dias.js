@@ -9,7 +9,7 @@
  *    - especial:  true para días especiales (1, 7, 14 y 24), false para el resto.
  *    - titulo:    Título que aparece al abrir el regalo.
  *    - tipo:      Etiqueta del regalo (ej. "Carta", "Cupón", "Sorpresa", "Canción", "Recuerdo").
- *    - tipoVista: (Opcional) "polaroids", "abrazo", "vinilo", "frasco", "tragaperras", "jengibre" o "ventana" para vistas interactivas especiales.
+ *    - tipoVista: (Opcional) "polaroids", "abrazo", "vinilo", "frasco", "tragaperras", "jengibre", "ventana" o "muneco" para vistas interactivas especiales.
  *    - fragmentoVinilo: (Opcional) 1, 2 o 3 para otorgar un fragmento coleccionable rumbo al Día 23.
  *    - mensaje:   Texto del día. Usa comillas invertidas (`...`) para escribir
  *                 varios párrafos o saltos de línea libremente.
@@ -172,9 +172,13 @@ Respira hondo, mi amor. No estás sola en nada; pase lo que pase y venga lo que 
   {
     dia: 9,
     especial: false,
-    titulo: "Sorpresa del día 9",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
+    titulo: "Arma tu muñeco de nieve",
+    tipo: "Interactivo",
+    tipoVista: "muneco",
+    premioTitulo: "🎫 BOLETO SECRETO ENCONTRADO 🍫",
+    mensaje: "¡Has encontrado el boleto secreto! Te ganaste un pay de chocolate 🥧✨\n\nVálido para canjearlo cuando quieras (y sin tener que compartir... bueno, tal vez una cucharadita). Te amo muchísimo, mi niña.",
+    whatsapp: "526624628209",
+    textoWhatsapp: "¡Amor! Armé mi muñeco de nieve del Día 9 y encontré el boleto secreto ⛄🎫 Vengo a reclamar mi pay de chocolate 🍫🥧",
     imagen: "",
     linkTexto: "",
     linkUrl: ""

@@ -1,46 +1,47 @@
 /* ============================================================
    HASTA EL 24 — TARJETA FÍSICA DE ADVIENTO (BENTO VERTICAL)
-   PALETA: ESCARCHA & CALIDEZ (AZUL HIELO, BLANCO NIEVE, PIZARRA Y ÁMBAR)
+   PALETA: NIEVE & BUFANDA (AZUL NOCHE, BLANCO NIEVE, CELESTE, ROJO Y DORADO)
    ============================================================ */
 
 :root {
-  --bg-deep: #0C131C;
-  --card-surface: #131E2B;
-  --tile-dark: #0F1722;
-  --topbar-bg: #0E1621;
+  --bg-deep: #0B1526;
+  --card-surface: #11223B;
+  --tile-dark: #0A1220;
+  --topbar-bg: #0D192D;
 
-  /* Colores Escarcha & Calidez: azul hielo, pizarra invernal y nieve */
-  --ice-deep: #1E3A5F;
-  --ice-winter: #2B4C7E;
-  --ice-frost: #26466D;
+  /* Colores Nieve & Bufanda: azul noche invernal, celeste hielo y rojo bufanda */
+  --ice-deep: #17355E;
+  --ice-winter: #1D4E89;
+  --ice-frost: #13294B;
   --ice-sky: #7DD3FC;
-  --ice-line: #93C5FD;
-  --ice-snow: #E0F2FE;
-  --slate-dark: #1E293B;
-  --slate-tartan: #162231;
-  --slate-warm: #243242;
+  --ice-bright: #38BDF8;
+  --ice-snow: #F8FAFC;
+  --scarf-red: #DC2626;
+  --scarf-crimson: #B91C1C;
+  --scarf-deep: #991B1B;
   --porcelain-border: #7DD3FC;
 
   /* Variables auxiliares para coherencia de cintas y detalles en vistas previas */
   --lavender-soft: #7DD3FC;
-  --petal-deep: #1E3A5F;
-  --petal-soft: #FBBF24;
-  --silver-bright: #F0F9FF;
-  --silver-dot: #BAE6FD;
+  --petal-deep: #17355E;
+  --petal-dark: #13294B;
+  --petal-soft: #DC2626;
+  --silver-bright: #F8FAFC;
+  --silver-dot: #7DD3FC;
 
-  /* Acento luz ámbar cálida (#F59E0B a #FDE047) contrastando con el hielo */
-  --sunflower: #FDE047;
-  --sunflower-deep: #F59E0B;
-  --sunflower-dot: #FBBF24;
-  --spark-yellow: #FBBF24;
-  --accent-yellow: #FDE047;
-  --accent-gold: #F59E0B;
-  --pure-white: #F8FAFC;
+  /* Acento dorado cálido (#FACC15 a #D97706) con detalles en blanco nieve */
+  --sunflower: #FACC15;
+  --sunflower-deep: #D97706;
+  --sunflower-dot: #FACC15;
+  --spark-yellow: #FACC15;
+  --accent-yellow: #FACC15;
+  --accent-gold: #D97706;
+  --pure-white: #FFFFFF;
   --cream: #F8FAFC;
 
   /* Conservados para detalles retro de la vista Polaroids del Día 2 */
-  --kodak-gold: #FBBF24;
-  --burnt-orange: #F59E0B;
+  --kodak-gold: #FACC15;
+  --burnt-orange: #D97706;
   --burnt-deep: #92400E;
 
   /* Conservados para el sobre morado del Día 1 */
@@ -79,9 +80,9 @@ body {
   font-family: var(--font-sans);
   color: var(--text-primary);
   background:
-    radial-gradient(ellipse 80% 50% at 14% 0%, rgba(30, 58, 95, 0.36), transparent 65%),
-    radial-gradient(ellipse 75% 50% at 88% 12%, rgba(125, 211, 252, 0.12), transparent 65%),
-    radial-gradient(ellipse 70% 55% at 50% 100%, rgba(245, 158, 11, 0.1), transparent 72%),
+    radial-gradient(ellipse 82% 52% at 14% 0%, rgba(23, 53, 94, 0.48), transparent 65%),
+    radial-gradient(ellipse 75% 50% at 88% 12%, rgba(56, 189, 248, 0.14), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 50% 100%, rgba(185, 28, 28, 0.12), transparent 72%),
     var(--bg-deep);
   overflow-x: hidden;
   line-height: 1.5;
@@ -172,7 +173,7 @@ html.skip-intro #gift-intro {
       transparent 2px,
       transparent 26px
     ),
-    radial-gradient(ellipse 95% 75% at 50% 42%, rgba(30, 58, 95, 0.56), rgba(19, 30, 43, 0.5) 52%, rgba(12, 19, 28, 0.99) 92%);
+    radial-gradient(ellipse 95% 75% at 50% 42%, rgba(23, 53, 94, 0.62), rgba(17, 34, 59, 0.56) 52%, rgba(11, 21, 38, 0.99) 92%);
   background-size: 46px 46px, 34px 34px, 100% 100%, 100% 100%;
   background-position: 8px 10px, 22px 26px, 0 0, 0 0;
   contain: strict;
@@ -711,15 +712,15 @@ html.skip-intro #gift-intro {
     inset 0 1px 0 rgba(224, 242, 254, 0.18);
 }
 
-/* Marco interior decorativo punteado azul hielo (#7DD3FC) y brillo ámbar tenue */
+/* Marco interior decorativo punteado celeste hielo (#7DD3FC) y brillo dorado */
 .postcard__frame {
   position: relative;
   border-radius: 19px;
   padding: 20px 10px 16px;
-  border: 1.5px dashed rgba(125, 211, 252, 0.42);
+  border: 1.5px dashed rgba(125, 211, 252, 0.46);
   box-shadow:
-    inset 0 0 0 4px rgba(19, 30, 43, 0.94),
-    inset 0 0 0 5px rgba(251, 191, 36, 0.2);
+    inset 0 0 0 4px rgba(17, 34, 59, 0.94),
+    inset 0 0 0 5px rgba(250, 204, 21, 0.24);
 }
 
 .postcard__corner {
@@ -865,114 +866,114 @@ html.skip-intro #gift-intro {
 }
 
 /* ============================================================
-   5 ESTILOS DE PAPEL "ESCARCHA & CALIDEZ" (HIELO, NIEVE, PIZARRA Y ÁMBAR)
+   5 ESTILOS DE PAPEL "NIEVE & BUFANDA" (AZUL NOCHE, NIEVE, ROJO Y DORADO)
    ============================================================ */
 
-/* Estilo 1 (puntitos): azul hielo profundo (#1E3A5F) con puntos blanco nieve (#F0F9FF) y celeste (#7DD3FC) */
+/* Estilo 1 (puntitos): azul invernal (#17355E) con puntos en blanco nieve (#F8FAFC) y celeste (#38BDF8) */
 .paper--dots {
-  background-color: #1E3A5F;
+  background-color: #17355E;
   background-image:
-    radial-gradient(circle, #F0F9FF 2px, transparent 2.4px),
-    radial-gradient(circle, #7DD3FC 1.9px, transparent 2.3px),
-    linear-gradient(145deg, #24456F 0%, #1E3A5F 100%);
+    radial-gradient(circle, #F8FAFC 2.1px, transparent 2.5px),
+    radial-gradient(circle, #38BDF8 1.9px, transparent 2.3px),
+    linear-gradient(145deg, #1E4478 0%, #17355E 100%);
   background-size: 20px 20px, 16px 16px, 100% 100%;
   background-position: 0 0, 9px 9px, 0 0;
 }
 
-/* Estilo 2 (rayas verticales): gris pizarra (#1E293B) y azul invernal (#2B4C7E) */
+/* Estilo 2 (rayas verticales): estilo bufanda entre rojo navidad (#B91C1C) y blanco crema (#F1F5F9) con líneas finas azul oscuro */
 .paper--stripes {
-  background-color: #1E293B;
+  background-color: #B91C1C;
   background-image: repeating-linear-gradient(
     90deg,
-    #1E293B 0px,
-    #1E293B 12px,
-    #2B4C7E 12px,
-    #2B4C7E 24px,
-    rgba(224, 242, 254, 0.2) 24px,
-    rgba(224, 242, 254, 0.2) 25.4px,
-    #1E293B 25.4px,
-    #1E293B 36px
+    #B91C1C 0px,
+    #B91C1C 11px,
+    #0B1526 11px,
+    #0B1526 12.6px,
+    #F1F5F9 12.6px,
+    #F1F5F9 21px,
+    #0B1526 21px,
+    #0B1526 22.6px
   );
 }
 
-/* Estilo 3 (cuadros/tartán): pizarra oscuro (#162231) con líneas en azul hielo (#93C5FD) y blanco nieve (#F8FAFC) */
+/* Estilo 3 (cuadros/tartán): azul marino (#13294B) con líneas en rojo bufanda (#DC2626) y blanco nieve (#F8FAFC) */
 .paper--tartan {
-  background-color: #162231;
+  background-color: #13294B;
   background-image:
     repeating-linear-gradient(
       90deg,
       transparent 0px,
-      transparent 12px,
-      rgba(147, 197, 253, 0.34) 12px,
-      rgba(147, 197, 253, 0.34) 17.5px,
-      rgba(248, 250, 252, 0.36) 17.5px,
-      rgba(248, 250, 252, 0.36) 19px,
-      transparent 19px,
+      transparent 11px,
+      rgba(220, 38, 38, 0.44) 11px,
+      rgba(220, 38, 38, 0.44) 17px,
+      rgba(248, 250, 252, 0.38) 17px,
+      rgba(248, 250, 252, 0.38) 18.6px,
+      transparent 18.6px,
       transparent 29px
     ),
     repeating-linear-gradient(
       0deg,
       transparent 0px,
-      transparent 12px,
-      rgba(147, 197, 253, 0.28) 12px,
-      rgba(147, 197, 253, 0.28) 17.5px,
-      rgba(248, 250, 252, 0.28) 17.5px,
-      rgba(248, 250, 252, 0.28) 19px,
-      transparent 19px,
+      transparent 11px,
+      rgba(220, 38, 38, 0.36) 11px,
+      rgba(220, 38, 38, 0.36) 17px,
+      rgba(248, 250, 252, 0.3) 17px,
+      rgba(248, 250, 252, 0.3) 18.6px,
+      transparent 18.6px,
       transparent 29px
     );
 }
 
-/* Estilo 4A (sólido limpio — casillas 3, 13, 18 y 19): azul escarcha (#26466D) uniforme */
+/* Estilo 4A (sólido limpio — casillas 3, 13, 18 y 19): celeste profundo (#1D4E89) uniforme */
 .paper--solid-blue,
 .paper--solid-camera {
-  background-color: #26466D;
+  background-color: #1D4E89;
   background-image: none;
 }
 
-/* Estilo 4B (sólido limpio — casillas 6, 11 y 17): pizarra cálido (#243242) uniforme */
+/* Estilo 4B (sólido limpio — casillas 6, 11 y 17): rojo bufanda (#991B1B) uniforme */
 .paper--solid-purple,
 .paper--solid-amber {
-  background-color: #243242;
+  background-color: #991B1B;
   background-image: none;
 }
 
-/* Estilo 5 (noche helada): azul casi negro (#0F1722) con destellos sutiles en blanco nieve y ámbar cálido (#FBBF24) */
+/* Estilo 5 (noche nevada): azul casi negro (#0A1220) con destellos en blanco nieve y dorado (#FACC15) */
 .paper--noir {
-  background-color: #0F1722;
+  background-color: #0A1220;
   background-image:
-    radial-gradient(circle, rgba(248, 250, 252, 0.72) 1.1px, transparent 1.65px),
-    radial-gradient(circle, rgba(251, 191, 36, 0.78) 1.2px, transparent 1.75px),
-    radial-gradient(circle, rgba(125, 211, 252, 0.48) 0.9px, transparent 1.4px);
+    radial-gradient(circle, rgba(248, 250, 252, 0.78) 1.15px, transparent 1.7px),
+    radial-gradient(circle, rgba(250, 204, 21, 0.84) 1.2px, transparent 1.75px),
+    radial-gradient(circle, rgba(125, 211, 252, 0.45) 0.9px, transparent 1.4px);
   background-size: 24px 24px, 19px 19px, 31px 31px;
   background-position: 4px 5px, 13px 14px, 8px 2px;
-  border-color: rgba(125, 211, 252, 0.32);
+  border-color: rgba(125, 211, 252, 0.34);
 }
 
-/* Día 24 ("Nochebuena"): luz ámbar cálida (#F59E0B a #FDE047) contrastando con el hielo */
+/* Día 24 ("Nochebuena"): dorado cálido (#FACC15 a #D97706) con detalles en blanco nieve */
 .paper--nochebuena {
-  background-color: #F59E0B;
+  background-color: #D97706;
   background-image:
     repeating-linear-gradient(
       -34deg,
-      rgba(248, 250, 252, 0.22) 0px,
-      rgba(248, 250, 252, 0.22) 9px,
+      rgba(248, 250, 252, 0.24) 0px,
+      rgba(248, 250, 252, 0.24) 9px,
       transparent 9px,
       transparent 20px
     ),
-    linear-gradient(135deg, #FDE047 0%, #FBBF24 52%, #F59E0B 100%);
-  border-color: #F8FAFC;
+    linear-gradient(135deg, #FACC15 0%, #EAB308 50%, #D97706 100%);
+  border-color: #FFFFFF;
   box-shadow:
-    inset 0 1px 0 rgba(248, 250, 252, 0.78),
-    0 10px 26px rgba(5, 9, 15, 0.56),
-    0 0 28px rgba(251, 191, 36, 0.48);
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    0 10px 26px rgba(5, 10, 22, 0.56),
+    0 0 28px rgba(250, 204, 21, 0.5);
 }
 
 /* ============================================================
    ELEMENTOS INTERNOS DE CADA CASILLA BENTO
    ============================================================ */
 
-/* Arriba a la izquierda: pastilla blanco nieve (#F8FAFC) con número en pizarra oscuro (#0F172A) */
+/* Arriba a la izquierda: pastilla blanco nieve (#FFFFFF) con número en azul marino (#0B1526) */
 .bento-tile__num {
   position: absolute;
   top: 6px;
@@ -985,13 +986,13 @@ html.skip-intro #gift-intro {
   height: 22px;
   padding: 0 8px;
   border-radius: 999px;
-  background: #F8FAFC;
-  color: #0F172A;
+  background: #FFFFFF;
+  color: #0B1526;
   font-family: var(--font-display);
   font-size: 0.88rem;
   font-weight: 700;
   line-height: 1;
-  box-shadow: 0 2px 7px rgba(12, 19, 28, 0.42);
+  box-shadow: 0 2px 7px rgba(11, 21, 38, 0.46);
 }
 
 .bento-tile--day1 .bento-tile__num {
@@ -1009,11 +1010,11 @@ html.skip-intro #gift-intro {
   height: 52px;
   padding: 0 14px;
   border-radius: 15px;
-  background: #F8FAFC;
-  color: #0F172A;
+  background: #FFFFFF;
+  color: #0B1526;
   font-size: clamp(1.75rem, 6.4vw, 2.3rem);
   font-weight: 800;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.3);
+  box-shadow: 0 4px 12px rgba(11, 21, 38, 0.34);
 }
 
 /* Arriba a la derecha: candado, estrella o check dorado */
@@ -1091,8 +1092,13 @@ html.skip-intro #gift-intro {
   height: 100%;
 }
 
+.paper--stripes .bento-tile__art {
+  color: #0B1526;
+  filter: drop-shadow(0 0 4px rgba(248, 250, 252, 0.88));
+}
+
 .paper--noir .bento-tile__art {
-  color: #FBBF24;
+  color: #FACC15;
 }
 
 .bento-tile--day1 .bento-tile__art {
@@ -1102,13 +1108,13 @@ html.skip-intro #gift-intro {
   height: 44px;
 }
 
-/* Casilla 24 clara (luz ámbar): ícono pizarra oscuro #0F172A para máximo contraste */
+/* Casilla 24 clara (dorado cálido): ícono azul marino #0B1526 para máximo contraste */
 .bento-tile--day24 .bento-tile__art {
   right: 14px;
   bottom: 44px;
   width: 58px;
   height: 58px;
-  color: #0F172A;
+  color: #0B1526;
 }
 
 /* Contador compacto y discreto si está bloqueada */
@@ -1151,7 +1157,7 @@ html.skip-intro #gift-intro {
   font-size: 0.64rem;
 }
 
-/* Pastilla "Nochebuena" del Día 24 en pizarra oscuro (#0F172A) con blanco nieve (#F8FAFC) */
+/* Pastilla "Nochebuena" del Día 24 en azul marino (#0B1526) con blanco nieve (#FFFFFF) */
 .bento-tile__nochebuena {
   position: absolute;
   left: 10px;
@@ -1163,9 +1169,9 @@ html.skip-intro #gift-intro {
   justify-content: center;
   padding: 5px 12px;
   border-radius: 999px;
-  background: #0F172A;
-  color: #F8FAFC;
-  border: 1px solid rgba(248, 250, 252, 0.45);
+  background: #0B1526;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.55);
   font-family: var(--font-display);
   font-style: italic;
   font-size: 0.9rem;
@@ -1642,7 +1648,7 @@ html.skip-intro #gift-intro {
 }
 
 /* ============================================================
-   CONTROL DE MODOS DEL MODAL (ESTÁNDAR / CARTA / POLAROIDS / ABRAZO / VINILO / FRASCO / TRAGAPERRAS / JENGIBRE / VENTANA)
+   CONTROL DE MODOS DEL MODAL (ESTÁNDAR / CARTA / POLAROIDS / ABRAZO / VINILO / FRASCO / TRAGAPERRAS / JENGIBRE / VENTANA / MUÑECO)
    ============================================================ */
 
 .modal[data-mode="carta"] .modal__panel,
@@ -1652,7 +1658,8 @@ html.skip-intro #gift-intro {
 .modal[data-mode="frasco"] .modal__panel,
 .modal[data-mode="tragaperras"] .modal__panel,
 .modal[data-mode="jengibre"] .modal__panel,
-.modal[data-mode="ventana"] .modal__panel {
+.modal[data-mode="ventana"] .modal__panel,
+.modal[data-mode="muneco"] .modal__panel {
   display: none;
 }
 
@@ -1662,7 +1669,8 @@ html.skip-intro #gift-intro {
 .modal[data-mode="frasco"] .letter-stage,
 .modal[data-mode="tragaperras"] .letter-stage,
 .modal[data-mode="jengibre"] .letter-stage,
-.modal[data-mode="ventana"] .letter-stage {
+.modal[data-mode="ventana"] .letter-stage,
+.modal[data-mode="muneco"] .letter-stage {
   display: none;
 }
 
@@ -1672,7 +1680,8 @@ html.skip-intro #gift-intro {
 .modal[data-mode="frasco"] .polaroid-stage,
 .modal[data-mode="tragaperras"] .polaroid-stage,
 .modal[data-mode="jengibre"] .polaroid-stage,
-.modal[data-mode="ventana"] .polaroid-stage {
+.modal[data-mode="ventana"] .polaroid-stage,
+.modal[data-mode="muneco"] .polaroid-stage {
   display: none;
 }
 
@@ -1682,7 +1691,8 @@ html.skip-intro #gift-intro {
 .modal[data-mode="frasco"] .hug-stage,
 .modal[data-mode="tragaperras"] .hug-stage,
 .modal[data-mode="jengibre"] .hug-stage,
-.modal[data-mode="ventana"] .hug-stage {
+.modal[data-mode="ventana"] .hug-stage,
+.modal[data-mode="muneco"] .hug-stage {
   display: none;
 }
 
@@ -1693,7 +1703,8 @@ html.skip-intro #gift-intro {
 .modal[data-mode="frasco"] .vinyl-stage,
 .modal[data-mode="tragaperras"] .vinyl-stage,
 .modal[data-mode="jengibre"] .vinyl-stage,
-.modal[data-mode="ventana"] .vinyl-stage {
+.modal[data-mode="ventana"] .vinyl-stage,
+.modal[data-mode="muneco"] .vinyl-stage {
   display: none;
 }
 
@@ -1704,7 +1715,8 @@ html.skip-intro #gift-intro {
 .modal[data-mode="vinilo"] .jar-stage,
 .modal[data-mode="tragaperras"] .jar-stage,
 .modal[data-mode="jengibre"] .jar-stage,
-.modal[data-mode="ventana"] .jar-stage {
+.modal[data-mode="ventana"] .jar-stage,
+.modal[data-mode="muneco"] .jar-stage {
   display: none;
 }
 
@@ -1715,7 +1727,8 @@ html.skip-intro #gift-intro {
 .modal[data-mode="vinilo"] .slot-stage,
 .modal[data-mode="frasco"] .slot-stage,
 .modal[data-mode="jengibre"] .slot-stage,
-.modal[data-mode="ventana"] .slot-stage {
+.modal[data-mode="ventana"] .slot-stage,
+.modal[data-mode="muneco"] .slot-stage {
   display: none;
 }
 
@@ -1726,7 +1739,8 @@ html.skip-intro #gift-intro {
 .modal[data-mode="vinilo"] .ginger-stage,
 .modal[data-mode="frasco"] .ginger-stage,
 .modal[data-mode="tragaperras"] .ginger-stage,
-.modal[data-mode="ventana"] .ginger-stage {
+.modal[data-mode="ventana"] .ginger-stage,
+.modal[data-mode="muneco"] .ginger-stage {
   display: none;
 }
 
@@ -1737,7 +1751,20 @@ html.skip-intro #gift-intro {
 .modal[data-mode="vinilo"] .window-stage,
 .modal[data-mode="frasco"] .window-stage,
 .modal[data-mode="tragaperras"] .window-stage,
-.modal[data-mode="jengibre"] .window-stage {
+.modal[data-mode="jengibre"] .window-stage,
+.modal[data-mode="muneco"] .window-stage {
+  display: none;
+}
+
+.modal[data-mode="standard"] .snowman-stage,
+.modal[data-mode="carta"] .snowman-stage,
+.modal[data-mode="polaroids"] .snowman-stage,
+.modal[data-mode="abrazo"] .snowman-stage,
+.modal[data-mode="vinilo"] .snowman-stage,
+.modal[data-mode="frasco"] .snowman-stage,
+.modal[data-mode="tragaperras"] .snowman-stage,
+.modal[data-mode="jengibre"] .snowman-stage,
+.modal[data-mode="ventana"] .snowman-stage {
   display: none;
 }
 
@@ -7086,6 +7113,703 @@ html.skip-intro #gift-intro {
 }
 
 /* ============================================================
+   VISTA INTERACTIVA "MUÑECO DE NIEVE ARMABLE" (tipoVista: "muneco")
+   ============================================================ */
+
+.snowman-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.snowman-card {
+  position: relative;
+  width: min(94vw, 540px);
+  max-height: calc(100dvh - 28px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 86% 36% at 50% 0%, rgba(125, 211, 252, 0.16), transparent 64%),
+    radial-gradient(circle at 14% 88%, rgba(185, 28, 28, 0.14), transparent 55%),
+    linear-gradient(165deg, #11223B 0%, #0B1526 100%);
+  border: 1.5px solid #7DD3FC;
+  box-shadow:
+    0 26px 70px rgba(4, 9, 20, 0.86),
+    0 0 38px rgba(56, 189, 248, 0.16);
+  animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  outline: none;
+}
+
+.snowman-card__ribbon {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #1D4E89, #7DD3FC 28%, #DC2626 52%, #FACC15 76%, #F8FAFC);
+  flex-shrink: 0;
+}
+
+.snowman-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 8;
+}
+
+.snowman-confetti__piece {
+  position: absolute;
+  top: -12px;
+  width: var(--w, 8px);
+  height: var(--h, 12px);
+  border-radius: 2px;
+  background: var(--c, #FACC15);
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.4);
+  animation: slotConfettiFall var(--dur, 1.8s) cubic-bezier(0.2, 0.65, 0.3, 1) var(--delay, 0s) forwards;
+}
+
+.snowman-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 20px 11px;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.22);
+  background: rgba(11, 21, 38, 0.84);
+  flex-shrink: 0;
+}
+
+.snowman-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.snowman-card__day {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.snowman-card__special {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #0B1526;
+  background: linear-gradient(135deg, var(--sunflower), var(--sunflower-deep));
+}
+
+.snowman-card__type {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #F8FAFC;
+  background: rgba(185, 28, 28, 0.72);
+  border: 1px solid rgba(250, 204, 21, 0.56);
+}
+
+.snowman-card__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(125, 211, 252, 0.36);
+  background: rgba(11, 21, 38, 0.78);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.snowman-card__close:hover {
+  background: rgba(29, 78, 137, 0.7);
+  color: #FFFFFF;
+  border-color: var(--sunflower);
+}
+
+.snowman-card__close:focus-visible {
+  outline: 2px solid var(--sunflower);
+  outline-offset: 2px;
+}
+
+.snowman-card__scroll {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 18px 22px;
+}
+
+.snowman-card__scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.snowman-card__scroll::-webkit-scrollbar-thumb {
+  background: rgba(125, 211, 252, 0.35);
+  border-radius: 999px;
+}
+
+.snowman-heading {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.snowman-heading__title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 4.8vw, 1.72rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.18;
+  color: #FFFFFF;
+}
+
+.snowman-heading__progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #FACC15;
+  background: rgba(11, 21, 38, 0.8);
+  border: 1px solid rgba(125, 211, 252, 0.42);
+}
+
+/* Zona superior: Paisaje nevado nocturno (drop zone) */
+.snowman-scene {
+  position: relative;
+  margin: 0 auto 10px;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 320 / 270;
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 74% 52% at 50% 42%, rgba(56, 189, 248, 0.2), transparent 68%),
+    linear-gradient(180deg, #070E1C 0%, #0F203A 58%, #1A365D 100%);
+  border: 1.5px solid rgba(125, 211, 252, 0.42);
+  box-shadow:
+    inset 0 0 28px rgba(4, 9, 20, 0.62),
+    0 14px 30px rgba(4, 9, 20, 0.56);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.snowman-scene.is-drag-active {
+  border-color: rgba(125, 211, 252, 0.82);
+  box-shadow:
+    inset 0 0 28px rgba(56, 189, 248, 0.24),
+    0 0 24px rgba(125, 211, 252, 0.34);
+}
+
+.snowman-scene.is-drop-near {
+  border-color: #FACC15;
+  transform: scale(1.015);
+  box-shadow:
+    inset 0 0 34px rgba(250, 204, 21, 0.24),
+    0 0 30px rgba(250, 204, 21, 0.48);
+}
+
+.snowman-scene.is-ready {
+  border-color: rgba(250, 204, 21, 0.78);
+  box-shadow:
+    inset 0 0 34px rgba(250, 204, 21, 0.16),
+    0 14px 32px rgba(4, 9, 20, 0.56),
+    0 0 28px rgba(250, 204, 21, 0.28);
+}
+
+.snowman-snowfall {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snowman-snowfall span {
+  position: absolute;
+  top: -8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(248, 250, 252, 0.8);
+  animation: snowmanSnowFall 6.4s linear infinite;
+}
+
+.snowman-snowfall span:nth-child(1) { left: 8%; animation-duration: 5.8s; animation-delay: 0s; }
+.snowman-snowfall span:nth-child(2) { left: 19%; width: 3px; height: 3px; animation-duration: 7.2s; animation-delay: -1.8s; }
+.snowman-snowfall span:nth-child(3) { left: 29%; animation-duration: 6.4s; animation-delay: -3.5s; }
+.snowman-snowfall span:nth-child(4) { left: 41%; width: 3px; height: 3px; animation-duration: 7.8s; animation-delay: -0.9s; }
+.snowman-snowfall span:nth-child(5) { left: 53%; animation-duration: 6.1s; animation-delay: -4.2s; }
+.snowman-snowfall span:nth-child(6) { left: 64%; width: 5px; height: 5px; opacity: 0.6; animation-duration: 7.5s; animation-delay: -2.4s; }
+.snowman-snowfall span:nth-child(7) { left: 74%; width: 3px; height: 3px; animation-duration: 6.7s; animation-delay: -5.1s; }
+.snowman-snowfall span:nth-child(8) { left: 85%; animation-duration: 7.1s; animation-delay: -1.3s; }
+.snowman-snowfall span:nth-child(9) { left: 93%; width: 3px; height: 3px; animation-duration: 5.9s; animation-delay: -3.9s; }
+.snowman-snowfall span:nth-child(10) { left: 14%; width: 3px; height: 3px; animation-duration: 8.2s; animation-delay: -2.9s; }
+
+.snowman-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.snowman-sparkle {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  color: var(--sp-c, #FACC15);
+  font-size: var(--size, 15px);
+  opacity: 0;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+  animation: gingerSparkleFly var(--dur, 780ms) ease-out forwards;
+}
+
+.snowman-svg {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.snowman-guide {
+  transition: opacity 0.45s ease;
+}
+
+.snowman-scene.is-drag-active .snowman-guide {
+  opacity: 0.95;
+}
+
+.snowman-scene.is-ready .snowman-guide {
+  opacity: 0;
+}
+
+/* Grupo del muñeco completo: da un saltito feliz al armar las 6 piezas */
+.snowman-body-group {
+  transform-origin: 160px 236px;
+}
+
+.snowman-scene.is-ready .snowman-body-group {
+  animation: snowmanHappyHop 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* Capas individuales que aparecen al encajar cada pieza */
+.snowman-layer {
+  opacity: 0;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.snowman-layer.is-visible {
+  opacity: 1;
+  animation: snowmanPiecePop 0.46s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+}
+
+.snowman-layer--sombrero.is-visible {
+  animation: gingerRoofDrop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Aura dorada en el pecho (solo al completar las 6 piezas) */
+.snowman-chest-aura {
+  opacity: 0;
+  transform-origin: 160px 146px;
+  transition: opacity 0.45s ease;
+}
+
+.snowman-scene.is-ready .snowman-chest-aura {
+  opacity: 1;
+  animation: snowmanAuraPulse 1.7s ease-in-out infinite;
+}
+
+/* Botón interactivo sobre el destello dorado del pecho */
+.snowman-chest-btn {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  z-index: 6;
+  width: 56px;
+  height: 56px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid rgba(254, 240, 138, 0.92);
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.92) 0%, rgba(250, 204, 21, 0.45) 55%, rgba(217, 119, 6, 0.08) 100%);
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 22px rgba(250, 204, 21, 0.92),
+    0 0 42px rgba(250, 204, 21, 0.45);
+  animation: snowmanChestGlow 1.55s ease-in-out infinite;
+  transition: transform 0.2s ease, opacity 0.35s ease;
+}
+
+.snowman-chest-btn:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.snowman-chest-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 4px;
+}
+
+.snowman-chest-btn__ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(250, 204, 21, 0.72);
+  animation: snowmanRingExpand 1.7s ease-out infinite;
+  pointer-events: none;
+}
+
+.snowman-chest-btn__star {
+  font-size: 1.45rem;
+  line-height: 1;
+  color: #FFFBEB;
+  text-shadow: 0 0 12px rgba(217, 119, 6, 0.95);
+}
+
+.snowman-scene.is-ticket-open .snowman-chest-btn {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.35);
+}
+
+.snowman-hint {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #E2E8F0;
+  animation: hintPulse 2.3s ease-in-out infinite;
+}
+
+.snowman-hint.is-ready {
+  color: #FACC15;
+  text-shadow: 0 0 12px rgba(250, 204, 21, 0.52);
+}
+
+/* Bandeja inferior de 6 piezas arrastrables (3x2 en móvil y PC) */
+.snowman-pieces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.snowman-piece {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 9px 6px 8px;
+  border-radius: 15px;
+  border: 1.5px solid rgba(125, 211, 252, 0.36);
+  background: linear-gradient(155deg, rgba(23, 53, 94, 0.9) 0%, rgba(11, 21, 38, 0.94) 100%);
+  color: #F8FAFC;
+  font-family: inherit;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  box-shadow: 0 6px 16px rgba(4, 9, 20, 0.45);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.snowman-piece:hover {
+  transform: translateY(-2px);
+  border-color: #7DD3FC;
+  box-shadow: 0 10px 22px rgba(4, 9, 20, 0.56);
+}
+
+.snowman-piece:active {
+  cursor: grabbing;
+}
+
+.snowman-piece.is-suggested {
+  border-color: rgba(250, 204, 21, 0.78);
+  box-shadow:
+    0 6px 18px rgba(4, 9, 20, 0.46),
+    0 0 14px rgba(250, 204, 21, 0.26);
+}
+
+.snowman-piece.is-dragging-source {
+  opacity: 0.26;
+  transform: scale(0.95);
+}
+
+.snowman-piece:focus-visible {
+  outline: 2px solid var(--sunflower);
+  outline-offset: 2px;
+}
+
+.snowman-piece__art {
+  width: 50px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.snowman-piece__art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.snowman-piece__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: #F8FAFC;
+  pointer-events: none;
+}
+
+/* Pieza flotante siguiendo el dedo/cursor */
+.snowman-drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1200;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 9px 8px 8px;
+  border-radius: 15px;
+  border: 2px solid #7DD3FC;
+  background: linear-gradient(155deg, rgba(29, 78, 137, 0.96) 0%, rgba(17, 34, 59, 0.98) 100%);
+  color: #FFFFFF;
+  box-shadow:
+    0 18px 34px rgba(4, 9, 20, 0.72),
+    0 0 22px rgba(125, 211, 252, 0.5);
+  will-change: transform, opacity;
+}
+
+.snowman-drag-ghost.is-over-target {
+  border-color: #FACC15;
+  box-shadow:
+    0 20px 38px rgba(4, 9, 20, 0.74),
+    0 0 28px rgba(250, 204, 21, 0.76);
+}
+
+/* Boleto Secreto dorado y chocolate (sale animado desde el pecho) */
+.snowman-ticket {
+  position: relative;
+  margin-top: 8px;
+  padding: 5px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #FEF08A 0%, #FACC15 26%, #92400E 52%, #FDE047 78%, #D97706 100%);
+  box-shadow:
+    0 18px 40px rgba(4, 9, 20, 0.74),
+    0 0 32px rgba(250, 204, 21, 0.36);
+  animation: snowmanTicketEmerge 0.62s cubic-bezier(0.22, 1.12, 0.36, 1) forwards;
+  transform-origin: top center;
+}
+
+.snowman-ticket::before,
+.snowman-ticket::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0D192D;
+  border: 1.5px solid #FACC15;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.snowman-ticket::before {
+  left: -10px;
+}
+
+.snowman-ticket::after {
+  right: -10px;
+}
+
+.snowman-ticket__inner {
+  position: relative;
+  padding: 18px 20px 18px;
+  border-radius: 16px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(250, 204, 21, 0.2), transparent 66%),
+    radial-gradient(circle at 86% 90%, rgba(146, 64, 14, 0.36), transparent 55%),
+    linear-gradient(160deg, #3A1D12 0%, #24110A 54%, #1A0C07 100%);
+  border: 1.5px dashed rgba(250, 204, 21, 0.56);
+}
+
+.snowman-ticket__ribbon {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #24110A;
+  background: linear-gradient(135deg, #FEF08A, #FACC15);
+  box-shadow: 0 2px 10px rgba(250, 204, 21, 0.42);
+}
+
+.snowman-ticket__title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 3.8vw, 1.24rem);
+  font-weight: 800;
+  line-height: 1.26;
+  color: #FEF08A;
+  text-shadow: 0 2px 14px rgba(250, 204, 21, 0.38);
+}
+
+.snowman-ticket__message {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.66;
+  color: #FEF3C7;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.snowman-ticket__wa-wrap {
+  margin-top: 15px;
+}
+
+.snowman-ticket__wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 13px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: #1F0F09;
+  background: linear-gradient(135deg, #FEF08A 0%, #FACC15 55%, #D97706 100%);
+  border: 1px solid #FFFBEB;
+  box-shadow: 0 8px 24px rgba(250, 204, 21, 0.42);
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.snowman-ticket__wa-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 12px 28px rgba(250, 204, 21, 0.56);
+}
+
+.snowman-ticket__wa-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+.snowman-card__actions {
+  margin-top: 14px;
+}
+
+.snowman-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 13px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #0B1526;
+  background: linear-gradient(135deg, var(--sunflower), var(--sunflower-deep));
+}
+
+.snowman-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px 15px;
+  border-top: 1px solid rgba(125, 211, 252, 0.22);
+  background: rgba(11, 21, 38, 0.88);
+  flex-shrink: 0;
+}
+
+.snowman-card__stamp {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #7DD3FC;
+}
+
+.snowman-card__done-btn {
+  padding: 9px 18px;
+  border-radius: 11px;
+  border: 1px solid rgba(125, 211, 252, 0.44);
+  background: rgba(23, 53, 94, 0.9);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.snowman-card__done-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--sunflower);
+}
+
+.snowman-card__done-btn.is-highlighted {
+  border-color: #FFFFFF;
+  background: linear-gradient(135deg, #FACC15 0%, #D97706 100%);
+  color: #0B1526;
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.64);
+  animation: jarDoneGlow 2s ease-in-out infinite;
+}
+
+.snowman-card__done-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+@media (min-width: 520px) {
+  .snowman-card__scroll {
+    padding: 18px 24px 24px;
+  }
+
+  .snowman-pieces {
+    gap: 10px;
+  }
+}
+
+/* ============================================================
    ANIMACIONES COMPLETAS Y GIRO CONTINUO DEL VINILO
    ============================================================ */
 
@@ -7444,6 +8168,63 @@ html.skip-intro #gift-intro {
   12% { opacity: 0.78; }
   88% { opacity: 0.72; }
   100% { transform: translateY(390px) translateX(16px); opacity: 0; }
+}
+
+@keyframes snowmanSnowFall {
+  0% { transform: translateY(-10px) translateX(0px); opacity: 0; }
+  14% { opacity: 0.82; }
+  88% { opacity: 0.72; }
+  100% { transform: translateY(285px) translateX(12px); opacity: 0; }
+}
+
+@keyframes snowmanPiecePop {
+  0% { opacity: 0; transform: scale(0.74) translateY(10px); }
+  66% { opacity: 1; transform: scale(1.06) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes snowmanHappyHop {
+  0% { transform: translateY(0) scale(1, 1); }
+  22% { transform: translateY(4px) scale(1.05, 0.94); }
+  50% { transform: translateY(-15px) scale(0.97, 1.04); }
+  74% { transform: translateY(2px) scale(1.03, 0.97); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes snowmanAuraPulse {
+  0%, 100% { opacity: 0.65; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.16); }
+}
+
+@keyframes snowmanChestGlow {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.94);
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.8), 0 0 34px rgba(250, 204, 21, 0.36);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+    box-shadow: 0 0 28px rgba(254, 240, 138, 1), 0 0 48px rgba(250, 204, 21, 0.65);
+  }
+}
+
+@keyframes snowmanRingExpand {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes snowmanTicketEmerge {
+  0% {
+    opacity: 0;
+    transform: translateY(-46px) scale(0.74);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(4px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
