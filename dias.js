@@ -9,7 +9,7 @@
  *    - especial:  true para días especiales (1, 7, 14 y 24), false para el resto.
  *    - titulo:    Título que aparece al abrir el regalo.
  *    - tipo:      Etiqueta del regalo (ej. "Carta", "Cupón", "Sorpresa", "Canción", "Recuerdo").
- *    - tipoVista: (Opcional) "polaroids", "abrazo", "vinilo", "frasco", "tragaperras", "jengibre", "ventana" o "muneco" para vistas interactivas especiales.
+ *    - tipoVista: (Opcional) "polaroids", "abrazo", "vinilo", "frasco", "tragaperras", "jengibre", "ventana", "muneco", "garra", "cocacola", "radio_vinilo" o "unas" para vistas interactivas especiales.
  *    - fragmentoVinilo: (Opcional) 1, 2 o 3 para otorgar un fragmento coleccionable rumbo al Día 23.
  *    - mensaje:   Texto del día. Usa comillas invertidas (`...`) para escribir
  *                 varios párrafos o saltos de línea libremente.
@@ -183,12 +183,20 @@ Respira hondo, mi amor. No estás sola en nada; pase lo que pase y venga lo que 
     linkTexto: "",
     linkUrl: ""
   },
-  {
+{
     dia: 10,
     especial: false,
-    titulo: "Sorpresa del día 10",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
+    titulo: "Misión: Cápsula Dorada",
+    tipo: "Juego",
+    tipoVista: "garra",
+    premioTitulo: "🏆 CÁPSULA DORADA DESBLOQUEADA ✨",
+    mensaje: `¡Lo lograste, mi amor! Ya comprobamos que además de ludópata también eres buena en las maquinitas 🎯✨
+
+Te armé esta máquina de garra desde cero para que vieras que siempre le pongo todo mi corazón a cada detallito que hago para ti. Gracias por ser mi persona favorita, por aguantar mis ocurrencias y por llenar mis días de risas.
+
+Tu premio real de hoy: vale por un masaje largo de espalda y hombros + una tarde de pelis o serie con cobijita donde tú eliges todo y yo no me quejo de nada. Te amo muchísimo, mi niña.`,
+    whatsapp: "526624628209",
+    textoWhatsapp: "¡Amor! Ya gané en tu máquina de garra del Día 10 🕹️🏆 Vengo a reclamar mi masaje y tarde de pelis ✨💛",
     imagen: "",
     linkTexto: "",
     linkUrl: ""
@@ -196,29 +204,53 @@ Respira hondo, mi amor. No estás sola en nada; pase lo que pase y venga lo que 
   {
     dia: 11,
     especial: false,
-    titulo: "Sorpresa del día 11",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
+    titulo: "Algo refrescante",
+    tipo: "Invitación",
+    tipoVista: "cocacola",
+    premioTitulo: "🎄 ¿ME ACOMPAÑAS HOY AL DESFILE NAVIDEÑO? 🥤✨",
+    mensaje: `¡Ups, perdón por la mojada de soda! 😂
+
+Pero ya que abriste la botella... ¿me acompañas hoy a ver el desfile navideño de la Coca-Cola? Quiero ir contigo, ver las luces, caminar un rato y pasar una noche bien bonita juntos.
+
+¿Qué dices, jalamos? Te amo muchísimo, mi niña.`,
+    whatsapp: "526624628209",
+    textoWhatsapp: "¡Amor! Me bañaste de Coca-Cola en el Día 11 😂🥤 ¡Obvio sí voy contigo al desfile navideño! 🎄✨",
     imagen: "",
     linkTexto: "",
     linkUrl: ""
   },
   {
     dia: 12,
-    especial: false,
-    titulo: "Sorpresa del día 12",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
-    imagen: "",
+    especial: true,
+    titulo: "Me mata — Morat",
+    tipo: "Vinilo (2/3)",
+    tipoVista: "vinilo",
+    cancion: "Me mata",
+    artista: "Morat",
+    audio: "audio/Letra Me Mata — Morat.mp3",
+    portada: "imagenes/dia 12.jpg",
+    imagen: "imagenes/dia 12.jpg",
+    fragmento: 2,
+    mensaje: `Quise dejarte esta canción porque, incluso en los días en los que no todo sale como planeamos, tú sigues siendo mi persona favorita y lo que siento por ti no cambia ni un poquito.
+
+Aquí tienes el segundo fragmento del vinilo (2/3). Ya casi juntamos los tres... te amo muchísimo, mi niña.`,
     linkTexto: "",
     linkUrl: ""
   },
   {
     dia: 13,
     especial: false,
-    titulo: "Sorpresa del día 13",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
+    titulo: "Tu estudio navideño",
+    tipo: "Interactivo",
+    tipoVista: "unas",
+    premioTitulo: "💅✨ 10/10 — LA MEJOR MANICURISTA ✨💅",
+    mensaje: `Obvio que te quedó increíble el set, si eres la mejor en lo que haces ✨
+
+Quise hacerte este mini estudio porque admiro muchísimo tu talento, la paciencia que tienes y lo bonito que dejas todo lo que tocas. Me encanta verte brillar haciendo lo que te gusta.
+
+(Mándame captura de cómo dejaste las uñas para presumir tu diseño 👀). Te amo muchísimo, mi niña.`,
+    whatsapp: "526624628209",
+    textoWhatsapp: "¡Amor! Ya terminé mi set navideño en el Día 13 💅✨ Te mando captura de cómo quedaron 👀❤️",
     imagen: "",
     linkTexto: "",
     linkUrl: ""
@@ -315,7 +347,7 @@ Respira hondo, mi amor. No estás sola en nada; pase lo que pase y venga lo que 
   },
   {
     dia: 23,
-    especial: false,
+    especial: false, 
     titulo: "Sorpresa del día 23",
     tipo: "Sorpresa",
     mensaje: `Próximamente...`,

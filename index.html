@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0B1526">
+  <meta name="theme-color" content="#12090E">
   <meta name="description" content="Calendario de Adviento hasta el 24 — Para Alejandra, de Erick.">
   <title>hasta el 24 · Para Alejandra</title>
 
@@ -15,7 +15,7 @@
     (function () {
       try {
         var p = new URLSearchParams(window.location.search);
-        if (p.get("intro") !== "1" && window.localStorage.getItem("envoltura_abierta_2026_12_09") === "true") {
+        if (p.get("intro") !== "1" && window.localStorage.getItem("envoltura_abierta_2026_12_13") === "true") {
           document.documentElement.classList.add("skip-intro");
         }
       } catch (e) {}
@@ -826,7 +826,7 @@
 
               <div class="vinyl-fragment__copy">
                 <h3 id="vinyl-fragment-title" class="vinyl-fragment__title">Fragmento encontrado (1 de 3)</h3>
-                <p class="vinyl-fragment__subtitle">Guárdalo bien... algo especial se está armando, pero todavía no es momento de saber qué es.</p>
+                <p id="vinyl-fragment-subtitle" class="vinyl-fragment__subtitle">Guárdalo bien... algo especial se está armando, pero todavía no es momento de saber qué es.</p>
               </div>
             </div>
 
@@ -870,7 +870,7 @@
         </div>
 
         <div class="vinyl-card__footer">
-          <span class="vinyl-card__stamp" aria-hidden="true">33 RPM ✦ BALAS PERDIDAS</span>
+          <span id="vinyl-stamp" class="vinyl-card__stamp" aria-hidden="true">33 RPM ✦ BALAS PERDIDAS</span>
           <button id="vinyl-done" class="vinyl-card__done-btn" type="button">Guardar y cerrar</button>
         </div>
       </article>
@@ -1898,6 +1898,852 @@
         <div class="snowman-card__footer">
           <span class="snowman-card__stamp" aria-hidden="true">NIEVE &amp; BUFANDA ✦ DÍA 9</span>
           <button id="snowman-done" class="snowman-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "Máquina de Garra" (Claw Machine, tipoVista: "garra") -->
+    <div id="claw-stage" class="claw-stage" hidden>
+      <article id="claw-card" class="claw-card" tabindex="-1">
+        <div class="claw-card__ribbon" aria-hidden="true"></div>
+        <div id="claw-confetti" class="claw-confetti" aria-hidden="true"></div>
+
+        <div class="claw-card__header">
+          <div class="claw-card__meta">
+            <span id="claw-day-label" class="claw-card__day">Día 10 · 10 de diciembre</span>
+            <span id="claw-special-pill" class="claw-card__special" hidden>✦ Día especial</span>
+            <span id="claw-type-badge" class="claw-card__type">Juego</span>
+          </div>
+
+          <button id="claw-close" class="claw-card__close" type="button" aria-label="Cerrar máquina de garra">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="claw-card__scroll">
+          <h2 id="claw-title" class="claw-card__title">Atrapa tu premio</h2>
+
+          <!-- Gabinete Arcade de la Máquina de Garra -->
+          <div id="claw-machine" class="claw-machine">
+            <!-- Marquesina luminosa neón -->
+            <div class="claw-marquee">
+              <div class="claw-bulbs" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span id="claw-marquee-text" class="claw-marquee__text">✦ ARCADE DEL AMOR ✦</span>
+            </div>
+
+            <!-- Vitrina de cristal con garra móvil, tubo de salida y pila de premios -->
+            <div id="claw-cabinet" class="claw-cabinet">
+              <div class="claw-cabinet__bg" aria-hidden="true"></div>
+              <div class="claw-rail" aria-hidden="true"></div>
+
+              <!-- Carro móvil + cable + garra articulada -->
+              <div id="claw-trolley" class="claw-trolley" style="left: 26%;">
+                <div class="claw-carriage" aria-hidden="true"></div>
+                <div id="claw-cable" class="claw-cable" aria-hidden="true"></div>
+                <div id="claw-aim-beam" class="claw-aim-beam" aria-hidden="true"></div>
+
+                <div id="claw-head" class="claw-head" aria-hidden="true">
+                  <span class="claw-knuckle"></span>
+                  <span class="claw-prong claw-prong--left"></span>
+                  <span class="claw-prong claw-prong--mid"></span>
+                  <span class="claw-prong claw-prong--right"></span>
+                  <div id="claw-held-item" class="claw-held-item" hidden></div>
+                </div>
+              </div>
+
+              <!-- Cápsula dorada cayendo por el tubo de salida -->
+              <div id="claw-falling-capsule" class="claw-falling-capsule" aria-hidden="true" hidden>
+                <span class="claw-gacha-mini claw-gacha-mini--gold">★</span>
+              </div>
+
+              <!-- Tubo de salida abajo a la izquierda -->
+              <div id="claw-chute" class="claw-chute" aria-hidden="true">
+                <div class="claw-chute__rim"></div>
+                <div class="claw-chute__glow"></div>
+                <span class="claw-chute__label">SALIDA</span>
+              </div>
+
+              <!-- Pila de peluches y cápsulas pastel + Cápsula Dorada -->
+              <div id="claw-pit" class="claw-pit" aria-hidden="true">
+                <div id="claw-item-0" class="claw-item claw-item--plush claw-item--back" data-item="bear" style="left: 33%;">
+                  <span class="claw-plush-orb claw-plush-orb--pink">🧸</span>
+                </div>
+                <div id="claw-item-1" class="claw-item claw-item--capsule claw-item--front" data-item="pink-cap" style="left: 43%;">
+                  <span class="claw-gacha-mini claw-gacha-mini--pink">💖</span>
+                </div>
+                <div id="claw-item-2" class="claw-item claw-item--plush claw-item--back" data-item="star" style="left: 53%;">
+                  <span class="claw-plush-orb claw-plush-orb--cyan">🌟</span>
+                </div>
+                <div id="claw-item-golden" class="claw-item claw-item--golden claw-item--front" data-item="golden" style="left: 65%;">
+                  <span class="claw-golden-halo"></span>
+                  <span class="claw-gacha-mini claw-gacha-mini--gold">★</span>
+                </div>
+                <div id="claw-item-4" class="claw-item claw-item--plush claw-item--back" data-item="bunny" style="left: 76%;">
+                  <span class="claw-plush-orb claw-plush-orb--lav">🐰</span>
+                </div>
+                <div id="claw-item-5" class="claw-item claw-item--capsule claw-item--front" data-item="cyan-cap" style="left: 85%;">
+                  <span class="claw-gacha-mini claw-gacha-mini--cyan">🎀</span>
+                </div>
+              </div>
+
+              <div class="claw-glass-glare" aria-hidden="true"></div>
+            </div>
+
+            <!-- Pantalla LCD de estado -->
+            <p id="claw-status" class="claw-status" aria-live="polite">
+              Mueve la garra y atrapa la cápsula dorada ✨
+            </p>
+
+            <!-- Panel de controles reales arcade (Izquierda, Soltar Garra, Derecha) -->
+            <div id="claw-controls" class="claw-controls">
+              <button id="claw-left-btn" class="claw-dir-btn" type="button" aria-label="Mover garra a la izquierda">
+                <span class="claw-dir-btn__arrow" aria-hidden="true">◀</span>
+                <span class="claw-dir-btn__label">Izq.</span>
+              </button>
+
+              <button id="claw-drop-btn" class="claw-drop-btn" type="button">
+                <span class="claw-drop-btn__icon" aria-hidden="true">🎯</span>
+                <span>SOLTAR GARRA</span>
+              </button>
+
+              <button id="claw-right-btn" class="claw-dir-btn" type="button" aria-label="Mover garra a la derecha">
+                <span class="claw-dir-btn__arrow" aria-hidden="true">▶</span>
+                <span class="claw-dir-btn__label">Der.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Animación de apertura de la Cápsula Dorada -->
+          <div id="claw-capsule-stage" class="claw-capsule-stage" aria-hidden="true" hidden>
+            <div class="claw-gacha-big">
+              <span class="claw-gacha-big__burst"></span>
+              <span class="claw-gacha-big__half claw-gacha-big__half--top">★</span>
+              <span class="claw-gacha-big__core">✨</span>
+              <span class="claw-gacha-big__half claw-gacha-big__half--bottom"></span>
+            </div>
+          </div>
+
+          <!-- Tarjeta de premio/mensaje revelada al abrir la cápsula dorada -->
+          <section id="claw-reward-card" class="claw-reward-card" aria-live="polite" hidden>
+            <div class="claw-reward-card__inner">
+              <span class="claw-reward-card__ribbon">✦ CÁPSULA DORADA ABIERTA ✦</span>
+              <h3 id="claw-prize-title" class="claw-reward-card__title">✨ CÁPSULA DORADA ATRAPADA ✨</h3>
+              <p id="claw-message" class="claw-reward-card__message"></p>
+
+              <div id="claw-whatsapp-wrap" class="claw-reward-card__wa-wrap" hidden>
+                <a id="claw-whatsapp-btn" class="claw-reward-card__wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+                  <span>Reclamar mi premio por WhatsApp 💛</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7"></path>
+                    <path d="M8 7h9v9"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <div id="claw-link-wrap" class="claw-card__actions" hidden>
+            <a id="claw-link" class="claw-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="claw-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="claw-card__footer">
+          <span class="claw-card__stamp" aria-hidden="true">ARCADE NEÓN ✦ DÍA 10</span>
+          <button id="claw-done" class="claw-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "Botella de Coca-Cola Agitada" (tipoVista: "cocacola") -->
+    <div id="cola-stage" class="cola-stage" hidden>
+      <article id="cola-card" class="cola-card" tabindex="-1">
+        <div class="cola-card__ribbon" aria-hidden="true"></div>
+
+        <!-- Overlay de inundación: olas de espuma blanca + soda caramelo + burbujas -->
+        <div id="cola-flood" class="cola-flood" aria-hidden="true">
+          <div class="cola-flood__foam">
+            <svg class="cola-flood__wave" viewBox="0 0 600 90" preserveAspectRatio="none">
+              <path d="M0 44 Q42 8 88 38 T176 34 T264 38 T352 32 T440 38 T528 34 T600 40 L600 90 L0 90 Z" fill="#FFFDF8"/>
+              <path d="M0 56 Q55 24 110 52 T220 48 T330 54 T440 48 T550 54 T600 50 L600 90 L0 90 Z" fill="#F5E6D3" opacity="0.88"/>
+            </svg>
+            <div class="cola-flood__foam-head"></div>
+          </div>
+          <div class="cola-flood__liquid">
+            <div id="cola-flood-bubbles" class="cola-flood__bubbles"></div>
+          </div>
+        </div>
+
+        <div class="cola-card__header">
+          <div class="cola-card__meta">
+            <span id="cola-day-label" class="cola-card__day">Día 11 · 11 de diciembre</span>
+            <span id="cola-special-pill" class="cola-card__special" hidden>✦ Día especial</span>
+            <span id="cola-type-badge" class="cola-card__type">Invitación</span>
+          </div>
+
+          <button id="cola-close" class="cola-card__close" type="button" aria-label="Cerrar sorpresa de Coca-Cola">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="cola-card__scroll">
+          <!-- Escena 1: Botella clásica de vidrio lista para destapar -->
+          <div id="cola-scene" class="cola-scene">
+            <h2 id="cola-title" class="cola-scene__title">Algo refrescante</h2>
+
+            <div class="cola-stage-area">
+              <!-- Mini aviso fugaz al destapar -->
+              <div id="cola-oops" class="cola-oops" aria-live="polite" hidden>
+                ¡Ups... estaba agitada! 😱
+              </div>
+
+              <!-- Chorro explosivo de espuma desde la boquilla -->
+              <div id="cola-jet" class="cola-jet" aria-hidden="true">
+                <span class="cola-jet__stream"></span>
+                <span class="cola-jet__drop cola-jet__drop--1"></span>
+                <span class="cola-jet__drop cola-jet__drop--2"></span>
+                <span class="cola-jet__drop cola-jet__drop--3"></span>
+                <span class="cola-jet__drop cola-jet__drop--4"></span>
+                <span class="cola-jet__drop cola-jet__drop--5"></span>
+                <span class="cola-jet__drop cola-jet__drop--6"></span>
+              </div>
+
+              <!-- Botella interactiva (toque o swipe hacia arriba en la corcholata/botella) -->
+              <button id="cola-trigger" class="cola-trigger" type="button" aria-label="Destapar botella de Coca-Cola. Toca o desliza hacia arriba.">
+                <span id="cola-bottle-wrap" class="cola-bottle-wrap">
+                  <!-- Corcholata metálica roja y plateada independiente para salir disparada girando -->
+                  <span id="cola-cap" class="cola-cap" aria-hidden="true">
+                    <span class="cola-cap__spark">✦</span>
+                    <svg viewBox="0 0 56 30" width="46" height="24" fill="none">
+                      <defs>
+                        <linearGradient id="capRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#EF4444"/>
+                          <stop offset="52%" stop-color="#DC2626"/>
+                          <stop offset="100%" stop-color="#7F1D1D"/>
+                        </linearGradient>
+                        <linearGradient id="capSilverGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#94A3B8"/>
+                          <stop offset="35%" stop-color="#FFFFFF"/>
+                          <stop offset="70%" stop-color="#CBD5E1"/>
+                          <stop offset="100%" stop-color="#64748B"/>
+                        </linearGradient>
+                      </defs>
+                      <!-- Tapa roja abombada -->
+                      <path d="M9 12 Q9 4 28 4 Q47 4 47 12 L49 19 H7 Z" fill="url(#capRedGrad)" stroke="#FCA5A5" stroke-opacity="0.45" stroke-width="1"/>
+                      <path d="M14 8 Q28 5.5 41 8" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="1.5" stroke-linecap="round"/>
+                      <!-- Borde dentado plateado -->
+                      <path d="M6 18 L9 24 L13 19 L17 24 L21 19 L25 24 L28 19 L31 24 L35 19 L39 24 L43 19 L47 24 L50 18 Z" fill="url(#capSilverGrad)" stroke="#475569" stroke-width="0.7" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+
+                  <!-- Botella contour clásica de vidrio en SVG detallado -->
+                  <svg class="cola-bottle-svg" viewBox="0 0 160 324" fill="none" aria-hidden="true">
+                    <defs>
+                      <!-- Contorno clásico contour para recortar el líquido -->
+                      <clipPath id="colaBottleClip">
+                        <path d="M68 24 H92 L95 70 C97 96 119 116 119 144 C119 166 108 182 108 204 C108 228 117 246 117 278 C117 298 109 306 80 306 C51 306 43 298 43 278 C43 246 52 228 52 204 C52 182 41 166 41 144 C41 116 63 96 65 70 Z"/>
+                      </clipPath>
+                      <linearGradient id="colaGlassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="rgba(226, 245, 240, 0.34)"/>
+                        <stop offset="22%" stop-color="rgba(255, 255, 255, 0.16)"/>
+                        <stop offset="52%" stop-color="rgba(186, 230, 224, 0.08)"/>
+                        <stop offset="82%" stop-color="rgba(255, 255, 255, 0.2)"/>
+                        <stop offset="100%" stop-color="rgba(203, 213, 225, 0.38)"/>
+                      </linearGradient>
+                      <linearGradient id="colaLiquidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4A1708"/>
+                        <stop offset="32%" stop-color="#220904"/>
+                        <stop offset="68%" stop-color="#120502"/>
+                        <stop offset="100%" stop-color="#3B1206"/>
+                      </linearGradient>
+                      <linearGradient id="colaLabelGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#991B1B"/>
+                        <stop offset="24%" stop-color="#DC2626"/>
+                        <stop offset="54%" stop-color="#EF4444"/>
+                        <stop offset="82%" stop-color="#B91C1C"/>
+                        <stop offset="100%" stop-color="#7F1D1D"/>
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Sombra base bajo la botella -->
+                    <ellipse cx="80" cy="312" rx="44" ry="8" fill="#000000" opacity="0.5"/>
+
+                    <!-- Líquido oscuro de Coca-Cola + burbujitas subiendo (recortado al interior) -->
+                    <g clip-path="url(#colaBottleClip)">
+                      <rect x="34" y="64" width="92" height="248" fill="url(#colaLiquidGrad)"/>
+                      <!-- Menisco espumoso caramelizado arriba del líquido -->
+                      <ellipse cx="80" cy="65" rx="18" ry="4" fill="#FDE68A" opacity="0.52"/>
+                      <path d="M62 66 Q72 62 80 66 T98 66 L98 73 H62 Z" fill="#FFFBEB" opacity="0.62"/>
+                      <!-- Brillo cálido interno color caramelo en los costados -->
+                      <path d="M52 126 C46 156 54 186 52 222 C50 250 47 272 52 294" stroke="#9A3412" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+                      <path d="M108 130 C113 158 106 186 108 222 C110 250 112 272 107 294" stroke="#7C2D12" stroke-width="4" stroke-linecap="round" opacity="0.38"/>
+
+                      <!-- Burbujitas carbonatadas subiendo dentro de la botella -->
+                      <circle class="cola-inner-bubble cola-inner-bubble--1" cx="68" cy="276" r="2.2" fill="#FFFBEB" opacity="0.68"/>
+                      <circle class="cola-inner-bubble cola-inner-bubble--2" cx="84" cy="288" r="1.8" fill="#FDE68A" opacity="0.65"/>
+                      <circle class="cola-inner-bubble cola-inner-bubble--3" cx="94" cy="264" r="2.4" fill="#FFFFFF" opacity="0.62"/>
+                      <circle class="cola-inner-bubble cola-inner-bubble--4" cx="74" cy="240" r="1.6" fill="#FFFFFF" opacity="0.72"/>
+                      <circle class="cola-inner-bubble cola-inner-bubble--5" cx="88" cy="222" r="2.1" fill="#FDE68A" opacity="0.64"/>
+                      <circle class="cola-inner-bubble cola-inner-bubble--6" cx="78" cy="128" r="1.9" fill="#FFFFFF" opacity="0.7"/>
+                    </g>
+
+                    <!-- Cuerpo de vidrio contour + boca de vidrio -->
+                    <path d="M67 22 H93 L95 70 C97 96 119 116 119 144 C119 166 108 182 108 204 C108 228 117 246 117 278 C117 298 109 306 80 306 C51 306 43 298 43 278 C43 246 52 228 52 204 C52 182 41 166 41 144 C41 116 63 96 65 70 Z" fill="url(#colaGlassGrad)" stroke="rgba(248, 250, 252, 0.56)" stroke-width="1.8"/>
+
+                    <!-- Labio de vidrio en la boquilla -->
+                    <rect x="64" y="19" width="32" height="7" rx="3.5" fill="rgba(248, 250, 252, 0.34)" stroke="rgba(255, 255, 255, 0.65)" stroke-width="1.2"/>
+
+                    <!-- Acanalado sutil clásico en la parte inferior y hombros -->
+                    <path d="M56 244 V290 M68 242 V294 M80 241 V295 M92 242 V294 M104 244 V290" stroke="rgba(255, 255, 255, 0.14)" stroke-width="1.6" stroke-linecap="round"/>
+
+                    <!-- Etiqueta roja clásica en la cintura -->
+                    <g>
+                      <path d="M44 150 Q80 156 116 150 L110 218 Q80 223 50 218 Z" fill="url(#colaLabelGrad)" stroke="rgba(255, 255, 255, 0.36)" stroke-width="1.1"/>
+                      <!-- Ola/cinta blanca dinámica clásica -->
+                      <path d="M48 198 C66 184 92 206 112 188" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.92"/>
+                      <path d="M50 205 C69 193 93 212 110 197" stroke="#FACC15" stroke-width="1.4" stroke-linecap="round" opacity="0.72"/>
+                      <!-- Texto festivo elegante sobre la etiqueta -->
+                      <text x="80" y="177" text-anchor="middle" fill="#FFFFFF" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="700" font-size="16" letter-spacing="0.4">Navidad</text>
+                      <text x="80" y="189" text-anchor="middle" fill="#FEF08A" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="7.2" letter-spacing="2">✦ COLA ✦</text>
+                    </g>
+
+                    <!-- Reflejos especulares del vidrio frío -->
+                    <path d="M68 38 L66 76 C62 96 49 116 49 140" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M53 230 C51 252 50 272 54 290" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M108 124 C112 134 112 146 110 156" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round"/>
+
+                    <!-- Gotitas de condensación fría sobre el vidrio -->
+                    <ellipse cx="58" cy="116" rx="2.1" ry="3.2" fill="#FFFFFF" opacity="0.58"/>
+                    <circle cx="101" cy="118" r="1.8" fill="#FFFFFF" opacity="0.55"/>
+                    <ellipse cx="106" cy="136" rx="1.6" ry="2.6" fill="#E2E8F0" opacity="0.52"/>
+                    <circle cx="56" cy="138" r="1.5" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="62" cy="236" rx="1.8" ry="2.8" fill="#FFFFFF" opacity="0.5"/>
+                    <circle cx="99" cy="248" r="1.9" fill="#FFFFFF" opacity="0.48"/>
+                    <circle cx="64" cy="272" r="1.5" fill="#E2E8F0" opacity="0.46"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <p id="cola-hint" class="cola-hint" aria-live="polite">
+              Toca o desliza hacia arriba la corcholata para destaparla 🍾
+            </p>
+          </div>
+
+          <!-- Escena 2: Tarjeta festiva revelada cuando baja la espuma -->
+          <section id="cola-invite" class="cola-invite" aria-live="polite" hidden>
+            <!-- Serie de lucecitas navideñas sutiles arriba -->
+            <div class="cola-lights" aria-hidden="true">
+              <svg class="cola-lights__wire" viewBox="0 0 360 36" fill="none" preserveAspectRatio="none">
+                <path d="M0 8 Q90 30 180 14 T360 10" stroke="rgba(248, 250, 252, 0.36)" stroke-width="1.6" fill="none"/>
+              </svg>
+              <span class="cola-bulb cola-bulb--red"></span>
+              <span class="cola-bulb cola-bulb--gold"></span>
+              <span class="cola-bulb cola-bulb--white"></span>
+              <span class="cola-bulb cola-bulb--red"></span>
+              <span class="cola-bulb cola-bulb--gold"></span>
+              <span class="cola-bulb cola-bulb--white"></span>
+              <span class="cola-bulb cola-bulb--red"></span>
+              <span class="cola-bulb cola-bulb--gold"></span>
+              <span class="cola-bulb cola-bulb--white"></span>
+            </div>
+
+            <div class="cola-invite__card">
+              <span class="cola-invite__ribbon">✦ CARAVANA NAVIDEÑA ✦</span>
+              <h3 id="cola-prize-title" class="cola-invite__title">🎄 ¿ME ACOMPAÑAS HOY AL DESFILE NAVIDEÑO? 🥤✨</h3>
+              <p id="cola-message" class="cola-invite__message"></p>
+
+              <div id="cola-whatsapp-wrap" class="cola-invite__wa-wrap" hidden>
+                <a id="cola-whatsapp-btn" class="cola-invite__wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+                  <span>Confirmar por WhatsApp 🎄🥤</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7"></path>
+                    <path d="M8 7h9v9"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div id="cola-link-wrap" class="cola-card__actions" hidden>
+              <a id="cola-link" class="cola-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+                <span id="cola-link-text">Abrir sorpresa</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7"></path>
+                  <path d="M8 7h9v9"></path>
+                </svg>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <div class="cola-card__footer">
+          <span class="cola-card__stamp" aria-hidden="true">CARAVANA NAVIDEÑA ✦ DÍA 11</span>
+          <button id="cola-done" class="cola-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "Radio Retro -> Vinilo" (tipoVista: "radio_vinilo") -->
+    <div id="radio-stage" class="radio-stage" hidden>
+      <!-- Fase 1: Sintonizador de Radio Retro -->
+      <div id="radio-scene" class="radio-scene">
+        <div class="radio-scene__top">
+          <span id="radio-scene-day" class="radio-scene__day">Día 12 · 12 de diciembre</span>
+          <button id="radio-scene-close" class="radio-scene__close" type="button" aria-label="Cerrar sintonizador de radio">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <h2 id="radio-scene-title" class="radio-scene__title">Frecuencia secreta</h2>
+        <p id="radio-hint-clue" class="radio-scene__clue">Pista: hoy es 12 de diciembre... prueba cerca de 101.2 FM 📻</p>
+
+        <!-- Radio vintage compacta ilustrada en CSS/SVG -->
+        <div id="radio-box" class="radio-box" data-signal="far">
+          <div class="radio-antenna" aria-hidden="true"></div>
+
+          <div class="radio-box__top">
+            <div class="radio-speaker" aria-hidden="true">
+              <span class="radio-speaker__slats"></span>
+            </div>
+
+            <div class="radio-meta-lamp">
+              <span class="radio-led" aria-hidden="true"></span>
+              <span class="radio-brand">FM · STEREO</span>
+              <div class="radio-signal-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pantalla iluminada en tono ámbar con frecuencia en tiempo real y aguja roja -->
+          <div id="radio-dial-screen" class="radio-dial-screen">
+            <div class="radio-static" aria-hidden="true"></div>
+
+            <div class="radio-readout">
+              <span id="radio-freq-readout" class="radio-readout__num">92.4</span>
+              <span class="radio-readout__unit">FM</span>
+            </div>
+
+            <div class="radio-scale" aria-hidden="true">
+              <div class="radio-scale__ticks">
+                <span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span>
+              </div>
+              <div class="radio-scale__track">
+                <span class="radio-scale__marks"></span>
+                <span id="radio-needle" class="radio-needle" style="left: 22%;"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Indicador de estado de señal -->
+          <p id="radio-signal-status" class="radio-signal-status" aria-live="polite">
+            Sin señal... 📻
+          </p>
+
+          <!-- Control deslizable táctil amplio + perillas vintage -->
+          <div class="radio-tuner-deck">
+            <span id="radio-knob-left" class="radio-knob" aria-hidden="true"></span>
+
+            <div class="radio-slider-wrap">
+              <label class="sr-only" for="radio-slider">Sintonizar frecuencia FM de 88.0 a 108.0</label>
+              <input
+                id="radio-slider"
+                class="radio-slider"
+                type="range"
+                min="88.0"
+                max="108.0"
+                step="0.1"
+                value="92.4"
+                aria-label="Sintonizador de frecuencia FM"
+              >
+            </div>
+
+            <span id="radio-knob-right" class="radio-knob" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fase 2: Reproductor de Vinilo + Fragmento 2/3 -->
+      <article id="radio-vinyl-card" class="vinyl-card radio-vinyl-card" tabindex="-1" hidden>
+        <div class="vinyl-card__ribbon radio-vinyl-card__ribbon" aria-hidden="true"></div>
+
+        <div class="vinyl-card__header">
+          <div class="vinyl-card__meta">
+            <span id="radio-day-label" class="vinyl-card__day">Día 12 · 12 de diciembre</span>
+            <span id="radio-special-pill" class="vinyl-card__special" hidden>✦ Día especial</span>
+            <span id="radio-type-badge" class="vinyl-card__type">Vinilo (2/3)</span>
+          </div>
+
+          <button id="radio-close" class="vinyl-card__close" type="button" aria-label="Cerrar reproductor de vinilo">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="vinyl-card__scroll radio-vinyl-card__scroll">
+          <!-- Tocadiscos minimalista reutilizando la estética del Día 4 -->
+          <div id="radio-turntable" class="turntable">
+            <div class="turntable__platter">
+              <button id="radio-disc-btn" class="vinyl-disc-btn" type="button" aria-label="Reproducir o pausar vinilo">
+                <span id="radio-disc" class="vinyl-disc" aria-hidden="true">
+                  <span class="vinyl-disc__grooves"></span>
+                  <span class="vinyl-disc__label">
+                    <img id="radio-vinyl-cover" class="vinyl-disc__cover" src="" alt="" decoding="async" hidden>
+                    <span id="radio-vinyl-fallback" class="vinyl-disc__fallback">
+                      <span class="vinyl-disc__fallback-icon">📻</span>
+                      <span id="radio-vinyl-fallback-text" class="vinyl-disc__fallback-text">101.2 FM</span>
+                    </span>
+                    <span class="vinyl-disc__spindle"></span>
+                  </span>
+                </span>
+                <span class="vinyl-disc__sheen" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="tonearm" aria-hidden="true">
+              <div class="tonearm__base">
+                <span class="tonearm__pivot"></span>
+              </div>
+              <div class="tonearm__arm">
+                <span class="tonearm__counterweight"></span>
+                <span class="tonearm__tube"></span>
+                <span class="tonearm__headshell">
+                  <span class="tonearm__stylus"></span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canción y artista -->
+          <div class="vinyl-track">
+            <h2 id="radio-song-title" class="vinyl-track__title">Me mata</h2>
+            <p id="radio-song-artist" class="vinyl-track__artist">Morat</p>
+          </div>
+
+          <!-- Controles de reproducción -->
+          <div id="radio-player" class="vinyl-player">
+            <audio id="radio-audio" preload="metadata"></audio>
+
+            <div class="vinyl-player__progress">
+              <input id="radio-seek" class="vinyl-player__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progreso de la canción">
+              <div class="vinyl-player__times">
+                <span id="radio-current">0:00</span>
+                <span id="radio-duration">--:--</span>
+              </div>
+            </div>
+
+            <div class="vinyl-player__controls">
+              <button id="radio-play-btn" class="vinyl-player__play" type="button" aria-label="Reproducir canción">
+                <svg class="vinyl-player__icon vinyl-player__icon--play" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5-11-6.5z"></path>
+                </svg>
+                <svg class="vinyl-player__icon vinyl-player__icon--pause" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                  <rect x="6.5" y="5" width="4" height="14" rx="1.4"></rect>
+                  <rect x="13.5" y="5" width="4" height="14" rx="1.4"></rect>
+                </svg>
+              </button>
+            </div>
+
+            <p id="radio-unavailable" class="vinyl-player__notice" hidden>
+              El vinilo se está preparando… vuelve en un ratito 🎵
+            </p>
+          </div>
+
+          <!-- Dedicatoria -->
+          <div id="radio-message" class="vinyl-card__message"></div>
+
+          <!-- Insignia animada de Fragmento 2 de 3 desbloqueado -->
+          <section id="radio-fragment-banner" class="vinyl-fragment radio-fragment-banner" aria-live="polite" hidden>
+            <div class="vinyl-fragment__top">
+              <span class="vinyl-fragment__icon" aria-hidden="true">
+                <svg viewBox="0 0 44 44" width="40" height="40" fill="none">
+                  <path d="M22 4C31.94 4 40 12.06 40 22C40 27.62 37.42 32.64 33.38 35.94L28.8 30.8L29.6 27.1L25.4 25.1C26.15 24.25 26.6 23.18 26.6 22C26.6 19.46 24.54 17.4 22 17.4L20.1 13.6L22.4 9.5L22 4Z" fill="#121629" stroke="#FACC15" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M24.2 8.2C30.4 9.2 35.2 14.3 35.8 20.6" stroke="rgba(254, 252, 232, 0.48)" stroke-width="1.1" stroke-linecap="round"/>
+                  <path d="M24.8 12.2C28.8 13.3 31.8 16.8 32.1 21.1" stroke="rgba(250, 204, 21, 0.72)" stroke-width="1.1" stroke-linecap="round"/>
+                  <circle cx="35.5" cy="8.5" r="1.6" fill="#FACC15"/>
+                </svg>
+              </span>
+
+              <div class="vinyl-fragment__copy">
+                <h3 id="radio-fragment-title" class="vinyl-fragment__title">💿 ¡Fragmento 2 de 3 desbloqueado!</h3>
+                <p id="radio-fragment-subtitle" class="vinyl-fragment__subtitle">Solo falta 1 para la sorpresa final</p>
+              </div>
+            </div>
+
+            <div class="vinyl-fragment__pieces">
+              <div class="vinyl-fragment__disc-map" aria-hidden="true">
+                <svg viewBox="0 0 84 84" width="66" height="66" fill="none">
+                  <path id="radio-piece-1" class="vinyl-piece" data-fragment="1" d="M44.5 6.1A36 36 0 0 1 74.4 57.8L56.4 49.0A16 16 0 0 0 43.1 26.0Z"/>
+                  <path id="radio-piece-2" class="vinyl-piece" data-fragment="2" d="M71.8 62.1A36 36 0 0 1 12.2 62.1L28.7 50.9A16 16 0 0 0 55.3 50.9Z"/>
+                  <path id="radio-piece-3" class="vinyl-piece" data-fragment="3" d="M9.6 57.8A36 36 0 0 1 39.5 6.1L40.9 26.0A16 16 0 0 0 27.6 49.0Z"/>
+                  <circle cx="42" cy="42" r="26" stroke="rgba(254, 252, 232, 0.16)" stroke-width="0.9" stroke-dasharray="14 8"/>
+                  <circle cx="42" cy="42" r="5" fill="#080C1A" stroke="rgba(250, 204, 21, 0.45)" stroke-width="1.3"/>
+                </svg>
+              </div>
+
+              <div class="vinyl-fragment__slots">
+                <span id="radio-slot-1" class="vinyl-slot" data-fragment="1">
+                  <span class="vinyl-slot__dot" aria-hidden="true"></span>
+                  <span>Fragmento I</span>
+                </span>
+                <span id="radio-slot-2" class="vinyl-slot" data-fragment="2">
+                  <span class="vinyl-slot__dot" aria-hidden="true"></span>
+                  <span>Fragmento II</span>
+                </span>
+                <span id="radio-slot-3" class="vinyl-slot" data-fragment="3">
+                  <span class="vinyl-slot__dot" aria-hidden="true"></span>
+                  <span>Fragmento III</span>
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <div id="radio-link-wrap" class="vinyl-card__actions" hidden>
+            <a id="radio-link" class="vinyl-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="radio-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="vinyl-card__footer">
+          <span class="vinyl-card__stamp" aria-hidden="true">RADIO NOCTURNA · 101.2 FM</span>
+          <button id="radio-done" class="vinyl-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "Estudio de Uñas Navideño" (tipoVista: "unas") -->
+    <div id="nails-stage" class="nails-stage" hidden>
+      <article id="nails-card" class="nails-card" tabindex="-1">
+        <div class="nails-card__ribbon" aria-hidden="true"></div>
+        <div id="nails-confetti" class="nails-confetti" aria-hidden="true"></div>
+
+        <div class="nails-card__header">
+          <div class="nails-card__meta">
+            <span id="nails-day-label" class="nails-card__day">Día 13 · 13 de diciembre</span>
+            <span id="nails-special-pill" class="nails-card__special" hidden>✦ Día especial</span>
+            <span id="nails-type-badge" class="nails-card__type">Interactivo</span>
+          </div>
+
+          <button id="nails-close" class="nails-card__close" type="button" aria-label="Cerrar estudio de uñas">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="nails-card__scroll">
+          <div class="nails-heading">
+            <h2 id="nails-title" class="nails-heading__title">Tu estudio navideño</h2>
+            <p id="nails-active-label" class="nails-heading__sub" aria-live="polite">Uña seleccionada: Pulgar · 0 de 5 pintadas</p>
+          </div>
+
+          <!-- Escena superior: Mano estilizada + 5 uñas almendra interactivas + Lámpara UV -->
+          <div id="nails-hand-stage" class="nails-hand-stage">
+            <!-- Sello final al terminar curado UV -->
+            <div id="nails-stamp-badge" class="nails-stamp-badge" hidden>✨ SET TERMINADO ✨</div>
+
+            <!-- Overlay de Lámpara UV violeta/neón (#A855F7 / #7C3AED) -->
+            <div id="nails-uv-lamp" class="nails-uv-lamp" aria-live="polite">
+              <div class="nails-uv-lamp__hood" aria-hidden="true">
+                <span class="nails-uv-lamp__leds"></span>
+              </div>
+              <div class="nails-uv-lamp__beam" aria-hidden="true"></div>
+              <div class="nails-uv-lamp__sparks" aria-hidden="true">
+                <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
+              </div>
+              <span class="nails-uv-lamp__text">Curando set en lámpara UV... 💡</span>
+            </div>
+
+            <!-- Ilustración SVG elegante de mano estilizada sobre cojín de salón -->
+            <svg class="nails-hand-svg" viewBox="0 0 340 260" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="skinHandGrad" x1="15%" y1="0%" x2="88%" y2="100%">
+                  <stop offset="0%" stop-color="#F7D8C4"/>
+                  <stop offset="52%" stop-color="#EABFA4"/>
+                  <stop offset="100%" stop-color="#D49D7E"/>
+                </linearGradient>
+                <linearGradient id="skinFingerShade" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#D69F81" stop-opacity="0.34"/>
+                  <stop offset="45%" stop-color="#FCE4D4" stop-opacity="0.38"/>
+                  <stop offset="100%" stop-color="#C6896A" stop-opacity="0.32"/>
+                </linearGradient>
+                <linearGradient id="goldBraceletGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#B45309"/>
+                  <stop offset="35%" stop-color="#FEF08A"/>
+                  <stop offset="68%" stop-color="#FACC15"/>
+                  <stop offset="100%" stop-color="#92400E"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Cojín de terciopelo de salón glam -->
+              <ellipse cx="170" cy="242" rx="146" ry="30" fill="#2A111D" stroke="rgba(234, 179, 8, 0.34)" stroke-width="1.2"/>
+              <ellipse cx="170" cy="244" rx="112" ry="18" fill="#180910" opacity="0.65"/>
+
+              <!-- Sombra suave de la mano sobre el cojín -->
+              <path d="M126 258 C122 222 104 208 82 184 C65 166 56 156 68 147 C82 138 104 156 122 174 L116 90 C115 76 135 74 139 88 L153 142 L162 66 C163 51 185 51 186 66 L191 140 L218 82 C223 68 243 74 239 88 L220 152 L264 116 C274 107 289 119 280 130 L236 188 C227 204 222 224 220 258 Z" fill="#0B0408" opacity="0.36" transform="translate(4, 7)"/>
+
+              <!-- Silueta principal de mano y los 5 dedos estilizados -->
+              <g>
+                <!-- Pulgar (izquierda) -->
+                <path d="M126 226 C100 208 70 184 52 158 C45 147 58 134 71 144 C88 157 108 171 132 182 Z" fill="url(#skinHandGrad)" stroke="#C68C6E" stroke-width="1.2" stroke-linejoin="round"/>
+                <!-- Índice -->
+                <path d="M124 166 L102 82 C98 67 119 61 124 76 L149 156 Z" fill="url(#skinHandGrad)" stroke="#C68C6E" stroke-width="1.2" stroke-linejoin="round"/>
+                <!-- Medio -->
+                <path d="M153 154 L156 60 C156 44 181 44 182 60 L185 154 Z" fill="url(#skinHandGrad)" stroke="#C68C6E" stroke-width="1.2" stroke-linejoin="round"/>
+                <!-- Anular -->
+                <path d="M185 158 L212 76 C217 61 239 68 234 83 L210 166 Z" fill="url(#skinHandGrad)" stroke="#C68C6E" stroke-width="1.2" stroke-linejoin="round"/>
+                <!-- Meñique -->
+                <path d="M210 178 L262 112 C271 100 289 112 280 125 L228 198 Z" fill="url(#skinHandGrad)" stroke="#C68C6E" stroke-width="1.2" stroke-linejoin="round"/>
+                <!-- Palma y muñeca -->
+                <path d="M124 260 C123 230 116 208 118 182 C120 156 140 144 170 144 C200 144 224 156 227 182 C229 208 218 230 216 260 Z" fill="url(#skinHandGrad)" stroke="#C68C6E" stroke-width="1.2"/>
+                <!-- Sombreo sutil de nudillos -->
+                <path d="M135 152 Q170 144 206 153" stroke="url(#skinFingerShade)" stroke-width="6" stroke-linecap="round"/>
+                <path d="M128 242 Q170 250 212 242" stroke="url(#goldBraceletGrad)" stroke-width="4.2" stroke-linecap="round"/>
+                <!-- Dijecito estrella dorada en la pulsera -->
+                <path d="M170 245 L172 250 L177 252 L172 254 L170 259 L168 254 L163 252 L168 250 Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.6"/>
+              </g>
+            </svg>
+
+            <!-- 5 Uñas almendra interactivas con amplio espacio táctil -->
+            <button id="nail-0" class="nail-hit nail-hit--0 is-selected" type="button" data-nail="0" aria-label="Seleccionar uña del Pulgar">
+              <span class="nail-tip">
+                <span class="nail-tip__gloss" aria-hidden="true"></span>
+                <span class="nail-tip__glitter" aria-hidden="true"></span>
+                <span class="nail-tip__charm" aria-hidden="true"></span>
+              </span>
+            </button>
+
+            <button id="nail-1" class="nail-hit nail-hit--1" type="button" data-nail="1" aria-label="Seleccionar uña del Índice">
+              <span class="nail-tip">
+                <span class="nail-tip__gloss" aria-hidden="true"></span>
+                <span class="nail-tip__glitter" aria-hidden="true"></span>
+                <span class="nail-tip__charm" aria-hidden="true"></span>
+              </span>
+            </button>
+
+            <button id="nail-2" class="nail-hit nail-hit--2" type="button" data-nail="2" aria-label="Seleccionar uña del dedo Medio">
+              <span class="nail-tip">
+                <span class="nail-tip__gloss" aria-hidden="true"></span>
+                <span class="nail-tip__glitter" aria-hidden="true"></span>
+                <span class="nail-tip__charm" aria-hidden="true"></span>
+              </span>
+            </button>
+
+            <button id="nail-3" class="nail-hit nail-hit--3" type="button" data-nail="3" aria-label="Seleccionar uña del Anular">
+              <span class="nail-tip">
+                <span class="nail-tip__gloss" aria-hidden="true"></span>
+                <span class="nail-tip__glitter" aria-hidden="true"></span>
+                <span class="nail-tip__charm" aria-hidden="true"></span>
+              </span>
+            </button>
+
+            <button id="nail-4" class="nail-hit nail-hit--4" type="button" data-nail="4" aria-label="Seleccionar uña del Meñique">
+              <span class="nail-tip">
+                <span class="nail-tip__gloss" aria-hidden="true"></span>
+                <span class="nail-tip__glitter" aria-hidden="true"></span>
+                <span class="nail-tip__charm" aria-hidden="true"></span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Panel compacto de herramientas debajo de la mano -->
+          <div id="nails-tools" class="nails-tools">
+            <!-- Esmaltes (6 colores) + botón rápido Pintar todas -->
+            <div class="nails-tool-group">
+              <div class="nails-tool-group__head">
+                <span class="nails-tool-group__label">Esmaltes</span>
+                <button id="nails-paint-all" class="nails-quick-btn" type="button">Pintar todas</button>
+              </div>
+              <div id="nails-colors" class="nails-swatches" role="group" aria-label="Colores de esmalte">
+                <button id="nail-color-cherry" class="nails-swatch" type="button" data-color="#BE123C" data-name="Rojo cereza" aria-label="Esmalte Rojo cereza" style="--swatch: #BE123C;"></button>
+                <button id="nail-color-pine" class="nails-swatch" type="button" data-color="#14532D" data-name="Verde pino" aria-label="Esmalte Verde pino" style="--swatch: #14532D;"></button>
+                <button id="nail-color-pearl" class="nails-swatch nails-swatch--light" type="button" data-color="#F8FAFC" data-name="Blanco perla" aria-label="Esmalte Blanco perla" style="--swatch: #F8FAFC;"></button>
+                <button id="nail-color-gold" class="nails-swatch nails-swatch--gold" type="button" data-color="#D97706" data-name="Dorado" aria-label="Esmalte Dorado" style="--swatch: #D97706;"></button>
+                <button id="nail-color-black" class="nails-swatch" type="button" data-color="#18181B" data-name="Negro glam" aria-label="Esmalte Negro glam" style="--swatch: #18181B;"></button>
+                <button id="nail-color-rose" class="nails-swatch" type="button" data-color="#F472B6" data-name="Rosa palo" aria-label="Esmalte Rosa palo" style="--swatch: #F472B6;"></button>
+              </div>
+            </div>
+
+            <!-- Acabado Glitter + Decoración navideña (stickers/charms) -->
+            <div class="nails-tool-group">
+              <div class="nails-tool-group__head">
+                <span class="nails-tool-group__label">Acabado y charms</span>
+                <button id="nails-glitter-btn" class="nails-glitter-btn" type="button" aria-pressed="false">✨ Glitter</button>
+              </div>
+              <div id="nails-charms" class="nails-charms" role="group" aria-label="Decoración navideña para uñas">
+                <button class="nails-charm-btn" type="button" data-charm="❄️" aria-label="Sticker copo de nieve">❄️</button>
+                <button class="nails-charm-btn" type="button" data-charm="🎀" aria-label="Sticker moño">🎀</button>
+                <button class="nails-charm-btn" type="button" data-charm="⭐" aria-label="Sticker estrella">⭐</button>
+                <button class="nails-charm-btn" type="button" data-charm="🍬" aria-label="Sticker caramelo">🍬</button>
+                <button class="nails-charm-btn" type="button" data-charm="🤍" aria-label="Sticker corazón blanco">🤍</button>
+                <button class="nails-charm-btn" type="button" data-charm="🎄" aria-label="Sticker arbolito">🎄</button>
+                <button id="nails-clear-charm" class="nails-charm-btn nails-charm-btn--clear" type="button" data-charm="" aria-label="Borrar sticker">✕</button>
+              </div>
+            </div>
+
+            <!-- Botón de clímax: Curar en lámpara UV -->
+            <button id="nails-cure-btn" class="nails-cure-btn" type="button" disabled>
+              Pinta al menos 3 uñas para curar (0/5)
+            </button>
+          </div>
+
+          <!-- Tarjeta de dedicatoria revelada al terminar el curado UV -->
+          <section id="nails-reward-card" class="nails-reward-card" aria-live="polite" hidden>
+            <div class="nails-reward-card__inner">
+              <span class="nails-reward-card__ribbon">✦ SALÓN GLAM NAVIDEÑO ✦</span>
+              <h3 id="nails-prize-title" class="nails-reward-card__title">💅✨ 10/10 — LA MEJOR MANICURISTA ✨💅</h3>
+              <p id="nails-message" class="nails-reward-card__message"></p>
+
+              <div id="nails-whatsapp-wrap" class="nails-reward-card__wa-wrap" hidden>
+                <a id="nails-whatsapp-btn" class="nails-reward-card__wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+                  <span>Mandar captura por WhatsApp 💅✨</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7"></path>
+                    <path d="M8 7h9v9"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <div id="nails-link-wrap" class="nails-card__actions" hidden>
+            <a id="nails-link" class="nails-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="nails-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="nails-card__footer">
+          <span class="nails-card__stamp" aria-hidden="true">SALÓN GLAM ✦ DÍA 13</span>
+          <button id="nails-done" class="nails-card__done-btn" type="button">Guardar y cerrar</button>
         </div>
       </article>
     </div>

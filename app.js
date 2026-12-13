@@ -52,7 +52,7 @@
   // Todos los días respetan su horario oficial de desbloqueo (06:00:00-07:00)
   const MANUALLY_UNLOCKED_DAYS = new Set([]);
 
-  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_09";
+  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_13";
   const INTRO_REQUIRED_TAPS = 5;
   const INTRO_MESSAGES = [
     "Toca el regalo para abrirlo ✨",
@@ -280,6 +280,8 @@
     vinylMessage: document.getElementById("vinyl-message"),
     vinylFragmentCard: document.getElementById("vinyl-fragment-card"),
     vinylFragmentTitle: document.getElementById("vinyl-fragment-title"),
+    vinylFragmentSubtitle: document.getElementById("vinyl-fragment-subtitle"),
+    vinylStamp: document.getElementById("vinyl-stamp"),
     vinylPiece1: document.getElementById("vinyl-piece-1"),
     vinylPiece2: document.getElementById("vinyl-piece-2"),
     vinylPiece3: document.getElementById("vinyl-piece-3"),
@@ -430,7 +432,157 @@
     snowmanLinkWrap: document.getElementById("snowman-link-wrap"),
     snowmanLink: document.getElementById("snowman-link"),
     snowmanLinkText: document.getElementById("snowman-link-text"),
-    snowmanDone: document.getElementById("snowman-done")
+    snowmanDone: document.getElementById("snowman-done"),
+    clawStage: document.getElementById("claw-stage"),
+    clawCard: document.getElementById("claw-card"),
+    clawScroll: document.querySelector(".claw-card__scroll"),
+    clawConfetti: document.getElementById("claw-confetti"),
+    clawDayLabel: document.getElementById("claw-day-label"),
+    clawSpecialPill: document.getElementById("claw-special-pill"),
+    clawTypeBadge: document.getElementById("claw-type-badge"),
+    clawClose: document.getElementById("claw-close"),
+    clawTitle: document.getElementById("claw-title"),
+    clawMachine: document.getElementById("claw-machine"),
+    clawMarqueeText: document.getElementById("claw-marquee-text"),
+    clawCabinet: document.getElementById("claw-cabinet"),
+    clawTrolley: document.getElementById("claw-trolley"),
+    clawCable: document.getElementById("claw-cable"),
+    clawAimBeam: document.getElementById("claw-aim-beam"),
+    clawHead: document.getElementById("claw-head"),
+    clawHeldItem: document.getElementById("claw-held-item"),
+    clawFallingCapsule: document.getElementById("claw-falling-capsule"),
+    clawChute: document.getElementById("claw-chute"),
+    clawPit: document.getElementById("claw-pit"),
+    clawItem0: document.getElementById("claw-item-0"),
+    clawItem1: document.getElementById("claw-item-1"),
+    clawItem2: document.getElementById("claw-item-2"),
+    clawItemGolden: document.getElementById("claw-item-golden"),
+    clawItem4: document.getElementById("claw-item-4"),
+    clawItem5: document.getElementById("claw-item-5"),
+    clawStatus: document.getElementById("claw-status"),
+    clawControls: document.getElementById("claw-controls"),
+    clawLeftBtn: document.getElementById("claw-left-btn"),
+    clawDropBtn: document.getElementById("claw-drop-btn"),
+    clawRightBtn: document.getElementById("claw-right-btn"),
+    clawCapsuleStage: document.getElementById("claw-capsule-stage"),
+    clawRewardCard: document.getElementById("claw-reward-card"),
+    clawPrizeTitle: document.getElementById("claw-prize-title"),
+    clawMessage: document.getElementById("claw-message"),
+    clawWhatsappWrap: document.getElementById("claw-whatsapp-wrap"),
+    clawWhatsappBtn: document.getElementById("claw-whatsapp-btn"),
+    clawLinkWrap: document.getElementById("claw-link-wrap"),
+    clawLink: document.getElementById("claw-link"),
+    clawLinkText: document.getElementById("claw-link-text"),
+    clawDone: document.getElementById("claw-done"),
+    colaStage: document.getElementById("cola-stage"),
+    colaCard: document.getElementById("cola-card"),
+    colaScroll: document.querySelector(".cola-card__scroll"),
+    colaFlood: document.getElementById("cola-flood"),
+    colaFloodBubbles: document.getElementById("cola-flood-bubbles"),
+    colaDayLabel: document.getElementById("cola-day-label"),
+    colaSpecialPill: document.getElementById("cola-special-pill"),
+    colaTypeBadge: document.getElementById("cola-type-badge"),
+    colaClose: document.getElementById("cola-close"),
+    colaScene: document.getElementById("cola-scene"),
+    colaTitle: document.getElementById("cola-title"),
+    colaOops: document.getElementById("cola-oops"),
+    colaJet: document.getElementById("cola-jet"),
+    colaTrigger: document.getElementById("cola-trigger"),
+    colaBottleWrap: document.getElementById("cola-bottle-wrap"),
+    colaCap: document.getElementById("cola-cap"),
+    colaHint: document.getElementById("cola-hint"),
+    colaInvite: document.getElementById("cola-invite"),
+    colaPrizeTitle: document.getElementById("cola-prize-title"),
+    colaMessage: document.getElementById("cola-message"),
+    colaWhatsappWrap: document.getElementById("cola-whatsapp-wrap"),
+    colaWhatsappBtn: document.getElementById("cola-whatsapp-btn"),
+    colaLinkWrap: document.getElementById("cola-link-wrap"),
+    colaLink: document.getElementById("cola-link"),
+    colaLinkText: document.getElementById("cola-link-text"),
+    colaDone: document.getElementById("cola-done"),
+    radioStage: document.getElementById("radio-stage"),
+    radioScene: document.getElementById("radio-scene"),
+    radioSceneDay: document.getElementById("radio-scene-day"),
+    radioSceneClose: document.getElementById("radio-scene-close"),
+    radioSceneTitle: document.getElementById("radio-scene-title"),
+    radioHintClue: document.getElementById("radio-hint-clue"),
+    radioBox: document.getElementById("radio-box"),
+    radioDialScreen: document.getElementById("radio-dial-screen"),
+    radioFreqReadout: document.getElementById("radio-freq-readout"),
+    radioNeedle: document.getElementById("radio-needle"),
+    radioSignalStatus: document.getElementById("radio-signal-status"),
+    radioSlider: document.getElementById("radio-slider"),
+    radioKnobLeft: document.getElementById("radio-knob-left"),
+    radioKnobRight: document.getElementById("radio-knob-right"),
+    radioVinylCard: document.getElementById("radio-vinyl-card"),
+    radioScroll: document.querySelector(".radio-vinyl-card__scroll"),
+    radioDayLabel: document.getElementById("radio-day-label"),
+    radioSpecialPill: document.getElementById("radio-special-pill"),
+    radioTypeBadge: document.getElementById("radio-type-badge"),
+    radioClose: document.getElementById("radio-close"),
+    radioTurntable: document.getElementById("radio-turntable"),
+    radioDiscBtn: document.getElementById("radio-disc-btn"),
+    radioDisc: document.getElementById("radio-disc"),
+    radioVinylCover: document.getElementById("radio-vinyl-cover"),
+    radioVinylFallback: document.getElementById("radio-vinyl-fallback"),
+    radioVinylFallbackText: document.getElementById("radio-vinyl-fallback-text"),
+    radioSongTitle: document.getElementById("radio-song-title"),
+    radioSongArtist: document.getElementById("radio-song-artist"),
+    radioPlayer: document.getElementById("radio-player"),
+    radioAudio: document.getElementById("radio-audio"),
+    radioSeek: document.getElementById("radio-seek"),
+    radioCurrent: document.getElementById("radio-current"),
+    radioDuration: document.getElementById("radio-duration"),
+    radioPlayBtn: document.getElementById("radio-play-btn"),
+    radioUnavailable: document.getElementById("radio-unavailable"),
+    radioMessage: document.getElementById("radio-message"),
+    radioFragmentBanner: document.getElementById("radio-fragment-banner"),
+    radioFragmentTitle: document.getElementById("radio-fragment-title"),
+    radioFragmentSubtitle: document.getElementById("radio-fragment-subtitle"),
+    radioPiece1: document.getElementById("radio-piece-1"),
+    radioPiece2: document.getElementById("radio-piece-2"),
+    radioPiece3: document.getElementById("radio-piece-3"),
+    radioSlot1: document.getElementById("radio-slot-1"),
+    radioSlot2: document.getElementById("radio-slot-2"),
+    radioSlot3: document.getElementById("radio-slot-3"),
+    radioLinkWrap: document.getElementById("radio-link-wrap"),
+    radioLink: document.getElementById("radio-link"),
+    radioLinkText: document.getElementById("radio-link-text"),
+    radioDone: document.getElementById("radio-done"),
+    nailsStage: document.getElementById("nails-stage"),
+    nailsCard: document.getElementById("nails-card"),
+    nailsScroll: document.querySelector(".nails-card__scroll"),
+    nailsConfetti: document.getElementById("nails-confetti"),
+    nailsDayLabel: document.getElementById("nails-day-label"),
+    nailsSpecialPill: document.getElementById("nails-special-pill"),
+    nailsTypeBadge: document.getElementById("nails-type-badge"),
+    nailsClose: document.getElementById("nails-close"),
+    nailsTitle: document.getElementById("nails-title"),
+    nailsActiveLabel: document.getElementById("nails-active-label"),
+    nailsHandStage: document.getElementById("nails-hand-stage"),
+    nailsStampBadge: document.getElementById("nails-stamp-badge"),
+    nailsUvLamp: document.getElementById("nails-uv-lamp"),
+    nail0: document.getElementById("nail-0"),
+    nail1: document.getElementById("nail-1"),
+    nail2: document.getElementById("nail-2"),
+    nail3: document.getElementById("nail-3"),
+    nail4: document.getElementById("nail-4"),
+    nailsTools: document.getElementById("nails-tools"),
+    nailsPaintAll: document.getElementById("nails-paint-all"),
+    nailsColors: document.getElementById("nails-colors"),
+    nailsGlitterBtn: document.getElementById("nails-glitter-btn"),
+    nailsCharms: document.getElementById("nails-charms"),
+    nailsClearCharm: document.getElementById("nails-clear-charm"),
+    nailsCureBtn: document.getElementById("nails-cure-btn"),
+    nailsRewardCard: document.getElementById("nails-reward-card"),
+    nailsPrizeTitle: document.getElementById("nails-prize-title"),
+    nailsMessage: document.getElementById("nails-message"),
+    nailsWhatsappWrap: document.getElementById("nails-whatsapp-wrap"),
+    nailsWhatsappBtn: document.getElementById("nails-whatsapp-btn"),
+    nailsLinkWrap: document.getElementById("nails-link-wrap"),
+    nailsLink: document.getElementById("nails-link"),
+    nailsLinkText: document.getElementById("nails-link-text"),
+    nailsDone: document.getElementById("nails-done")
   };
 
   /* ============================================================
@@ -488,6 +640,28 @@
   let snowmanTimers = [];
   let isSnowmanTicketOpen = false;
   let activeSnowmanDrag = null;
+  let clawTimers = [];
+  let clawX = 26;
+  let clawMoveDir = 0;
+  let clawMoveRafId = null;
+  let clawLastTickAt = 0;
+  let isClawBusy = false;
+  let isClawWon = false;
+  let colaTimers = [];
+  let isColaPopped = false;
+  let colaSwipeStartY = null;
+  let colaActivePointerId = null;
+  let radioTimers = [];
+  let isRadioLocked = false;
+  let isSeekingRadioAudio = false;
+  let currentRadioItem = null;
+  let radioTargetFreq = 101.2;
+  let nailsState = Array.from({ length: 5 }, () => ({ color: null, glitter: false, charm: "" }));
+  let selectedNailIndex = 0;
+  let lastNailColor = "#BE123C";
+  let isNailsCuring = false;
+  let isNailsCured = false;
+  let nailsTimers = [];
   let starfieldController = { sync() {} };
 
   /* ============================================================
@@ -515,18 +689,28 @@
     rawList.forEach((item) => {
       const dia = Number(item.dia);
       if (!Number.isInteger(dia) || dia < 1 || dia > 24) return;
-      const rawFragment = Number(item.fragmentoVinilo);
+      const rawFragment = Number(
+        item.fragmentoVinilo !== undefined ? item.fragmentoVinilo : item.fragmento
+      );
       const fragmentoVinilo =
         Number.isInteger(rawFragment) && rawFragment >= 1 && rawFragment <= 3
           ? rawFragment
           : null;
+      const rawFreq = Number(item.frecuenciaObjetivo);
+      const frecuenciaObjetivo =
+        Number.isFinite(rawFreq) && rawFreq >= 88.0 && rawFreq <= 108.0
+          ? Number(rawFreq.toFixed(1))
+          : 101.2;
       map.set(dia, {
         dia,
         especial: Boolean(item.especial),
         titulo: item.titulo || `Día ${dia}`,
+        cancion: typeof item.cancion === "string" ? item.cancion.trim() : "",
         artista: typeof item.artista === "string" ? item.artista.trim() : "",
         tipo: item.tipo || "Sorpresa",
         tipoVista: typeof item.tipoVista === "string" ? item.tipoVista.trim() : "",
+        frecuenciaObjetivo,
+        pistaFrecuencia: typeof item.pistaFrecuencia === "string" ? item.pistaFrecuencia.trim() : "",
         fragmentoVinilo,
         leyenda: typeof item.leyenda === "string" ? item.leyenda.trim() : "",
         polaroids: normalizePolaroids(item.polaroids || item.fotos),
@@ -539,7 +723,12 @@
         textoWhatsapp: typeof item.textoWhatsapp === "string" ? item.textoWhatsapp.trim() : "",
         audio: typeof item.audio === "string" ? item.audio.trim() : "",
         mensaje: typeof item.mensaje === "string" ? item.mensaje : "",
-        imagen: typeof item.imagen === "string" ? item.imagen.trim() : "",
+        imagen: typeof item.imagen === "string" && item.imagen.trim()
+          ? item.imagen.trim()
+          : (typeof item.portada === "string" ? item.portada.trim() : ""),
+        portada: typeof item.portada === "string" && item.portada.trim()
+          ? item.portada.trim()
+          : (typeof item.imagen === "string" ? item.imagen.trim() : ""),
         linkTexto: typeof item.linkTexto === "string" ? item.linkTexto.trim() : "",
         linkUrl: typeof item.linkUrl === "string" ? item.linkUrl.trim() : "",
         unlockAt: getUnlockTimestamp(dia)
@@ -1314,10 +1503,10 @@
     if (!dom.hugHearts || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const specs = [
-      { glyph: "🤍", color: "#F8FAFC" },
+      { glyph: "🤍", color: "#FFF1F2" },
       { glyph: "♥", color: "#FACC15" },
-      { glyph: "❄", color: "#7DD3FC" },
-      { glyph: "♥", color: "#DC2626" }
+      { glyph: "✦", color: "#F472B6" },
+      { glyph: "♥", color: "#FBCFE8" }
     ];
     const count = 14;
 
@@ -1527,8 +1716,38 @@
 
     dom.vinylFragmentCard.hidden = false;
     const unlockedCount = vinylFragments.size;
-    if (dom.vinylFragmentTitle) {
-      dom.vinylFragmentTitle.textContent = `Fragmento encontrado (${unlockedCount} de 3)`;
+    const remaining = Math.max(0, 3 - unlockedCount);
+
+    if (fragmentNum === 1) {
+      if (dom.vinylFragmentTitle) {
+        dom.vinylFragmentTitle.textContent = `Fragmento encontrado (${unlockedCount} de 3)`;
+      }
+      if (dom.vinylFragmentSubtitle) {
+        dom.vinylFragmentSubtitle.textContent =
+          "Guárdalo bien... algo especial se está armando, pero todavía no es momento de saber qué es.";
+      }
+    } else if (fragmentNum === 2) {
+      if (dom.vinylFragmentTitle) {
+        dom.vinylFragmentTitle.textContent = "💿 ¡Fragmento 2 de 3 desbloqueado!";
+      }
+      if (dom.vinylFragmentSubtitle) {
+        dom.vinylFragmentSubtitle.textContent =
+          remaining === 0
+            ? "¡Reuniste los 3 fragmentos! Prepárate para la sorpresa final ✨"
+            : "Solo falta 1 para la sorpresa final";
+      }
+    } else {
+      if (dom.vinylFragmentTitle) {
+        dom.vinylFragmentTitle.textContent = `💿 ¡Fragmento ${fragmentNum} de 3 desbloqueado!`;
+      }
+      if (dom.vinylFragmentSubtitle) {
+        dom.vinylFragmentSubtitle.textContent =
+          remaining === 0
+            ? "¡Reuniste los 3 fragmentos! Prepárate para la sorpresa final ✨"
+            : remaining === 1
+              ? "Solo falta 1 para la sorpresa final"
+              : `Faltan ${remaining} para la sorpresa final`;
+      }
     }
 
     const pieces = [dom.vinylPiece1, dom.vinylPiece2, dom.vinylPiece3];
@@ -3301,6 +3520,1121 @@
     renderSnowmanState();
   }
 
+  /* ============================================================
+     VISTA INTERACTIVA "MÁQUINA DE GARRA" (CLAW MACHINE, tipoVista: "garra")
+     ============================================================ */
+  const CLAW_MIN_X = 24;
+  const CLAW_MAX_X = 87;
+  const CLAW_CHUTE_X = 13.5;
+  const CLAW_START_X = 26;
+  const CLAW_SPEED_PCT_PER_SEC = 42;
+  const CLAW_CABLE_REST_PX = 24;
+  const CLAW_CABLE_DROP_FRONT_PX = 160;
+  const CLAW_CABLE_DROP_BACK_PX = 142;
+
+  const CLAW_PRIZES = [
+    {
+      domKey: "clawItem0",
+      key: "bear",
+      x: 33,
+      row: "back",
+      golden: false,
+      label: "ese osito 🧸",
+      html: '<span class="claw-plush-orb claw-plush-orb--pink">🧸</span>'
+    },
+    {
+      domKey: "clawItem1",
+      key: "pink-cap",
+      x: 43,
+      row: "front",
+      golden: false,
+      label: "esa cápsula rosa 💖",
+      html: '<span class="claw-gacha-mini claw-gacha-mini--pink">💖</span>'
+    },
+    {
+      domKey: "clawItem2",
+      key: "star",
+      x: 53,
+      row: "back",
+      golden: false,
+      label: "esa estrellita 🌟",
+      html: '<span class="claw-plush-orb claw-plush-orb--cyan">🌟</span>'
+    },
+    {
+      domKey: "clawItemGolden",
+      key: "golden",
+      x: 65,
+      row: "front",
+      golden: true,
+      label: "la cápsula dorada",
+      html: '<span class="claw-gacha-mini claw-gacha-mini--gold">★</span>'
+    },
+    {
+      domKey: "clawItem4",
+      key: "bunny",
+      x: 76,
+      row: "back",
+      golden: false,
+      label: "ese conejito 🐰",
+      html: '<span class="claw-plush-orb claw-plush-orb--lav">🐰</span>'
+    },
+    {
+      domKey: "clawItem5",
+      key: "cyan-cap",
+      x: 85,
+      row: "front",
+      golden: false,
+      label: "esa cápsula pastel 🎀",
+      html: '<span class="claw-gacha-mini claw-gacha-mini--cyan">🎀</span>'
+    }
+  ];
+
+  function isClawView(item) {
+    return Boolean(item && item.tipoVista && item.tipoVista.toLowerCase() === "garra");
+  }
+
+  function clearClawTimers() {
+    clawTimers.forEach((id) => window.clearTimeout(id));
+    clawTimers = [];
+  }
+
+  function setClawPosition(nextX) {
+    clawX = Math.max(CLAW_MIN_X, Math.min(CLAW_MAX_X, nextX));
+    if (dom.clawTrolley) {
+      dom.clawTrolley.style.left = `${clawX.toFixed(2)}%`;
+    }
+  }
+
+  function syncClawButtonsDisabled() {
+    const locked = isClawBusy || isClawWon;
+    if (dom.clawLeftBtn) dom.clawLeftBtn.disabled = locked;
+    if (dom.clawRightBtn) dom.clawRightBtn.disabled = locked;
+    if (dom.clawDropBtn) dom.clawDropBtn.disabled = locked;
+  }
+
+  function stopClawMove() {
+    clawMoveDir = 0;
+    if (clawMoveRafId !== null) {
+      window.cancelAnimationFrame(clawMoveRafId);
+      clawMoveRafId = null;
+    }
+    if (dom.clawLeftBtn) dom.clawLeftBtn.classList.remove("is-pressed");
+    if (dom.clawRightBtn) dom.clawRightBtn.classList.remove("is-pressed");
+  }
+
+  function tickClawMove(now) {
+    if (clawMoveDir === 0 || isClawBusy || isClawWon) {
+      clawMoveRafId = null;
+      return;
+    }
+    const dt = Math.min(0.06, Math.max(0.004, (now - clawLastTickAt) / 1000));
+    clawLastTickAt = now;
+    setClawPosition(clawX + clawMoveDir * CLAW_SPEED_PCT_PER_SEC * dt);
+    clawMoveRafId = window.requestAnimationFrame(tickClawMove);
+  }
+
+  function startClawMove(dir, event) {
+    if (isClawBusy || isClawWon) return;
+    if (event && typeof event.button === "number" && event.button > 0) return;
+    if (event && typeof event.preventDefault === "function") event.preventDefault();
+
+    if (dom.clawTrolley) dom.clawTrolley.classList.remove("is-gliding");
+    clawMoveDir = dir;
+    if (dom.clawLeftBtn) dom.clawLeftBtn.classList.toggle("is-pressed", dir < 0);
+    if (dom.clawRightBtn) dom.clawRightBtn.classList.toggle("is-pressed", dir > 0);
+
+    // Pequeño paso inmediato para que un toque corto también mueva con precisión
+    setClawPosition(clawX + dir * 3.5);
+    clawLastTickAt = performance.now();
+
+    if (clawMoveRafId === null) {
+      clawMoveRafId = window.requestAnimationFrame(tickClawMove);
+    }
+  }
+
+  function spawnClawConfetti(count = 34) {
+    if (!dom.clawConfetti || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const colors = ["#FACC15", "#FEF08A", "#F472B6", "#22D3EE", "#C084FC", "#FAF5FF"];
+    for (let i = 0; i < count; i += 1) {
+      const piece = document.createElement("span");
+      piece.className = "claw-confetti__piece";
+      piece.style.left = `${4 + Math.random() * 92}%`;
+      piece.style.setProperty("--c", colors[i % colors.length]);
+      piece.style.setProperty("--w", `${6 + Math.round(Math.random() * 5)}px`);
+      piece.style.setProperty("--h", `${9 + Math.round(Math.random() * 7)}px`);
+      piece.style.setProperty("--drift", `${Math.round((Math.random() - 0.5) * 130)}px`);
+      piece.style.setProperty("--spin", `${Math.round((Math.random() - 0.5) * 720)}deg`);
+      piece.style.setProperty("--dur", `${(1.5 + Math.random() * 1.1).toFixed(2)}s`);
+      piece.style.setProperty("--delay", `${(Math.random() * 0.35).toFixed(2)}s`);
+
+      const cleanup = () => {
+        if (piece.parentNode) piece.remove();
+      };
+      piece.addEventListener("animationend", cleanup);
+      clawTimers.push(window.setTimeout(cleanup, 3100));
+      dom.clawConfetti.appendChild(piece);
+    }
+  }
+
+  function findClawTarget(xPct) {
+    const golden = CLAW_PRIZES.find((p) => p.golden);
+    if (golden && Math.abs(xPct - golden.x) <= 9.5) {
+      return golden;
+    }
+    let best = null;
+    let bestDist = Infinity;
+    CLAW_PRIZES.forEach((p) => {
+      if (p.golden) return;
+      const dist = Math.abs(xPct - p.x);
+      if (dist <= 7.5 && dist < bestDist) {
+        best = p;
+        bestDist = dist;
+      }
+    });
+    return best;
+  }
+
+  function handleClawDrop() {
+    if (isClawBusy || isClawWon) return;
+
+    stopClawMove();
+    isClawBusy = true;
+    syncClawButtonsDisabled();
+    if (dom.clawMachine) dom.clawMachine.classList.add("is-busy");
+    if (dom.clawTrolley) dom.clawTrolley.classList.remove("is-gliding");
+
+    const target = findClawTarget(clawX);
+    const dropPx = target && target.row === "back"
+      ? CLAW_CABLE_DROP_BACK_PX
+      : CLAW_CABLE_DROP_FRONT_PX;
+
+    // Fase 1: Abrir tenazas y bajar el cable
+    if (dom.clawHead) {
+      dom.clawHead.classList.remove("is-closed");
+      dom.clawHead.classList.add("is-open");
+    }
+    if (dom.clawCable) {
+      dom.clawCable.style.height = `${dropPx}px`;
+    }
+    if (dom.clawStatus) {
+      dom.clawStatus.classList.remove("is-win");
+      dom.clawStatus.textContent = "Bajando la garra... 👇";
+    }
+    triggerVibrate(14);
+
+    // Fase 2 (700ms): Cerrar tenazas sobre el premio (si le atinó)
+    clawTimers.push(
+      window.setTimeout(() => {
+        if (dom.clawHead) {
+          dom.clawHead.classList.remove("is-open");
+          dom.clawHead.classList.add("is-closed");
+        }
+        triggerVibrate(22);
+
+        if (target) {
+          const itemEl = dom[target.domKey];
+          if (itemEl) {
+            itemEl.classList.remove("is-bounced");
+            itemEl.classList.add("is-picked");
+          }
+          if (dom.clawHeldItem) {
+            dom.clawHeldItem.classList.remove("is-slipping");
+            dom.clawHeldItem.innerHTML = target.html;
+            dom.clawHeldItem.hidden = false;
+          }
+          if (dom.clawStatus) {
+            dom.clawStatus.textContent = target.golden
+              ? "¡La atrapaste! Subiendo la cápsula dorada... ✨"
+              : "¡Agarró algo! Subiendo despacio...";
+          }
+        } else if (dom.clawStatus) {
+          dom.clawStatus.textContent = "Uy, no alcanzó nada... subiendo...";
+        }
+      }, 700)
+    );
+
+    // Fase 3 (1020ms): Subir el cable de regreso
+    clawTimers.push(
+      window.setTimeout(() => {
+        if (dom.clawCable) {
+          dom.clawCable.style.height = `${CLAW_CABLE_REST_PX}px`;
+        }
+      }, 1020)
+    );
+
+    // Caso A: Falló (aire)
+    if (!target) {
+      clawTimers.push(
+        window.setTimeout(() => {
+          if (dom.clawHead) dom.clawHead.classList.remove("is-closed", "is-open");
+          if (dom.clawMachine) dom.clawMachine.classList.remove("is-busy");
+          if (dom.clawStatus) {
+            dom.clawStatus.textContent = "¡Uy, puro aire! Mueve la garra sobre la cápsula dorada ✨";
+          }
+          isClawBusy = false;
+          syncClawButtonsDisabled();
+        }, 1720)
+      );
+      return;
+    }
+
+    // Caso B: Peluche/cápsula pastel normal -> se resbala a mitad de subida (¡clásico arcade!)
+    if (!target.golden) {
+      clawTimers.push(
+        window.setTimeout(() => {
+          if (dom.clawHeldItem) dom.clawHeldItem.classList.add("is-slipping");
+          if (dom.clawStatus) {
+            dom.clawStatus.textContent = `¡Casi! Se resbaló ${target.label} — apunta a la cápsula dorada ✨`;
+          }
+          triggerVibrate([15, 30, 15]);
+        }, 1360)
+      );
+
+      clawTimers.push(
+        window.setTimeout(() => {
+          if (dom.clawHeldItem) {
+            dom.clawHeldItem.hidden = true;
+            dom.clawHeldItem.classList.remove("is-slipping");
+            dom.clawHeldItem.innerHTML = "";
+          }
+          const itemEl = dom[target.domKey];
+          if (itemEl) {
+            itemEl.classList.remove("is-picked");
+            itemEl.classList.add("is-bounced");
+          }
+          if (dom.clawHead) dom.clawHead.classList.remove("is-closed", "is-open");
+          if (dom.clawMachine) dom.clawMachine.classList.remove("is-busy");
+          isClawBusy = false;
+          syncClawButtonsDisabled();
+        }, 1820)
+      );
+      return;
+    }
+
+    // Caso C: ¡CÁPSULA DORADA ATRAPADA! -> Viaja al tubo, cae y se abre con confeti
+    isClawWon = true;
+
+    // Fase 4 (1720ms): Deslizar el carro sobre el tubo de salida izquierdo
+    clawTimers.push(
+      window.setTimeout(() => {
+        if (dom.clawTrolley) {
+          dom.clawTrolley.classList.add("is-gliding");
+          dom.clawTrolley.style.left = `${CLAW_CHUTE_X}%`;
+        }
+        if (dom.clawChute) dom.clawChute.classList.add("is-glowing");
+        if (dom.clawStatus) {
+          dom.clawStatus.textContent = "Llevando la cápsula dorada al tubo de salida... 🎁";
+        }
+      }, 1720)
+    );
+
+    // Fase 5 (2480ms): Abrir tenazas y dejar caer la cápsula dorada por el tubo
+    clawTimers.push(
+      window.setTimeout(() => {
+        if (dom.clawHead) {
+          dom.clawHead.classList.remove("is-closed");
+          dom.clawHead.classList.add("is-open");
+        }
+        if (dom.clawHeldItem) {
+          dom.clawHeldItem.hidden = true;
+          dom.clawHeldItem.innerHTML = "";
+        }
+        if (dom.clawFallingCapsule) {
+          dom.clawFallingCapsule.hidden = false;
+          dom.clawFallingCapsule.classList.remove("is-dropping");
+          void dom.clawFallingCapsule.offsetWidth;
+          dom.clawFallingCapsule.classList.add("is-dropping");
+        }
+        triggerVibrate([30, 45, 70]);
+        soundEngine.playOpenChime();
+      }, 2480)
+    );
+
+    // Fase 6 (3120ms): Cápsula grande se abre con destello + confeti neón
+    clawTimers.push(
+      window.setTimeout(() => {
+        if (dom.clawFallingCapsule) {
+          dom.clawFallingCapsule.hidden = true;
+          dom.clawFallingCapsule.classList.remove("is-dropping");
+        }
+        if (dom.clawMachine) {
+          dom.clawMachine.classList.remove("is-busy");
+          dom.clawMachine.classList.add("is-won");
+        }
+        if (dom.clawMarqueeText) {
+          dom.clawMarqueeText.textContent = "✨ ¡PREMIO ATRAPADO! ✨";
+        }
+        if (dom.clawStatus) {
+          dom.clawStatus.classList.add("is-win");
+          dom.clawStatus.textContent = "¡Cápsula dorada abierta! 🎉✨";
+        }
+        if (dom.clawCapsuleStage) {
+          dom.clawCapsuleStage.hidden = false;
+          dom.clawCapsuleStage.classList.remove("is-opening");
+          void dom.clawCapsuleStage.offsetWidth;
+          dom.clawCapsuleStage.classList.add("is-opening");
+        }
+        spawnClawConfetti(34);
+        triggerVibrate([40, 50, 90]);
+        soundEngine.playOpenChime();
+      }, 3120)
+    );
+
+    // Fase 7 (3620ms): Mostrar tarjeta final del premio/mensaje y resaltar Guardar y cerrar
+    clawTimers.push(
+      window.setTimeout(() => {
+        if (dom.clawCapsuleStage) {
+          dom.clawCapsuleStage.hidden = true;
+          dom.clawCapsuleStage.classList.remove("is-opening");
+        }
+        if (dom.clawRewardCard) {
+          dom.clawRewardCard.hidden = false;
+          if (typeof dom.clawRewardCard.scrollIntoView === "function") {
+            try {
+              dom.clawRewardCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            } catch {
+              // Ignorar
+            }
+          }
+        }
+        if (dom.clawDone) dom.clawDone.classList.add("is-highlighted");
+        isClawBusy = false;
+        syncClawButtonsDisabled();
+      }, 3620)
+    );
+  }
+
+  function resetClawView() {
+    stopClawMove();
+    clearClawTimers();
+    isClawBusy = false;
+    isClawWon = false;
+    clawX = CLAW_START_X;
+
+    if (dom.clawMachine) dom.clawMachine.classList.remove("is-busy", "is-won");
+    if (dom.clawMarqueeText) dom.clawMarqueeText.textContent = "✦ ARCADE DEL AMOR ✦";
+    if (dom.clawTrolley) {
+      dom.clawTrolley.classList.remove("is-gliding");
+      dom.clawTrolley.style.left = `${CLAW_START_X}%`;
+    }
+    if (dom.clawCable) dom.clawCable.style.height = `${CLAW_CABLE_REST_PX}px`;
+    if (dom.clawHead) dom.clawHead.classList.remove("is-open", "is-closed");
+    if (dom.clawHeldItem) {
+      dom.clawHeldItem.hidden = true;
+      dom.clawHeldItem.classList.remove("is-slipping");
+      dom.clawHeldItem.innerHTML = "";
+    }
+    if (dom.clawFallingCapsule) {
+      dom.clawFallingCapsule.hidden = true;
+      dom.clawFallingCapsule.classList.remove("is-dropping");
+    }
+    if (dom.clawChute) dom.clawChute.classList.remove("is-glowing");
+    CLAW_PRIZES.forEach((p) => {
+      const el = dom[p.domKey];
+      if (el) el.classList.remove("is-picked", "is-bounced");
+    });
+    if (dom.clawStatus) {
+      dom.clawStatus.classList.remove("is-win");
+      dom.clawStatus.textContent = "Mueve la garra y atrapa la cápsula dorada ✨";
+    }
+    if (dom.clawCapsuleStage) {
+      dom.clawCapsuleStage.hidden = true;
+      dom.clawCapsuleStage.classList.remove("is-opening");
+    }
+    if (dom.clawRewardCard) dom.clawRewardCard.hidden = true;
+    if (dom.clawConfetti) dom.clawConfetti.innerHTML = "";
+    if (dom.clawDone) dom.clawDone.classList.remove("is-highlighted");
+    syncClawButtonsDisabled();
+  }
+
+  /* ============================================================
+     VISTA INTERACTIVA "BOTELLA DE COCA-COLA AGITADA" (tipoVista: "cocacola")
+     ============================================================ */
+  function isColaView(item) {
+    return Boolean(item && item.tipoVista && item.tipoVista.toLowerCase() === "cocacola");
+  }
+
+  function clearColaTimers() {
+    colaTimers.forEach((id) => window.clearTimeout(id));
+    colaTimers = [];
+  }
+
+  function spawnColaFloodBubbles(count = 38) {
+    if (!dom.colaFloodBubbles) return;
+    dom.colaFloodBubbles.innerHTML = "";
+
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < count; i += 1) {
+      const b = document.createElement("span");
+      b.className = "cola-bubble";
+      b.style.left = `${3 + Math.random() * 94}%`;
+      b.style.setProperty("--b-size", `${5 + Math.round(Math.random() * 14)}px`);
+      b.style.setProperty("--b-dur", `${(0.85 + Math.random() * 1.15).toFixed(2)}s`);
+      b.style.setProperty("--b-delay", `${(Math.random() * 0.75).toFixed(2)}s`);
+      b.style.setProperty("--b-drift", `${Math.round((Math.random() - 0.5) * 44)}px`);
+      frag.appendChild(b);
+    }
+    dom.colaFloodBubbles.appendChild(frag);
+  }
+
+  function triggerColaPop() {
+    if (isColaPopped) return;
+    isColaPopped = true;
+    colaSwipeStartY = null;
+    colaActivePointerId = null;
+
+    if (dom.colaTrigger) dom.colaTrigger.disabled = true;
+    if (dom.colaHint) dom.colaHint.classList.add("is-hidden");
+
+    // 1. La corcholata sale disparada girando + la botella vibra + "¡Ups... estaba agitada! 😱"
+    if (dom.colaCap) dom.colaCap.classList.add("is-popped");
+    if (dom.colaBottleWrap) dom.colaBottleWrap.classList.add("is-shaking");
+    if (dom.colaOops) dom.colaOops.hidden = false;
+
+    triggerVibrate([25, 35, 60]);
+    soundEngine.playShutterClick();
+
+    // 2. Chorro explosivo de espuma + inundación total del modal de abajo hacia arriba
+    colaTimers.push(
+      window.setTimeout(() => {
+        if (dom.colaJet) dom.colaJet.classList.add("is-spraying");
+        spawnColaFloodBubbles(38);
+        if (dom.colaFlood) {
+          dom.colaFlood.classList.remove("is-draining");
+          void dom.colaFlood.offsetWidth;
+          dom.colaFlood.classList.add("is-rising");
+        }
+        triggerVibrate([40, 30, 80]);
+      }, 420)
+    );
+
+    // 3. Detrás de la pantalla llena de soda, cambiamos la botella por la invitación navideña
+    colaTimers.push(
+      window.setTimeout(() => {
+        if (dom.colaScene) dom.colaScene.hidden = true;
+        if (dom.colaInvite) dom.colaInvite.hidden = false;
+        if (dom.colaScroll) dom.colaScroll.scrollTop = 0;
+      }, 1100)
+    );
+
+    // 4. Tras ~1.4s con la pantalla llena de soda burbujeante, baja suavemente revelando la tarjeta
+    colaTimers.push(
+      window.setTimeout(() => {
+        if (dom.colaFlood) {
+          dom.colaFlood.classList.remove("is-rising");
+          dom.colaFlood.classList.add("is-draining");
+        }
+        if (dom.colaDone) dom.colaDone.classList.add("is-highlighted");
+        soundEngine.playOpenChime();
+        triggerVibrate([30, 45, 70]);
+      }, 1880)
+    );
+
+    // 5. Limpieza final de burbujas cuando el overlay ya bajó por completo
+    colaTimers.push(
+      window.setTimeout(() => {
+        if (dom.colaFloodBubbles) dom.colaFloodBubbles.innerHTML = "";
+        if (dom.colaFlood) dom.colaFlood.classList.remove("is-draining");
+      }, 2880)
+    );
+  }
+
+  function handleColaPointerDown(event) {
+    if (isColaPopped) return;
+    if (typeof event.button === "number" && event.button > 0) return;
+
+    event.preventDefault();
+    colaSwipeStartY = typeof event.clientY === "number" ? event.clientY : 0;
+    colaActivePointerId = event.pointerId !== undefined ? event.pointerId : 1;
+
+    if (dom.colaTrigger && typeof dom.colaTrigger.setPointerCapture === "function" && event.pointerId !== undefined) {
+      try {
+        dom.colaTrigger.setPointerCapture(event.pointerId);
+      } catch {
+        // Ignorar
+      }
+    }
+  }
+
+  function handleColaPointerMove(event) {
+    if (isColaPopped || colaSwipeStartY === null) return;
+    if (event.pointerId !== undefined && event.pointerId !== colaActivePointerId) return;
+
+    const currentY = typeof event.clientY === "number" ? event.clientY : colaSwipeStartY;
+    // Swipe hacia arriba >= 24px destapa la corcholata al instante
+    if (colaSwipeStartY - currentY >= 24) {
+      event.preventDefault();
+      triggerColaPop();
+    }
+  }
+
+  function handleColaPointerUp(event) {
+    if (isColaPopped || colaSwipeStartY === null) return;
+    if (event && event.pointerId !== undefined && event.pointerId !== colaActivePointerId) return;
+
+    if (
+      dom.colaTrigger &&
+      typeof dom.colaTrigger.releasePointerCapture === "function" &&
+      event &&
+      event.pointerId !== undefined
+    ) {
+      try {
+        dom.colaTrigger.releasePointerCapture(event.pointerId);
+      } catch {
+        // Ignorar
+      }
+    }
+
+    colaSwipeStartY = null;
+    colaActivePointerId = null;
+
+    if (!event || event.type !== "pointercancel") {
+      triggerColaPop();
+    }
+  }
+
+  function resetColaView() {
+    clearColaTimers();
+    isColaPopped = false;
+    colaSwipeStartY = null;
+    colaActivePointerId = null;
+
+    if (dom.colaTrigger) dom.colaTrigger.disabled = false;
+    if (dom.colaScene) dom.colaScene.hidden = false;
+    if (dom.colaInvite) dom.colaInvite.hidden = true;
+    if (dom.colaOops) dom.colaOops.hidden = true;
+    if (dom.colaCap) dom.colaCap.classList.remove("is-popped");
+    if (dom.colaBottleWrap) dom.colaBottleWrap.classList.remove("is-shaking");
+    if (dom.colaJet) dom.colaJet.classList.remove("is-spraying");
+    if (dom.colaHint) dom.colaHint.classList.remove("is-hidden");
+    if (dom.colaFlood) dom.colaFlood.classList.remove("is-rising", "is-draining");
+    if (dom.colaFloodBubbles) dom.colaFloodBubbles.innerHTML = "";
+    if (dom.colaDone) dom.colaDone.classList.remove("is-highlighted");
+  }
+
+  /* ============================================================
+     VISTA INTERACTIVA "RADIO RETRO -> VINILO" (tipoVista: "radio_vinilo")
+     ============================================================ */
+  const RADIO_MIN_FM = 88.0;
+  const RADIO_MAX_FM = 108.0;
+  const RADIO_START_FM = 92.4;
+  const RADIO_NEAR_DELTA = 1.5;
+  const RADIO_LOCK_DELTA = 0.3;
+
+  function isRadioVinylView(item) {
+    return Boolean(item && item.tipoVista && item.tipoVista.toLowerCase() === "radio_vinilo");
+  }
+
+  function clearRadioTimers() {
+    radioTimers.forEach((id) => window.clearTimeout(id));
+    radioTimers = [];
+  }
+
+  function setRadioSeekVisual(pct) {
+    if (!dom.radioSeek) return;
+    const clamped = Math.max(0, Math.min(100, pct));
+    dom.radioSeek.value = String(clamped);
+    dom.radioSeek.style.setProperty("--seek-pct", `${clamped.toFixed(2)}%`);
+  }
+
+  function stopRadioAudio() {
+    if (dom.radioAudio) {
+      try {
+        dom.radioAudio.pause();
+        dom.radioAudio.currentTime = 0;
+      } catch {
+        // Ignorar en entornos sin audio real
+      }
+    }
+    if (dom.radioTurntable) dom.radioTurntable.classList.remove("is-playing");
+    if (dom.radioPlayer) dom.radioPlayer.classList.remove("is-playing");
+    if (dom.radioPlayBtn) dom.radioPlayBtn.setAttribute("aria-label", "Reproducir canción");
+    if (dom.radioDiscBtn) dom.radioDiscBtn.setAttribute("aria-label", "Reproducir vinilo");
+    if (dom.radioCurrent) dom.radioCurrent.textContent = "0:00";
+    setRadioSeekVisual(0);
+    isSeekingRadioAudio = false;
+  }
+
+  function markRadioUnavailable() {
+    if (dom.radioTurntable) dom.radioTurntable.classList.remove("is-playing");
+    if (dom.radioPlayer) dom.radioPlayer.classList.remove("is-playing");
+    if (dom.radioPlayBtn) {
+      dom.radioPlayBtn.disabled = true;
+      dom.radioPlayBtn.setAttribute("aria-label", "Canción no disponible todavía");
+    }
+    if (dom.radioDiscBtn) {
+      dom.radioDiscBtn.disabled = true;
+      dom.radioDiscBtn.setAttribute("aria-label", "Canción no disponible todavía");
+    }
+    if (dom.radioSeek) dom.radioSeek.disabled = true;
+    if (dom.radioUnavailable) dom.radioUnavailable.hidden = false;
+  }
+
+  function setupRadioPlayer(audioSrc) {
+    stopRadioAudio();
+    if (!dom.radioPlayer || !dom.radioAudio) return;
+
+    if (!audioSrc) {
+      dom.radioPlayer.hidden = true;
+      dom.radioAudio.removeAttribute("src");
+      if (dom.radioDiscBtn) dom.radioDiscBtn.disabled = true;
+      return;
+    }
+
+    dom.radioPlayer.hidden = false;
+    if (dom.radioUnavailable) dom.radioUnavailable.hidden = true;
+    if (dom.radioPlayBtn) dom.radioPlayBtn.disabled = false;
+    if (dom.radioDiscBtn) dom.radioDiscBtn.disabled = false;
+    if (dom.radioSeek) dom.radioSeek.disabled = false;
+    if (dom.radioDuration) dom.radioDuration.textContent = "--:--";
+
+    dom.radioAudio.src = audioSrc;
+    if (typeof dom.radioAudio.load === "function") {
+      dom.radioAudio.load();
+    }
+  }
+
+  function startRadioPlayback({ silentOnAutoplayBlock = false } = {}) {
+    if (!dom.radioAudio || !dom.radioPlayer || (dom.radioPlayBtn && dom.radioPlayBtn.disabled)) return;
+    if (!dom.radioAudio.src) return;
+
+    soundEngine.stop();
+    stopVoiceAudio();
+    stopVinylAudio();
+
+    const playPromise = dom.radioAudio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(() => {
+          if (dom.radioTurntable) dom.radioTurntable.classList.add("is-playing");
+          dom.radioPlayer.classList.add("is-playing");
+          if (dom.radioPlayBtn) dom.radioPlayBtn.setAttribute("aria-label", "Pausar canción");
+          if (dom.radioDiscBtn) dom.radioDiscBtn.setAttribute("aria-label", "Pausar vinilo");
+        })
+        .catch((err) => {
+          if (err && err.name === "AbortError") return;
+          if (silentOnAutoplayBlock && err && err.name === "NotAllowedError") return;
+          if (!silentOnAutoplayBlock) {
+            markRadioUnavailable();
+          }
+        });
+    } else {
+      if (dom.radioTurntable) dom.radioTurntable.classList.add("is-playing");
+      dom.radioPlayer.classList.add("is-playing");
+      if (dom.radioPlayBtn) dom.radioPlayBtn.setAttribute("aria-label", "Pausar canción");
+      if (dom.radioDiscBtn) dom.radioDiscBtn.setAttribute("aria-label", "Pausar vinilo");
+    }
+  }
+
+  function handleRadioPlayToggle() {
+    if (!dom.radioAudio || !dom.radioPlayer || (dom.radioPlayBtn && dom.radioPlayBtn.disabled)) return;
+
+    if (dom.radioAudio.paused) {
+      startRadioPlayback({ silentOnAutoplayBlock: false });
+    } else {
+      dom.radioAudio.pause();
+      if (dom.radioTurntable) dom.radioTurntable.classList.remove("is-playing");
+      dom.radioPlayer.classList.remove("is-playing");
+      if (dom.radioPlayBtn) dom.radioPlayBtn.setAttribute("aria-label", "Reproducir canción");
+      if (dom.radioDiscBtn) dom.radioDiscBtn.setAttribute("aria-label", "Reproducir vinilo");
+    }
+  }
+
+  function renderRadioFragmentBanner(fragmentNum) {
+    if (!dom.radioFragmentBanner) return;
+    if (!Number.isInteger(fragmentNum) || fragmentNum < 1 || fragmentNum > 3) {
+      dom.radioFragmentBanner.hidden = true;
+      return;
+    }
+
+    dom.radioFragmentBanner.hidden = false;
+    const unlockedCount = vinylFragments.size;
+    const remaining = Math.max(0, 3 - unlockedCount);
+
+    if (dom.radioFragmentTitle) {
+      dom.radioFragmentTitle.textContent = `💿 ¡Fragmento ${fragmentNum} de 3 desbloqueado!`;
+    }
+    if (dom.radioFragmentSubtitle) {
+      if (remaining === 0) {
+        dom.radioFragmentSubtitle.textContent = "¡Reuniste los 3 fragmentos! Prepárate para la sorpresa final ✨";
+      } else if (remaining === 1) {
+        dom.radioFragmentSubtitle.textContent = "Solo falta 1 para la sorpresa final";
+      } else {
+        dom.radioFragmentSubtitle.textContent = `Faltan ${remaining} para la sorpresa final`;
+      }
+    }
+
+    const pieces = [dom.radioPiece1, dom.radioPiece2, dom.radioPiece3];
+    const slots = [dom.radioSlot1, dom.radioSlot2, dom.radioSlot3];
+
+    for (let i = 1; i <= 3; i += 1) {
+      const isUnlocked = vinylFragments.has(i);
+      const isCurrent = fragmentNum === i && isUnlocked;
+      const pieceEl = pieces[i - 1];
+      const slotEl = slots[i - 1];
+      if (pieceEl) {
+        pieceEl.classList.toggle("is-unlocked", isUnlocked);
+        pieceEl.classList.toggle("is-current", isCurrent);
+      }
+      if (slotEl) {
+        slotEl.classList.toggle("is-unlocked", isUnlocked);
+        slotEl.classList.toggle("is-current", isCurrent);
+      }
+    }
+  }
+
+  function enterRadioVinylPhase() {
+    if (!dom.radioScene || !dom.radioVinylCard) return;
+
+    // Desbloquea y guarda el fragmento (2 de 3) en el mismo sistema localStorage del Día 4
+    if (currentRadioItem && currentRadioItem.fragmentoVinilo) {
+      const wasNew = !vinylFragments.has(currentRadioItem.fragmentoVinilo);
+      vinylFragments.add(currentRadioItem.fragmentoVinilo);
+      if (wasNew) {
+        saveVinylFragments();
+      }
+      renderRadioFragmentBanner(currentRadioItem.fragmentoVinilo);
+    }
+
+    dom.radioScene.hidden = true;
+    dom.radioScene.classList.remove("is-fading");
+    dom.radioVinylCard.hidden = false;
+    if (dom.radioScroll) dom.radioScroll.scrollTop = 0;
+
+    window.requestAnimationFrame(() => {
+      if (dom.radioPlayBtn && !dom.radioPlayBtn.disabled) {
+        dom.radioPlayBtn.focus();
+      } else if (dom.radioVinylCard) {
+        dom.radioVinylCard.focus();
+      }
+    });
+  }
+
+  function updateRadioDialUI(rawFreq, { allowLock = true } = {}) {
+    let freq = Math.max(RADIO_MIN_FM, Math.min(RADIO_MAX_FM, Number(rawFreq) || RADIO_START_FM));
+    const diff = Math.abs(freq - radioTargetFreq);
+
+    let signalState = "far";
+    let statusText = "Sin señal... 📻";
+
+    if (allowLock && !isRadioLocked && diff <= RADIO_LOCK_DELTA) {
+      // Efecto imán suave: fija la frecuencia exactamente en frecuenciaObjetivo
+      freq = radioTargetFreq;
+      isRadioLocked = true;
+      signalState = "locked";
+      statusText = "✅ Señal sintonizada";
+
+      if (dom.radioSlider) {
+        dom.radioSlider.value = freq.toFixed(1);
+        dom.radioSlider.disabled = true;
+      }
+
+      triggerVibrate([30, 45, 75]);
+      soundEngine.playOpenChime();
+
+      // Tras 0.8s hace transición suave a la Fase 2 (Reproductor de Vinilo + Fragmento 2/3)
+      radioTimers.push(
+        window.setTimeout(() => {
+          if (dom.radioScene) dom.radioScene.classList.add("is-fading");
+        }, 560)
+      );
+      radioTimers.push(
+        window.setTimeout(() => {
+          enterRadioVinylPhase();
+        }, 800)
+      );
+    } else if (isRadioLocked) {
+      freq = radioTargetFreq;
+      signalState = "locked";
+      statusText = "✅ Señal sintonizada";
+    } else if (diff <= RADIO_NEAR_DELTA) {
+      signalState = "near";
+      statusText = "¡Señal cerca! Casi la tienes... ✨";
+    }
+
+    const pct = ((freq - RADIO_MIN_FM) / (RADIO_MAX_FM - RADIO_MIN_FM)) * 100;
+    const knobDeg = Math.round((pct - 50) * 3.2);
+
+    if (dom.radioBox) dom.radioBox.dataset.signal = signalState;
+    if (dom.radioFreqReadout) dom.radioFreqReadout.textContent = freq.toFixed(1);
+    if (dom.radioNeedle) dom.radioNeedle.style.left = `${pct.toFixed(2)}%`;
+    if (dom.radioSignalStatus) dom.radioSignalStatus.textContent = statusText;
+    if (dom.radioKnobLeft) dom.radioKnobLeft.style.transform = `rotate(${knobDeg}deg)`;
+    if (dom.radioKnobRight) dom.radioKnobRight.style.transform = `rotate(${-knobDeg}deg)`;
+  }
+
+  function resetRadioView() {
+    clearRadioTimers();
+    stopRadioAudio();
+    isRadioLocked = false;
+    currentRadioItem = null;
+    radioTargetFreq = 101.2;
+
+    if (dom.radioScene) {
+      dom.radioScene.hidden = false;
+      dom.radioScene.classList.remove("is-fading");
+    }
+    if (dom.radioVinylCard) {
+      dom.radioVinylCard.hidden = true;
+    }
+    if (dom.radioSlider) {
+      dom.radioSlider.disabled = false;
+      dom.radioSlider.value = RADIO_START_FM.toFixed(1);
+    }
+    if (dom.radioFragmentBanner) {
+      dom.radioFragmentBanner.hidden = true;
+    }
+    updateRadioDialUI(RADIO_START_FM, { allowLock: false });
+  }
+
+  /* ============================================================
+     VISTA INTERACTIVA "ESTUDIO DE UÑAS NAVIDEÑO" (tipoVista: "unas")
+     ============================================================ */
+  const NAIL_FINGER_NAMES = ["Pulgar", "Índice", "Medio", "Anular", "Meñique"];
+  const NAIL_POLISH_BG = {
+    "#BE123C": "linear-gradient(180deg, #E11D48 0%, #BE123C 54%, #881337 100%)",
+    "#14532D": "linear-gradient(180deg, #166534 0%, #14532D 54%, #052E16 100%)",
+    "#F8FAFC": "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 56%, #E2E8F0 100%)",
+    "#D97706": "linear-gradient(180deg, #FEF08A 0%, #FACC15 38%, #D97706 100%)",
+    "#18181B": "linear-gradient(180deg, #3F3F46 0%, #18181B 48%, #09090B 100%)",
+    "#F472B6": "linear-gradient(180deg, #FBCFE8 0%, #F472B6 52%, #DB2777 100%)"
+  };
+
+  function isNailsView(item) {
+    return Boolean(item && item.tipoVista && item.tipoVista.toLowerCase() === "unas");
+  }
+
+  function clearNailsTimers() {
+    nailsTimers.forEach((id) => window.clearTimeout(id));
+    nailsTimers = [];
+  }
+
+  function getNailElements() {
+    return [dom.nail0, dom.nail1, dom.nail2, dom.nail3, dom.nail4];
+  }
+
+  function getPaintedNailsCount() {
+    return nailsState.filter((n) => Boolean(n.color)).length;
+  }
+
+  function renderNailsStudio() {
+    const nailEls = getNailElements();
+    const paintedCount = getPaintedNailsCount();
+    const currentNail = nailsState[selectedNailIndex] || nailsState[0];
+
+    nailEls.forEach((btn, idx) => {
+      if (!btn) return;
+      const state = nailsState[idx];
+      btn.classList.toggle("is-selected", idx === selectedNailIndex && !isNailsCuring);
+      btn.classList.toggle("has-glitter", Boolean(state.glitter));
+
+      const tip = typeof btn.querySelector === "function" ? btn.querySelector(".nail-tip") : null;
+      const charmEl = typeof btn.querySelector === "function" ? btn.querySelector(".nail-tip__charm") : null;
+      if (tip) {
+        if (state.color) {
+          tip.style.setProperty("--nail-bg", NAIL_POLISH_BG[state.color] || state.color);
+        } else {
+          tip.style.setProperty("--nail-bg", "linear-gradient(180deg, #FDE7F0 0%, #F5CADB 100%)");
+        }
+      }
+      if (charmEl) {
+        charmEl.textContent = state.charm || "";
+      }
+    });
+
+    if (dom.nailsActiveLabel) {
+      if (isNailsCuring) {
+        dom.nailsActiveLabel.textContent = "Curando set en lámpara UV... 💡";
+      } else if (isNailsCured) {
+        dom.nailsActiveLabel.textContent = "✨ ¡Set curado y brillante! Puedes tomar captura o retocarlo 💅";
+      } else {
+        dom.nailsActiveLabel.textContent =
+          `Uña seleccionada: ${NAIL_FINGER_NAMES[selectedNailIndex]} · ${paintedCount} de 5 pintadas`;
+      }
+    }
+
+    if (dom.nailsColors && dom.nailsColors.children) {
+      Array.from(dom.nailsColors.children).forEach((swatch) => {
+        const swatchColor = swatch.dataset ? swatch.dataset.color : "";
+        swatch.classList.toggle(
+          "is-active",
+          Boolean(currentNail.color && swatchColor === currentNail.color)
+        );
+      });
+    }
+
+    if (dom.nailsGlitterBtn) {
+      const hasGlitter = Boolean(currentNail.glitter);
+      dom.nailsGlitterBtn.classList.toggle("is-active", hasGlitter);
+      dom.nailsGlitterBtn.setAttribute("aria-pressed", hasGlitter ? "true" : "false");
+    }
+
+    if (dom.nailsCharms && dom.nailsCharms.children) {
+      Array.from(dom.nailsCharms.children).forEach((btn) => {
+        const c = btn.dataset ? btn.dataset.charm : "";
+        btn.classList.toggle("is-active", Boolean(c && c === currentNail.charm));
+      });
+    }
+
+    if (dom.nailsHandStage) {
+      dom.nailsHandStage.classList.toggle("is-curing", isNailsCuring);
+      dom.nailsHandStage.classList.toggle("is-cured", isNailsCured);
+    }
+
+    if (dom.nailsStampBadge) {
+      dom.nailsStampBadge.hidden = !isNailsCured;
+    }
+
+    if (dom.nailsCureBtn) {
+      const canCure = paintedCount >= 3 && !isNailsCuring;
+      dom.nailsCureBtn.disabled = !canCure;
+      if (isNailsCuring) {
+        dom.nailsCureBtn.textContent = "Curando set en lámpara UV... 💡";
+      } else if (isNailsCured) {
+        dom.nailsCureBtn.textContent = "💅 Volver a curar en lámpara UV ✨";
+      } else if (paintedCount >= 3) {
+        dom.nailsCureBtn.textContent = "💅 Curar en lámpara UV ✨";
+      } else {
+        dom.nailsCureBtn.textContent = `Pinta al menos 3 uñas para curar (${paintedCount}/5)`;
+      }
+    }
+
+    if (dom.nailsRewardCard) {
+      dom.nailsRewardCard.hidden = !isNailsCured;
+    }
+
+    if (dom.nailsDone) {
+      dom.nailsDone.classList.toggle("is-highlighted", isNailsCured);
+    }
+  }
+
+  function triggerNailPopAnimation(idx) {
+    const btn = getNailElements()[idx];
+    if (!btn) return;
+    btn.classList.remove("is-just-painted");
+    void btn.offsetWidth;
+    btn.classList.add("is-just-painted");
+    nailsTimers.push(
+      window.setTimeout(() => {
+        btn.classList.remove("is-just-painted");
+      }, 360)
+    );
+  }
+
+  function selectNail(idx) {
+    if (isNailsCuring || idx < 0 || idx > 4) return;
+    selectedNailIndex = idx;
+    triggerVibrate(8);
+    renderNailsStudio();
+  }
+
+  function paintSelectedNail(color) {
+    if (isNailsCuring || !color) return;
+    lastNailColor = color;
+    nailsState[selectedNailIndex].color = color;
+    triggerNailPopAnimation(selectedNailIndex);
+    triggerVibrate(12);
+    renderNailsStudio();
+  }
+
+  function paintAllNails() {
+    if (isNailsCuring) return;
+    const colorToUse = (nailsState[selectedNailIndex] && nailsState[selectedNailIndex].color) || lastNailColor;
+    lastNailColor = colorToUse;
+    nailsState.forEach((n, idx) => {
+      n.color = colorToUse;
+      triggerNailPopAnimation(idx);
+    });
+    triggerVibrate([15, 25, 15]);
+    renderNailsStudio();
+  }
+
+  function toggleSelectedNailGlitter() {
+    if (isNailsCuring) return;
+    nailsState[selectedNailIndex].glitter = !nailsState[selectedNailIndex].glitter;
+    triggerNailPopAnimation(selectedNailIndex);
+    triggerVibrate(12);
+    renderNailsStudio();
+  }
+
+  function applyCharmToSelectedNail(charm) {
+    if (isNailsCuring) return;
+    nailsState[selectedNailIndex].charm = charm || "";
+    triggerNailPopAnimation(selectedNailIndex);
+    triggerVibrate(10);
+    renderNailsStudio();
+  }
+
+  function spawnNailsConfetti(count = 34) {
+    if (!dom.nailsConfetti || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const colors = ["#FACC15", "#FEF08A", "#F472B6", "#FBCFE8", "#FFF1F2", "#D97706"];
+    for (let i = 0; i < count; i += 1) {
+      const piece = document.createElement("span");
+      piece.className = "nails-confetti__piece";
+      piece.style.left = `${4 + Math.random() * 92}%`;
+      piece.style.setProperty("--c", colors[i % colors.length]);
+      piece.style.setProperty("--w", `${6 + Math.round(Math.random() * 5)}px`);
+      piece.style.setProperty("--h", `${9 + Math.round(Math.random() * 7)}px`);
+      piece.style.setProperty("--drift", `${Math.round((Math.random() - 0.5) * 130)}px`);
+      piece.style.setProperty("--spin", `${Math.round((Math.random() - 0.5) * 720)}deg`);
+      piece.style.setProperty("--dur", `${(1.5 + Math.random() * 1.1).toFixed(2)}s`);
+      piece.style.setProperty("--delay", `${(Math.random() * 0.35).toFixed(2)}s`);
+
+      const cleanup = () => {
+        if (piece.parentNode) piece.remove();
+      };
+      piece.addEventListener("animationend", cleanup);
+      nailsTimers.push(window.setTimeout(cleanup, 3100));
+      dom.nailsConfetti.appendChild(piece);
+    }
+  }
+
+  function handleNailsCure() {
+    if (isNailsCuring || getPaintedNailsCount() < 3) return;
+
+    isNailsCuring = true;
+    renderNailsStudio();
+    triggerVibrate([25, 40, 25]);
+    soundEngine.playShutterClick();
+
+    // Lámpara UV violeta/neón cura las uñas durante 1.8 segundos
+    nailsTimers.push(
+      window.setTimeout(() => {
+        isNailsCuring = false;
+        isNailsCured = true;
+        renderNailsStudio();
+        spawnNailsConfetti(34);
+        triggerVibrate([35, 45, 85]);
+        soundEngine.playOpenChime();
+
+        if (dom.nailsRewardCard && typeof dom.nailsRewardCard.scrollIntoView === "function") {
+          nailsTimers.push(
+            window.setTimeout(() => {
+              try {
+                dom.nailsRewardCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+              } catch {
+                // Ignorar
+              }
+            }, 120)
+          );
+        }
+      }, 1800)
+    );
+  }
+
+  function resetNailsView() {
+    clearNailsTimers();
+    nailsState = Array.from({ length: 5 }, () => ({ color: null, glitter: false, charm: "" }));
+    selectedNailIndex = 0;
+    lastNailColor = "#BE123C";
+    isNailsCuring = false;
+    isNailsCured = false;
+    if (dom.nailsConfetti) dom.nailsConfetti.innerHTML = "";
+    renderNailsStudio();
+  }
+
   function openModal(item, triggerEl, isFirstOpen) {
     lastFocusedTrigger = triggerEl;
     clearEnvelopeTimers();
@@ -3313,11 +4647,320 @@
     resetGingerView();
     resetWindowView();
     resetSnowmanView();
+    resetClawView();
+    resetColaView();
+    resetRadioView();
+    resetNailsView();
 
     const dayLabelText =
       item.dia === 24
         ? "Día 24 · Nochebuena"
         : `Día ${item.dia} · ${item.dia} de diciembre`;
+
+    // 0000000000. Vista interactiva "Estudio de Uñas Navideño" (tipoVista: "unas")
+    if (isNailsView(item) && dom.nailsStage) {
+      dom.modal.dataset.mode = "unas";
+      dom.modal.setAttribute("aria-labelledby", "nails-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      if (dom.slotStage) dom.slotStage.hidden = true;
+      if (dom.gingerStage) dom.gingerStage.hidden = true;
+      if (dom.windowStage) dom.windowStage.hidden = true;
+      if (dom.snowmanStage) dom.snowmanStage.hidden = true;
+      if (dom.clawStage) dom.clawStage.hidden = true;
+      if (dom.colaStage) dom.colaStage.hidden = true;
+      if (dom.radioStage) dom.radioStage.hidden = true;
+      dom.nailsStage.hidden = false;
+      resetNailsView();
+
+      if (dom.nailsDayLabel) dom.nailsDayLabel.textContent = dayLabelText;
+      if (dom.nailsSpecialPill) dom.nailsSpecialPill.hidden = !item.especial;
+
+      if (dom.nailsTypeBadge) {
+        if (item.tipo) {
+          dom.nailsTypeBadge.textContent = item.tipo;
+          dom.nailsTypeBadge.hidden = false;
+        } else {
+          dom.nailsTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.nailsTitle) dom.nailsTitle.textContent = item.titulo || "Tu estudio navideño";
+      if (dom.nailsPrizeTitle) {
+        dom.nailsPrizeTitle.textContent =
+          item.premioTitulo || "💅✨ 10/10 — LA MEJOR MANICURISTA ✨💅";
+      }
+      if (dom.nailsMessage) dom.nailsMessage.textContent = item.mensaje;
+
+      const waUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+      if (waUrl && dom.nailsWhatsappBtn && dom.nailsWhatsappWrap) {
+        dom.nailsWhatsappBtn.href = waUrl;
+        dom.nailsWhatsappWrap.hidden = false;
+      } else if (dom.nailsWhatsappBtn && dom.nailsWhatsappWrap) {
+        dom.nailsWhatsappBtn.removeAttribute("href");
+        dom.nailsWhatsappWrap.hidden = true;
+      }
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.nailsLink && dom.nailsLinkWrap) {
+        dom.nailsLink.href = item.linkUrl;
+        if (dom.nailsLinkText) {
+          dom.nailsLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.nailsLinkWrap.hidden = false;
+      } else if (dom.nailsLink && dom.nailsLinkWrap) {
+        dom.nailsLink.removeAttribute("href");
+        dom.nailsLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.nailsScroll) dom.nailsScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.nail0) dom.nail0.focus();
+      });
+      return;
+    }
+
+    if (dom.nailsStage) {
+      dom.nailsStage.hidden = true;
+    }
+
+    // 000000000. Vista interactiva "Radio Retro -> Vinilo" (tipoVista: "radio_vinilo")
+    if (isRadioVinylView(item) && dom.radioStage) {
+      dom.modal.dataset.mode = "radio_vinilo";
+      dom.modal.setAttribute("aria-labelledby", "radio-scene-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      if (dom.slotStage) dom.slotStage.hidden = true;
+      if (dom.gingerStage) dom.gingerStage.hidden = true;
+      if (dom.windowStage) dom.windowStage.hidden = true;
+      if (dom.snowmanStage) dom.snowmanStage.hidden = true;
+      if (dom.clawStage) dom.clawStage.hidden = true;
+      if (dom.colaStage) dom.colaStage.hidden = true;
+      dom.radioStage.hidden = false;
+      resetRadioView();
+
+      currentRadioItem = item;
+      radioTargetFreq = item.frecuenciaObjetivo || 101.2;
+
+      if (dom.radioSceneDay) dom.radioSceneDay.textContent = dayLabelText;
+      if (dom.radioDayLabel) dom.radioDayLabel.textContent = dayLabelText;
+      if (dom.radioSpecialPill) dom.radioSpecialPill.hidden = !item.especial;
+
+      if (dom.radioTypeBadge) {
+        if (item.tipo) {
+          dom.radioTypeBadge.textContent = item.tipo;
+          dom.radioTypeBadge.hidden = false;
+        } else {
+          dom.radioTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.radioSceneTitle) dom.radioSceneTitle.textContent = item.titulo || "Frecuencia secreta";
+      if (dom.radioHintClue) {
+        dom.radioHintClue.textContent =
+          item.pistaFrecuencia ||
+          `Busca la frecuencia secreta (${radioTargetFreq.toFixed(1)} FM) 📻`;
+      }
+
+      const songTitle = item.cancion || item.titulo || "Nuestra canción";
+      if (dom.radioSongTitle) dom.radioSongTitle.textContent = songTitle;
+      if (dom.radioSongArtist) {
+        dom.radioSongArtist.textContent = item.artista;
+        dom.radioSongArtist.hidden = !item.artista;
+      }
+      if (dom.radioVinylFallbackText) {
+        dom.radioVinylFallbackText.textContent = `${radioTargetFreq.toFixed(1)} FM`;
+      }
+
+      const coverAlt = item.artista ? `Portada de ${songTitle} — ${item.artista}` : songTitle;
+      applyVinylCoverTarget(dom.radioVinylCover, dom.radioVinylFallback, item.imagen, coverAlt);
+
+      if (dom.radioMessage) {
+        dom.radioMessage.textContent = item.mensaje;
+        dom.radioMessage.hidden = !item.mensaje;
+      }
+
+      setupRadioPlayer(item.audio);
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.radioLink && dom.radioLinkWrap) {
+        dom.radioLink.href = item.linkUrl;
+        if (dom.radioLinkText) {
+          dom.radioLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.radioLinkWrap.hidden = false;
+      } else if (dom.radioLink && dom.radioLinkWrap) {
+        dom.radioLink.removeAttribute("href");
+        dom.radioLinkWrap.hidden = true;
+      }
+
+      // Colocar dial inicial lejos del objetivo para que pueda buscarlo
+      const initialFreq = Math.abs(RADIO_START_FM - radioTargetFreq) > 3 ? RADIO_START_FM : 99.6;
+      if (dom.radioSlider) dom.radioSlider.value = initialFreq.toFixed(1);
+      updateRadioDialUI(initialFreq, { allowLock: false });
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.radioScroll) dom.radioScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.radioSlider) dom.radioSlider.focus();
+      });
+      return;
+    }
+
+    if (dom.radioStage) {
+      dom.radioStage.hidden = true;
+    }
+
+    // 00000000. Vista interactiva "Botella de Coca-Cola Agitada" (tipoVista: "cocacola")
+    if (isColaView(item) && dom.colaStage) {
+      dom.modal.dataset.mode = "cocacola";
+      dom.modal.setAttribute("aria-labelledby", "cola-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      if (dom.slotStage) dom.slotStage.hidden = true;
+      if (dom.gingerStage) dom.gingerStage.hidden = true;
+      if (dom.windowStage) dom.windowStage.hidden = true;
+      if (dom.snowmanStage) dom.snowmanStage.hidden = true;
+      if (dom.clawStage) dom.clawStage.hidden = true;
+      dom.colaStage.hidden = false;
+      resetColaView();
+
+      if (dom.colaDayLabel) dom.colaDayLabel.textContent = dayLabelText;
+      if (dom.colaSpecialPill) dom.colaSpecialPill.hidden = !item.especial;
+
+      if (dom.colaTypeBadge) {
+        if (item.tipo) {
+          dom.colaTypeBadge.textContent = item.tipo;
+          dom.colaTypeBadge.hidden = false;
+        } else {
+          dom.colaTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.colaTitle) dom.colaTitle.textContent = item.titulo || "Algo refrescante";
+      if (dom.colaPrizeTitle) {
+        dom.colaPrizeTitle.textContent =
+          item.premioTitulo || "🎄 ¿ME ACOMPAÑAS HOY AL DESFILE NAVIDEÑO? 🥤✨";
+      }
+      if (dom.colaMessage) dom.colaMessage.textContent = item.mensaje;
+
+      const waUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+      if (waUrl && dom.colaWhatsappBtn && dom.colaWhatsappWrap) {
+        dom.colaWhatsappBtn.href = waUrl;
+        dom.colaWhatsappWrap.hidden = false;
+      } else if (dom.colaWhatsappBtn && dom.colaWhatsappWrap) {
+        dom.colaWhatsappBtn.removeAttribute("href");
+        dom.colaWhatsappWrap.hidden = true;
+      }
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.colaLink && dom.colaLinkWrap) {
+        dom.colaLink.href = item.linkUrl;
+        if (dom.colaLinkText) {
+          dom.colaLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.colaLinkWrap.hidden = false;
+      } else if (dom.colaLink && dom.colaLinkWrap) {
+        dom.colaLink.removeAttribute("href");
+        dom.colaLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.colaScroll) dom.colaScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.colaTrigger) dom.colaTrigger.focus();
+      });
+      return;
+    }
+
+    if (dom.colaStage) {
+      dom.colaStage.hidden = true;
+    }
+
+    // 0000000. Vista interactiva "Máquina de Garra" (Claw Machine, tipoVista: "garra")
+    if (isClawView(item) && dom.clawStage) {
+      dom.modal.dataset.mode = "garra";
+      dom.modal.setAttribute("aria-labelledby", "claw-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      if (dom.slotStage) dom.slotStage.hidden = true;
+      if (dom.gingerStage) dom.gingerStage.hidden = true;
+      if (dom.windowStage) dom.windowStage.hidden = true;
+      if (dom.snowmanStage) dom.snowmanStage.hidden = true;
+      dom.clawStage.hidden = false;
+      resetClawView();
+
+      if (dom.clawDayLabel) dom.clawDayLabel.textContent = dayLabelText;
+      if (dom.clawSpecialPill) dom.clawSpecialPill.hidden = !item.especial;
+
+      if (dom.clawTypeBadge) {
+        if (item.tipo) {
+          dom.clawTypeBadge.textContent = item.tipo;
+          dom.clawTypeBadge.hidden = false;
+        } else {
+          dom.clawTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.clawTitle) dom.clawTitle.textContent = item.titulo || "Atrapa tu premio";
+      if (dom.clawPrizeTitle) {
+        dom.clawPrizeTitle.textContent = item.premioTitulo || "✨ CÁPSULA DORADA ATRAPADA ✨";
+      }
+      if (dom.clawMessage) dom.clawMessage.textContent = item.mensaje;
+
+      const waUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+      if (waUrl && dom.clawWhatsappBtn && dom.clawWhatsappWrap) {
+        dom.clawWhatsappBtn.href = waUrl;
+        dom.clawWhatsappWrap.hidden = false;
+      } else if (dom.clawWhatsappBtn && dom.clawWhatsappWrap) {
+        dom.clawWhatsappBtn.removeAttribute("href");
+        dom.clawWhatsappWrap.hidden = true;
+      }
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.clawLink && dom.clawLinkWrap) {
+        dom.clawLink.href = item.linkUrl;
+        if (dom.clawLinkText) {
+          dom.clawLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.clawLinkWrap.hidden = false;
+      } else if (dom.clawLink && dom.clawLinkWrap) {
+        dom.clawLink.removeAttribute("href");
+        dom.clawLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.clawScroll) dom.clawScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.clawRightBtn) dom.clawRightBtn.focus();
+      });
+      return;
+    }
+
+    if (dom.clawStage) {
+      dom.clawStage.hidden = true;
+    }
 
     // 000000. Vista interactiva "Muñeco de Nieve Armable" (tipoVista: "muneco")
     if (isSnowmanView(item) && dom.snowmanStage) {
@@ -3664,25 +5307,33 @@
         }
       }
 
-      if (dom.vinylTitle) dom.vinylTitle.textContent = item.titulo;
+      const displayTitle = item.cancion || item.titulo;
+      if (dom.vinylTitle) dom.vinylTitle.textContent = displayTitle;
       if (dom.vinylArtist) {
         dom.vinylArtist.textContent = item.artista;
         dom.vinylArtist.hidden = !item.artista;
       }
 
       if (dom.vinylSleeveFallbackTitle) {
-        dom.vinylSleeveFallbackTitle.textContent = item.titulo || "Vinilo especial";
+        dom.vinylSleeveFallbackTitle.textContent = displayTitle || "Vinilo especial";
       }
       if (dom.vinylSleeveFallbackArtist) {
         dom.vinylSleeveFallbackArtist.textContent = item.artista || "EDICIÓN ESPECIAL";
       }
+      if (dom.vinylStamp) {
+        dom.vinylStamp.textContent =
+          item.dia === 4
+            ? "33 RPM ✦ BALAS PERDIDAS"
+            : `33 RPM ✦ VINILO NOCTURNO · DÍA ${item.dia}`;
+      }
 
+      const coverSrc = item.portada || item.imagen;
       const coverAlt = item.artista
-        ? `Portada de ${item.titulo} — ${item.artista}`
-        : item.titulo || `Portada del día ${item.dia}`;
-      applyVinylCoverTarget(dom.vinylCover, dom.vinylCoverFallback, item.imagen, coverAlt);
-      applyVinylCoverTarget(dom.vinylPeekCover, dom.vinylPeekFallback, item.imagen, coverAlt);
-      applyVinylCoverTarget(dom.vinylSleeveCover, dom.vinylSleeveFallback, item.imagen, coverAlt);
+        ? `Portada de ${displayTitle} — ${item.artista}`
+        : displayTitle || `Portada del día ${item.dia}`;
+      applyVinylCoverTarget(dom.vinylCover, dom.vinylCoverFallback, coverSrc, coverAlt);
+      applyVinylCoverTarget(dom.vinylPeekCover, dom.vinylPeekFallback, coverSrc, coverAlt);
+      applyVinylCoverTarget(dom.vinylSleeveCover, dom.vinylSleeveFallback, coverSrc, coverAlt);
 
       if (dom.vinylMessage) {
         dom.vinylMessage.textContent = item.mensaje;
@@ -3953,6 +5604,10 @@
     resetGingerView();
     resetWindowView();
     resetSnowmanView();
+    resetClawView();
+    resetColaView();
+    resetRadioView();
+    resetNailsView();
 
     if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
       lastFocusedTrigger.focus();
@@ -4290,9 +5945,186 @@
       }
     });
 
+    // Eventos de la vista "Máquina de Garra" (Claw Machine, tipoVista: "garra")
+    if (dom.clawClose) dom.clawClose.addEventListener("click", closeModal);
+    if (dom.clawDone) dom.clawDone.addEventListener("click", closeModal);
+    if (dom.clawDropBtn) dom.clawDropBtn.addEventListener("click", handleClawDrop);
+
+    if (dom.clawLeftBtn) {
+      dom.clawLeftBtn.addEventListener("pointerdown", (event) => startClawMove(-1, event), { passive: false });
+      dom.clawLeftBtn.addEventListener("pointerup", stopClawMove);
+      dom.clawLeftBtn.addEventListener("pointercancel", stopClawMove);
+      dom.clawLeftBtn.addEventListener("pointerleave", stopClawMove);
+      dom.clawLeftBtn.addEventListener("contextmenu", (event) => event.preventDefault());
+    }
+    if (dom.clawRightBtn) {
+      dom.clawRightBtn.addEventListener("pointerdown", (event) => startClawMove(1, event), { passive: false });
+      dom.clawRightBtn.addEventListener("pointerup", stopClawMove);
+      dom.clawRightBtn.addEventListener("pointercancel", stopClawMove);
+      dom.clawRightBtn.addEventListener("pointerleave", stopClawMove);
+      dom.clawRightBtn.addEventListener("contextmenu", (event) => event.preventDefault());
+    }
+    window.addEventListener("pointerup", stopClawMove);
+    window.addEventListener("blur", stopClawMove);
+
+    // Eventos de la vista "Botella de Coca-Cola Agitada" (tipoVista: "cocacola")
+    if (dom.colaClose) dom.colaClose.addEventListener("click", closeModal);
+    if (dom.colaDone) dom.colaDone.addEventListener("click", closeModal);
+
+    if (dom.colaTrigger) {
+      dom.colaTrigger.addEventListener("pointerdown", handleColaPointerDown, { passive: false });
+      dom.colaTrigger.addEventListener("pointermove", handleColaPointerMove, { passive: false });
+      dom.colaTrigger.addEventListener("pointerup", handleColaPointerUp);
+      dom.colaTrigger.addEventListener("pointercancel", handleColaPointerUp);
+      dom.colaTrigger.addEventListener("click", () => {
+        if (!isColaPopped) triggerColaPop();
+      });
+      dom.colaTrigger.addEventListener("contextmenu", (event) => event.preventDefault());
+      dom.colaTrigger.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " " || event.key === "ArrowUp") {
+          event.preventDefault();
+          triggerColaPop();
+        }
+      });
+    }
+
+    // Eventos de la vista "Radio Retro -> Vinilo" (tipoVista: "radio_vinilo")
+    if (dom.radioSceneClose) dom.radioSceneClose.addEventListener("click", closeModal);
+    if (dom.radioClose) dom.radioClose.addEventListener("click", closeModal);
+    if (dom.radioDone) dom.radioDone.addEventListener("click", closeModal);
+    if (dom.radioPlayBtn) dom.radioPlayBtn.addEventListener("click", handleRadioPlayToggle);
+    if (dom.radioDiscBtn) dom.radioDiscBtn.addEventListener("click", handleRadioPlayToggle);
+
+    if (dom.radioSlider) {
+      const handleDialInput = () => {
+        updateRadioDialUI(Number(dom.radioSlider.value), { allowLock: true });
+      };
+      dom.radioSlider.addEventListener("input", handleDialInput);
+      dom.radioSlider.addEventListener("change", handleDialInput);
+    }
+
+    if (dom.radioVinylCover) {
+      dom.radioVinylCover.addEventListener("error", () => {
+        dom.radioVinylCover.hidden = true;
+        if (dom.radioVinylFallback) dom.radioVinylFallback.hidden = false;
+      });
+    }
+
+    if (dom.radioAudio) {
+      const syncRadioDuration = () => {
+        if (dom.radioDuration && Number.isFinite(dom.radioAudio.duration) && dom.radioAudio.duration > 0) {
+          dom.radioDuration.textContent = formatAudioTime(dom.radioAudio.duration);
+        }
+        if (dom.radioUnavailable) dom.radioUnavailable.hidden = true;
+      };
+
+      dom.radioAudio.addEventListener("loadedmetadata", syncRadioDuration);
+      dom.radioAudio.addEventListener("durationchange", syncRadioDuration);
+
+      dom.radioAudio.addEventListener("timeupdate", () => {
+        if (isSeekingRadioAudio) return;
+        const current = dom.radioAudio.currentTime || 0;
+        const duration = dom.radioAudio.duration || 0;
+        if (dom.radioCurrent) dom.radioCurrent.textContent = formatAudioTime(current);
+        if (duration > 0) {
+          if (dom.radioDuration && dom.radioDuration.textContent === "--:--") {
+            dom.radioDuration.textContent = formatAudioTime(duration);
+          }
+          setRadioSeekVisual((current / duration) * 100);
+        }
+      });
+
+      dom.radioAudio.addEventListener("ended", () => {
+        if (dom.radioTurntable) dom.radioTurntable.classList.remove("is-playing");
+        if (dom.radioPlayer) dom.radioPlayer.classList.remove("is-playing");
+        if (dom.radioPlayBtn) dom.radioPlayBtn.setAttribute("aria-label", "Reproducir canción");
+        if (dom.radioDiscBtn) dom.radioDiscBtn.setAttribute("aria-label", "Reproducir vinilo");
+        dom.radioAudio.currentTime = 0;
+        if (dom.radioCurrent) dom.radioCurrent.textContent = "0:00";
+        setRadioSeekVisual(0);
+      });
+
+      dom.radioAudio.addEventListener("error", () => {
+        markRadioUnavailable();
+      });
+    }
+
+    if (dom.radioSeek && dom.radioAudio) {
+      dom.radioSeek.addEventListener("mousedown", () => { isSeekingRadioAudio = true; });
+      dom.radioSeek.addEventListener("touchstart", () => { isSeekingRadioAudio = true; }, { passive: true });
+      dom.radioSeek.addEventListener("mouseup", () => { isSeekingRadioAudio = false; });
+      dom.radioSeek.addEventListener("touchend", () => { isSeekingRadioAudio = false; });
+      dom.radioSeek.addEventListener("change", () => { isSeekingRadioAudio = false; });
+      dom.radioSeek.addEventListener("input", () => {
+        const pct = Number(dom.radioSeek.value) || 0;
+        setRadioSeekVisual(pct);
+        const duration = dom.radioAudio.duration || 0;
+        if (duration > 0) {
+          const targetTime = (pct / 100) * duration;
+          dom.radioAudio.currentTime = targetTime;
+          if (dom.radioCurrent) dom.radioCurrent.textContent = formatAudioTime(targetTime);
+        }
+      });
+    }
+
+    // Eventos de la vista "Estudio de Uñas Navideño" (tipoVista: "unas")
+    if (dom.nailsClose) dom.nailsClose.addEventListener("click", closeModal);
+    if (dom.nailsDone) dom.nailsDone.addEventListener("click", closeModal);
+    if (dom.nailsPaintAll) dom.nailsPaintAll.addEventListener("click", paintAllNails);
+    if (dom.nailsGlitterBtn) dom.nailsGlitterBtn.addEventListener("click", toggleSelectedNailGlitter);
+    if (dom.nailsCureBtn) dom.nailsCureBtn.addEventListener("click", handleNailsCure);
+
+    getNailElements().forEach((btn, idx) => {
+      if (btn) {
+        btn.addEventListener("click", () => selectNail(idx));
+      }
+    });
+
+    if (dom.nailsColors) {
+      dom.nailsColors.addEventListener("click", (event) => {
+        const target = event.target;
+        const swatch = target && typeof target.closest === "function"
+          ? target.closest("[data-color]")
+          : target;
+        const color = swatch && swatch.dataset ? swatch.dataset.color : "";
+        if (color) paintSelectedNail(color);
+      });
+    }
+
+    if (dom.nailsCharms) {
+      dom.nailsCharms.addEventListener("click", (event) => {
+        const target = event.target;
+        const charmBtn = target && typeof target.closest === "function"
+          ? target.closest("[data-charm]")
+          : target;
+        if (charmBtn && charmBtn.dataset && "charm" in charmBtn.dataset) {
+          applyCharmToSelectedNail(charmBtn.dataset.charm);
+        }
+      });
+    }
+
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !dom.modal.hidden) {
         closeModal();
+        return;
+      }
+      if (!dom.modal.hidden && dom.modal.dataset.mode === "garra" && !isClawBusy && !isClawWon) {
+        if (event.key === "ArrowLeft" && !event.repeat) {
+          event.preventDefault();
+          startClawMove(-1, null);
+        } else if (event.key === "ArrowRight" && !event.repeat) {
+          event.preventDefault();
+          startClawMove(1, null);
+        } else if (event.key === " " && !event.repeat) {
+          event.preventDefault();
+          handleClawDrop();
+        }
+      }
+    });
+
+    document.addEventListener("keyup", (event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        stopClawMove();
       }
     });
   }
@@ -4433,7 +6265,7 @@
   }
 
   /* ============================================================
-     FONDO ANIMADO "NIEVE & BUFANDA": COPOS BLANCO NIEVE (#F8FAFC) Y DORADO
+     FONDO ANIMADO "SALÓN GLAM NAVIDEÑO": DESTELLOS DORADO Y ROSA PERLA
      ============================================================ */
   function initStarfield() {
     const canvas = document.getElementById("starfield");
@@ -4442,8 +6274,8 @@
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const palette = ["#F8FAFC", "#FFFFFF", "#7DD3FC", "#FACC15"];
-    const driftColors = ["#F8FAFC", "#FFFFFF", "#E0F2FE", "#F8FAFC"];
+    const palette = ["#FDE047", "#FACC15", "#FBCFE8", "#FFF1F2"];
+    const driftColors = ["#FDE047", "#FBCFE8", "#FFF1F2", "#F472B6"];
     const FRAME_INTERVAL = 33; // ~30 fps: suave y fluido para GPU y batería
 
     let width = 0;
