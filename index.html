@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#12090E">
+  <meta name="theme-color" content="#06140E">
   <meta name="description" content="Calendario de Adviento hasta el 24 — Para Alejandra, de Erick.">
   <title>hasta el 24 · Para Alejandra</title>
 
@@ -11,83 +11,120 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    (function () {
-      try {
-        var p = new URLSearchParams(window.location.search);
-        if (p.get("intro") !== "1" && window.localStorage.getItem("envoltura_abierta_2026_12_13") === "true") {
-          document.documentElement.classList.add("skip-intro");
-        }
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
-  <!-- Pantalla inicial interactiva: envoltorio de regalo (5 toques para abrir) -->
-  <div id="gift-intro" class="gift-intro" role="button" tabindex="0" aria-label="Envoltorio de regalo para Alejandra. Toca 5 veces para abrirlo." data-taps="0">
-    <!-- Dos mitades verticales del papel de regalo que se abren como puertas -->
-    <div class="gift-intro__panel gift-intro__panel--left" aria-hidden="true"></div>
-    <div class="gift-intro__panel gift-intro__panel--right" aria-hidden="true"></div>
+  <!-- Pantalla inicial festiva: Línea Temporal Restaurada (siempre visible al cargar para la sesión actual) -->
+  <div id="gift-intro" class="xmas-intro" role="dialog" aria-modal="true" aria-labelledby="xmas-intro-title" aria-describedby="xmas-alert-text">
+    <!-- Nieve cayendo suavemente y destellos dorados -->
+    <div class="xmas-intro__snow xmas-intro__snow--back" aria-hidden="true"></div>
+    <div class="xmas-intro__snow xmas-intro__snow--front" aria-hidden="true"></div>
+    <div class="xmas-intro__sparkles" aria-hidden="true"></div>
+    <div class="xmas-intro__vignette" aria-hidden="true"></div>
 
-    <!-- Listones cruzados en amarillo brillante (#FFEE55) -->
-    <div class="gift-intro__ribbon gift-intro__ribbon--v" aria-hidden="true"></div>
-    <div class="gift-intro__ribbon gift-intro__ribbon--h" aria-hidden="true"></div>
+    <!-- Destello cálido dorado al abrir el calendario -->
+    <div id="xmas-glow-burst" class="xmas-intro__burst" aria-hidden="true"></div>
 
-    <!-- Contenedor de chispas/estrellas amarillas desde el centro -->
-    <div id="gift-intro-sparks" class="gift-intro__sparks" aria-hidden="true"></div>
+    <div class="xmas-intro__content">
+      <p class="xmas-intro__kicker">
+        <span class="xmas-intro__dot" aria-hidden="true"></span>
+        <span>DÍA 21 • EVENTO DOOM FINALIZADO</span>
+      </p>
 
-    <!-- Moño grande SVG en el centro -->
-    <div id="gift-intro-bow" class="gift-intro__bow" aria-hidden="true">
-      <svg viewBox="0 0 220 132" fill="none">
-        <defs>
-          <linearGradient id="bowGradMain" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FFF9B8"/>
-            <stop offset="48%" stop-color="#FFEE55"/>
-            <stop offset="100%" stop-color="#EAB308"/>
-          </linearGradient>
-          <linearGradient id="bowGradInner" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#CA8A04"/>
-            <stop offset="100%" stop-color="#854D0E"/>
-          </linearGradient>
-        </defs>
-        <!-- Colas del listón -->
-        <path d="M98 70L54 124L75 117L84 128L109 75Z" fill="url(#bowGradMain)" stroke="#FFFDF5" stroke-opacity="0.38" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M122 70L166 124L145 117L136 128L111 75Z" fill="url(#bowGradMain)" stroke="#FFFDF5" stroke-opacity="0.38" stroke-width="1.5" stroke-linejoin="round"/>
-        <!-- Lazo izquierdo -->
-        <path d="M105 64C76 66 24 72 16 44C9 20 38 6 66 18C88 27 98 46 107 60Z" fill="url(#bowGradMain)" stroke="#FFFDF5" stroke-opacity="0.45" stroke-width="1.8" stroke-linejoin="round"/>
-        <path d="M97 58C75 56 44 54 37 40C33 32 45 24 61 30C76 35 87 47 97 58Z" fill="url(#bowGradInner)" fill-opacity="0.45"/>
-        <!-- Lazo derecho -->
-        <path d="M115 64C144 66 196 72 204 44C211 20 182 6 154 18C132 27 122 46 113 60Z" fill="url(#bowGradMain)" stroke="#FFFDF5" stroke-opacity="0.45" stroke-width="1.8" stroke-linejoin="round"/>
-        <path d="M123 58C145 56 176 54 183 40C187 32 175 24 159 30C144 35 133 47 123 58Z" fill="url(#bowGradInner)" fill-opacity="0.45"/>
-        <!-- Nudo central -->
-        <rect x="96" y="48" width="28" height="28" rx="11" fill="url(#bowGradMain)" stroke="#FFFDF5" stroke-opacity="0.52" stroke-width="1.8"/>
-        <circle cx="110" cy="62" r="5" fill="#FFFDF5" fill-opacity="0.35"/>
-      </svg>
-    </div>
+      <!-- Emblema navideño ilustrado en SVG: Árbol navideño iluminado con estrella dorada -->
+      <div class="xmas-intro__emblem" aria-hidden="true">
+        <svg class="xmas-emblem-svg" viewBox="0 0 220 220" fill="none">
+          <defs>
+            <radialGradient id="xmasHaloGrad" cx="50%" cy="46%" r="50%">
+              <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.34"/>
+              <stop offset="52%" stop-color="#B91C1C" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#06140E" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="xmasTreeGrad" x1="50%" y1="16%" x2="50%" y2="88%">
+              <stop offset="0%" stop-color="#22C55E"/>
+              <stop offset="42%" stop-color="#15803D"/>
+              <stop offset="100%" stop-color="#064E3B"/>
+            </linearGradient>
+            <linearGradient id="xmasGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FEF3C7"/>
+              <stop offset="48%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#D97706"/>
+            </linearGradient>
+          </defs>
 
-    <!-- Tarjetita colgante estilo etiqueta de regalo -->
-    <div id="gift-intro-tag" class="gift-intro__tag">
-      <span class="gift-intro__tag-string" aria-hidden="true"></span>
-      <div class="gift-intro__tag-card">
-        <span class="gift-intro__tag-hole" aria-hidden="true"></span>
-        <p class="gift-intro__tag-text">
-          <span class="gift-intro__tag-to">Para Alejandra</span>
-          <span class="gift-intro__tag-dash" aria-hidden="true">—</span>
-          <span class="gift-intro__tag-from">De Erick</span>
+          <!-- Halo festivo + corona dorada -->
+          <circle cx="110" cy="112" r="96" fill="url(#xmasHaloGrad)"/>
+          <circle cx="110" cy="112" r="84" stroke="url(#xmasGoldGrad)" stroke-opacity="0.52" stroke-width="1.6" stroke-dasharray="5 5"/>
+
+          <!-- Estrella navideña brillante en la punta -->
+          <path
+            class="xmas-emblem__star"
+            d="M110 24 L115.6 38.2 L131 39.6 L119.2 49.4 L123 64.4 L110 56.2 L97 64.4 L100.8 49.4 L89 39.6 L104.4 38.2 Z"
+            fill="url(#xmasGoldGrad)"
+            stroke="#FFFDF5"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+          />
+
+          <!-- Capas del pino navideño clásico -->
+          <path
+            d="M110 58 L146 102 L128 102 L158 138 L136 138 L168 174 L52 174 L84 138 L62 138 L92 102 L74 102 Z"
+            fill="url(#xmasTreeGrad)"
+            stroke="#FDE68A"
+            stroke-opacity="0.65"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+
+          <!-- Guirnaldas doradas cálidas -->
+          <path d="M84 96 Q110 109 136 96" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <path d="M72 132 Q110 148 148 132" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <path d="M62 164 Q110 180 158 164" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+          <!-- Esferas rojas, doradas y crema -->
+          <circle cx="98" cy="96" r="5" fill="#DC2626" stroke="#FEF3C7" stroke-width="1"/>
+          <circle cx="122" cy="94" r="4.6" fill="#FBBF24" stroke="#FFFDF5" stroke-width="1"/>
+          <circle cx="88" cy="130" r="5.2" fill="#FBBF24" stroke="#FFFDF5" stroke-width="1"/>
+          <circle cx="112" cy="135" r="5.6" fill="#DC2626" stroke="#FEF3C7" stroke-width="1"/>
+          <circle cx="134" cy="128" r="5" fill="#FFFDF5" stroke="#F59E0B" stroke-width="1"/>
+          <circle cx="78" cy="161" r="5.2" fill="#DC2626" stroke="#FEF3C7" stroke-width="1"/>
+          <circle cx="104" cy="166" r="5" fill="#FBBF24" stroke="#FFFDF5" stroke-width="1"/>
+          <circle cx="138" cy="162" r="5.4" fill="#DC2626" stroke="#FEF3C7" stroke-width="1"/>
+
+          <!-- Tronco y regalitos debajo -->
+          <rect x="100" y="174" width="20" height="19" rx="3" fill="#78350F" stroke="#FDE68A" stroke-opacity="0.45" stroke-width="1.2"/>
+          <rect x="64" y="176" width="24" height="18" rx="3" fill="#B91C1C" stroke="#FDE68A" stroke-width="1.4"/>
+          <path d="M76 176 V194 M64 185 H88" stroke="#FBBF24" stroke-width="2"/>
+          <rect x="132" y="176" width="24" height="18" rx="3" fill="#D97706" stroke="#FFFDF5" stroke-width="1.4"/>
+          <path d="M144 176 V194 M132 185 H156" stroke="#991B1B" stroke-width="2"/>
+
+          <!-- Destellos de nieve y estrellas -->
+          <circle cx="48" cy="64" r="2.2" fill="#FFFDF5"/>
+          <circle cx="174" cy="68" r="2.4" fill="#FDE68A"/>
+          <circle cx="38" cy="126" r="2" fill="#FDE68A"/>
+          <circle cx="182" cy="132" r="2.2" fill="#FFFDF5"/>
+        </svg>
+      </div>
+
+      <!-- Título principal -->
+      <h1 id="xmas-intro-title" class="xmas-intro__title">
+        NAVIDAD RESTAURADA
+      </h1>
+
+      <!-- Recuadro de bienvenida navideña -->
+      <div class="xmas-alert">
+        <div class="xmas-alert__header" aria-hidden="true">
+          <span class="xmas-alert__code">LÍNEA TEMPORAL RESTAURADA</span>
+          <span class="xmas-alert__badge">DÍAS 14 – 21</span>
+        </div>
+        <p id="xmas-alert-text" class="xmas-alert__text">
+          ✨ ¡Lo lograste! Al derrotar a Doctor Doom, la línea temporal regresó a la normalidad. Los regalos reales de los días 14 al 20 que Doom había borrado volvieron a aparecer envueltos para ti junto con el Día 21.
         </p>
       </div>
-    </div>
 
-    <!-- Texto guía animado y progreso de 5 toques -->
-    <div class="gift-intro__hint-wrap">
-      <p id="gift-intro-hint" class="gift-intro__hint" aria-live="polite">Toca el regalo para abrirlo ✨</p>
-      <div id="gift-intro-dots" class="gift-intro__dots" aria-hidden="true">
-        <span class="gift-intro__dot"></span>
-        <span class="gift-intro__dot"></span>
-        <span class="gift-intro__dot"></span>
-        <span class="gift-intro__dot"></span>
-        <span class="gift-intro__dot"></span>
-      </div>
+      <!-- Botón brillante dorado/rojo -->
+      <button id="xmas-activate-btn" class="xmas-activate-btn" type="button">
+        <span id="xmas-activate-label">🎄 ABRIR MIS REGALOS</span>
+      </button>
     </div>
   </div>
 
@@ -117,6 +154,7 @@
       </div>
 
       <div class="topbar__right">
+        <audio id="bg-music" loop preload="none"></audio>
         <button id="sound-toggle" class="sound-btn" type="button" aria-label="Activar sonido navideño" aria-pressed="false" title="Sonido navideño">
           <!-- Icono sonido desactivado -->
           <svg class="sound-btn__icon sound-btn__icon--off" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -216,12 +254,20 @@
 
       <div class="modal__content">
         <h2 id="modal-title" class="modal__title"></h2>
+        <p id="modal-prize-title" class="modal__prize-title" hidden></p>
 
         <figure id="modal-figure" class="modal__figure" hidden>
           <img id="modal-image" class="modal__image" src="" alt="" loading="lazy" decoding="async">
+          <figcaption id="modal-caption" class="modal__caption" hidden></figcaption>
         </figure>
 
         <div id="modal-message" class="modal__message"></div>
+
+        <div id="modal-whatsapp-wrap" class="modal__whatsapp-wrap" hidden>
+          <a id="modal-whatsapp-btn" class="modal__whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span>Enviar mensaje por WhatsApp ❤️</span>
+          </a>
+        </div>
 
         <div id="modal-link-wrap" class="modal__actions" hidden>
           <a id="modal-link" class="modal__cta" href="#" target="_blank" rel="noopener noreferrer">
@@ -240,8 +286,8 @@
       </div>
     </div>
 
-    <!-- Vista de sobre interactivo y hoja crema para regalos tipo "Carta" -->
-    <div id="letter-stage" class="letter-stage" hidden>
+    <!-- Vista de sobre interactivo y hoja crema para regalos tipo "Carta" (Día 1 + Días 14 y 18 con temas) -->
+    <div id="letter-stage" class="letter-stage" data-theme="purple" hidden>
       <div id="letter-burst" class="letter-burst" aria-hidden="true"></div>
 
       <!-- Estado 1: Sobre cerrado interactivo -->
@@ -268,19 +314,19 @@
 
             <!-- Bolsillo frontal del sobre (pliegues izquierdo, derecho e inferior) -->
             <svg class="envelope__pocket" viewBox="0 0 320 216" preserveAspectRatio="none">
-              <polygon points="0,0 160,118 0,216" fill="#4C1D95" />
-              <polygon points="320,0 160,118 320,216" fill="#441A87" />
-              <polygon points="0,216 160,104 320,216" fill="#3B1D6E" />
-              <polyline points="0,0 160,118 320,0" fill="none" stroke="rgba(255, 238, 85, 0.25)" stroke-width="1.3" />
-              <polyline points="0,216 160,104 320,216" fill="none" stroke="rgba(255, 238, 85, 0.36)" stroke-width="1.5" />
+              <polygon class="envelope__pocket-left" points="0,0 160,118 0,216" fill="#4C1D95" />
+              <polygon class="envelope__pocket-right" points="320,0 160,118 320,216" fill="#441A87" />
+              <polygon class="envelope__pocket-bottom" points="0,216 160,104 320,216" fill="#3B1D6E" />
+              <polyline class="envelope__crease" points="0,0 160,118 320,0" fill="none" stroke="rgba(255, 238, 85, 0.25)" stroke-width="1.3" />
+              <polyline class="envelope__crease" points="0,216 160,104 320,216" fill="none" stroke="rgba(255, 238, 85, 0.36)" stroke-width="1.5" />
             </svg>
 
             <!-- Solapa superior animada en 3D (rotateX) con sello de corazón brillante -->
             <span class="envelope__flap">
               <span class="envelope__flap-face envelope__flap-face--front">
                 <svg viewBox="0 0 320 128" preserveAspectRatio="none">
-                  <polygon points="0,0 320,0 160,124" fill="url(#flapGrad)" />
-                  <polyline points="1,1 160,123 319,1" fill="none" stroke="rgba(255, 238, 85, 0.62)" stroke-width="1.8" />
+                  <polygon class="envelope__flap-poly" points="0,0 320,0 160,124" fill="url(#flapGrad)" />
+                  <polyline class="envelope__flap-crease" points="1,1 160,123 319,1" fill="none" stroke="rgba(255, 238, 85, 0.62)" stroke-width="1.8" />
                   <defs>
                     <linearGradient id="flapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" stop-color="#5B21B6" />
@@ -291,7 +337,7 @@
               </span>
               <span class="envelope__flap-face envelope__flap-face--back">
                 <svg viewBox="0 0 320 128" preserveAspectRatio="none">
-                  <polygon points="0,0 320,0 160,124" fill="#2A1254" />
+                  <polygon class="envelope__flap-back-poly" points="0,0 320,0 160,124" fill="#2A1254" />
                   <polyline points="1,1 160,123 319,1" fill="none" stroke="rgba(255, 238, 85, 0.32)" stroke-width="1.4" />
                 </svg>
               </span>
@@ -304,11 +350,20 @@
           </span>
         </button>
 
-        <p class="envelope-scene__hint">Toca el sobre para abrir tu carta 💌</p>
+        <p id="envelope-scene-hint" class="envelope-scene__hint">Toca el sobre para abrir tu carta 💌</p>
       </div>
 
-      <!-- Estado 2: Hoja de carta crema expandida tipo libreta -->
+      <!-- Estado 2: Hoja de carta crema expandida tipo libreta / pergamino -->
       <article id="letter-sheet" class="letter-sheet" tabindex="-1" hidden>
+        <!-- Sello de lacre rojo (visible en el tema pergamino del Día 18) -->
+        <div id="letter-wax-seal" class="letter-sheet__wax-seal" aria-hidden="true" hidden>
+          <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+            <path d="M32 4 C39 5 44 2 49 7 C54 11 58 16 58 23 C61 29 59 36 57 42 C55 48 51 54 44 57 C38 60 31 61 24 58 C17 56 10 53 7 46 C4 39 4 32 6 25 C8 18 11 11 18 8 C23 5 27 4 32 4 Z" fill="#991B1B" stroke="#7F1D1D" stroke-width="1.8"/>
+            <circle cx="32" cy="32" r="20" fill="#B91C1C" stroke="#FDE68A" stroke-opacity="0.55" stroke-width="1.3"/>
+            <path d="M32 41 S21 34.4 21 27.6 A5.6 5.6 0 0 1 32 24.4 A5.6 5.6 0 0 1 43 27.6 C43 34.4 32 41 32 41 Z" fill="#FEF3C7"/>
+          </svg>
+        </div>
+
         <div class="letter-sheet__header">
           <div class="letter-sheet__meta">
             <span id="letter-day-label" class="letter-sheet__day">Día 1 · 1 de diciembre</span>
@@ -332,10 +387,12 @@
             <span class="letter-sheet__rule"></span>
           </div>
 
+          <p id="letter-subtitle" class="letter-sheet__subtitle" hidden></p>
           <h2 id="letter-title" class="letter-sheet__title"></h2>
 
           <figure id="letter-figure" class="letter-sheet__figure" hidden>
             <img id="letter-image" class="letter-sheet__image" src="" alt="" loading="lazy" decoding="async">
+            <figcaption id="letter-caption" class="letter-sheet__caption" hidden></figcaption>
           </figure>
 
           <div id="letter-message" class="letter-sheet__message"></div>
@@ -352,7 +409,7 @@
         </div>
 
         <div class="letter-sheet__footer">
-          <span class="letter-sheet__sign" aria-hidden="true">Con cariño ♥</span>
+          <span id="letter-sign" class="letter-sheet__sign" aria-hidden="true">Con cariño ♥</span>
           <button id="letter-done" class="letter-sheet__done-btn" type="button">Guardar y cerrar</button>
         </div>
       </article>
@@ -772,10 +829,30 @@
             </div>
           </div>
 
-          <!-- Canción y artista -->
-          <div class="vinyl-track">
-            <h2 id="vinyl-title" class="vinyl-track__title"></h2>
-            <p id="vinyl-artist" class="vinyl-track__artist"></p>
+          <!-- Tarjeta musical elegante (portada + título/artista + botón Escuchar/Pausar) -->
+          <div id="vinyl-track-card" class="vinyl-track-card">
+            <div class="vinyl-track-card__art">
+              <img id="vinyl-album-cover" class="vinyl-track-card__cover" src="" alt="" decoding="async">
+              <div id="vinyl-album-fallback" class="vinyl-track-card__fallback" aria-hidden="true" hidden>
+                <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+                  <circle cx="32" cy="32" r="28" fill="#1E1033" stroke="#FBBF24" stroke-width="2.2"/>
+                  <circle cx="32" cy="32" r="20" stroke="#A855F7" stroke-opacity="0.65" stroke-width="1.3"/>
+                  <circle cx="32" cy="32" r="14" stroke="#FDE68A" stroke-opacity="0.55" stroke-width="1"/>
+                  <circle cx="32" cy="32" r="9" fill="url(#vinylFallGrad)"/>
+                  <circle cx="32" cy="32" r="2.8" fill="#0F071A"/>
+                  <defs>
+                    <linearGradient id="vinylFallGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FBBF24"/>
+                      <stop offset="100%" stop-color="#9333EA"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+            <div class="vinyl-track">
+              <h2 id="vinyl-title" class="vinyl-track__title"></h2>
+              <p id="vinyl-artist" class="vinyl-track__artist"></p>
+            </div>
           </div>
 
           <!-- Controles de reproducción limpios -->
@@ -791,14 +868,15 @@
             </div>
 
             <div class="vinyl-player__controls">
-              <button id="vinyl-play-btn" class="vinyl-player__play" type="button" aria-label="Reproducir canción">
-                <svg class="vinyl-player__icon vinyl-player__icon--play" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+              <button id="vinyl-play-btn" class="vinyl-player__play vinyl-player__play--pill" type="button" aria-label="Escuchar canción">
+                <svg class="vinyl-player__icon vinyl-player__icon--play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                   <path d="M8 5.5v13l11-6.5-11-6.5z"></path>
                 </svg>
-                <svg class="vinyl-player__icon vinyl-player__icon--pause" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                <svg class="vinyl-player__icon vinyl-player__icon--pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                   <rect x="6.5" y="5" width="4" height="14" rx="1.4"></rect>
                   <rect x="13.5" y="5" width="4" height="14" rx="1.4"></rect>
                 </svg>
+                <span id="vinyl-play-label" class="vinyl-player__play-label">▶ Escuchar canción</span>
               </button>
             </div>
 
@@ -808,6 +886,7 @@
           </div>
 
           <!-- Dedicatoria -->
+          <p id="vinyl-prize-title" class="vinyl-card__prize-title" hidden></p>
           <div id="vinyl-message" class="vinyl-card__message"></div>
 
           <!-- Insignia misteriosa: Fragmento coleccionable (cero spoilers) -->
@@ -857,6 +936,12 @@
               </div>
             </div>
           </section>
+
+          <div id="vinyl-whatsapp-wrap" class="vinyl-card__whatsapp-wrap" hidden>
+            <a id="vinyl-whatsapp-btn" class="vinyl-card__whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">
+              <span>Enviar mensajito por WhatsApp 🎄💌</span>
+            </a>
+          </div>
 
           <div id="vinyl-link-wrap" class="vinyl-card__actions" hidden>
             <a id="vinyl-link" class="vinyl-card__cta" href="#" target="_blank" rel="noopener noreferrer">
@@ -2744,6 +2829,2505 @@
         <div class="nails-card__footer">
           <span class="nails-card__stamp" aria-hidden="true">SALÓN GLAM ✦ DÍA 13</span>
           <button id="nails-done" class="nails-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva en 3 fases: Sobre vino/dorado -> Rompecabezas 3x3 -> Carta (tipoVista: "rompecabezas") -->
+    <div id="puzzle-stage" class="puzzle-stage" hidden>
+      <div id="puzzle-burst" class="puzzle-burst" aria-hidden="true"></div>
+
+      <!-- Fase 1: Sobre cerrado interactivo (paleta vino / cereza y dorado glam) -->
+      <div id="puzzle-envelope-scene" class="puzzle-envelope-scene">
+        <div class="puzzle-envelope-scene__top">
+          <span id="puzzle-envelope-day-label" class="puzzle-envelope-scene__day">Día 14 · 14 de diciembre</span>
+          <button id="puzzle-envelope-close" class="puzzle-envelope-scene__close" type="button" aria-label="Cerrar sobre">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <button id="puzzle-envelope-trigger" class="puzzle-envelope" type="button" aria-label="Toca el sobre para abrir tu carta">
+          <span class="puzzle-envelope__body" aria-hidden="true">
+            <!-- Tarjeta crema asomándose desde el interior del sobre -->
+            <span class="puzzle-envelope__paper-peek">
+              <span class="puzzle-envelope__paper-heart">♥</span>
+              <span class="puzzle-envelope__paper-line"></span>
+              <span class="puzzle-envelope__paper-line puzzle-envelope__paper-line--short"></span>
+              <span class="puzzle-envelope__paper-line"></span>
+            </span>
+
+            <!-- Bolsillo frontal en borgoña oscuro (#5C0F26 / #4C0D24) con pliegues finos en dorado glam -->
+            <svg class="puzzle-envelope__pocket" viewBox="0 0 320 216" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="puzzlePocketLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6B112D" />
+                  <stop offset="100%" stop-color="#5C0F26" />
+                </linearGradient>
+                <linearGradient id="puzzlePocketRight" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#64102A" />
+                  <stop offset="100%" stop-color="#5C0F26" />
+                </linearGradient>
+                <linearGradient id="puzzlePocketBottom" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#5C0F26" />
+                  <stop offset="100%" stop-color="#4C0D24" />
+                </linearGradient>
+              </defs>
+              <polygon points="0,0 160,118 0,216" fill="url(#puzzlePocketLeft)" />
+              <polygon points="320,0 160,118 320,216" fill="url(#puzzlePocketRight)" />
+              <polygon points="0,216 160,104 320,216" fill="url(#puzzlePocketBottom)" />
+              <polyline points="0,0 160,118 320,0" fill="none" stroke="rgba(234, 179, 8, 0.45)" stroke-width="1.35" />
+              <polyline points="0,216 160,104 320,216" fill="none" stroke="rgba(250, 204, 21, 0.52)" stroke-width="1.5" />
+            </svg>
+
+            <!-- Solapa superior animada en 3D (rotateX) con sello dorado brillante y corazón vino oscuro -->
+            <span class="puzzle-envelope__flap">
+              <span class="puzzle-envelope__flap-face puzzle-envelope__flap-face--front">
+                <svg viewBox="0 0 320 128" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="puzzleFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#881337" />
+                      <stop offset="60%" stop-color="#5C0F26" />
+                      <stop offset="100%" stop-color="#4C0D24" />
+                    </linearGradient>
+                  </defs>
+                  <polygon points="0,0 320,0 160,124" fill="url(#puzzleFlapGrad)" />
+                  <polyline points="1,1 160,123 319,1" fill="none" stroke="#FACC15" stroke-opacity="0.72" stroke-width="1.8" />
+                </svg>
+              </span>
+              <span class="puzzle-envelope__flap-face puzzle-envelope__flap-face--back">
+                <svg viewBox="0 0 320 128" preserveAspectRatio="none">
+                  <polygon points="0,0 320,0 160,124" fill="#3A091B" />
+                  <polyline points="1,1 160,123 319,1" fill="none" stroke="rgba(234, 179, 8, 0.42)" stroke-width="1.4" />
+                </svg>
+              </span>
+              <span class="puzzle-envelope__seal">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                  <path d="M12 20.4S4 14.9 4 9.5A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8 2.8c0 5.4-8 10.9-8 10.9z" />
+                </svg>
+              </span>
+            </span>
+          </span>
+        </button>
+
+        <button id="puzzle-envelope-hint" class="puzzle-envelope-scene__hint" type="button">
+          Toca el sobre para abrir tu carta 💌
+        </button>
+      </div>
+
+      <!-- Fases 2 y 3: Rompecabezas 3x3 -> Foto completa + Carta desplegada automáticamente -->
+      <article id="puzzle-card" class="puzzle-card" tabindex="-1" hidden>
+        <div class="puzzle-card__ribbon" aria-hidden="true"></div>
+        <div id="puzzle-confetti" class="puzzle-confetti" aria-hidden="true"></div>
+
+        <div class="puzzle-card__header">
+          <div class="puzzle-card__meta">
+            <span id="puzzle-day-label" class="puzzle-card__day">Día 14 · 14 de diciembre</span>
+            <span id="puzzle-special-pill" class="puzzle-card__special" hidden>✦ Día especial</span>
+            <span id="puzzle-type-badge" class="puzzle-card__type">Rompecabezas + Carta</span>
+          </div>
+
+          <button id="puzzle-close" class="puzzle-card__close" type="button" aria-label="Cerrar rompecabezas">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="puzzle-card__scroll">
+          <div class="puzzle-heading">
+            <h2 id="puzzle-title" class="puzzle-heading__title">Pieza por pieza</h2>
+            <p id="puzzle-hint" class="puzzle-heading__hint" aria-live="polite">¡Casi! Primero ármanos pieza por pieza para leer tu carta 🧩</p>
+            <div class="puzzle-status-bar">
+              <span id="puzzle-counter" class="puzzle-counter" aria-live="polite">0 / 9 en su lugar</span>
+            </div>
+          </div>
+
+          <!-- Fase 2: Tablero cuadrado 3x3 (9 piezas) -> Fase 3: Foto completa con marco fino dorado -->
+          <div id="puzzle-board-wrap" class="puzzle-board-wrap">
+            <div id="puzzle-board" class="puzzle-board" role="group" aria-label="Rompecabezas de 3 por 3 piezas">
+              <button id="puzzle-slot-0" class="puzzle-tile" type="button" data-slot="0" aria-pressed="false" aria-label="Casilla 1 del rompecabezas"></button>
+              <button id="puzzle-slot-1" class="puzzle-tile" type="button" data-slot="1" aria-pressed="false" aria-label="Casilla 2 del rompecabezas"></button>
+              <button id="puzzle-slot-2" class="puzzle-tile" type="button" data-slot="2" aria-pressed="false" aria-label="Casilla 3 del rompecabezas"></button>
+              <button id="puzzle-slot-3" class="puzzle-tile" type="button" data-slot="3" aria-pressed="false" aria-label="Casilla 4 del rompecabezas"></button>
+              <button id="puzzle-slot-4" class="puzzle-tile" type="button" data-slot="4" aria-pressed="false" aria-label="Casilla 5 del rompecabezas"></button>
+              <button id="puzzle-slot-5" class="puzzle-tile" type="button" data-slot="5" aria-pressed="false" aria-label="Casilla 6 del rompecabezas"></button>
+              <button id="puzzle-slot-6" class="puzzle-tile" type="button" data-slot="6" aria-pressed="false" aria-label="Casilla 7 del rompecabezas"></button>
+              <button id="puzzle-slot-7" class="puzzle-tile" type="button" data-slot="7" aria-pressed="false" aria-label="Casilla 8 del rompecabezas"></button>
+              <button id="puzzle-slot-8" class="puzzle-tile" type="button" data-slot="8" aria-pressed="false" aria-label="Casilla 9 del rompecabezas"></button>
+            </div>
+            <img id="puzzle-complete-img" class="puzzle-complete-img" src="" alt="" hidden />
+          </div>
+
+          <!-- Fase 3: Carta completa desplegada automáticamente en papel cálido con acentos vino y dorado -->
+          <section id="puzzle-letter-card" class="puzzle-letter-card" aria-live="polite" hidden>
+            <div class="puzzle-letter-card__paper">
+              <div class="puzzle-letter-card__ornament" aria-hidden="true">
+                <span class="puzzle-letter-card__rule"></span>
+                <span class="puzzle-letter-card__heart">♥</span>
+                <span class="puzzle-letter-card__rule"></span>
+              </div>
+              <h3 id="puzzle-letter-heading" class="puzzle-letter-card__heading">Pieza por pieza</h3>
+              <p id="puzzle-message" class="puzzle-letter-card__message"></p>
+              <div class="puzzle-letter-card__sign-row" aria-hidden="true">
+                <span class="puzzle-letter-card__sign">Con todo mi amor, Erick ♥</span>
+              </div>
+            </div>
+          </section>
+
+          <div id="puzzle-link-wrap" class="puzzle-card__actions" hidden>
+            <a id="puzzle-link" class="puzzle-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="puzzle-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="puzzle-card__footer">
+          <span class="puzzle-card__stamp" aria-hidden="true">PIEZA POR PIEZA ✦ DÍA 14</span>
+          <button id="puzzle-done" class="puzzle-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "El Reactor Arc de Pepper — Iron Man 1" (tipoVista: "reactor") -->
+    <div id="reactor-stage" class="reactor-stage" hidden>
+      <!-- Fase 0: Tarjeta de reclutamiento estilo HUD de Stark Industries (Casco de Iron Man) -->
+      <article id="reactor-intro-card" class="reactor-intro-card" tabindex="-1">
+        <div class="reactor-card__ribbon" aria-hidden="true"></div>
+        <div class="reactor-intro-card__grid" aria-hidden="true"></div>
+
+        <div class="reactor-intro-card__header">
+          <span id="reactor-intro-day-label" class="reactor-card__day">Día 14 · 14 de diciembre</span>
+          <button id="reactor-intro-close" class="reactor-card__close" type="button" aria-label="Cerrar misión de Iron Man">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="reactor-intro-card__body">
+          <p class="reactor-intro-card__kicker">
+            <span class="reactor-intro-card__dot" aria-hidden="true"></span>
+            <span>SISTEMA J.A.R.V.I.S. • HÉROE #1 DETECTADO</span>
+          </p>
+
+          <!-- Ilustración SVG estilizada del casco de Iron Man (carmesí #991B1B y dorado #FACC15) -->
+          <div class="ironman-helmet-wrap" aria-hidden="true">
+            <div class="ironman-helmet-reticle"></div>
+            <svg class="ironman-helmet-svg" viewBox="0 0 220 240" fill="none">
+              <defs>
+                <linearGradient id="imCrimsonGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+                  <stop offset="0%" stop-color="#B91C1C"/>
+                  <stop offset="52%" stop-color="#991B1B"/>
+                  <stop offset="100%" stop-color="#6B1014"/>
+                </linearGradient>
+                <linearGradient id="imGoldGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#FEF08A"/>
+                  <stop offset="38%" stop-color="#FACC15"/>
+                  <stop offset="100%" stop-color="#CA8A04"/>
+                </linearGradient>
+                <linearGradient id="imGoldShade" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#EAB308"/>
+                  <stop offset="100%" stop-color="#A16207"/>
+                </linearGradient>
+                <radialGradient id="imBackGlow" cx="50%" cy="48%" r="50%">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+                  <stop offset="58%" stop-color="#991B1B" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="#070B12" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Halo trasero HUD -->
+              <circle cx="110" cy="120" r="98" fill="url(#imBackGlow)"/>
+
+              <!-- Cúpula exterior y laterales del casco en rojo carmesí Iron Man (#991B1B) -->
+              <path
+                d="M110 18
+                   C148 18, 174 44, 178 86
+                   L182 128
+                   L172 172
+                   L148 208
+                   L128 220
+                   L92 220
+                   L72 208
+                   L48 172
+                   L38 128
+                   L42 86
+                   C46 44, 72 18, 110 18 Z"
+                fill="url(#imCrimsonGrad)"
+                stroke="#FACC15"
+                stroke-opacity="0.48"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+
+              <!-- Placas laterales / orejeras metálicas -->
+              <path d="M40 94 L30 108 L34 146 L46 156 Z" fill="#7F1D1D" stroke="#FACC15" stroke-opacity="0.45" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M180 94 L190 108 L186 146 L174 156 Z" fill="#7F1D1D" stroke="#FACC15" stroke-opacity="0.45" stroke-width="1.4" stroke-linejoin="round"/>
+
+              <!-- Línea central de la frente en carmesí oscuro -->
+              <path d="M88 22 L94 64 L126 64 L132 22" fill="#7F1D1D" stroke="#FACC15" stroke-opacity="0.35" stroke-width="1.4" stroke-linejoin="round"/>
+
+              <!-- Placa facial icónica en dorado Stark (#FACC15) -->
+              <path
+                d="M66 56
+                   L92 68
+                   L128 68
+                   L154 56
+                   L164 88
+                   L158 126
+                   L164 150
+                   L146 196
+                   L128 208
+                   L92 208
+                   L74 196
+                   L56 150
+                   L62 126
+                   L56 88 Z"
+                fill="url(#imGoldGrad)"
+                stroke="#7F1D1D"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+
+              <!-- Facetas y líneas mecánicas de la placa dorada -->
+              <path d="M92 68 L96 106 L124 106 L128 68" fill="url(#imGoldShade)" fill-opacity="0.42"/>
+              <path d="M56 150 L82 154 L90 174 L130 174 L138 154 L164 150" stroke="#7F1D1D" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M74 196 L92 184 L128 184 L146 196" stroke="#7F1D1D" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M90 174 L94 184 M130 174 L126 184" stroke="#7F1D1D" stroke-width="1.8"/>
+              <path d="M62 126 L86 132 M158 126 L134 132" stroke="#92400E" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+
+              <!-- Línea roja de la barbilla -->
+              <polygon points="92,186 128,186 124,199 96,199" fill="#991B1B" stroke="#7F1D1D" stroke-width="1.4"/>
+
+              <!-- Cuencas de los ojos apagadas inicialmente -->
+              <polygon points="66,105 99,112 95,123 70,118" fill="#0F172A" stroke="#7F1D1D" stroke-width="1.7" stroke-linejoin="round"/>
+              <polygon points="154,105 121,112 125,123 150,118" fill="#0F172A" stroke="#7F1D1D" stroke-width="1.7" stroke-linejoin="round"/>
+
+              <!-- Ojos que se encienden suavemente con brillo azul neón/blanco (#38BDF8 / #E0F2FE) -->
+              <g class="ironman-helmet__eyes-on">
+                <polygon points="69,108 97,114 94,121 72,117" fill="#38BDF8"/>
+                <polygon points="151,108 123,114 126,121 148,117" fill="#38BDF8"/>
+                <polygon points="73,110 94,115 92,119 75,116" fill="#E0F2FE"/>
+                <polygon points="147,110 126,115 128,119 145,116" fill="#E0F2FE"/>
+              </g>
+
+              <!-- Brillo metálico superior en la frente -->
+              <path d="M78 44 Q110 34 142 44" stroke="#FFFBEB" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <h2 id="reactor-intro-title" class="reactor-intro-card__title">IRON MAN</h2>
+
+          <div class="reactor-intro-card__mission">
+            <p class="reactor-intro-card__mission-text">
+              ⚠️ Armadura sin energía. Necesitamos reactivar su Reactor Arc para reclutarlo contra Doctor Doom.
+            </p>
+          </div>
+
+          <button id="reactor-start-btn" class="reactor-start-btn" type="button">
+            ⚡ ACTIVAR PROTOCOLO STARK
+          </button>
+        </div>
+      </article>
+
+      <article id="reactor-card" class="reactor-card" tabindex="-1" hidden>
+        <div class="reactor-card__ribbon" aria-hidden="true"></div>
+        <div id="reactor-holo-flash" class="reactor-holo-flash" aria-hidden="true"></div>
+
+        <div class="reactor-card__header">
+          <div class="reactor-card__meta">
+            <span id="reactor-day-label" class="reactor-card__day">Día 14 · 14 de diciembre</span>
+            <span id="reactor-special-pill" class="reactor-card__special" hidden>✦ Día especial</span>
+            <span id="reactor-type-badge" class="reactor-card__type">Interactivo</span>
+          </div>
+
+          <button id="reactor-close" class="reactor-card__close" type="button" aria-label="Cerrar Reactor Arc">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="reactor-card__scroll">
+          <div class="reactor-heading">
+            <span class="reactor-heading__kicker" aria-hidden="true">STARK INDUSTRIES · MARK I</span>
+            <h2 id="reactor-title" class="reactor-heading__title">Protocolo Stark — Día 1</h2>
+          </div>
+
+          <!-- Barra de energía 0% a 100% + guía táctil -->
+          <div id="reactor-energy-panel" class="reactor-energy">
+            <div class="reactor-energy__top">
+              <span class="reactor-energy__label">CARGA DEL REACTOR</span>
+              <span id="reactor-energy-value" class="reactor-energy__value" aria-live="polite">0%</span>
+            </div>
+            <div class="reactor-energy__track" aria-hidden="true">
+              <div id="reactor-energy-fill" class="reactor-energy__fill"></div>
+            </div>
+            <p id="reactor-hint" class="reactor-energy__hint" aria-live="polite">Toca las 10 bobinas para energizar el Reactor Arc ⚡</p>
+          </div>
+
+          <!-- Vitrina de cristal Stark Industries + Reactor Arc ilustrado -->
+          <div id="reactor-case" class="reactor-case">
+            <div class="reactor-case__glass-sheen" aria-hidden="true"></div>
+            <div class="reactor-case__hud-grid" aria-hidden="true"></div>
+            <div id="reactor-sparks" class="reactor-sparks" aria-hidden="true"></div>
+
+            <!-- Unidad central del Reactor Arc con 10 bobinas y núcleo central táctiles -->
+            <div id="reactor-unit" class="reactor-unit">
+              <svg class="reactor-svg" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="reactorSteelHousing" cx="50%" cy="45%" r="54%">
+                    <stop offset="0%" stop-color="#334155"/>
+                    <stop offset="68%" stop-color="#1E293B"/>
+                    <stop offset="100%" stop-color="#0B1120"/>
+                  </radialGradient>
+                  <radialGradient id="reactorCoreOff" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#64748B"/>
+                    <stop offset="55%" stop-color="#334155"/>
+                    <stop offset="100%" stop-color="#0F172A"/>
+                  </radialGradient>
+                  <radialGradient id="reactorCoreOn" cx="50%" cy="50%" r="54%">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="32%" stop-color="#E0F2FE"/>
+                    <stop offset="68%" stop-color="#38BDF8"/>
+                    <stop offset="100%" stop-color="#0284C7"/>
+                  </radialGradient>
+                  <radialGradient id="reactorRingGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="60%" stop-color="#38BDF8" stop-opacity="0"/>
+                    <stop offset="82%" stop-color="#38BDF8" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0"/>
+                  </radialGradient>
+                  <!-- Arco superior para el grabado circular legible de izquierda a derecha -->
+                  <path id="reactorEngravePath" d="M 160, 294 A 134, 134 0 1, 1 160, 26 A 134, 134 0 1, 1 160, 294" />
+                </defs>
+
+                <!-- Halo azul Arc exterior (se enciende al activar) -->
+                <circle class="reactor-svg__aura" cx="160" cy="160" r="152" fill="url(#reactorRingGlow)"/>
+
+                <!-- Aro metálico exterior con bisel y grabado -->
+                <circle cx="160" cy="160" r="148" fill="url(#reactorSteelHousing)" stroke="#475569" stroke-width="2.4"/>
+                <circle class="reactor-svg__outer-rim" cx="160" cy="160" r="142" stroke="#334155" stroke-width="1.4" stroke-dasharray="6 4"/>
+                <circle cx="160" cy="160" r="120" fill="#0B1220" stroke="#475569" stroke-width="2"/>
+
+                <!-- Anillo de paladio donde descansan las 10 bobinas -->
+                <circle class="reactor-svg__torus-track" cx="160" cy="160" r="104" stroke="#1E293B" stroke-width="22"/>
+                <circle class="reactor-svg__torus-glow" cx="160" cy="160" r="104" stroke="#38BDF8" stroke-width="12" stroke-opacity="0.12"/>
+                <circle cx="160" cy="160" r="88" fill="#0D1526" stroke="#475569" stroke-width="2"/>
+
+                <!-- Conductos radiales conectando las 10 bobinas al núcleo -->
+                <g class="reactor-svg__spokes" stroke="#334155" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="160" y1="68" x2="160" y2="108"/>
+                  <line x1="214" y1="86" x2="190" y2="118"/>
+                  <line x1="247" y1="132" x2="209" y2="144"/>
+                  <line x1="247" y1="188" x2="209" y2="176"/>
+                  <line x1="214" y1="234" x2="190" y2="202"/>
+                  <line x1="160" y1="252" x2="160" y2="212"/>
+                  <line x1="106" y1="234" x2="130" y2="202"/>
+                  <line x1="73" y1="188" x2="111" y2="176"/>
+                  <line x1="73" y1="132" x2="111" y2="144"/>
+                  <line x1="106" y1="86" x2="130" y2="118"/>
+                </g>
+
+                <!-- Cámara central del núcleo -->
+                <circle class="reactor-svg__core-ring" cx="160" cy="160" r="56" fill="#0F172A" stroke="#64748B" stroke-width="2.6"/>
+                <circle class="reactor-svg__core-off" cx="160" cy="160" r="44" fill="url(#reactorCoreOff)" stroke="#475569" stroke-width="1.5"/>
+                <circle class="reactor-svg__core-on" cx="160" cy="160" r="44" fill="url(#reactorCoreOn)"/>
+
+                <!-- Geometría interna tipo lente MK-I -->
+                <polygon class="reactor-svg__tri" points="160,124 191,178 129,178" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linejoin="round"/>
+                <circle class="reactor-svg__center-dot" cx="160" cy="160" r="14" fill="#1E293B" stroke="#94A3B8" stroke-width="1.8"/>
+
+                <!-- Grabado circular iluminado al activar el núcleo -->
+                <text class="reactor-svg__engrave" fill="#E0F2FE" font-size="10.2" font-weight="800" letter-spacing="2.1">
+                  <textPath href="#reactorEngravePath" startOffset="50%" text-anchor="middle">PRUEBA DE QUE TONY STARK TIENE CORAZÓN</textPath>
+                </text>
+              </svg>
+
+              <!-- 10 bobinas electromagnéticas táctiles alrededor del anillo -->
+              <button id="reactor-coil-0" class="reactor-coil" type="button" data-coil="0" aria-pressed="false" aria-label="Energizar bobina 1 de 10" style="left: 50%; top: 17.5%; --coil-rot: 0deg;"><span class="reactor-coil__block" aria-hidden="true"></span></button>
+              <button id="reactor-coil-1" class="reactor-coil" type="button" data-coil="1" aria-pressed="false" aria-label="Energizar bobina 2 de 10" style="left: 69.1%; top: 23.7%; --coil-rot: 36deg;"><span class="reactor-coil__block" aria-hidden="true"></span></button>
+              <button id="reactor-coil-2" class="reactor-coil" type="button" data-coil="2" aria-pressed="false" aria-label="Energizar bobina 3 de 10" style="left: 80.9%; top: 40%; --coil-rot: 72deg;"><span class="reactor-coil__block" aria-hidden="true"></span></button>
+              <button id="reactor-coil-3" class="reactor-coil" type="button" data-coil="3" aria-pressed="false" aria-label="Energizar bobina 4 de 10" style="left: 80.9%; top: 60%; --coil-rot: 108deg;"><span class="reactor-coil__block" aria-hidden="true"></span></button>
+              <button id="reactor-coil-4" class="reactor-coil" type="button" data-coil="4" aria-pressed="false" aria-label="Energizar bobina 5 de 10" style="left: 69.1%; top: 76.3%; --coil-rot: 144deg;"><span class="reactor-coil__block" aria-hidden="true"></span></button>
+              <button id="reactor-coil-5" class="reactor-coil" type="button" data-coil="5" aria-pressed="false" aria-label="Energizar bobina 6 de 10" style="left: 50%; top: 82.5%; --coil-rot: 180deg;"><span class="reactor-coil__block" aria-hidden="true"></span></button>
+              <button id="reactor-coil-6" class="reactor-coil" type="button" data-coil="6" aria-pressed="false" aria-label="Energizar bobina 7 de 10" style="left: 30.9%; top: 76.3%; --coil-rot: 216deg;"><span class="reactor-coil__block" aria-hidden="true"></span></button>
+              <button id="reactor-coil-7" class="reactor-coil" type="button" data-coil="7" aria-pressed="false" aria-label="Energizar bobina 8 de 10" style="left: 19.1%; top: 60%; --coil-rot: 252deg;"><span class="reactor-coil__block" aria-hidden="true"></span></button>
+              <button id="reactor-coil-8" class="reactor-coil" type="button" data-coil="8" aria-pressed="false" aria-label="Energizar bobina 9 de 10" style="left: 19.1%; top: 40%; --coil-rot: 288deg;"><span class="reactor-coil__block" aria-hidden="true"></span></button>
+              <button id="reactor-coil-9" class="reactor-coil" type="button" data-coil="9" aria-pressed="false" aria-label="Energizar bobina 10 de 10" style="left: 30.9%; top: 23.7%; --coil-rot: 324deg;"><span class="reactor-coil__block" aria-hidden="true"></span></button>
+
+              <!-- Núcleo central táctil (se habilita al alcanzar 100% de energía) -->
+              <button id="reactor-core-btn" class="reactor-core-btn" type="button" disabled aria-label="Activar núcleo central del Reactor Arc">
+                <span class="reactor-core-btn__ring" aria-hidden="true"></span>
+                <span class="reactor-core-btn__glyph" aria-hidden="true">💠</span>
+              </button>
+            </div>
+
+            <!-- Pedestal metálico de la vitrina de Pepper con placa grabada -->
+            <div class="reactor-case__pedestal" aria-hidden="true">
+              <span class="reactor-case__led"></span>
+              <span id="reactor-plaque" class="reactor-case__plaque">STANDBY · 0 / 10 BOBINAS</span>
+              <span class="reactor-case__led"></span>
+            </div>
+          </div>
+
+          <!-- Tarjeta HUD de Stark Industries revelada al activar el núcleo -->
+          <section id="reactor-hud-card" class="reactor-hud-card" aria-live="polite" hidden>
+            <div class="reactor-hud-card__inner">
+              <div class="reactor-hud-card__bar" aria-hidden="true">
+                <span class="reactor-hud-card__tag">STARK HUD // PROTOCOLO ACTIVO</span>
+                <span class="reactor-hud-card__status">ONLINE 100%</span>
+              </div>
+              <h3 id="reactor-prize-title" class="reactor-hud-card__title">💠 PRUEBA DE QUE TONY STARK TIENE CORAZÓN 💠</h3>
+              <p id="reactor-message" class="reactor-hud-card__message"></p>
+
+              <div id="reactor-whatsapp-wrap" class="reactor-hud-card__wa-wrap" hidden>
+                <a id="reactor-whatsapp-btn" class="reactor-hud-card__wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+                  <span>Confirmar protocolo por WhatsApp 💠⚡</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7"></path>
+                    <path d="M8 7h9v9"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <div id="reactor-link-wrap" class="reactor-card__actions" hidden>
+            <a id="reactor-link" class="reactor-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="reactor-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="reactor-card__footer">
+          <span class="reactor-card__stamp" aria-hidden="true">STARK INDUSTRIES ✦ DÍA 14</span>
+          <button id="reactor-done" class="reactor-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "Reclutamiento de Loki — Juego de Ilusiones" (tipoVista: "loki") -->
+    <div id="loki-stage" class="loki-stage" hidden>
+      <!-- Fase 0: Intro de personaje — Casco con cuernos dorados de Loki -->
+      <article id="loki-intro-card" class="loki-intro-card" tabindex="-1">
+        <div class="loki-card__ribbon" aria-hidden="true"></div>
+        <div class="loki-intro-card__grid" aria-hidden="true"></div>
+
+        <div class="loki-intro-card__header">
+          <span id="loki-intro-day-label" class="loki-card__day">Día 15 · 15 de diciembre</span>
+          <button id="loki-intro-close" class="loki-card__close" type="button" aria-label="Cerrar archivo de Loki">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="loki-intro-card__body">
+          <p class="loki-intro-card__kicker">
+            <span class="loki-intro-card__dot" aria-hidden="true"></span>
+            <span>ARCHIVO S.H.I.E.L.D. • OBJETIVO #2</span>
+          </p>
+
+          <!-- Ilustración SVG del casco con cuernos dorados de Loki + aura esmeralda -->
+          <div class="loki-helmet-wrap" aria-hidden="true">
+            <div class="loki-helmet-aura"></div>
+            <div class="loki-helmet-ring"></div>
+            <svg class="loki-helmet-svg" viewBox="0 0 240 240" fill="none">
+              <defs>
+                <linearGradient id="lokiGoldMain" x1="20%" y1="0%" x2="80%" y2="100%">
+                  <stop offset="0%" stop-color="#FEF08A"/>
+                  <stop offset="44%" stop-color="#FACC15"/>
+                  <stop offset="82%" stop-color="#D97706"/>
+                  <stop offset="100%" stop-color="#92400E"/>
+                </linearGradient>
+                <linearGradient id="lokiGoldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#D97706"/>
+                  <stop offset="100%" stop-color="#78350F"/>
+                </linearGradient>
+                <radialGradient id="lokiMagicGlow" cx="50%" cy="55%" r="50%">
+                  <stop offset="0%" stop-color="#10B981" stop-opacity="0.42"/>
+                  <stop offset="56%" stop-color="#065F46" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="#040C08" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Aura verde esmeralda detrás del casco -->
+              <circle cx="120" cy="134" r="96" fill="url(#lokiMagicGlow)"/>
+
+              <!-- Silueta misteriosa de la capa/rostro sombreado debajo del casco -->
+              <path
+                d="M78 144 C78 118, 96 102, 120 102 C144 102, 162 118, 162 144 L156 196 L120 218 L84 196 Z"
+                fill="#06140E"
+                stroke="#10B981"
+                stroke-opacity="0.42"
+                stroke-width="1.5"
+              />
+
+              <!-- Cuernos largos icónicos de Loki arqueándose hacia arriba en dorado asgardiano -->
+              <path
+                d="M84 128
+                   C66 116, 48 90, 42 54
+                   C38 30, 48 16, 62 14
+                   C54 28, 54 46, 62 66
+                   C70 86, 84 102, 100 112 Z"
+                fill="url(#lokiGoldMain)"
+                stroke="#FEFCE8"
+                stroke-opacity="0.55"
+                stroke-width="1.4"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M156 128
+                   C174 116, 192 90, 198 54
+                   C202 30, 192 16, 178 14
+                   C186 28, 186 46, 178 66
+                   C170 86, 156 102, 140 112 Z"
+                fill="url(#lokiGoldMain)"
+                stroke="#FEFCE8"
+                stroke-opacity="0.55"
+                stroke-width="1.4"
+                stroke-linejoin="round"
+              />
+
+              <!-- Sombra interna de volumen en ambos cuernos -->
+              <path d="M52 38 C50 62, 60 86, 82 114 L92 112 C74 92, 62 68, 56 44 Z" fill="url(#lokiGoldDark)" fill-opacity="0.55"/>
+              <path d="M188 38 C190 62, 180 86, 158 114 L148 112 C166 92, 178 68, 184 44 Z" fill="url(#lokiGoldDark)" fill-opacity="0.55"/>
+
+              <!-- Corona / casco frontal dorado esculpido -->
+              <path
+                d="M74 122
+                   L96 106
+                   L120 96
+                   L144 106
+                   L166 122
+                   L162 162
+                   L146 154
+                   L140 132
+                   L120 144
+                   L100 132
+                   L94 154
+                   L78 162 Z"
+                fill="url(#lokiGoldMain)"
+                stroke="#FEFCE8"
+                stroke-opacity="0.58"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <!-- Cresta central dorada y líneas asgardianas -->
+              <path d="M120 96 L120 144" stroke="#78350F" stroke-width="2"/>
+              <path d="M84 124 L120 112 L156 124" stroke="#92400E" stroke-opacity="0.7" stroke-width="1.6" stroke-linejoin="round"/>
+              <polygon points="120,104 126,116 120,126 114,116" fill="#10B981" stroke="#FEF08A" stroke-width="1.2"/>
+
+              <!-- Ojos con destello mágico verde esmeralda (#10B981 / #6EE7B7) -->
+              <g class="loki-helmet__eyes">
+                <polygon points="94,158 112,162 108,167 96,164" fill="#10B981"/>
+                <polygon points="146,158 128,162 132,167 144,164" fill="#10B981"/>
+                <polygon points="97,160 109,163 107,165 98,163" fill="#A7F3D0"/>
+                <polygon points="143,160 131,163 133,165 142,163" fill="#A7F3D0"/>
+              </g>
+
+              <!-- Cuello asgardiano con ribete dorado -->
+              <path d="M84 196 L108 214 L120 206 L132 214 L156 196" stroke="#FACC15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <h2 id="loki-intro-title" class="loki-intro-card__title">LOKI</h2>
+
+          <div class="loki-intro-card__mission">
+            <p class="loki-intro-card__mission-text">
+              ⚠️ El Dios de las Mentiras no vendrá fácil. Descubre al Loki verdadero entre sus ilusiones para convencerlo de ayudar contra Doom.
+            </p>
+          </div>
+
+          <button id="loki-start-btn" class="loki-start-btn" type="button">
+            ✨ INICIAR PRUEBA DE ILUSIONES
+          </button>
+        </div>
+      </article>
+
+      <!-- Fases 1 y 2: Juego de Ilusiones (3 rondas) -> Loki Reclutado + Dedicatoria -->
+      <article id="loki-card" class="loki-card" tabindex="-1" hidden>
+        <div class="loki-card__ribbon" aria-hidden="true"></div>
+        <div id="loki-confetti" class="loki-confetti" aria-hidden="true"></div>
+
+        <div class="loki-card__header">
+          <div class="loki-card__meta">
+            <span id="loki-day-label" class="loki-card__day">Día 15 · 15 de diciembre</span>
+            <span id="loki-special-pill" class="loki-card__special" hidden>✦ Día especial</span>
+            <span id="loki-type-badge" class="loki-card__type">Interactivo</span>
+          </div>
+
+          <button id="loki-close" class="loki-card__close" type="button" aria-label="Cerrar juego de ilusiones de Loki">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="loki-card__scroll">
+          <div class="loki-heading">
+            <h2 id="loki-title" class="loki-heading__title">Propósito Glorioso — Loki</h2>
+            <div class="loki-round-bar">
+              <span id="loki-round-badge" class="loki-round-badge" aria-live="polite">RONDA 1 / 3</span>
+              <div class="loki-round-pips" aria-hidden="true">
+                <span id="loki-pip-1" class="loki-round-pip is-current"></span>
+                <span id="loki-pip-2" class="loki-round-pip"></span>
+                <span id="loki-pip-3" class="loki-round-pip"></span>
+              </div>
+            </div>
+            <p id="loki-guide" class="loki-heading__guide" aria-live="polite">Observa bien dónde aparece el Loki REAL... 👀✨</p>
+          </div>
+
+          <!-- Sello brillante al ganar las 3 rondas -->
+          <div id="loki-recruited-badge" class="loki-recruited-badge" hidden>
+            👑 PROPÓSITO GLORIOSO — LOKI RECLUTADO 👑
+          </div>
+
+          <!-- Tablero 2x2 con 4 portales/siluetas de Loki con intercambios animados -->
+          <div id="loki-arena" class="loki-arena" role="group" aria-label="Tablero de ilusiones de Loki">
+            <button id="loki-portal-0" class="loki-portal" type="button" data-portal="0" disabled aria-label="Portal de ilusión 1">
+              <span class="loki-portal__vortex" aria-hidden="true"></span>
+              <span class="loki-portal__real-tag" aria-hidden="true">REAL</span>
+              <svg class="loki-portal__silhouette" viewBox="0 0 100 104" fill="none" aria-hidden="true">
+                <path d="M34 52 C24 44, 17 30, 15 12 C14 6, 19 4, 24 6 C21 15, 22 26, 28 36 C32 42, 37 46, 43 49 Z" fill="currentColor"/>
+                <path d="M66 52 C76 44, 83 30, 85 12 C86 6, 81 4, 76 6 C79 15, 78 26, 72 36 C68 42, 63 46, 57 49 Z" fill="currentColor"/>
+                <path d="M30 50 L50 40 L70 50 L68 68 L62 64 L59 56 L50 61 L41 56 L38 64 L32 68 Z" fill="currentColor"/>
+                <path d="M34 65 L34 78 L50 92 L66 78 L66 65" stroke="currentColor" stroke-opacity="0.65" stroke-width="2.4" fill="rgba(4, 12, 8, 0.72)"/>
+                <polygon points="39,69 47,71 45,74 40,72" fill="#6EE7B7"/>
+                <polygon points="61,69 53,71 55,74 60,72" fill="#6EE7B7"/>
+              </svg>
+              <span class="loki-portal__label">Loki</span>
+            </button>
+
+            <button id="loki-portal-1" class="loki-portal" type="button" data-portal="1" disabled aria-label="Portal de ilusión 2">
+              <span class="loki-portal__vortex" aria-hidden="true"></span>
+              <span class="loki-portal__real-tag" aria-hidden="true">REAL</span>
+              <svg class="loki-portal__silhouette" viewBox="0 0 100 104" fill="none" aria-hidden="true">
+                <path d="M34 52 C24 44, 17 30, 15 12 C14 6, 19 4, 24 6 C21 15, 22 26, 28 36 C32 42, 37 46, 43 49 Z" fill="currentColor"/>
+                <path d="M66 52 C76 44, 83 30, 85 12 C86 6, 81 4, 76 6 C79 15, 78 26, 72 36 C68 42, 63 46, 57 49 Z" fill="currentColor"/>
+                <path d="M30 50 L50 40 L70 50 L68 68 L62 64 L59 56 L50 61 L41 56 L38 64 L32 68 Z" fill="currentColor"/>
+                <path d="M34 65 L34 78 L50 92 L66 78 L66 65" stroke="currentColor" stroke-opacity="0.65" stroke-width="2.4" fill="rgba(4, 12, 8, 0.72)"/>
+                <polygon points="39,69 47,71 45,74 40,72" fill="#6EE7B7"/>
+                <polygon points="61,69 53,71 55,74 60,72" fill="#6EE7B7"/>
+              </svg>
+              <span class="loki-portal__label">Loki</span>
+            </button>
+
+            <button id="loki-portal-2" class="loki-portal" type="button" data-portal="2" disabled aria-label="Portal de ilusión 3">
+              <span class="loki-portal__vortex" aria-hidden="true"></span>
+              <span class="loki-portal__real-tag" aria-hidden="true">REAL</span>
+              <svg class="loki-portal__silhouette" viewBox="0 0 100 104" fill="none" aria-hidden="true">
+                <path d="M34 52 C24 44, 17 30, 15 12 C14 6, 19 4, 24 6 C21 15, 22 26, 28 36 C32 42, 37 46, 43 49 Z" fill="currentColor"/>
+                <path d="M66 52 C76 44, 83 30, 85 12 C86 6, 81 4, 76 6 C79 15, 78 26, 72 36 C68 42, 63 46, 57 49 Z" fill="currentColor"/>
+                <path d="M30 50 L50 40 L70 50 L68 68 L62 64 L59 56 L50 61 L41 56 L38 64 L32 68 Z" fill="currentColor"/>
+                <path d="M34 65 L34 78 L50 92 L66 78 L66 65" stroke="currentColor" stroke-opacity="0.65" stroke-width="2.4" fill="rgba(4, 12, 8, 0.72)"/>
+                <polygon points="39,69 47,71 45,74 40,72" fill="#6EE7B7"/>
+                <polygon points="61,69 53,71 55,74 60,72" fill="#6EE7B7"/>
+              </svg>
+              <span class="loki-portal__label">Loki</span>
+            </button>
+
+            <button id="loki-portal-3" class="loki-portal" type="button" data-portal="3" disabled aria-label="Portal de ilusión 4">
+              <span class="loki-portal__vortex" aria-hidden="true"></span>
+              <span class="loki-portal__real-tag" aria-hidden="true">REAL</span>
+              <svg class="loki-portal__silhouette" viewBox="0 0 100 104" fill="none" aria-hidden="true">
+                <path d="M34 52 C24 44, 17 30, 15 12 C14 6, 19 4, 24 6 C21 15, 22 26, 28 36 C32 42, 37 46, 43 49 Z" fill="currentColor"/>
+                <path d="M66 52 C76 44, 83 30, 85 12 C86 6, 81 4, 76 6 C79 15, 78 26, 72 36 C68 42, 63 46, 57 49 Z" fill="currentColor"/>
+                <path d="M30 50 L50 40 L70 50 L68 68 L62 64 L59 56 L50 61 L41 56 L38 64 L32 68 Z" fill="currentColor"/>
+                <path d="M34 65 L34 78 L50 92 L66 78 L66 65" stroke="currentColor" stroke-opacity="0.65" stroke-width="2.4" fill="rgba(4, 12, 8, 0.72)"/>
+                <polygon points="39,69 47,71 45,74 40,72" fill="#6EE7B7"/>
+                <polygon points="61,69 53,71 55,74 60,72" fill="#6EE7B7"/>
+              </svg>
+              <span class="loki-portal__label">Loki</span>
+            </button>
+          </div>
+
+          <!-- Fase 2: Tarjeta de Loki reclutado + dedicatoria -->
+          <section id="loki-reward-card" class="loki-reward-card" aria-live="polite" hidden>
+            <div class="loki-reward-card__inner">
+              <div class="loki-reward-card__bar" aria-hidden="true">
+                <span class="loki-reward-card__tag">EXPEDIENTE S.H.I.E.L.D. // ASGARD</span>
+                <span class="loki-reward-card__status">ALIADO #2</span>
+              </div>
+              <h3 id="loki-prize-title" class="loki-reward-card__title">👑 «CARGADO CON UN PROPÓSITO GLORIOSO» 👑</h3>
+              <p id="loki-message" class="loki-reward-card__message"></p>
+
+              <div id="loki-whatsapp-wrap" class="loki-reward-card__wa-wrap" hidden>
+                <a id="loki-whatsapp-btn" class="loki-reward-card__wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+                  <span>Reportar reclutamiento por WhatsApp 💚👑</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7"></path>
+                    <path d="M8 7h9v9"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <div id="loki-link-wrap" class="loki-card__actions" hidden>
+            <a id="loki-link" class="loki-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="loki-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="loki-card__footer">
+          <span class="loki-card__stamp" aria-hidden="true">ASGARD · S.H.I.E.L.D. ✦ DÍA 15</span>
+          <button id="loki-done" class="loki-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "Reescribir la Realidad — WandaVision" (tipoVista: "wanda") -->
+    <div id="wanda-stage" class="wanda-stage" hidden>
+      <!-- Fase 0: Intro de personaje — Tiara/corona icónica de la Bruja Escarlata -->
+      <article id="wanda-intro-card" class="wanda-intro-card" tabindex="-1">
+        <div class="wanda-card__ribbon" aria-hidden="true"></div>
+        <div class="wanda-intro-card__hexgrid" aria-hidden="true"></div>
+
+        <div class="wanda-intro-card__header">
+          <span id="wanda-intro-day-label" class="wanda-card__day">Día 16 · 16 de diciembre</span>
+          <button id="wanda-intro-close" class="wanda-card__close" type="button" aria-label="Cerrar archivo de Bruja Escarlata">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="wanda-intro-card__body">
+          <p class="wanda-intro-card__kicker">
+            <span class="wanda-intro-card__dot" aria-hidden="true"></span>
+            <span>ARCHIVO S.W.O.R.D. • OBJETIVO #3</span>
+          </p>
+
+          <!-- Ilustración SVG de la tiara/corona icónica de la Bruja Escarlata + energía roja pulsante -->
+          <div class="wanda-tiara-wrap" aria-hidden="true">
+            <div class="wanda-tiara-aura"></div>
+            <div class="wanda-tiara-smoke"></div>
+            <div class="wanda-tiara-ring"></div>
+            <svg class="wanda-tiara-svg" viewBox="0 0 240 220" fill="none">
+              <defs>
+                <linearGradient id="wandaScarletGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+                  <stop offset="0%" stop-color="#FCA5A5"/>
+                  <stop offset="32%" stop-color="#EF4444"/>
+                  <stop offset="72%" stop-color="#DC2626"/>
+                  <stop offset="100%" stop-color="#7F1D1D"/>
+                </linearGradient>
+                <linearGradient id="wandaDarkCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#991B1B"/>
+                  <stop offset="100%" stop-color="#450A0A"/>
+                </linearGradient>
+                <radialGradient id="wandaChaosGlow" cx="50%" cy="52%" r="50%">
+                  <stop offset="0%" stop-color="#EF4444" stop-opacity="0.52"/>
+                  <stop offset="56%" stop-color="#BE185D" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#0A0507" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Halo de energía del Caos y hexágono místico -->
+              <circle cx="120" cy="112" r="94" fill="url(#wandaChaosGlow)"/>
+              <polygon points="120,20 198,65 198,155 120,200 42,155 42,65" stroke="#EF4444" stroke-opacity="0.48" stroke-width="1.4" fill="none"/>
+
+              <!-- Humo/volutas de Magia del Caos rodeando la tiara -->
+              <path d="M36 142 C48 118, 64 114, 78 124 C56 132, 48 148, 56 164" stroke="#EF4444" stroke-opacity="0.72" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M204 142 C192 118, 176 114, 162 124 C184 132, 192 148, 184 164" stroke="#EF4444" stroke-opacity="0.72" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M62 60 C82 44, 98 48, 108 62" stroke="#F43F5E" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M178 60 C158 44, 142 48, 132 62" stroke="#F43F5E" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/>
+
+              <!-- Silueta sombreada del rostro bajo la tiara -->
+              <path d="M74 118 C74 96, 94 82, 120 82 C146 82, 166 96, 166 118 L158 172 L120 192 L82 172 Z" fill="#120609" stroke="#DC2626" stroke-opacity="0.38" stroke-width="1.3"/>
+
+              <!-- Tiara / corona icónica en M de la Bruja Escarlata -->
+              <path
+                d="M52 134
+                   L64 82
+                   L74 34
+                   L94 86
+                   L120 68
+                   L146 86
+                   L166 34
+                   L176 82
+                   L188 134
+                   L174 152
+                   L164 114
+                   L146 112
+                   L120 130
+                   L94 112
+                   L76 114
+                   L66 152 Z"
+                fill="url(#wandaScarletGrad)"
+                stroke="#FFE4E6"
+                stroke-opacity="0.62"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <!-- Facetas esculpidas internas de la tiara -->
+              <path d="M74 34 L82 104 L120 124 L158 104 L166 34" stroke="#7F1D1D" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+              <polygon points="120,76 129,98 120,122 111,98" fill="url(#wandaDarkCrimson)" stroke="#FCA5A5" stroke-width="1.2"/>
+              <polygon points="120,86 124,98 120,110 116,98" fill="#EF4444"/>
+
+              <!-- Ojos brillando con Magia del Caos (#EF4444 / #FFE4E6) -->
+              <g class="wanda-tiara__eyes">
+                <path d="M90 140 Q102 134 112 141 Q102 146 90 140 Z" fill="#EF4444"/>
+                <path d="M150 140 Q138 134 128 141 Q138 146 150 140 Z" fill="#EF4444"/>
+                <ellipse cx="101" cy="140" rx="4.5" ry="2" fill="#FFE4E6"/>
+                <ellipse cx="139" cy="140" rx="4.5" ry="2" fill="#FFE4E6"/>
+              </g>
+
+              <!-- Orbes flotantes de energía escarlata -->
+              <circle cx="48" cy="96" r="3.2" fill="#EF4444"/>
+              <circle cx="192" cy="96" r="3.2" fill="#EF4444"/>
+              <circle cx="120" cy="40" r="2.8" fill="#FCA5A5"/>
+            </svg>
+          </div>
+
+          <h2 id="wanda-intro-title" class="wanda-intro-card__title">BRUJA ESCARLATA</h2>
+
+          <div class="wanda-intro-card__mission">
+            <p class="wanda-intro-card__mission-text">
+              ⚠️ Doctor Doom distorsionó la realidad dentro del Hex. Canaliza la Magia del Caos para restaurar el color y reclutar a Wanda.
+            </p>
+          </div>
+
+          <button id="wanda-start-btn" class="wanda-start-btn" type="button">
+            ✨ ENTRAR AL HEX
+          </button>
+        </div>
+      </article>
+
+      <!-- Fases 1 y 2: Minijuego "Reescribir la Realidad" (3 eras TV Retro) -> Clímax + Dedicatoria -->
+      <article id="wanda-card" class="wanda-card" tabindex="-1" hidden>
+        <div class="wanda-card__ribbon" aria-hidden="true"></div>
+        <div id="wanda-confetti" class="wanda-confetti" aria-hidden="true"></div>
+
+        <div class="wanda-card__header">
+          <div class="wanda-card__meta">
+            <span id="wanda-day-label" class="wanda-card__day">Día 16 · 16 de diciembre</span>
+            <span id="wanda-special-pill" class="wanda-card__special" hidden>✦ Día especial</span>
+            <span id="wanda-type-badge" class="wanda-card__type">Interactivo</span>
+          </div>
+
+          <button id="wanda-close" class="wanda-card__close" type="button" aria-label="Cerrar realidad escarlata">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="wanda-card__scroll">
+          <div class="wanda-heading">
+            <h2 id="wanda-title" class="wanda-heading__title">Realidad Escarlata — Wanda</h2>
+
+            <!-- Barra de progreso de Eras (ERA 1 / 3 -> ERA 3 / 3) -->
+            <div class="wanda-era-panel">
+              <div class="wanda-era-panel__top">
+                <span id="wanda-era-badge" class="wanda-era-badge" aria-live="polite">ERA 1 / 3</span>
+                <div class="wanda-era-pips" aria-hidden="true">
+                  <span id="wanda-pip-1" class="wanda-era-pip is-current"></span>
+                  <span id="wanda-pip-2" class="wanda-era-pip"></span>
+                  <span id="wanda-pip-3" class="wanda-era-pip"></span>
+                </div>
+                <span id="wanda-era-pct" class="wanda-era-pct">0%</span>
+              </div>
+              <div class="wanda-era-track" aria-hidden="true">
+                <div id="wanda-era-fill" class="wanda-era-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Encabezado iluminado al reclutar a la Bruja Escarlata (Fase 2) -->
+          <div id="wanda-recruited-header" class="wanda-recruited-header" hidden>
+            <svg class="wanda-crown-mini-svg" viewBox="0 0 140 84" fill="none" aria-hidden="true">
+              <path
+                d="M16 70 L28 32 L38 6 L54 40 L70 28 L86 40 L102 6 L112 32 L124 70 L114 78 L106 54 L90 52 L70 66 L50 52 L34 54 L26 78 Z"
+                fill="url(#wandaScarletGrad)"
+                stroke="#FFE4E6"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <polygon points="70,34 76,46 70,58 64,46" fill="#EF4444" stroke="#FFE4E6" stroke-width="1"/>
+            </svg>
+            <div id="wanda-recruited-badge" class="wanda-recruited-badge">
+              ✨ MAGIA DEL CAOS — BRUJA ESCARLATA RECLUTADA ✨
+            </div>
+          </div>
+
+          <!-- Televisión retro estilizada en el centro con pantalla interactiva -->
+          <div id="wanda-tv" class="wanda-tv" data-era="1">
+            <!-- Antenas retro (orejas de conejo) -->
+            <div class="wanda-tv__antennas" aria-hidden="true">
+              <span class="wanda-tv__antenna wanda-tv__antenna--left"></span>
+              <span class="wanda-tv__antenna wanda-tv__antenna--right"></span>
+              <span class="wanda-tv__antenna-base"></span>
+            </div>
+
+            <div class="wanda-tv__cabinet">
+              <!-- Pantalla CRT interactiva -->
+              <div id="wanda-tv-screen" class="wanda-tv__screen">
+                <!-- Fondo temático según la era -->
+                <div class="wanda-tv__era-bg" aria-hidden="true"></div>
+                <div class="wanda-tv__static" aria-hidden="true"></div>
+                <div class="wanda-tv__scanlines" aria-hidden="true"></div>
+
+                <!-- Overlay VHS (visible en Era 2) -->
+                <div class="wanda-tv__vhs-hud" aria-hidden="true">
+                  <span>PLAY ▶</span>
+                  <span>SP · 1986</span>
+                </div>
+
+                <!-- Símbolo central del Hex y orbe de Magia del Caos -->
+                <div class="wanda-tv__center" aria-hidden="true">
+                  <svg class="wanda-tv__hex-svg" viewBox="0 0 120 120" fill="none">
+                    <polygon points="60,8 106,34 106,86 60,112 14,86 14,34" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+                    <polygon points="60,20 96,40 96,80 60,100 24,80 24,40" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+                  </svg>
+                  <div id="wanda-chaos-orb" class="wanda-chaos-orb"></div>
+                </div>
+
+                <!-- Ondas y chispas de magia roja desde el centro -->
+                <div id="wanda-magic-sparks" class="wanda-magic-sparks" aria-hidden="true"></div>
+
+                <!-- Etiqueta de Era en pantalla -->
+                <div id="wanda-era-label" class="wanda-tv__era-label" aria-live="polite">
+                  1950s • B&amp;N — Realidad alterada
+                </div>
+
+                <!-- Destello carmesí/neón en transiciones y explosión final -->
+                <div id="wanda-tv-flash" class="wanda-tv__flash" aria-hidden="true"></div>
+              </div>
+
+              <!-- Panel lateral retro de la tele (perillas + bocina) -->
+              <div class="wanda-tv__controls" aria-hidden="true">
+                <span class="wanda-tv__dial"></span>
+                <span class="wanda-tv__dial"></span>
+                <span class="wanda-tv__led"></span>
+                <div class="wanda-tv__speaker">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zona táctil grande (mantener presionado O toques rápidos repetidos) -->
+          <div id="wanda-channel-wrap" class="wanda-channel-wrap">
+            <button id="wanda-channel-btn" class="wanda-channel-btn" type="button" aria-label="Mantén presionado o toca rápido para canalizar Magia del Caos">
+              <span class="wanda-channel-btn__pulse" aria-hidden="true"></span>
+              <span id="wanda-channel-text" class="wanda-channel-btn__text">MANTÉN PRESIONADO PARA CANALIZAR MAGIA 🔴</span>
+              <span class="wanda-channel-btn__sub">o da toques rápidos repetidos ✨</span>
+            </button>
+            <p id="wanda-guide" class="wanda-guide" aria-live="polite">Canaliza energía roja para devolver el color a la realidad ✨</p>
+          </div>
+
+          <!-- Fase 2: Tarjeta de Bruja Escarlata reclutada + dedicatoria -->
+          <section id="wanda-reward-card" class="wanda-reward-card" aria-live="polite" hidden>
+            <div class="wanda-reward-card__inner">
+              <div class="wanda-reward-card__bar" aria-hidden="true">
+                <span class="wanda-reward-card__tag">EXPEDIENTE S.W.O.R.D. // WESTVIEW</span>
+                <span class="wanda-reward-card__status">ALIADA #3</span>
+              </div>
+              <h3 id="wanda-prize-title" class="wanda-reward-card__title">🔴 «TÚ ERES MI REALIDAD FAVORITA» 🔴</h3>
+              <p id="wanda-message" class="wanda-reward-card__message"></p>
+
+              <div id="wanda-whatsapp-wrap" class="wanda-reward-card__wa-wrap" hidden>
+                <a id="wanda-whatsapp-btn" class="wanda-reward-card__wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+                  <span>Reportar reclutamiento por WhatsApp 🔴✨</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7"></path>
+                    <path d="M8 7h9v9"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <div id="wanda-link-wrap" class="wanda-card__actions" hidden>
+            <a id="wanda-link" class="wanda-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="wanda-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="wanda-card__footer">
+          <span class="wanda-card__stamp" aria-hidden="true">WESTVIEW · S.W.O.R.D. ✦ DÍA 16</span>
+          <button id="wanda-done" class="wanda-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "Infiltración en el Firewall de Doom — Ant-Man" (tipoVista: "antman") -->
+    <div id="antman-stage" class="antman-stage" hidden>
+      <!-- Fase 0: Intro de personaje — Casco metálico de Ant-Man -->
+      <article id="antman-intro-card" class="antman-intro-card" tabindex="-1">
+        <div class="antman-card__ribbon" aria-hidden="true"></div>
+        <div class="antman-intro-card__grid" aria-hidden="true"></div>
+
+        <div class="antman-intro-card__header">
+          <span id="antman-intro-day-label" class="antman-card__day">Día 17 · 17 de diciembre</span>
+          <button id="antman-intro-close" class="antman-card__close" type="button" aria-label="Cerrar archivo de Ant-Man">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="antman-intro-card__body">
+          <p class="antman-intro-card__kicker">
+            <span class="antman-intro-card__dot" aria-hidden="true"></span>
+            <span>ARCHIVO PYM • OBJETIVO #4</span>
+          </p>
+
+          <!-- Ilustración SVG del casco de Ant-Man (plata #CBD5E1, negro #1E293B y visor rojo brillante #EF4444) -->
+          <div class="antman-helmet-wrap" aria-hidden="true">
+            <div class="antman-helmet-aura"></div>
+            <div class="antman-helmet-ring"></div>
+            <svg class="antman-helmet-svg" viewBox="0 0 240 240" fill="none">
+              <defs>
+                <linearGradient id="antSilverGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+                  <stop offset="0%" stop-color="#F8FAFC"/>
+                  <stop offset="44%" stop-color="#CBD5E1"/>
+                  <stop offset="82%" stop-color="#64748B"/>
+                  <stop offset="100%" stop-color="#334155"/>
+                </linearGradient>
+                <linearGradient id="antDarkMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#334155"/>
+                  <stop offset="55%" stop-color="#1E293B"/>
+                  <stop offset="100%" stop-color="#0B1120"/>
+                </linearGradient>
+                <linearGradient id="antRedVisor" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FCA5A5"/>
+                  <stop offset="40%" stop-color="#EF4444"/>
+                  <stop offset="100%" stop-color="#991B1B"/>
+                </linearGradient>
+                <radialGradient id="antQuantumHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+                  <stop offset="55%" stop-color="#EF4444" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#080A10" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Halo cuántico rojo + azul -->
+              <circle cx="120" cy="122" r="98" fill="url(#antQuantumHalo)"/>
+
+              <!-- Partículas Pym rojas y azules alrededor del casco -->
+              <circle cx="38" cy="76" r="4" fill="#EF4444"/>
+              <circle cx="202" cy="78" r="4" fill="#38BDF8"/>
+              <circle cx="44" cy="168" r="3.4" fill="#38BDF8"/>
+              <circle cx="196" cy="166" r="3.4" fill="#EF4444"/>
+              <circle cx="120" cy="22" r="3" fill="#38BDF8"/>
+
+              <!-- Antenas cibernéticas laterales (comunicación con hormigas) -->
+              <path d="M72 80 L54 44 L44 36" stroke="url(#antSilverGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M168 80 L186 44 L196 36" stroke="url(#antSilverGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="44" cy="36" r="4.2" fill="#EF4444" stroke="#F8FAFC" stroke-width="1"/>
+              <circle cx="196" cy="36" r="4.2" fill="#38BDF8" stroke="#F8FAFC" stroke-width="1"/>
+
+              <!-- Cúpula principal plateada del casco de Ant-Man -->
+              <path
+                d="M66 112
+                   C66 66, 88 42, 120 42
+                   C152 42, 174 66, 174 112
+                   L170 164
+                   L144 198
+                   L120 206
+                   L96 198
+                   L70 164 Z"
+                fill="url(#antSilverGrad)"
+                stroke="#F8FAFC"
+                stroke-opacity="0.58"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+
+              <!-- Placas laterales negras de armadura (#1E293B) -->
+              <path d="M66 112 L84 106 L88 158 L70 164 Z" fill="url(#antDarkMetal)"/>
+              <path d="M174 112 L156 106 L152 158 L170 164 Z" fill="url(#antDarkMetal)"/>
+
+              <!-- Cresta central mecánica + acento rojo Pym -->
+              <path d="M108 44 L132 44 L128 106 L112 106 Z" fill="url(#antDarkMetal)" stroke="#CBD5E1" stroke-width="1.2"/>
+              <path d="M116 52 L124 52 L122 98 L118 98 Z" fill="#EF4444"/>
+
+              <!-- Visor / ojos rojos brillantes de Ant-Man (#EF4444) -->
+              <g class="antman-helmet__visor">
+                <path
+                  d="M78 112
+                     L112 118
+                     L112 138
+                     L82 135
+                     C77 132, 75 120, 78 112 Z"
+                  fill="url(#antRedVisor)"
+                  stroke="#FFE4E6"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M162 112
+                     L128 118
+                     L128 138
+                     L158 135
+                     C163 132, 165 120, 162 112 Z"
+                  fill="url(#antRedVisor)"
+                  stroke="#FFE4E6"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+                <!-- Reflejos en los lentes rojos -->
+                <path d="M84 117 L105 121 L103 125 L83 122 Z" fill="#FFFFFF" fill-opacity="0.45"/>
+                <path d="M156 117 L135 121 L137 125 L157 122 Z" fill="#FFFFFF" fill-opacity="0.45"/>
+              </g>
+
+              <!-- Respirador central icónico con mandíbulas metálicas -->
+              <path d="M98 148 L142 148 L148 184 L120 198 L92 184 Z" fill="url(#antDarkMetal)" stroke="#CBD5E1" stroke-width="1.5" stroke-linejoin="round"/>
+              <rect x="108" y="156" width="24" height="24" rx="5" fill="#0F172A" stroke="#94A3B8" stroke-width="1.3"/>
+              <line x1="112" y1="163" x2="128" y2="163" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+              <line x1="112" y1="169" x2="128" y2="169" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+              <line x1="112" y1="175" x2="128" y2="175" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+              <!-- Tubos mandibulares laterales -->
+              <path d="M74 162 L94 168 L92 178 L78 172 Z" fill="url(#antSilverGrad)"/>
+              <path d="M166 162 L146 168 L148 178 L162 172 Z" fill="url(#antSilverGrad)"/>
+            </svg>
+          </div>
+
+          <h2 id="antman-intro-title" class="antman-intro-card__title">ANT-MAN</h2>
+
+          <div class="antman-intro-card__mission">
+            <p class="antman-intro-card__mission-text">
+              ⚠️ El firewall de Doctor Doom bloquea el paso. Usa los discos Pym para encogerte bajo los láseres y agrandarte para destrozar los muros blindados.
+            </p>
+          </div>
+
+          <button id="antman-start-btn" class="antman-start-btn" type="button">
+            🐜 INICIAR INFILTRACIÓN
+          </button>
+        </div>
+      </article>
+
+      <!-- Fases 1 y 2: Minijuego Arcade HTML5 Canvas (60fps) -> Victoria + Dedicatoria -->
+      <article id="antman-card" class="antman-card" tabindex="-1" hidden>
+        <div class="antman-card__ribbon" aria-hidden="true"></div>
+        <div id="antman-confetti" class="antman-confetti" aria-hidden="true"></div>
+
+        <div class="antman-card__header">
+          <div class="antman-card__meta">
+            <span id="antman-day-label" class="antman-card__day">Día 17 · 17 de diciembre</span>
+            <span id="antman-special-pill" class="antman-card__special" hidden>✦ Día especial</span>
+            <span id="antman-type-badge" class="antman-card__type">Interactivo</span>
+          </div>
+
+          <button id="antman-close" class="antman-card__close" type="button" aria-label="Cerrar infiltración cuántica">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="antman-card__scroll">
+          <div class="antman-heading">
+            <h2 id="antman-title" class="antman-heading__title">Infiltración Cuántica — Ant-Man</h2>
+
+            <!-- HUD superior: OBSTÁCULOS: 0 / 10 + Estado de tamaño + 3 vidas -->
+            <div class="antman-hud">
+              <span id="antman-obstacles-label" class="antman-hud__score" aria-live="polite">OBSTÁCULOS: 0 / 10</span>
+              <span id="antman-size-pill" class="antman-hud__size" data-size="normal">NORMAL</span>
+              <span id="antman-lives" class="antman-hud__lives" aria-live="polite" aria-label="3 vidas restantes">❤️❤️❤️</span>
+            </div>
+          </div>
+
+          <!-- Escena Arcade HTML5 Canvas 60fps -->
+          <div id="antman-arena" class="antman-arena">
+            <canvas id="antman-canvas" class="antman-canvas" width="440" height="236" aria-label="Pasillo del firewall de Doctor Doom con Ant-Man"></canvas>
+
+            <!-- Overlay de reintento rápido si llega a 0 vidas -->
+            <div id="antman-gameover-overlay" class="antman-gameover" hidden>
+              <p class="antman-gameover__title">⚠️ FIREWALL DE DOOM ACTIVADO</p>
+              <p class="antman-gameover__sub">Te quedaste sin escudos Pym. ¡Inténtalo de nuevo, tú puedes!</p>
+              <button id="antman-retry-btn" class="antman-retry-btn" type="button">
+                🔄 REINTENTAR INFILTRACIÓN
+              </button>
+            </div>
+          </div>
+
+          <!-- Controles táctiles grandes para pulgares (touch-action: none) -->
+          <div id="antman-controls" class="antman-controls">
+            <div class="antman-controls__row">
+              <button id="antman-shrink-btn" class="antman-ctrl-btn antman-ctrl-btn--shrink" type="button" aria-label="Encoger a modo Hormiga">
+                <span class="antman-ctrl-btn__main">🔴 ENCOGER</span>
+                <span class="antman-ctrl-btn__sub">(Hormiga)</span>
+              </button>
+              <button id="antman-grow-btn" class="antman-ctrl-btn antman-ctrl-btn--grow" type="button" aria-label="Agrandar a modo Giant-Man">
+                <span class="antman-ctrl-btn__main">🔵 AGRANDAR</span>
+                <span class="antman-ctrl-btn__sub">(Giant-Man)</span>
+              </button>
+            </div>
+            <p id="antman-guide" class="antman-guide" aria-live="polite">⬇️ Encógete bajo los láseres verdes · ⬆️ Agrándate para romper los muros</p>
+          </div>
+
+          <!-- Sello brillante al superar los 10 obstáculos (Fase 2) -->
+          <div id="antman-recruited-badge" class="antman-recruited-badge" hidden>
+            🐜 PARTÍCULAS PYM — ANT-MAN RECLUTADO 🔵🔴
+          </div>
+
+          <!-- Tarjeta de Ant-Man reclutado + dedicatoria -->
+          <section id="antman-reward-card" class="antman-reward-card" aria-live="polite" hidden>
+            <div class="antman-reward-card__inner">
+              <div class="antman-reward-card__bar" aria-hidden="true">
+                <span class="antman-reward-card__tag">PYM TECHNOLOGIES // FIREWALL ROTO</span>
+                <span class="antman-reward-card__status">ALIADO #4</span>
+              </div>
+              <h3 id="antman-prize-title" class="antman-reward-card__title">🐜 «UN PEQUEÑO MOMENTO PARA TODA LA VIDA» 🔵🔴</h3>
+              <p id="antman-message" class="antman-reward-card__message"></p>
+
+              <div id="antman-whatsapp-wrap" class="antman-reward-card__wa-wrap" hidden>
+                <a id="antman-whatsapp-btn" class="antman-reward-card__wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+                  <span>Reportar reclutamiento por WhatsApp 🐜🔵🔴</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7"></path>
+                    <path d="M8 7h9v9"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <div id="antman-link-wrap" class="antman-card__actions" hidden>
+            <a id="antman-link" class="antman-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="antman-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="antman-card__footer">
+          <span class="antman-card__stamp" aria-hidden="true">PYM LABS · REINO CUÁNTICO ✦ DÍA 17</span>
+          <button id="antman-done" class="antman-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "Defensa de Nueva York — Spider-Man" (tipoVista: "spiderman") -->
+    <div id="spidey-stage" class="spidey-stage" hidden>
+      <!-- Fase 0: Intro de personaje — Máscara icónica de Spider-Man + Sentido Arácnido -->
+      <article id="spidey-intro-card" class="spidey-intro-card" tabindex="-1">
+        <div class="spidey-card__ribbon" aria-hidden="true"></div>
+        <div class="spidey-intro-card__grid" aria-hidden="true"></div>
+
+        <div class="spidey-intro-card__header">
+          <span id="spidey-intro-day-label" class="spidey-card__day">Día 18 · 18 de diciembre</span>
+          <button id="spidey-intro-close" class="spidey-card__close" type="button" aria-label="Cerrar archivo de Spider-Man">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="spidey-intro-card__body">
+          <p class="spidey-intro-card__kicker">
+            <span class="spidey-intro-card__dot" aria-hidden="true"></span>
+            <span>ARCHIVO S.H.I.E.L.D. • OBJETIVO #5</span>
+          </p>
+
+          <!-- Ilustración SVG de la máscara icónica de Spider-Man (#DC2626 + telarañas negras + ojos blancos con borde negro) -->
+          <div class="spidey-mask-wrap" aria-hidden="true">
+            <div class="spidey-mask-aura"></div>
+            <svg class="spidey-mask-svg" viewBox="0 0 240 240" fill="none">
+              <defs>
+                <radialGradient id="spideyMaskRed" cx="45%" cy="38%" r="64%">
+                  <stop offset="0%" stop-color="#EF4444"/>
+                  <stop offset="56%" stop-color="#DC2626"/>
+                  <stop offset="100%" stop-color="#991B1B"/>
+                </radialGradient>
+                <radialGradient id="spideySenseGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#EF4444" stop-opacity="0.34"/>
+                  <stop offset="58%" stop-color="#2563EB" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#070B14" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <circle cx="120" cy="122" r="98" fill="url(#spideySenseGlow)"/>
+
+              <!-- Rayos zig-zag del Sentido Arácnido rodeando la máscara -->
+              <g class="spidey-sense-zigs" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20,90 36,80 30,96 46,88" stroke="#EF4444" stroke-width="3.2"/>
+                <polyline points="30,48 48,48 40,62 56,64" stroke="#F8FAFC" stroke-width="2.6"/>
+                <polyline points="220,90 204,80 210,96 194,88" stroke="#EF4444" stroke-width="3.2"/>
+                <polyline points="210,48 192,48 200,62 184,64" stroke="#F8FAFC" stroke-width="2.6"/>
+                <polyline points="88,16 96,30 86,32 96,44" stroke="#FACC15" stroke-width="2.6"/>
+                <polyline points="152,16 144,30 154,32 144,44" stroke="#FACC15" stroke-width="2.6"/>
+              </g>
+
+              <!-- Cabeza / máscara roja icónica de Spider-Man -->
+              <path
+                d="M120 42
+                   C160 42, 182 72, 180 120
+                   C178 164, 152 200, 120 206
+                   C88 200, 62 164, 60 120
+                   C58 72, 80 42, 120 42 Z"
+                fill="url(#spideyMaskRed)"
+                stroke="#090D16"
+                stroke-width="3.2"
+              />
+
+              <!-- Líneas negras de telaraña en la máscara -->
+              <g stroke="#090D16" stroke-opacity="0.82" stroke-width="1.6" fill="none">
+                <!-- Radios saliendo del centro de la nariz -->
+                <line x1="120" y1="126" x2="120" y2="42"/>
+                <line x1="120" y1="126" x2="120" y2="206"/>
+                <line x1="120" y1="126" x2="80" y2="54"/>
+                <line x1="120" y1="126" x2="160" y2="54"/>
+                <line x1="120" y1="126" x2="60" y2="108"/>
+                <line x1="120" y1="126" x2="180" y2="108"/>
+                <line x1="120" y1="126" x2="66" y2="158"/>
+                <line x1="120" y1="126" x2="174" y2="158"/>
+                <line x1="120" y1="126" x2="90" y2="192"/>
+                <line x1="120" y1="126" x2="150" y2="192"/>
+                <!-- Anillos concéntricos de telaraña -->
+                <ellipse cx="120" cy="126" rx="22" ry="26"/>
+                <ellipse cx="120" cy="126" rx="44" ry="52"/>
+                <path d="M62 104 Q120 62 178 104"/>
+                <path d="M68 156 Q120 190 172 156"/>
+              </g>
+
+              <!-- Ojos grandes blancos icónicos con borde negro grueso -->
+              <g class="spidey-mask__eyes">
+                <path
+                  d="M72 108
+                     C82 104, 102 114, 112 134
+                     C98 144, 78 142, 70 128
+                     C67 121, 68 112, 72 108 Z"
+                  fill="#F8FAFC"
+                  stroke="#090D16"
+                  stroke-width="6.2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M168 108
+                     C158 104, 138 114, 128 134
+                     C142 144, 162 142, 170 128
+                     C173 121, 172 112, 168 108 Z"
+                  fill="#F8FAFC"
+                  stroke="#090D16"
+                  stroke-width="6.2"
+                  stroke-linejoin="round"
+                />
+                <!-- Reflejo sutil celeste en los lentes -->
+                <path d="M77 115 C84 114, 94 118, 102 128" stroke="#DBEAFE" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M163 115 C156 114, 146 118, 138 128" stroke="#DBEAFE" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+
+          <h2 id="spidey-intro-title" class="spidey-intro-card__title">SPIDER-MAN</h2>
+
+          <div class="spidey-intro-card__mission">
+            <p class="spidey-intro-card__mission-text">
+              ⚠️ Drones de Doctor Doom están atacando Nueva York bajo la lluvia. Toca cada drone para disparar tus telarañas y derribarlos antes de que disparen.
+            </p>
+          </div>
+
+          <button id="spidey-start-btn" class="spidey-start-btn" type="button">
+            🕸️ DEFENDER NUEVA YORK
+          </button>
+        </div>
+      </article>
+
+      <!-- Fases 1 y 2: Minijuego Arcade HTML5 Canvas ("Defensa de Nueva York", 60fps) -> Victoria + Dedicatoria -->
+      <article id="spidey-card" class="spidey-card" tabindex="-1" hidden>
+        <div class="spidey-card__ribbon" aria-hidden="true"></div>
+        <div id="spidey-confetti" class="spidey-confetti" aria-hidden="true"></div>
+
+        <div class="spidey-card__header">
+          <div class="spidey-card__meta">
+            <span id="spidey-day-label" class="spidey-card__day">Día 18 · 18 de diciembre</span>
+            <span id="spidey-special-pill" class="spidey-card__special" hidden>✦ Día especial</span>
+            <span id="spidey-type-badge" class="spidey-card__type">Interactivo</span>
+          </div>
+
+          <button id="spidey-close" class="spidey-card__close" type="button" aria-label="Cerrar defensa de Nueva York">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="spidey-card__scroll">
+          <div class="spidey-heading">
+            <h2 id="spidey-title" class="spidey-heading__title">Defensa de Nueva York — Spider-Man</h2>
+
+            <!-- HUD superior: DRONES: 0 / 12 + COMBO x1 + 3 vidas -->
+            <div class="spidey-hud">
+              <span id="spidey-drones-label" class="spidey-hud__score" aria-live="polite">DRONES: 0 / 12</span>
+              <span id="spidey-combo-pill" class="spidey-hud__combo">COMBO x1</span>
+              <span id="spidey-lives" class="spidey-hud__lives" aria-live="polite" aria-label="3 vidas restantes">❤️❤️❤️</span>
+            </div>
+          </div>
+
+          <!-- Escena Arcade HTML5 Canvas 60fps (100% táctil con touch-action: none) -->
+          <div id="spidey-arena" class="spidey-arena">
+            <canvas id="spidey-canvas" class="spidey-canvas" width="440" height="320" aria-label="Cielo nocturno lluvioso de Nueva York con drones de Doctor Doom"></canvas>
+
+            <!-- Overlay de reintento rápido dentro del mismo canvas si llega a 0 vidas -->
+            <div id="spidey-gameover-overlay" class="spidey-gameover" hidden>
+              <p class="spidey-gameover__title">⚠️ DRONES DE DOOM AVANZARON</p>
+              <p class="spidey-gameover__sub">Recarga tus lanzarredes y protege Nueva York 🕸️</p>
+              <button id="spidey-retry-btn" class="spidey-retry-btn" type="button">
+                🔄 REINTENTAR DEFENSA
+              </button>
+            </div>
+          </div>
+
+          <p id="spidey-guide" class="spidey-guide" aria-live="polite">
+            Toca cada drone verde de Doom para disparar tu telaraña antes de que dispare 🕸️
+          </p>
+
+          <!-- Sello brillante al derribar los 12 drones (Fase 2) -->
+          <div id="spidey-recruited-badge" class="spidey-recruited-badge" hidden>
+            🕸️ TU AMIGABLE VECINO — SPIDER-MAN RECLUTADO ☔
+          </div>
+
+          <!-- Tarjeta de Spider-Man reclutado + dedicatoria -->
+          <section id="spidey-reward-card" class="spidey-reward-card" aria-live="polite" hidden>
+            <div class="spidey-reward-card__inner">
+              <div class="spidey-reward-card__bar" aria-hidden="true">
+                <span class="spidey-reward-card__tag">EXPEDIENTE S.H.I.E.L.D. // NUEVA YORK</span>
+                <span class="spidey-reward-card__status">EQUIPO 5/5</span>
+              </div>
+              <h3 id="spidey-prize-title" class="spidey-reward-card__title">🕸️ «BAJO MI PARAGUAS SIEMPRE» ☔❤️</h3>
+              <p id="spidey-message" class="spidey-reward-card__message"></p>
+
+              <div id="spidey-whatsapp-wrap" class="spidey-reward-card__wa-wrap" hidden>
+                <a id="spidey-whatsapp-btn" class="spidey-reward-card__wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+                  <span>Reportar equipo completo por WhatsApp 🕸️☔</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7"></path>
+                    <path d="M8 7h9v9"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <div id="spidey-link-wrap" class="spidey-card__actions" hidden>
+            <a id="spidey-link" class="spidey-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="spidey-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="spidey-card__footer">
+          <span class="spidey-card__stamp" aria-hidden="true">NUEVA YORK · S.H.I.E.L.D. ✦ DÍA 18</span>
+          <button id="spidey-done" class="spidey-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "Romper el Escudo de Latveria — Thor" (tipoVista: "thor") -->
+    <div id="thor-stage" class="thor-stage" hidden>
+      <!-- Fase 0: Intro de personaje — Mjolnir / Stormbreaker con rayos azules -->
+      <article id="thor-intro-card" class="thor-intro-card" tabindex="-1">
+        <div class="thor-card__ribbon" aria-hidden="true"></div>
+        <div class="thor-intro-card__grid" aria-hidden="true"></div>
+
+        <div class="thor-intro-card__header">
+          <span id="thor-intro-day-label" class="thor-card__day">Día 19 · 19 de diciembre</span>
+          <button id="thor-intro-close" class="thor-card__close" type="button" aria-label="Cerrar refuerzo asgardiano">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="thor-intro-card__body">
+          <p class="thor-intro-card__kicker">
+            <span class="thor-intro-card__dot" aria-hidden="true"></span>
+            <span>REFUERZO ASGARDIANO • PREVIA DÍA 20</span>
+          </p>
+
+          <!-- Ilustración SVG estilizada de Mjolnir & Stormbreaker brillando con rayos azules -->
+          <div class="thor-weapon-wrap" aria-hidden="true">
+            <div class="thor-weapon-aura"></div>
+            <svg class="thor-weapon-svg" viewBox="0 0 240 240" fill="none">
+              <defs>
+                <linearGradient id="thorSilverCard" x1="12%" y1="8%" x2="88%" y2="92%">
+                  <stop offset="0%" stop-color="#F8FAFC"/>
+                  <stop offset="38%" stop-color="#CBD5E1"/>
+                  <stop offset="72%" stop-color="#64748B"/>
+                  <stop offset="100%" stop-color="#1E293B"/>
+                </linearGradient>
+                <linearGradient id="thorLeatherCard" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7C2D12"/>
+                  <stop offset="50%" stop-color="#B45309"/>
+                  <stop offset="100%" stop-color="#451A03"/>
+                </linearGradient>
+                <radialGradient id="thorWeaponGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.46"/>
+                  <stop offset="55%" stop-color="#0284C7" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#050B16" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <circle cx="120" cy="120" r="98" fill="url(#thorWeaponGlow)"/>
+
+              <!-- Rayos azules animados -->
+              <g class="thor-bolts" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20,96 42,84 36,100 58,90" stroke="#38BDF8" stroke-width="3.2"/>
+                <polyline points="220,96 198,84 204,100 182,90" stroke="#38BDF8" stroke-width="3.2"/>
+                <polyline points="38,44 62,56 54,68 76,78" stroke="#7DD3FC" stroke-width="2.6"/>
+                <polyline points="202,44 178,56 186,68 164,78" stroke="#7DD3FC" stroke-width="2.6"/>
+                <polyline points="120,14 112,30 124,36 116,52" stroke="#F8FAFC" stroke-width="2.4"/>
+                <polyline points="42,174 68,160 62,176 86,166" stroke="#38BDF8" stroke-width="2.4"/>
+                <polyline points="198,174 172,160 178,176 154,166" stroke="#38BDF8" stroke-width="2.4"/>
+              </g>
+
+              <!-- Mjolnir estilizado con detalle de capa roja y filo de Stormbreaker -->
+              <g transform="rotate(-10 120 120)">
+                <rect x="111" y="114" width="18" height="78" rx="4" fill="url(#thorLeatherCard)" stroke="#0F172A" stroke-width="2.2"/>
+                <line x1="112" y1="128" x2="128" y2="134" stroke="#451A03" stroke-width="2.2"/>
+                <line x1="112" y1="142" x2="128" y2="148" stroke="#451A03" stroke-width="2.2"/>
+                <line x1="112" y1="156" x2="128" y2="162" stroke="#451A03" stroke-width="2.2"/>
+                <line x1="112" y1="170" x2="128" y2="176" stroke="#451A03" stroke-width="2.2"/>
+                <!-- Remate de pomo y cinta roja capa asgardiana -->
+                <rect x="107" y="186" width="26" height="11" rx="3" fill="url(#thorSilverCard)" stroke="#0F172A" stroke-width="1.8"/>
+                <path d="M120 197 C124 212, 146 212, 140 198" stroke="#DC2626" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+
+                <!-- Cabeza principal del martillo con borde luminoso azul -->
+                <polygon points="68,52 172,52 186,66 186,108 172,120 68,120 54,108 54,66" fill="url(#thorSilverCard)" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round"/>
+                <polygon points="68,52 172,52 162,62 78,62" fill="#FFFFFF" fill-opacity="0.65"/>
+                <rect x="76" y="64" width="88" height="44" rx="2" fill="none" stroke="#38BDF8" stroke-width="1.8"/>
+                <!-- Runas energizadas en el núcleo del Mjolnir -->
+                <path d="M100 72 L120 86 L100 100 M140 72 L120 86 L140 100 M120 68 V104" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M100 72 L120 86 L100 100 M140 72 L120 86 L140 100 M120 68 V104" stroke="#F8FAFC" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="108" y="45" width="24" height="7" rx="2" fill="url(#thorSilverCard)" stroke="#0F172A" stroke-width="1.6"/>
+              </g>
+            </svg>
+          </div>
+
+          <h2 id="thor-intro-title" class="thor-intro-card__title">THOR</h2>
+
+          <div class="thor-intro-card__mission">
+            <p class="thor-intro-card__mission-text">
+              ⚡ La fortaleza de Doctor Doom tiene un escudo de energía impenetrable. Toca rápido para cargar el Mjolnir de rayos y lanzar 3 impactos hasta destrozarlo.
+            </p>
+          </div>
+
+          <button id="thor-start-btn" class="thor-start-btn" type="button">
+            ⚡ CARGAR EL MJOLNIR
+          </button>
+        </div>
+      </article>
+
+      <!-- Fases 1 y 2: Minijuego Arcade HTML5 Canvas ("Tormenta sobre Latveria", 60fps) -> Victoria + Dedicatoria -->
+      <article id="thor-card" class="thor-card" tabindex="-1" hidden>
+        <div class="thor-card__ribbon" aria-hidden="true"></div>
+        <div id="thor-confetti" class="thor-confetti" aria-hidden="true"></div>
+
+        <div class="thor-card__header">
+          <div class="thor-card__meta">
+            <span id="thor-day-label" class="thor-card__day">Día 19 · 19 de diciembre</span>
+            <span id="thor-special-pill" class="thor-card__special" hidden>✦ Día especial</span>
+            <span id="thor-type-badge" class="thor-card__type">Interactivo</span>
+          </div>
+
+          <button id="thor-close" class="thor-card__close" type="button" aria-label="Cerrar tormenta sobre Latveria">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="thor-card__scroll">
+          <div class="thor-heading">
+            <h2 id="thor-title" class="thor-heading__title">Tormenta sobre Latveria — Thor</h2>
+
+            <!-- HUD superior: ESCUDO DE DOOM: 3 / 3 (barra verde neón) + CARGA DE RAYO: 0% -->
+            <div class="thor-hud">
+              <div class="thor-hud__col">
+                <div class="thor-hud__row">
+                  <span id="thor-shield-label" class="thor-hud__shield-label" aria-live="polite">ESCUDO DE DOOM: 3 / 3</span>
+                </div>
+                <div class="thor-hud__track thor-hud__track--shield" aria-hidden="true">
+                  <div id="thor-shield-bar-fill" class="thor-hud__fill thor-hud__fill--shield"></div>
+                </div>
+              </div>
+
+              <div class="thor-hud__col">
+                <div class="thor-hud__row">
+                  <span id="thor-charge-label" class="thor-hud__charge-label" aria-live="polite">CARGA DE RAYO: 0%</span>
+                </div>
+                <div class="thor-hud__track thor-hud__track--charge" aria-hidden="true">
+                  <div id="thor-charge-bar-fill" class="thor-hud__fill thor-hud__fill--charge"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Escena Arcade HTML5 Canvas 60fps (100% táctil con touch-action: none) -->
+          <div id="thor-arena" class="thor-arena">
+            <canvas id="thor-canvas" class="thor-canvas" width="440" height="310" aria-label="Fortaleza de Doctor Doom con escudo verde neón y Mjolnir cargándose de rayos"></canvas>
+          </div>
+
+          <!-- Botón táctil grande para cargar rayos rápidamente en celular y PC -->
+          <div id="thor-tap-wrap" class="thor-tap-wrap">
+            <button id="thor-tap-btn" class="thor-tap-btn" type="button">
+              ⚡ ¡TOCA RÁPIDO PARA CARGAR!
+            </button>
+          </div>
+
+          <p id="thor-guide" class="thor-guide" aria-live="polite">
+            Toca rápido el botón o el lienzo para cargar el Mjolnir al 100% y lanzar 3 rayos ⚡
+          </p>
+
+          <!-- Sello brillante al destrozar el escudo de Doom (Fase 2) -->
+          <div id="thor-recruited-badge" class="thor-recruited-badge" hidden>
+            ⚡ ¡ERES DIGNA! — ESCUDO DE DOOM DESTROZADO ⚡
+          </div>
+
+          <!-- Tarjeta de victoria + dedicatoria -->
+          <section id="thor-reward-card" class="thor-reward-card" aria-live="polite" hidden>
+            <div class="thor-reward-card__inner">
+              <div class="thor-reward-card__bar" aria-hidden="true">
+                <span class="thor-reward-card__tag">BIFROST // LATVERIA ABIERTA</span>
+                <span class="thor-reward-card__status">ESCUDO 0%</span>
+              </div>
+              <h3 id="thor-prize-title" class="thor-reward-card__title">⚡ «ERES MÁS QUE DIGNA» ⚡🔨</h3>
+              <p id="thor-message" class="thor-reward-card__message"></p>
+
+              <div id="thor-whatsapp-wrap" class="thor-reward-card__wa-wrap" hidden>
+                <a id="thor-whatsapp-btn" class="thor-reward-card__wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+                  <span>Avisar que cayó el escudo por WhatsApp ⚡🔨</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7"></path>
+                    <path d="M8 7h9v9"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <div id="thor-link-wrap" class="thor-card__actions" hidden>
+            <a id="thor-link" class="thor-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="thor-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="thor-card__footer">
+          <span class="thor-card__stamp" aria-hidden="true">ASGARD · BIFROST ✦ DÍA 19</span>
+          <button id="thor-done" class="thor-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vista interactiva "Batalla Final: Vengadores vs. Doctor Doom" (tipoVista: "doom" — DÍA 20) -->
+    <div id="doom-stage" class="doom-stage" hidden>
+      <!-- Fase 0: Intro de Batalla Final — Máscara de Doom vs. todo el equipo de héroes -->
+      <article id="doom-intro-card" class="doom-intro-card" tabindex="-1">
+        <div class="doom-card__ribbon" aria-hidden="true"></div>
+        <div class="doom-intro-card__grid" aria-hidden="true"></div>
+
+        <div class="doom-intro-card__header">
+          <span id="doom-intro-day-label" class="doom-card__day">Día 20 · 20 de diciembre</span>
+          <button id="doom-intro-close" class="doom-card__close" type="button" aria-label="Cerrar batalla final">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="doom-intro-card__body">
+          <p class="doom-intro-card__kicker">
+            <span class="doom-intro-card__dot" aria-hidden="true"></span>
+            <span>BATALLA FINAL • DÍA 20</span>
+          </p>
+
+          <!-- Enfrentamiento visual: Máscara de Doctor Doom arriba vs. símbolos/colores de los 6 héroes abajo -->
+          <div class="doom-vs-showcase" aria-hidden="true">
+            <div class="doom-vs-boss">
+              <svg class="doom-vs-mask-svg" viewBox="0 0 240 220" fill="none">
+                <defs>
+                  <linearGradient id="doomVsHood" x1="20%" y1="0%" x2="80%" y2="100%">
+                    <stop offset="0%" stop-color="#065F46"/>
+                    <stop offset="55%" stop-color="#064E3B"/>
+                    <stop offset="100%" stop-color="#022C22"/>
+                  </linearGradient>
+                  <linearGradient id="doomVsSteel" x1="15%" y1="10%" x2="85%" y2="90%">
+                    <stop offset="0%" stop-color="#F8FAFC"/>
+                    <stop offset="40%" stop-color="#CBD5E1"/>
+                    <stop offset="100%" stop-color="#475569"/>
+                  </linearGradient>
+                </defs>
+                <path d="M120 12 C164 24, 194 60, 200 120 C204 156, 204 186, 188 206 L156 196 L120 210 L84 196 L52 206 C36 186, 36 156, 40 120 C46 60, 76 24, 120 12 Z" fill="url(#doomVsHood)" stroke="#22C55E" stroke-opacity="0.58" stroke-width="2"/>
+                <path d="M120 32 C152 38, 174 68, 172 118 C170 156, 150 186, 120 194 C90 186, 70 156, 68 118 C66 68, 88 38, 120 32 Z" fill="#030706"/>
+                <path d="M120 46 L156 60 L164 106 L154 156 L136 182 L120 188 L104 182 L86 156 L76 106 L84 60 Z" fill="url(#doomVsSteel)" stroke="#0F172A" stroke-width="2.4"/>
+                <polygon points="86,90 112,98 108,110 88,105" fill="#040706"/>
+                <polygon points="154,90 128,98 132,110 152,105" fill="#040706"/>
+                <g class="doom-mask__eyes">
+                  <polygon points="91,95 108,100 106,107 92,103" fill="#22C55E"/>
+                  <polygon points="149,95 132,100 134,107 148,103" fill="#22C55E"/>
+                </g>
+                <rect x="96" y="144" width="48" height="20" rx="3.5" fill="#0F172A" stroke="#334155" stroke-width="1.6"/>
+                <g stroke="#CBD5E1" stroke-width="1.9">
+                  <line x1="104" y1="146" x2="104" y2="162"/>
+                  <line x1="112" y1="146" x2="112" y2="162"/>
+                  <line x1="120" y1="146" x2="120" y2="162"/>
+                  <line x1="128" y1="146" x2="128" y2="162"/>
+                  <line x1="136" y1="146" x2="136" y2="162"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="doom-vs-divider">
+              <span class="doom-vs-line"></span>
+              <span class="doom-vs-pill">VS</span>
+              <span class="doom-vs-line"></span>
+            </div>
+
+            <div class="doom-vs-team">
+              <span class="doom-vs-chip doom-vs-chip--spidey" title="Spider-Man">🕸️</span>
+              <span class="doom-vs-chip doom-vs-chip--antman" title="Ant-Man">🐜</span>
+              <span class="doom-vs-chip doom-vs-chip--loki" title="Loki">🐍</span>
+              <span class="doom-vs-chip doom-vs-chip--wanda" title="Bruja Escarlata">🔴</span>
+              <span class="doom-vs-chip doom-vs-chip--thor" title="Thor">⚡</span>
+              <span class="doom-vs-chip doom-vs-chip--ironman" title="Iron Man">💠</span>
+            </div>
+          </div>
+
+          <h2 id="doom-intro-title" class="doom-intro-card__title">VENGADORES VS. DOOM</h2>
+
+          <div class="doom-intro-card__mission">
+            <p class="doom-intro-card__mission-text">
+              🛡️ Todos tus héroes están listos. Destruye los orbes de Doom, desata el poder de cada integrante y prepárate para el choque final con Iron Man.
+            </p>
+          </div>
+
+          <button id="doom-start-btn" class="doom-start-btn" type="button">
+            ⚔️ INICIAR BATALLA FINAL
+          </button>
+        </div>
+      </article>
+
+      <!-- Fases 1, 2 y 3: Batalla Final en HTML5 Canvas 60fps -> Choque de Rayos -> "Y yo... soy Iron Man" -> Victoria -->
+      <article id="doom-card" class="doom-card" tabindex="-1" hidden>
+        <div class="doom-card__ribbon" aria-hidden="true"></div>
+        <div id="doom-confetti" class="doom-confetti" aria-hidden="true"></div>
+
+        <div class="doom-card__header">
+          <div class="doom-card__meta">
+            <span id="doom-day-label" class="doom-card__day">Día 20 · 20 de diciembre</span>
+            <span id="doom-special-pill" class="doom-card__special" hidden>✦ Día especial</span>
+            <span id="doom-type-badge" class="doom-card__type">Interactivo</span>
+          </div>
+
+          <button id="doom-close" class="doom-card__close" type="button" aria-label="Cerrar batalla final">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="doom-card__scroll">
+          <div class="doom-heading">
+            <h2 id="doom-title" class="doom-heading__title">Batalla Final — Vengadores vs. Doctor Doom</h2>
+
+            <!-- HUD Superior: Barra grande de vida de Doctor Doom (100% -> 0%) -->
+            <div class="doom-hud">
+              <div class="doom-hud__top">
+                <span id="doom-hp-label" class="doom-hud__hp-label" aria-live="polite">DOCTOR DOOM: 100%</span>
+                <span id="doom-phase-pill" class="doom-hud__phase">ASALTO EN EQUIPO</span>
+              </div>
+              <div class="doom-hud__track" aria-hidden="true">
+                <div id="doom-hp-fill" class="doom-hud__fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lienzo Arcade HTML5 Canvas 60fps (100% táctil con touch-action: none) -->
+          <div id="doom-arena" class="doom-arena">
+            <canvas id="doom-canvas" class="doom-canvas" width="440" height="310" aria-label="Batalla final de los Vengadores contra Doctor Doom"></canvas>
+
+            <!-- Banner dramático breve al entrar Iron Man en Fase 2 -->
+            <div id="doom-phase-banner" class="doom-phase-banner" hidden>
+              <p class="doom-phase-banner__text">⚠️ DOOM SE ENFURECE — ¡IRON MAN ENTRA AL FRENTE!</p>
+            </div>
+
+            <!-- Fase 3: Instante épico congelado en dorado con el botón gigante de Iron Man -->
+            <div id="doom-snap-overlay" class="doom-snap-overlay" hidden>
+              <p class="doom-snap-overlay__kicker">✨ INSTANTE FINAL • REACTOR ARC AL MÁXIMO ✨</p>
+              <button id="doom-snap-btn" class="doom-snap-btn" type="button">
+                🫰 "Y YO... SOY IRON MAN"
+              </button>
+            </div>
+          </div>
+
+          <!-- Controles de Fase 1: Indicador del equipo (5 ataques secuenciales) + Botón de ataque especial -->
+          <div id="doom-team-controls" class="doom-team-controls">
+            <div id="doom-hero-pips" class="doom-hero-pips" aria-label="Progreso de ataques del equipo">
+              <span id="doom-pip-0" class="doom-hero-pip is-current" title="Spider-Man">🕸️</span>
+              <span id="doom-pip-1" class="doom-hero-pip" title="Ant-Man">🐜</span>
+              <span id="doom-pip-2" class="doom-hero-pip" title="Loki">🐍</span>
+              <span id="doom-pip-3" class="doom-hero-pip" title="Wanda">🔴</span>
+              <span id="doom-pip-4" class="doom-hero-pip" title="Thor">⚡</span>
+            </div>
+
+            <button id="doom-hero-btn" class="doom-hero-btn" type="button" disabled>
+              <span id="doom-hero-btn-fill" class="doom-hero-btn__fill" aria-hidden="true"></span>
+              <span id="doom-hero-btn-label" class="doom-hero-btn__label">Cargando ataque: 🕸️ SPIDER-MAN (0%)</span>
+            </button>
+          </div>
+
+          <!-- Controles de Fase 2: Botón grande táctil para empujar el Unibeam de Iron Man -->
+          <div id="doom-clash-controls" class="doom-clash-controls" hidden>
+            <button id="doom-beam-btn" class="doom-beam-btn" type="button">
+              🔥 ¡EMPUJA EL UNIBEAM!
+            </button>
+          </div>
+
+          <p id="doom-guide" class="doom-guide" aria-live="polite">
+            Toca los orbes verdes de Doom para destruirlos y cargar el ataque especial de cada héroe 🛡️
+          </p>
+
+          <!-- Sello brillante al derrotar a Doctor Doom (Fase 3 Victoria) -->
+          <div id="doom-recruited-badge" class="doom-recruited-badge" hidden>
+            🏆 ¡VICTORIA TOTAL! — DOCTOR DOOM DERROTADO 🛡️❤️
+          </div>
+
+          <!-- Tarjeta de victoria + dedicatoria final -->
+          <section id="doom-reward-card" class="doom-reward-card" aria-live="polite" hidden>
+            <div class="doom-reward-card__inner">
+              <div class="doom-reward-card__bar" aria-hidden="true">
+                <span class="doom-reward-card__tag">EXPEDIENTE DOOMSDAY // MISIÓN CUMPLIDA</span>
+                <span class="doom-reward-card__status">VICTORIA 🏆</span>
+              </div>
+              <h3 id="doom-prize-title" class="doom-reward-card__title">🏆 «Y YO... SOY IRON MAN» — ¡VICTORIA TOTAL! ❤️</h3>
+              <p id="doom-message" class="doom-reward-card__message"></p>
+
+              <div id="doom-whatsapp-wrap" class="doom-reward-card__wa-wrap" hidden>
+                <a id="doom-whatsapp-btn" class="doom-reward-card__wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+                  <span>Celebrar la victoria por WhatsApp 🏆🛡️</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7"></path>
+                    <path d="M8 7h9v9"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <div id="doom-link-wrap" class="doom-card__actions" hidden>
+            <a id="doom-link" class="doom-card__cta" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="doom-link-text">Abrir sorpresa</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="doom-card__footer">
+          <span class="doom-card__stamp" aria-hidden="true">DOOMSDAY · FINALE ✦ DÍA 20</span>
+          <button id="doom-done" class="doom-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============================================================
+         DÍA 19: CHIMENEA + REGALO NAVIDEÑO INTERACTIVO -> POLAROID SANTA (tipoVista: "santa-regalo")
+         ============================================================ -->
+    <div id="santa-stage" class="santa-stage" hidden>
+      <div id="santa-confetti" class="santa-confetti" aria-hidden="true"></div>
+
+      <!-- Fase 1: Chimenea acogedora + Regalo grande con moño rojo/dorado -->
+      <div id="santa-gift-scene" class="santa-gift-scene">
+        <div class="santa-gift-scene__top">
+          <span id="santa-scene-day" class="santa-scene__day">Día 19 · 19 de diciembre</span>
+          <button id="santa-scene-close" class="santa-scene__close" type="button" aria-label="Cerrar regalo de Santa">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <button id="santa-gift-trigger" class="santa-gift-btn" type="button" aria-label="Toca el regalo para ver quién bajó por la chimenea">
+          <svg class="santa-fireplace-svg" viewBox="0 0 300 265" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="santaFireGlow" cx="50%" cy="68%" r="54%">
+                <stop offset="0%" stop-color="#FDE047" stop-opacity="0.95"/>
+                <stop offset="48%" stop-color="#F97316" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#451A03" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="santaBoxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#DC2626"/>
+                <stop offset="100%" stop-color="#7F1D1D"/>
+              </linearGradient>
+              <linearGradient id="santaRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="55%" stop-color="#FBBF24"/>
+                <stop offset="100%" stop-color="#D97706"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Chimenea acogedora de ladrillo cálido -->
+            <rect x="44" y="34" width="212" height="158" rx="10" fill="#4A1D18" stroke="#78350F" stroke-width="2"/>
+            <!-- Repisa de madera con guirnalda verde y botas -->
+            <rect x="28" y="22" width="244" height="20" rx="6" fill="#78350F" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="1.5"/>
+            <path d="M36 42 Q84 58 150 45 Q216 58 264 42" stroke="#15803D" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <circle cx="72" cy="48" r="3.5" fill="#EF4444"/>
+            <circle cx="114" cy="48" r="3.5" fill="#FBBF24"/>
+            <circle cx="186" cy="48" r="3.5" fill="#FBBF24"/>
+            <circle cx="228" cy="48" r="3.5" fill="#EF4444"/>
+
+            <!-- Botitas navideñas colgando -->
+            <g transform="translate(56 44)">
+              <rect x="4" y="0" width="16" height="6" rx="2" fill="#FFFDF5"/>
+              <path d="M6 6 V22 L1 26 A5 5 0 0 0 6 34 C12 34 20 30 20 22 V6 Z" fill="#B91C1C" stroke="#FEF3C7" stroke-width="1"/>
+            </g>
+            <g transform="translate(222 44)">
+              <rect x="4" y="0" width="16" height="6" rx="2" fill="#FFFDF5"/>
+              <path d="M6 6 V22 L1 26 A5 5 0 0 0 6 34 C12 34 20 30 20 22 V6 Z" fill="#15803D" stroke="#FEF3C7" stroke-width="1"/>
+            </g>
+
+            <!-- Hogar de la chimenea con fuego cálido -->
+            <path d="M90 192 V106 C90 78 210 78 210 106 V192 Z" fill="#1C0B06" stroke="#92400E" stroke-width="2.5"/>
+            <circle cx="150" cy="150" r="54" fill="url(#santaFireGlow)"/>
+            <path class="santa-fire-flame" d="M150 108 C164 128 172 140 166 160 C162 172 138 172 134 160 C128 140 136 128 150 108 Z" fill="#F97316"/>
+            <path class="santa-fire-flame" d="M150 124 C159 138 162 148 158 160 C155 167 145 167 142 160 C138 148 141 138 150 124 Z" fill="#FEF08A"/>
+
+            <!-- Base de piedra -->
+            <rect x="26" y="188" width="248" height="14" rx="5" fill="#57291E" stroke="#F59E0B" stroke-opacity="0.32" stroke-width="1.2"/>
+
+            <!-- Regalo grande de Navidad frente a la chimenea (con tapa animable) -->
+            <g class="santa-gift-box">
+              <rect x="104" y="168" width="92" height="76" rx="9" fill="url(#santaBoxGrad)" stroke="#FEF3C7" stroke-width="2"/>
+              <rect x="142" y="168" width="16" height="76" fill="url(#santaRibbonGrad)"/>
+              <rect x="104" y="200" width="92" height="14" fill="url(#santaRibbonGrad)"/>
+
+              <g class="santa-gift-lid">
+                <rect x="97" y="152" width="106" height="22" rx="6" fill="#B91C1C" stroke="#FEF3C7" stroke-width="2"/>
+                <rect x="142" y="152" width="16" height="22" fill="url(#santaRibbonGrad)"/>
+                <!-- Moño rojo/dorado brillante -->
+                <path d="M150 152 C132 128 108 134 114 148 C119 157 136 155 150 152 Z" fill="url(#santaRibbonGrad)" stroke="#7F1D1D" stroke-width="1.3"/>
+                <path d="M150 152 C168 128 192 134 186 148 C181 157 164 155 150 152 Z" fill="url(#santaRibbonGrad)" stroke="#7F1D1D" stroke-width="1.3"/>
+                <circle cx="150" cy="150" r="7" fill="#FEF08A" stroke="#991B1B" stroke-width="1.6"/>
+              </g>
+            </g>
+
+            <!-- Destellos mágicos -->
+            <circle cx="84" cy="150" r="3" fill="#FEF08A"/>
+            <circle cx="218" cy="154" r="3.2" fill="#FEF08A"/>
+            <circle cx="206" cy="232" r="2.2" fill="#FFFDF5"/>
+          </svg>
+        </button>
+
+        <p class="santa-gift-scene__hint">🎅 ¡Shhh! Alguien bajó por la chimenea... Toca el regalo para ver quién llegó</p>
+      </div>
+
+      <!-- Fase 2: Polaroid compacto "Tu Santa oficial" (object-position: top) -->
+      <article id="santa-card" class="santa-card" tabindex="-1" hidden>
+        <div class="santa-card__ribbon" aria-hidden="true"></div>
+        <div class="santa-card__header">
+          <div class="santa-card__meta">
+            <span id="santa-day-label" class="santa-card__day">Día 19 · 19 de diciembre</span>
+            <span class="santa-card__badge">🎅 REGALO DE SANTA</span>
+          </div>
+          <button id="santa-close" class="santa-card__close" type="button" aria-label="Cerrar regalo de Santa">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="santa-card__scroll">
+          <h2 id="santa-title" class="santa-card__title">Tu Santa oficial</h2>
+          <p id="santa-subtitle" class="modal__prize-title">🎅 ¡Ho, ho, ho... feliz diciembre!</p>
+
+          <figure id="santa-polaroid" class="compact-polaroid">
+            <img id="santa-image" class="compact-polaroid__img is-pos-top" src="" alt="" decoding="async">
+            <figcaption id="santa-caption" class="compact-polaroid__caption">Tu Santa oficial 🎅</figcaption>
+          </figure>
+
+          <div id="santa-message" class="santa-card__message"></div>
+        </div>
+
+        <div class="santa-card__footer">
+          <span class="santa-card__stamp" aria-hidden="true">🎅 HO, HO, HO · DÍA 19</span>
+          <button id="santa-done" class="modal__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============================================================
+         DÍA 20: RECUERDO ESTRELLA — FLASH + REVELADO POLAROID (tipoVista: "foto-estrella")
+         ============================================================ -->
+    <div id="starphoto-stage" class="starphoto-stage" hidden>
+      <div id="starphoto-particles" class="starphoto-particles" aria-hidden="true"></div>
+
+      <!-- Fase 1: Polaroid en blanco con destello dorado lista para revelarse -->
+      <div id="starphoto-scene" class="starphoto-scene">
+        <div class="starphoto-scene__top">
+          <span id="starphoto-scene-day" class="starphoto-scene__day">Día 20 · 20 de diciembre</span>
+          <button id="starphoto-scene-close" class="starphoto-scene__close" type="button" aria-label="Cerrar recuerdo estrella">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <button id="starphoto-trigger" class="starphoto-blank-btn" type="button" aria-label="Toca para revelar el recuerdo más bonito de este diciembre">
+          <span class="starphoto-blank" aria-hidden="true">
+            <span class="starphoto-blank__film">
+              <span class="starphoto-blank__shimmer"></span>
+              <span class="starphoto-blank__spark">✦</span>
+              <span class="starphoto-blank__cam">📸</span>
+              <span class="starphoto-blank__sub">REVELAR FOTO</span>
+            </span>
+            <span class="starphoto-blank__foot">Navidad HMO · 2026 ✨</span>
+          </span>
+        </button>
+
+        <p class="starphoto-scene__hint">✨ Toca para revelar el recuerdo más bonito de este diciembre</p>
+      </div>
+
+      <!-- Fase 2: Polaroid revelándose de desenfocado/oscuro a nítido + brillos dorados y corazones -->
+      <article id="starphoto-card" class="starphoto-card" tabindex="-1" hidden>
+        <div class="starphoto-card__ribbon" aria-hidden="true"></div>
+        <div class="starphoto-card__header">
+          <div class="starphoto-card__meta">
+            <span id="starphoto-day-label" class="starphoto-card__day">Día 20 · 20 de diciembre</span>
+            <span class="starphoto-card__special">✦ Día especial</span>
+          </div>
+          <button id="starphoto-close" class="starphoto-card__close" type="button" aria-label="Cerrar recuerdo favorito">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="starphoto-card__scroll">
+          <h2 id="starphoto-title" class="starphoto-card__title">Mi foto favorita de esta Navidad</h2>
+          <p id="starphoto-subtitle" class="modal__prize-title">📸 Navidad HMO contigo</p>
+
+          <figure id="starphoto-polaroid" class="compact-polaroid compact-polaroid--star">
+            <img id="starphoto-image" class="compact-polaroid__img is-pos-center" src="" alt="" decoding="async">
+            <figcaption id="starphoto-caption" class="compact-polaroid__caption">Navidad HMO contigo ❤️</figcaption>
+          </figure>
+
+          <div id="starphoto-message" class="starphoto-card__message"></div>
+        </div>
+
+        <div class="starphoto-card__footer">
+          <span class="starphoto-card__stamp" aria-hidden="true">📸 NAVIDAD HMO · DÍA 20</span>
+          <button id="starphoto-done" class="modal__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============================================================
+         DÍA 16: CORALINE — "LA PUERTA SECRETA" (tipoVista: "coraline")
+         ============================================================ -->
+    <div id="coraline-stage" class="coraline-stage" hidden>
+      <div id="coraline-particles" class="coraline-particles" aria-hidden="true"></div>
+
+      <!-- Fase 1: Puertita secreta + llave de botón brillante -->
+      <div id="coraline-door-scene" class="coraline-door-scene">
+        <div class="coraline-door-scene__top">
+          <span id="coraline-scene-day" class="coraline-scene__day">Día 16 · 16 de diciembre</span>
+          <button id="coraline-scene-close" class="coraline-scene__close" type="button" aria-label="Cerrar puerta secreta">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="coraline-door-wrap" aria-hidden="true">
+          <svg class="coraline-door-svg" viewBox="0 0 240 250" fill="none">
+            <defs>
+              <radialGradient id="coralineTunnelGlow" cx="50%" cy="50%" r="54%">
+                <stop offset="0%" stop-color="#E0F2FE"/>
+                <stop offset="36%" stop-color="#38BDF8"/>
+                <stop offset="72%" stop-color="#1D4ED8"/>
+                <stop offset="100%" stop-color="#0F172A"/>
+              </radialGradient>
+              <linearGradient id="coralineWoodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#312E81"/>
+                <stop offset="55%" stop-color="#1E1B4B"/>
+                <stop offset="100%" stop-color="#0F172A"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Estrellas y botones flotantes en el fondo nocturno -->
+            <circle cx="30" cy="36" r="2.2" fill="#FACC15"/>
+            <circle cx="212" cy="44" r="2.5" fill="#38BDF8"/>
+            <circle cx="24" cy="176" r="1.8" fill="#38BDF8"/>
+            <circle cx="218" cy="186" r="2" fill="#FACC15"/>
+            <g opacity="0.65" stroke="#FACC15" stroke-width="1.3">
+              <circle cx="36" cy="108" r="7" fill="#0F172A"/>
+              <circle cx="34" cy="106" r="1" fill="#FACC15"/>
+              <circle cx="38" cy="106" r="1" fill="#FACC15"/>
+              <circle cx="34" cy="110" r="1" fill="#FACC15"/>
+              <circle cx="38" cy="110" r="1" fill="#FACC15"/>
+            </g>
+            <g opacity="0.65" stroke="#38BDF8" stroke-width="1.3">
+              <circle cx="204" cy="116" r="7" fill="#0F172A"/>
+              <circle cx="202" cy="114" r="1" fill="#38BDF8"/>
+              <circle cx="206" cy="114" r="1" fill="#38BDF8"/>
+              <circle cx="202" cy="118" r="1" fill="#38BDF8"/>
+              <circle cx="206" cy="118" r="1" fill="#38BDF8"/>
+            </g>
+
+            <!-- Marco arqueado de piedra / papel tapiz -->
+            <path d="M56 232 V106 C56 54 184 54 184 106 V232 Z" fill="#0B1222" stroke="#38BDF8" stroke-width="2.6"/>
+            <!-- Túnel mágico luminoso detrás de la puerta -->
+            <path class="coraline-door__tunnel" d="M68 228 V108 C68 68 172 68 172 108 V228 Z" fill="url(#coralineTunnelGlow)"/>
+            <ellipse cx="120" cy="146" rx="34" ry="52" stroke="#FACC15" stroke-opacity="0.7" stroke-width="1.6" stroke-dasharray="5 5"/>
+            <ellipse cx="120" cy="146" rx="18" ry="30" stroke="#E0F2FE" stroke-opacity="0.85" stroke-width="1.4"/>
+
+            <!-- Hoja de la puertita secreta (gira en 3D al abrir) -->
+            <g class="coraline-door__leaf">
+              <path d="M68 228 V108 C68 68 172 68 172 108 V228 Z" fill="url(#coralineWoodGrad)" stroke="#FACC15" stroke-width="2.2"/>
+              <path d="M84 214 V114 C84 88 156 88 156 114 V214 Z" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+              <line x1="120" y1="88" x2="120" y2="214" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.2"/>
+              <!-- Cerradura dorada -->
+              <circle cx="152" cy="156" r="8.5" fill="#FACC15" stroke="#0F172A" stroke-width="1.5"/>
+              <circle cx="152" cy="154" r="2.4" fill="#0F172A"/>
+              <path d="M150.5 156 L153.5 156 L154.5 161 L149.5 161 Z" fill="#0F172A"/>
+            </g>
+
+            <!-- Piso del pasillo -->
+            <line x1="34" y1="232" x2="206" y2="232" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <p class="coraline-door-scene__hint">🗝️ Hay una puerta secreta en tu calendario... Toca la llave para abrirla</p>
+
+        <!-- Llave de botón brillante de Coraline -->
+        <button id="coraline-key-btn" class="coraline-key-btn" type="button" aria-label="Toca la llave de botón para abrir la puerta secreta">
+          <svg class="coraline-key-svg" viewBox="0 0 120 44" width="84" height="31" fill="none" aria-hidden="true">
+            <circle cx="24" cy="22" r="16" fill="#0F172A" stroke="#FACC15" stroke-width="3"/>
+            <circle cx="20" cy="18" r="2.4" fill="#FACC15"/>
+            <circle cx="28" cy="18" r="2.4" fill="#FACC15"/>
+            <circle cx="20" cy="26" r="2.4" fill="#FACC15"/>
+            <circle cx="28" cy="26" r="2.4" fill="#FACC15"/>
+            <path d="M40 22 H108 M88 22 V33 M100 22 V31" stroke="#FACC15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="108" cy="22" r="3" fill="#38BDF8"/>
+          </svg>
+          <span id="coraline-key-label">Abrir con la llave de botón</span>
+        </button>
+      </div>
+
+      <!-- Fase 2: Dedicatoria estilo Coraline -->
+      <article id="coraline-card" class="coraline-card" tabindex="-1" hidden>
+        <div class="coraline-card__ribbon" aria-hidden="true"></div>
+        <div class="coraline-card__header">
+          <div class="coraline-card__meta">
+            <span id="coraline-day-label" class="coraline-card__day">Día 16 · 16 de diciembre</span>
+            <span class="coraline-card__badge">★ OTRO MUNDO</span>
+          </div>
+          <button id="coraline-close" class="coraline-card__close" type="button" aria-label="Cerrar puerta secreta">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="coraline-card__scroll">
+          <div class="coraline-card__buttons-row" aria-hidden="true">
+            <span class="coraline-btn-icon">✦</span>
+            <span class="coraline-btn-icon coraline-btn-icon--yellow">●</span>
+            <span class="coraline-btn-icon">✦</span>
+          </div>
+          <h2 id="coraline-title" class="coraline-card__title">🗝️ La Puerta Secreta</h2>
+          <p id="coraline-subtitle" class="coraline-card__subtitle">✨ Mucho mejor que el Otro Mundo</p>
+          <div id="coraline-message" class="coraline-card__message"></div>
+        </div>
+
+        <div class="coraline-card__footer">
+          <span class="coraline-card__stamp" aria-hidden="true">💙💛 CORALINE · DÍA 16</span>
+          <button id="coraline-done" class="coraline-card__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============================================================
+         DÍA 17: CUPÓN VIP COLECCIONABLE (tipoVista: "cupon")
+         ============================================================ -->
+    <div id="coupon-stage" class="coupon-stage" hidden>
+      <article id="coupon-card" class="coupon-card" tabindex="-1">
+        <div class="coupon-card__topbar">
+          <span id="coupon-day-label" class="coupon-card__day">Día 17 · 17 de diciembre</span>
+          <button id="coupon-close" class="coupon-card__close" type="button" aria-label="Cerrar cupón VIP">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="coupon-card__scroll">
+          <!-- Boleto físico dorado y crema con muescas laterales -->
+          <div class="coupon-ticket">
+            <span class="coupon-ticket__notch coupon-ticket__notch--left" aria-hidden="true"></span>
+            <span class="coupon-ticket__notch coupon-ticket__notch--right" aria-hidden="true"></span>
+
+            <div class="coupon-ticket__stamp" aria-label="Válido por cero pesos">VÁLIDO • $0</div>
+
+            <div class="coupon-ticket__head">
+              <span class="coupon-ticket__vip">★ PASE VIP COLECCIONABLE 🍰🐾</span>
+              <h2 id="coupon-title" class="coupon-ticket__title">Vale de consentimiento total</h2>
+              <p id="coupon-subtitle" class="coupon-ticket__subtitle">💆‍♀️ Modo consentida activado</p>
+            </div>
+
+            <div class="coupon-ticket__perf" aria-hidden="true"></div>
+
+            <div id="coupon-message" class="coupon-ticket__body"></div>
+
+            <div class="coupon-ticket__barcode-wrap" aria-hidden="true">
+              <div class="coupon-ticket__barcode"></div>
+              <span class="coupon-ticket__serial">NO. 24-DIAS-17 • SIN CADUCIDAD • 🍰🐾</span>
+            </div>
+          </div>
+
+          <div id="coupon-whatsapp-wrap" class="coupon-card__whatsapp-wrap" hidden>
+            <a id="coupon-whatsapp-btn" class="coupon-card__whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">
+              <span>Cobrar mi vale por WhatsApp 💆‍♀️🍰</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="coupon-card__footer">
+          <span class="coupon-card__foot-note" aria-hidden="true">✨ EDICIÓN LIMITADA PARA ALEJANDRA</span>
+          <button id="coupon-done" class="modal__done-btn" type="button">Guardar y cerrar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============================================================
+         DÍA 21: CIERRE "NAVIDAD SALVADA" — EL INCREÍBLE MUNDO DE JACK (INTERACCIÓN ESTILO DÍA 2)
+         ============================================================ -->
+    <div id="jack-stage" class="jack-stage" hidden>
+      <div id="jack-particles" class="jack-particles" aria-hidden="true"></div>
+
+      <!-- Fase 1 (misma mecánica interactiva de toque + snap + flash del Día 2): Regalo de Jack con moño de murciélago bajo la luna -->
+      <div id="jack-intro-scene" class="jack-intro-scene">
+        <div class="jack-intro-scene__top">
+          <span id="jack-scene-day" class="jack-scene__day">Día 21 · 21 de diciembre</span>
+          <button id="jack-scene-close" class="jack-scene__close" type="button" aria-label="Cerrar regalo de Jack">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <button id="jack-trigger" class="jack-gift-trigger" type="button" aria-label="Toca para abrir el regalo final de Jack">
+          <svg class="jack-gift-svg" viewBox="0 0 280 260" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="jackTriggerMoon" cx="50%" cy="42%" r="52%">
+                <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/>
+                <stop offset="48%" stop-color="#FACC15" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#130B24" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="jackPinstripes" width="14" height="14" patternUnits="userSpaceOnUse">
+                <rect width="14" height="14" fill="#0B0716"/>
+                <line x1="7" y1="0" x2="7" y2="14" stroke="#E9D5FF" stroke-opacity="0.32" stroke-width="1.6"/>
+              </pattern>
+            </defs>
+
+            <!-- Luna llena amarilla brillando detrás del regalo -->
+            <circle cx="140" cy="108" r="96" fill="url(#jackTriggerMoon)"/>
+            <circle cx="140" cy="84" r="54" fill="#FEF08A"/>
+
+            <!-- Nieve y estrellitas alrededor -->
+            <g fill="#FFFDF5">
+              <circle cx="44" cy="52" r="2.4" opacity="0.9"/>
+              <circle cx="236" cy="58" r="2.6" opacity="0.9"/>
+              <circle cx="32" cy="148" r="2" opacity="0.75"/>
+              <circle cx="248" cy="154" r="2.2" opacity="0.8"/>
+              <circle cx="72" cy="30" r="1.8" opacity="0.75"/>
+              <circle cx="212" cy="34" r="1.8" opacity="0.8"/>
+            </g>
+
+            <!-- Caja de regalo estilo traje a rayas de Jack Skellington -->
+            <rect x="74" y="130" width="132" height="106" rx="12" fill="url(#jackPinstripes)" stroke="#FACC15" stroke-width="2.4"/>
+            <!-- Tapa del regalo -->
+            <rect x="64" y="110" width="152" height="28" rx="8" fill="#1E1038" stroke="#FACC15" stroke-width="2.4"/>
+            <!-- Listón rojo navideño + borde dorado -->
+            <rect x="130" y="110" width="20" height="126" fill="#B91C1C" stroke="#FEF08A" stroke-width="1.3"/>
+            <rect x="74" y="174" width="132" height="16" fill="#B91C1C" stroke="#FEF08A" stroke-width="1.2"/>
+
+            <!-- Icónico moño de murciélago de Jack Skellington en la parte superior -->
+            <g transform="translate(140 104)">
+              <path d="M0 0 C-18 -24 -54 -22 -64 -4 C-50 -2 -44 8 -46 16 C-34 8 -20 12 -10 10 Z" fill="#090614" stroke="#FEF08A" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M0 0 C18 -24 54 -22 64 -4 C50 -2 44 8 46 16 C34 8 20 12 10 10 Z" fill="#090614" stroke="#FEF08A" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Carita de murciélago/calabaza sutil en el nudo -->
+              <circle cx="0" cy="4" r="11" fill="#130B24" stroke="#FACC15" stroke-width="2"/>
+              <circle cx="-4" cy="2" r="2" fill="#FEF08A"/>
+              <circle cx="4" cy="2" r="2" fill="#FEF08A"/>
+              <path d="M-4 8 Q0 11 4 8" stroke="#FEF08A" stroke-width="1.3" stroke-linecap="round"/>
+            </g>
+
+            <!-- Etiqueta navideña colgando -->
+            <g transform="translate(184 144) rotate(14)">
+              <rect x="0" y="0" width="38" height="24" rx="5" fill="#FEF08A" stroke="#7F1D1D" stroke-width="1.5"/>
+              <text x="19" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#130B24">21</text>
+            </g>
+          </svg>
+        </button>
+
+        <p class="jack-intro-scene__hint">🎃🎄 Toca para abrir el regalo final de Jack</p>
+      </div>
+
+      <!-- Fase 2: Cabecera luna llena + colina en espiral + mensaje final "¡Navidad Salvada!" -->
+      <article id="jack-card" class="jack-card" tabindex="-1" hidden>
+        <div class="jack-card__header">
+          <div class="jack-card__meta">
+            <span id="jack-day-label" class="jack-card__day">Día 21 · 21 de diciembre</span>
+            <span class="jack-card__badge">🎃🎄 ESPECIAL</span>
+          </div>
+          <button id="jack-close" class="jack-card__close" type="button" aria-label="Cerrar sorpresa del Día 21">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="jack-card__scroll">
+          <!-- Cabecera SVG inspirada en El Increíble Mundo de Jack (luna llena amarilla + colina en espiral + nieve + gorrito navideño) -->
+          <div class="jack-hero" aria-hidden="true">
+            <svg class="jack-hero-svg" viewBox="0 0 420 185" fill="none">
+              <defs>
+                <linearGradient id="jackSkyGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#090717"/>
+                  <stop offset="56%" stop-color="#1E1038"/>
+                  <stop offset="100%" stop-color="#2E164E"/>
+                </linearGradient>
+                <radialGradient id="jackMoonGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.96"/>
+                  <stop offset="56%" stop-color="#FACC15" stop-opacity="0.52"/>
+                  <stop offset="100%" stop-color="#1E1038" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <rect width="420" height="185" rx="16" fill="url(#jackSkyGrad)"/>
+
+              <!-- Resplandor y luna llena amarilla brillante -->
+              <circle cx="210" cy="84" r="78" fill="url(#jackMoonGlow)"/>
+              <circle cx="210" cy="84" r="52" fill="#FEF08A"/>
+              <circle cx="194" cy="70" r="8" fill="#FDE047" opacity="0.55"/>
+              <circle cx="228" cy="96" r="11" fill="#FACC15" opacity="0.4"/>
+              <circle cx="222" cy="64" r="5" fill="#FACC15" opacity="0.45"/>
+
+              <!-- Copos de nieve suaves cayendo -->
+              <g class="jack-hero__snow" fill="#FFFDF5">
+                <circle cx="38" cy="28" r="2.2" opacity="0.88"/>
+                <circle cx="88" cy="54" r="1.7" opacity="0.78"/>
+                <circle cx="128" cy="24" r="2.1" opacity="0.85"/>
+                <circle cx="292" cy="30" r="2.2" opacity="0.9"/>
+                <circle cx="336" cy="58" r="1.8" opacity="0.82"/>
+                <circle cx="382" cy="32" r="2.4" opacity="0.88"/>
+                <circle cx="62" cy="94" r="1.9" opacity="0.72"/>
+                <circle cx="360" cy="102" r="2" opacity="0.76"/>
+                <circle cx="152" cy="46" r="1.6" opacity="0.72"/>
+                <circle cx="274" cy="64" r="1.6" opacity="0.78"/>
+              </g>
+
+              <!-- Gorrito navideño sutil sobre la curva de la luna -->
+              <g transform="translate(232 22) rotate(18)">
+                <path d="M4 22 C10 4 28 2 38 14 L34 22 Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.2"/>
+                <rect x="0" y="19" width="37" height="7" rx="3.5" fill="#FFFDF5"/>
+                <circle cx="39" cy="14" r="4.5" fill="#FFFDF5"/>
+              </g>
+
+              <!-- Siluetas de pinos torcidos en los costados -->
+              <path d="M26 185 L40 128 L54 185 Z M66 185 L76 144 L86 185 Z M340 185 L354 134 L368 185 Z M378 185 L390 122 L404 185 Z" fill="#0A0716"/>
+
+              <!-- Icónica colina en espiral en silueta negra/morada oscura -->
+              <path
+                d="M0 185
+                   L0 144
+                   C54 138 104 128 148 112
+                   C182 99 208 86 226 88
+                   C242 90 250 104 242 117
+                   C235 128 218 128 214 118
+                   C211 111 217 104 224 106
+                   C229 108 228 114 223 114
+                   C219 114 218 110 222 109
+                   C224 103 213 98 206 108
+                   C199 120 211 139 234 138
+                   C258 137 268 114 260 95
+                   C272 116 322 138 420 148
+                   L420 185 Z"
+                fill="#070511"
+                stroke="#3B1E66"
+                stroke-width="1.5"
+              />
+            </svg>
+          </div>
+
+          <h2 id="jack-title" class="jack-card__title">¡Navidad Salvada!</h2>
+          <p id="jack-subtitle" class="jack-card__subtitle">🎃🎄 Al estilo de El Increíble Mundo de Jack</p>
+          <div id="jack-message" class="jack-card__message"></div>
+
+          <div id="jack-whatsapp-wrap" class="jack-card__whatsapp-wrap" hidden>
+            <a id="jack-whatsapp-btn" class="jack-card__whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">
+              <span>Contarle cuál fue mi favorito 🎄🎃❤️</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="jack-card__footer">
+          <span class="jack-card__stamp" aria-hidden="true">🎃🎄 RUMBO AL DÍA 23 🎧</span>
+          <button id="jack-done" class="jack-card__done-btn" type="button">Guardar y cerrar</button>
         </div>
       </article>
     </div>

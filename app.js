@@ -47,20 +47,9 @@
 
   const params = new URLSearchParams(window.location.search);
   const IS_TEST_MODE = params.get("test") === "1";
-  const IS_INTRO_FORCED = params.get("intro") === "1";
 
   // Todos los días respetan su horario oficial de desbloqueo (06:00:00-07:00)
   const MANUALLY_UNLOCKED_DAYS = new Set([]);
-
-  const INTRO_STORAGE_KEY = "envoltura_abierta_2026_12_13";
-  const INTRO_REQUIRED_TAPS = 5;
-  const INTRO_MESSAGES = [
-    "Toca el regalo para abrirlo ✨",
-    "Mmm, está bien amarrado... toca otra vez",
-    "Ya casi se desata el moño 👀",
-    "¡Un poquito más!",
-    "¡Último toque! 🎁"
-  ];
 
   // Clave separada en modo prueba para no alterar el progreso real
   const STORAGE_KEY = IS_TEST_MODE
@@ -69,6 +58,8 @@
   const FRAGMENTS_STORAGE_KEY = IS_TEST_MODE
     ? "vinilo_fragmentos_test"
     : "vinilo_fragmentos";
+  const TIMELINE_RESET_KEY = "doom_timeline_restored_v1";
+  const DOOM_TIMELINE_RESET_DAYS = new Set([14, 15, 16, 17, 18, 19, 20]);
 
   /* ============================================================
      ICONOS DE ESTADO Y 24 ÍCONOS NAVIDEÑOS/MÁGICOS DISTINTOS
@@ -148,12 +139,10 @@
      ============================================================ */
   const dom = {
     giftIntro: document.getElementById("gift-intro"),
-    giftIntroBow: document.getElementById("gift-intro-bow"),
-    giftIntroTag: document.getElementById("gift-intro-tag"),
-    giftIntroHint: document.getElementById("gift-intro-hint"),
-    giftIntroDots: document.getElementById("gift-intro-dots"),
-    giftIntroSparks: document.getElementById("gift-intro-sparks"),
+    xmasActivateBtn: document.getElementById("xmas-activate-btn"),
+    xmasActivateLabel: document.getElementById("xmas-activate-label"),
     testBadge: document.getElementById("test-badge"),
+    bgMusic: document.getElementById("bg-music"),
     soundToggle: document.getElementById("sound-toggle"),
     grid: document.getElementById("calendar-grid"),
     progressLabel: document.getElementById("progress-label"),
@@ -168,9 +157,13 @@
     modalSpecialPill: document.getElementById("modal-special-pill"),
     modalTypeBadge: document.getElementById("modal-type-badge"),
     modalTitle: document.getElementById("modal-title"),
+    modalPrizeTitle: document.getElementById("modal-prize-title"),
     modalFigure: document.getElementById("modal-figure"),
     modalImage: document.getElementById("modal-image"),
+    modalCaption: document.getElementById("modal-caption"),
     modalMessage: document.getElementById("modal-message"),
+    modalWhatsappWrap: document.getElementById("modal-whatsapp-wrap"),
+    modalWhatsappBtn: document.getElementById("modal-whatsapp-btn"),
     modalLinkWrap: document.getElementById("modal-link-wrap"),
     modalLink: document.getElementById("modal-link"),
     modalLinkText: document.getElementById("modal-link-text"),
@@ -182,18 +175,23 @@
     envelopeDayLabel: document.getElementById("envelope-day-label"),
     envelopeClose: document.getElementById("envelope-close"),
     envelopeTrigger: document.getElementById("envelope-trigger"),
+    envelopeSceneHint: document.getElementById("envelope-scene-hint"),
     letterSheet: document.getElementById("letter-sheet"),
+    letterWaxSeal: document.getElementById("letter-wax-seal"),
     letterScroll: document.querySelector(".letter-sheet__scroll"),
     letterDayLabel: document.getElementById("letter-day-label"),
     letterSpecialPill: document.getElementById("letter-special-pill"),
     letterClose: document.getElementById("letter-close"),
+    letterSubtitle: document.getElementById("letter-subtitle"),
     letterTitle: document.getElementById("letter-title"),
     letterFigure: document.getElementById("letter-figure"),
     letterImage: document.getElementById("letter-image"),
+    letterCaption: document.getElementById("letter-caption"),
     letterMessage: document.getElementById("letter-message"),
     letterLinkWrap: document.getElementById("letter-link-wrap"),
     letterLink: document.getElementById("letter-link"),
     letterLinkText: document.getElementById("letter-link-text"),
+    letterSign: document.getElementById("letter-sign"),
     letterDone: document.getElementById("letter-done"),
     polaroidStage: document.getElementById("polaroid-stage"),
     cameraScene: document.getElementById("camera-scene"),
@@ -268,6 +266,8 @@
     vinylDisc: document.getElementById("vinyl-disc"),
     vinylCover: document.getElementById("vinyl-cover"),
     vinylCoverFallback: document.getElementById("vinyl-cover-fallback"),
+    vinylAlbumCover: document.getElementById("vinyl-album-cover"),
+    vinylAlbumFallback: document.getElementById("vinyl-album-fallback"),
     vinylTitle: document.getElementById("vinyl-title"),
     vinylArtist: document.getElementById("vinyl-artist"),
     vinylPlayer: document.getElementById("vinyl-player"),
@@ -276,7 +276,9 @@
     vinylCurrent: document.getElementById("vinyl-current"),
     vinylDuration: document.getElementById("vinyl-duration"),
     vinylPlayBtn: document.getElementById("vinyl-play-btn"),
+    vinylPlayLabel: document.getElementById("vinyl-play-label"),
     vinylUnavailable: document.getElementById("vinyl-unavailable"),
+    vinylPrizeTitle: document.getElementById("vinyl-prize-title"),
     vinylMessage: document.getElementById("vinyl-message"),
     vinylFragmentCard: document.getElementById("vinyl-fragment-card"),
     vinylFragmentTitle: document.getElementById("vinyl-fragment-title"),
@@ -288,6 +290,8 @@
     vinylSlot1: document.getElementById("vinyl-slot-1"),
     vinylSlot2: document.getElementById("vinyl-slot-2"),
     vinylSlot3: document.getElementById("vinyl-slot-3"),
+    vinylWhatsappWrap: document.getElementById("vinyl-whatsapp-wrap"),
+    vinylWhatsappBtn: document.getElementById("vinyl-whatsapp-btn"),
     vinylLinkWrap: document.getElementById("vinyl-link-wrap"),
     vinylLink: document.getElementById("vinyl-link"),
     vinylLinkText: document.getElementById("vinyl-link-text"),
@@ -582,7 +586,374 @@
     nailsLinkWrap: document.getElementById("nails-link-wrap"),
     nailsLink: document.getElementById("nails-link"),
     nailsLinkText: document.getElementById("nails-link-text"),
-    nailsDone: document.getElementById("nails-done")
+    nailsDone: document.getElementById("nails-done"),
+    puzzleStage: document.getElementById("puzzle-stage"),
+    puzzleBurst: document.getElementById("puzzle-burst"),
+    puzzleEnvelopeScene: document.getElementById("puzzle-envelope-scene"),
+    puzzleEnvelopeDayLabel: document.getElementById("puzzle-envelope-day-label"),
+    puzzleEnvelopeClose: document.getElementById("puzzle-envelope-close"),
+    puzzleEnvelopeTrigger: document.getElementById("puzzle-envelope-trigger"),
+    puzzleEnvelopeHint: document.getElementById("puzzle-envelope-hint"),
+    puzzleCard: document.getElementById("puzzle-card"),
+    puzzleScroll: document.querySelector(".puzzle-card__scroll"),
+    puzzleConfetti: document.getElementById("puzzle-confetti"),
+    puzzleDayLabel: document.getElementById("puzzle-day-label"),
+    puzzleSpecialPill: document.getElementById("puzzle-special-pill"),
+    puzzleTypeBadge: document.getElementById("puzzle-type-badge"),
+    puzzleClose: document.getElementById("puzzle-close"),
+    puzzleTitle: document.getElementById("puzzle-title"),
+    puzzleHint: document.getElementById("puzzle-hint"),
+    puzzleCounter: document.getElementById("puzzle-counter"),
+    puzzleBoardWrap: document.getElementById("puzzle-board-wrap"),
+    puzzleBoard: document.getElementById("puzzle-board"),
+    puzzleCompleteImg: document.getElementById("puzzle-complete-img"),
+    puzzleSlot0: document.getElementById("puzzle-slot-0"),
+    puzzleSlot1: document.getElementById("puzzle-slot-1"),
+    puzzleSlot2: document.getElementById("puzzle-slot-2"),
+    puzzleSlot3: document.getElementById("puzzle-slot-3"),
+    puzzleSlot4: document.getElementById("puzzle-slot-4"),
+    puzzleSlot5: document.getElementById("puzzle-slot-5"),
+    puzzleSlot6: document.getElementById("puzzle-slot-6"),
+    puzzleSlot7: document.getElementById("puzzle-slot-7"),
+    puzzleSlot8: document.getElementById("puzzle-slot-8"),
+    puzzleLetterCard: document.getElementById("puzzle-letter-card"),
+    puzzleLetterHeading: document.getElementById("puzzle-letter-heading"),
+    puzzleMessage: document.getElementById("puzzle-message"),
+    puzzleLinkWrap: document.getElementById("puzzle-link-wrap"),
+    puzzleLink: document.getElementById("puzzle-link"),
+    puzzleLinkText: document.getElementById("puzzle-link-text"),
+    puzzleDone: document.getElementById("puzzle-done"),
+    reactorStage: document.getElementById("reactor-stage"),
+    reactorIntroCard: document.getElementById("reactor-intro-card"),
+    reactorIntroDayLabel: document.getElementById("reactor-intro-day-label"),
+    reactorIntroClose: document.getElementById("reactor-intro-close"),
+    reactorStartBtn: document.getElementById("reactor-start-btn"),
+    reactorCard: document.getElementById("reactor-card"),
+    reactorScroll: document.querySelector(".reactor-card__scroll"),
+    reactorHoloFlash: document.getElementById("reactor-holo-flash"),
+    reactorDayLabel: document.getElementById("reactor-day-label"),
+    reactorSpecialPill: document.getElementById("reactor-special-pill"),
+    reactorTypeBadge: document.getElementById("reactor-type-badge"),
+    reactorClose: document.getElementById("reactor-close"),
+    reactorTitle: document.getElementById("reactor-title"),
+    reactorEnergyPanel: document.getElementById("reactor-energy-panel"),
+    reactorEnergyValue: document.getElementById("reactor-energy-value"),
+    reactorEnergyFill: document.getElementById("reactor-energy-fill"),
+    reactorHint: document.getElementById("reactor-hint"),
+    reactorCase: document.getElementById("reactor-case"),
+    reactorSparks: document.getElementById("reactor-sparks"),
+    reactorUnit: document.getElementById("reactor-unit"),
+    reactorCoil0: document.getElementById("reactor-coil-0"),
+    reactorCoil1: document.getElementById("reactor-coil-1"),
+    reactorCoil2: document.getElementById("reactor-coil-2"),
+    reactorCoil3: document.getElementById("reactor-coil-3"),
+    reactorCoil4: document.getElementById("reactor-coil-4"),
+    reactorCoil5: document.getElementById("reactor-coil-5"),
+    reactorCoil6: document.getElementById("reactor-coil-6"),
+    reactorCoil7: document.getElementById("reactor-coil-7"),
+    reactorCoil8: document.getElementById("reactor-coil-8"),
+    reactorCoil9: document.getElementById("reactor-coil-9"),
+    reactorCoreBtn: document.getElementById("reactor-core-btn"),
+    reactorPlaque: document.getElementById("reactor-plaque"),
+    reactorHudCard: document.getElementById("reactor-hud-card"),
+    reactorPrizeTitle: document.getElementById("reactor-prize-title"),
+    reactorMessage: document.getElementById("reactor-message"),
+    reactorWhatsappWrap: document.getElementById("reactor-whatsapp-wrap"),
+    reactorWhatsappBtn: document.getElementById("reactor-whatsapp-btn"),
+    reactorLinkWrap: document.getElementById("reactor-link-wrap"),
+    reactorLink: document.getElementById("reactor-link"),
+    reactorLinkText: document.getElementById("reactor-link-text"),
+    reactorDone: document.getElementById("reactor-done"),
+    lokiStage: document.getElementById("loki-stage"),
+    lokiIntroCard: document.getElementById("loki-intro-card"),
+    lokiIntroDayLabel: document.getElementById("loki-intro-day-label"),
+    lokiIntroClose: document.getElementById("loki-intro-close"),
+    lokiStartBtn: document.getElementById("loki-start-btn"),
+    lokiCard: document.getElementById("loki-card"),
+    lokiScroll: document.querySelector(".loki-card__scroll"),
+    lokiConfetti: document.getElementById("loki-confetti"),
+    lokiDayLabel: document.getElementById("loki-day-label"),
+    lokiSpecialPill: document.getElementById("loki-special-pill"),
+    lokiTypeBadge: document.getElementById("loki-type-badge"),
+    lokiClose: document.getElementById("loki-close"),
+    lokiTitle: document.getElementById("loki-title"),
+    lokiRoundBadge: document.getElementById("loki-round-badge"),
+    lokiPip1: document.getElementById("loki-pip-1"),
+    lokiPip2: document.getElementById("loki-pip-2"),
+    lokiPip3: document.getElementById("loki-pip-3"),
+    lokiGuide: document.getElementById("loki-guide"),
+    lokiRecruitedBadge: document.getElementById("loki-recruited-badge"),
+    lokiArena: document.getElementById("loki-arena"),
+    lokiPortal0: document.getElementById("loki-portal-0"),
+    lokiPortal1: document.getElementById("loki-portal-1"),
+    lokiPortal2: document.getElementById("loki-portal-2"),
+    lokiPortal3: document.getElementById("loki-portal-3"),
+    lokiRewardCard: document.getElementById("loki-reward-card"),
+    lokiPrizeTitle: document.getElementById("loki-prize-title"),
+    lokiMessage: document.getElementById("loki-message"),
+    lokiWhatsappWrap: document.getElementById("loki-whatsapp-wrap"),
+    lokiWhatsappBtn: document.getElementById("loki-whatsapp-btn"),
+    lokiLinkWrap: document.getElementById("loki-link-wrap"),
+    lokiLink: document.getElementById("loki-link"),
+    lokiLinkText: document.getElementById("loki-link-text"),
+    lokiDone: document.getElementById("loki-done"),
+    wandaStage: document.getElementById("wanda-stage"),
+    wandaIntroCard: document.getElementById("wanda-intro-card"),
+    wandaIntroDayLabel: document.getElementById("wanda-intro-day-label"),
+    wandaIntroClose: document.getElementById("wanda-intro-close"),
+    wandaStartBtn: document.getElementById("wanda-start-btn"),
+    wandaCard: document.getElementById("wanda-card"),
+    wandaScroll: document.querySelector(".wanda-card__scroll"),
+    wandaConfetti: document.getElementById("wanda-confetti"),
+    wandaDayLabel: document.getElementById("wanda-day-label"),
+    wandaSpecialPill: document.getElementById("wanda-special-pill"),
+    wandaTypeBadge: document.getElementById("wanda-type-badge"),
+    wandaClose: document.getElementById("wanda-close"),
+    wandaTitle: document.getElementById("wanda-title"),
+    wandaEraBadge: document.getElementById("wanda-era-badge"),
+    wandaPip1: document.getElementById("wanda-pip-1"),
+    wandaPip2: document.getElementById("wanda-pip-2"),
+    wandaPip3: document.getElementById("wanda-pip-3"),
+    wandaEraPct: document.getElementById("wanda-era-pct"),
+    wandaEraFill: document.getElementById("wanda-era-fill"),
+    wandaRecruitedHeader: document.getElementById("wanda-recruited-header"),
+    wandaRecruitedBadge: document.getElementById("wanda-recruited-badge"),
+    wandaTv: document.getElementById("wanda-tv"),
+    wandaTvScreen: document.getElementById("wanda-tv-screen"),
+    wandaChaosOrb: document.getElementById("wanda-chaos-orb"),
+    wandaMagicSparks: document.getElementById("wanda-magic-sparks"),
+    wandaEraLabel: document.getElementById("wanda-era-label"),
+    wandaTvFlash: document.getElementById("wanda-tv-flash"),
+    wandaChannelWrap: document.getElementById("wanda-channel-wrap"),
+    wandaChannelBtn: document.getElementById("wanda-channel-btn"),
+    wandaChannelText: document.getElementById("wanda-channel-text"),
+    wandaGuide: document.getElementById("wanda-guide"),
+    wandaRewardCard: document.getElementById("wanda-reward-card"),
+    wandaPrizeTitle: document.getElementById("wanda-prize-title"),
+    wandaMessage: document.getElementById("wanda-message"),
+    wandaWhatsappWrap: document.getElementById("wanda-whatsapp-wrap"),
+    wandaWhatsappBtn: document.getElementById("wanda-whatsapp-btn"),
+    wandaLinkWrap: document.getElementById("wanda-link-wrap"),
+    wandaLink: document.getElementById("wanda-link"),
+    wandaLinkText: document.getElementById("wanda-link-text"),
+    wandaDone: document.getElementById("wanda-done"),
+    antmanStage: document.getElementById("antman-stage"),
+    antmanIntroCard: document.getElementById("antman-intro-card"),
+    antmanIntroDayLabel: document.getElementById("antman-intro-day-label"),
+    antmanIntroClose: document.getElementById("antman-intro-close"),
+    antmanStartBtn: document.getElementById("antman-start-btn"),
+    antmanCard: document.getElementById("antman-card"),
+    antmanScroll: document.querySelector(".antman-card__scroll"),
+    antmanConfetti: document.getElementById("antman-confetti"),
+    antmanDayLabel: document.getElementById("antman-day-label"),
+    antmanSpecialPill: document.getElementById("antman-special-pill"),
+    antmanTypeBadge: document.getElementById("antman-type-badge"),
+    antmanClose: document.getElementById("antman-close"),
+    antmanTitle: document.getElementById("antman-title"),
+    antmanObstaclesLabel: document.getElementById("antman-obstacles-label"),
+    antmanSizePill: document.getElementById("antman-size-pill"),
+    antmanLives: document.getElementById("antman-lives"),
+    antmanArena: document.getElementById("antman-arena"),
+    antmanCanvas: document.getElementById("antman-canvas"),
+    antmanGameoverOverlay: document.getElementById("antman-gameover-overlay"),
+    antmanRetryBtn: document.getElementById("antman-retry-btn"),
+    antmanControls: document.getElementById("antman-controls"),
+    antmanShrinkBtn: document.getElementById("antman-shrink-btn"),
+    antmanGrowBtn: document.getElementById("antman-grow-btn"),
+    antmanGuide: document.getElementById("antman-guide"),
+    antmanRecruitedBadge: document.getElementById("antman-recruited-badge"),
+    antmanRewardCard: document.getElementById("antman-reward-card"),
+    antmanPrizeTitle: document.getElementById("antman-prize-title"),
+    antmanMessage: document.getElementById("antman-message"),
+    antmanWhatsappWrap: document.getElementById("antman-whatsapp-wrap"),
+    antmanWhatsappBtn: document.getElementById("antman-whatsapp-btn"),
+    antmanLinkWrap: document.getElementById("antman-link-wrap"),
+    antmanLink: document.getElementById("antman-link"),
+    antmanLinkText: document.getElementById("antman-link-text"),
+    antmanDone: document.getElementById("antman-done"),
+    spideyStage: document.getElementById("spidey-stage"),
+    spideyIntroCard: document.getElementById("spidey-intro-card"),
+    spideyIntroDayLabel: document.getElementById("spidey-intro-day-label"),
+    spideyIntroClose: document.getElementById("spidey-intro-close"),
+    spideyStartBtn: document.getElementById("spidey-start-btn"),
+    spideyCard: document.getElementById("spidey-card"),
+    spideyScroll: document.querySelector(".spidey-card__scroll"),
+    spideyConfetti: document.getElementById("spidey-confetti"),
+    spideyDayLabel: document.getElementById("spidey-day-label"),
+    spideySpecialPill: document.getElementById("spidey-special-pill"),
+    spideyTypeBadge: document.getElementById("spidey-type-badge"),
+    spideyClose: document.getElementById("spidey-close"),
+    spideyTitle: document.getElementById("spidey-title"),
+    spideyDronesLabel: document.getElementById("spidey-drones-label"),
+    spideyComboPill: document.getElementById("spidey-combo-pill"),
+    spideyLives: document.getElementById("spidey-lives"),
+    spideyArena: document.getElementById("spidey-arena"),
+    spideyCanvas: document.getElementById("spidey-canvas"),
+    spideyGameoverOverlay: document.getElementById("spidey-gameover-overlay"),
+    spideyRetryBtn: document.getElementById("spidey-retry-btn"),
+    spideyGuide: document.getElementById("spidey-guide"),
+    spideyRecruitedBadge: document.getElementById("spidey-recruited-badge"),
+    spideyRewardCard: document.getElementById("spidey-reward-card"),
+    spideyPrizeTitle: document.getElementById("spidey-prize-title"),
+    spideyMessage: document.getElementById("spidey-message"),
+    spideyWhatsappWrap: document.getElementById("spidey-whatsapp-wrap"),
+    spideyWhatsappBtn: document.getElementById("spidey-whatsapp-btn"),
+    spideyLinkWrap: document.getElementById("spidey-link-wrap"),
+    spideyLink: document.getElementById("spidey-link"),
+    spideyLinkText: document.getElementById("spidey-link-text"),
+    spideyDone: document.getElementById("spidey-done"),
+    thorStage: document.getElementById("thor-stage"),
+    thorIntroCard: document.getElementById("thor-intro-card"),
+    thorIntroDayLabel: document.getElementById("thor-intro-day-label"),
+    thorIntroClose: document.getElementById("thor-intro-close"),
+    thorStartBtn: document.getElementById("thor-start-btn"),
+    thorCard: document.getElementById("thor-card"),
+    thorScroll: document.querySelector(".thor-card__scroll"),
+    thorConfetti: document.getElementById("thor-confetti"),
+    thorDayLabel: document.getElementById("thor-day-label"),
+    thorSpecialPill: document.getElementById("thor-special-pill"),
+    thorTypeBadge: document.getElementById("thor-type-badge"),
+    thorClose: document.getElementById("thor-close"),
+    thorTitle: document.getElementById("thor-title"),
+    thorShieldLabel: document.getElementById("thor-shield-label"),
+    thorShieldBarFill: document.getElementById("thor-shield-bar-fill"),
+    thorChargeLabel: document.getElementById("thor-charge-label"),
+    thorChargeBarFill: document.getElementById("thor-charge-bar-fill"),
+    thorArena: document.getElementById("thor-arena"),
+    thorCanvas: document.getElementById("thor-canvas"),
+    thorTapWrap: document.getElementById("thor-tap-wrap"),
+    thorTapBtn: document.getElementById("thor-tap-btn"),
+    thorGuide: document.getElementById("thor-guide"),
+    thorRecruitedBadge: document.getElementById("thor-recruited-badge"),
+    thorRewardCard: document.getElementById("thor-reward-card"),
+    thorPrizeTitle: document.getElementById("thor-prize-title"),
+    thorMessage: document.getElementById("thor-message"),
+    thorWhatsappWrap: document.getElementById("thor-whatsapp-wrap"),
+    thorWhatsappBtn: document.getElementById("thor-whatsapp-btn"),
+    thorLinkWrap: document.getElementById("thor-link-wrap"),
+    thorLink: document.getElementById("thor-link"),
+    thorLinkText: document.getElementById("thor-link-text"),
+    thorDone: document.getElementById("thor-done"),
+    doomStage: document.getElementById("doom-stage"),
+    doomIntroCard: document.getElementById("doom-intro-card"),
+    doomIntroDayLabel: document.getElementById("doom-intro-day-label"),
+    doomIntroClose: document.getElementById("doom-intro-close"),
+    doomStartBtn: document.getElementById("doom-start-btn"),
+    doomCard: document.getElementById("doom-card"),
+    doomScroll: document.querySelector(".doom-card__scroll"),
+    doomConfetti: document.getElementById("doom-confetti"),
+    doomDayLabel: document.getElementById("doom-day-label"),
+    doomSpecialPill: document.getElementById("doom-special-pill"),
+    doomTypeBadge: document.getElementById("doom-type-badge"),
+    doomClose: document.getElementById("doom-close"),
+    doomTitle: document.getElementById("doom-title"),
+    doomHpLabel: document.getElementById("doom-hp-label"),
+    doomPhasePill: document.getElementById("doom-phase-pill"),
+    doomHpFill: document.getElementById("doom-hp-fill"),
+    doomArena: document.getElementById("doom-arena"),
+    doomCanvas: document.getElementById("doom-canvas"),
+    doomPhaseBanner: document.getElementById("doom-phase-banner"),
+    doomSnapOverlay: document.getElementById("doom-snap-overlay"),
+    doomSnapBtn: document.getElementById("doom-snap-btn"),
+    doomTeamControls: document.getElementById("doom-team-controls"),
+    doomHeroPips: document.getElementById("doom-hero-pips"),
+    doomPip0: document.getElementById("doom-pip-0"),
+    doomPip1: document.getElementById("doom-pip-1"),
+    doomPip2: document.getElementById("doom-pip-2"),
+    doomPip3: document.getElementById("doom-pip-3"),
+    doomPip4: document.getElementById("doom-pip-4"),
+    doomHeroBtn: document.getElementById("doom-hero-btn"),
+    doomHeroBtnFill: document.getElementById("doom-hero-btn-fill"),
+    doomHeroBtnLabel: document.getElementById("doom-hero-btn-label"),
+    doomClashControls: document.getElementById("doom-clash-controls"),
+    doomBeamBtn: document.getElementById("doom-beam-btn"),
+    doomGuide: document.getElementById("doom-guide"),
+    doomRecruitedBadge: document.getElementById("doom-recruited-badge"),
+    doomRewardCard: document.getElementById("doom-reward-card"),
+    doomPrizeTitle: document.getElementById("doom-prize-title"),
+    doomMessage: document.getElementById("doom-message"),
+    doomWhatsappWrap: document.getElementById("doom-whatsapp-wrap"),
+    doomWhatsappBtn: document.getElementById("doom-whatsapp-btn"),
+    doomLinkWrap: document.getElementById("doom-link-wrap"),
+    doomLink: document.getElementById("doom-link"),
+    doomLinkText: document.getElementById("doom-link-text"),
+    doomDone: document.getElementById("doom-done"),
+    santaStage: document.getElementById("santa-stage"),
+    santaConfetti: document.getElementById("santa-confetti"),
+    santaGiftScene: document.getElementById("santa-gift-scene"),
+    santaSceneDay: document.getElementById("santa-scene-day"),
+    santaSceneClose: document.getElementById("santa-scene-close"),
+    santaGiftTrigger: document.getElementById("santa-gift-trigger"),
+    santaCard: document.getElementById("santa-card"),
+    santaScroll: document.querySelector(".santa-card__scroll"),
+    santaDayLabel: document.getElementById("santa-day-label"),
+    santaClose: document.getElementById("santa-close"),
+    santaTitle: document.getElementById("santa-title"),
+    santaSubtitle: document.getElementById("santa-subtitle"),
+    santaPolaroid: document.getElementById("santa-polaroid"),
+    santaImage: document.getElementById("santa-image"),
+    santaCaption: document.getElementById("santa-caption"),
+    santaMessage: document.getElementById("santa-message"),
+    santaDone: document.getElementById("santa-done"),
+    starphotoStage: document.getElementById("starphoto-stage"),
+    starphotoParticles: document.getElementById("starphoto-particles"),
+    starphotoScene: document.getElementById("starphoto-scene"),
+    starphotoSceneDay: document.getElementById("starphoto-scene-day"),
+    starphotoSceneClose: document.getElementById("starphoto-scene-close"),
+    starphotoTrigger: document.getElementById("starphoto-trigger"),
+    starphotoCard: document.getElementById("starphoto-card"),
+    starphotoScroll: document.querySelector(".starphoto-card__scroll"),
+    starphotoDayLabel: document.getElementById("starphoto-day-label"),
+    starphotoClose: document.getElementById("starphoto-close"),
+    starphotoTitle: document.getElementById("starphoto-title"),
+    starphotoSubtitle: document.getElementById("starphoto-subtitle"),
+    starphotoPolaroid: document.getElementById("starphoto-polaroid"),
+    starphotoImage: document.getElementById("starphoto-image"),
+    starphotoCaption: document.getElementById("starphoto-caption"),
+    starphotoMessage: document.getElementById("starphoto-message"),
+    starphotoDone: document.getElementById("starphoto-done"),
+    coralineStage: document.getElementById("coraline-stage"),
+    coralineParticles: document.getElementById("coraline-particles"),
+    coralineDoorScene: document.getElementById("coraline-door-scene"),
+    coralineSceneDay: document.getElementById("coraline-scene-day"),
+    coralineSceneClose: document.getElementById("coraline-scene-close"),
+    coralineKeyBtn: document.getElementById("coraline-key-btn"),
+    coralineKeyLabel: document.getElementById("coraline-key-label"),
+    coralineCard: document.getElementById("coraline-card"),
+    coralineScroll: document.querySelector(".coraline-card__scroll"),
+    coralineDayLabel: document.getElementById("coraline-day-label"),
+    coralineClose: document.getElementById("coraline-close"),
+    coralineTitle: document.getElementById("coraline-title"),
+    coralineSubtitle: document.getElementById("coraline-subtitle"),
+    coralineMessage: document.getElementById("coraline-message"),
+    coralineDone: document.getElementById("coraline-done"),
+    couponStage: document.getElementById("coupon-stage"),
+    couponCard: document.getElementById("coupon-card"),
+    couponScroll: document.querySelector(".coupon-card__scroll"),
+    couponDayLabel: document.getElementById("coupon-day-label"),
+    couponClose: document.getElementById("coupon-close"),
+    couponTitle: document.getElementById("coupon-title"),
+    couponSubtitle: document.getElementById("coupon-subtitle"),
+    couponMessage: document.getElementById("coupon-message"),
+    couponWhatsappWrap: document.getElementById("coupon-whatsapp-wrap"),
+    couponWhatsappBtn: document.getElementById("coupon-whatsapp-btn"),
+    couponDone: document.getElementById("coupon-done"),
+    jackStage: document.getElementById("jack-stage"),
+    jackParticles: document.getElementById("jack-particles"),
+    jackIntroScene: document.getElementById("jack-intro-scene"),
+    jackSceneDay: document.getElementById("jack-scene-day"),
+    jackSceneClose: document.getElementById("jack-scene-close"),
+    jackTrigger: document.getElementById("jack-trigger"),
+    jackCard: document.getElementById("jack-card"),
+    jackScroll: document.querySelector(".jack-card__scroll"),
+    jackDayLabel: document.getElementById("jack-day-label"),
+    jackClose: document.getElementById("jack-close"),
+    jackTitle: document.getElementById("jack-title"),
+    jackSubtitle: document.getElementById("jack-subtitle"),
+    jackMessage: document.getElementById("jack-message"),
+    jackWhatsappWrap: document.getElementById("jack-whatsapp-wrap"),
+    jackWhatsappBtn: document.getElementById("jack-whatsapp-btn"),
+    jackDone: document.getElementById("jack-done")
   };
 
   /* ============================================================
@@ -592,6 +963,7 @@
   const orderedDays = BENTO_ORDER
     .map((num) => daysByNumber.get(num))
     .filter(Boolean);
+  applyDoomTimelineRestoreOnce();
   const openedDays = loadOpenedDays();
   const vinylFragments = loadVinylFragments();
   const cardRefs = new Map();
@@ -609,9 +981,18 @@
   let hugLastTickAt = 0;
   let isSeekingAudio = false;
   let isSeekingVinyl = false;
+  let wasBgMusicPlayingBeforeVinyl = false;
   let vinylTimers = [];
   let isVinylPlacing = false;
   let currentVinylItem = null;
+  let santaTimers = [];
+  let isSantaOpening = false;
+  let starphotoTimers = [];
+  let isStarPhotoRevealing = false;
+  let jackTimers = [];
+  let isJackSnapping = false;
+  let coralineTimers = [];
+  let isCoralineOpening = false;
   let jarTimers = [];
   let jarNotes = [];
   let jarFinalText = "";
@@ -662,6 +1043,123 @@
   let isNailsCuring = false;
   let isNailsCured = false;
   let nailsTimers = [];
+  let puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+  let puzzleSelectedSlot = null;
+  let isPuzzleEnvelopeOpening = false;
+  let isPuzzleSolved = false;
+  let puzzleCurrentImgUrl = "";
+  let puzzleLoadToken = 0;
+  let puzzleTimers = [];
+  const reactorChargedCoils = new Set();
+  let isReactorIntroLeaving = false;
+  let isReactorActivated = false;
+  let reactorTimers = [];
+  let lokiSlotByPortal = [0, 1, 2, 3];
+  let lokiRealPortalId = 0;
+  let lokiRound = 1;
+  let lokiPhase = "intro";
+  let isLokiIntroLeaving = false;
+  let lokiTimers = [];
+  let wandaEra = 1;
+  let wandaProgress = 0;
+  let wandaIsHolding = false;
+  let wandaFingerDown = false;
+  let wandaIsTransitioning = false;
+  let wandaIsWon = false;
+  let isWandaIntroLeaving = false;
+  let wandaRafId = null;
+  let wandaLastTickAt = 0;
+  let wandaLastSparkAt = 0;
+  let wandaLastSoundAt = 0;
+  let wandaLastPointerDownAt = 0;
+  let wandaActivePointerId = null;
+  let wandaTimers = [];
+  let antmanGameState = "idle"; // "idle" | "playing" | "gameover" | "won"
+  let antmanClearedCount = 0;
+  let antmanLivesCount = 3;
+  let antmanSizeMode = "normal"; // "normal" | "shrink" | "grow"
+  let antmanHeldMode = null;
+  let antmanModeTimer = 0;
+  let antmanScale = 1;
+  let antmanRunPhase = 0;
+  let antmanBgScroll = 0;
+  let antmanShakeTimer = 0;
+  let antmanShakeMag = 0;
+  let antmanDamageFlash = 0;
+  let antmanVictoryFlash = 0;
+  let antmanObstacles = [];
+  let antmanParticles = [];
+  let antmanFloatTexts = [];
+  let antmanStreakType = "";
+  let antmanStreakCount = 0;
+  let antmanRafId = null;
+  let antmanLastTickAt = 0;
+  let antmanLastPointerDownAt = 0;
+  let isAntmanIntroLeaving = false;
+  let antmanTimers = [];
+  let spideyGameState = "idle"; // "idle" | "playing" | "gameover" | "won"
+  let spideyDownedCount = 0;
+  let spideyCombo = 0;
+  let spideyLivesCount = 3;
+  let spideyDrones = [];
+  let spideyWebShots = [];
+  let spideyLasers = [];
+  let spideyParticles = [];
+  let spideyFloatTexts = [];
+  let spideyRaindrops = [];
+  let spideyShakeTimer = 0;
+  let spideyShakeMag = 0;
+  let spideyDamageFlash = 0;
+  let spideyVictoryFlash = 0;
+  let spideySpawnCooldown = 0;
+  let spideyAimX = 220;
+  let spideyAimY = 120;
+  let spideyRafId = null;
+  let spideyLastTickAt = 0;
+  let spideyNextDroneId = 1;
+  let isSpideyIntroLeaving = false;
+  let spideyTimers = [];
+  let thorGameState = "idle"; // "idle" | "playing" | "won"
+  let thorShieldHp = 3;
+  let thorCharge = 0;
+  let thorStrikeLockTimer = 0;
+  let thorFlashAlpha = 0;
+  let thorVictoryFlash = 0;
+  let thorShakeTimer = 0;
+  let thorShakeMag = 0;
+  let thorBolts = [];
+  let thorShards = [];
+  let thorParticles = [];
+  let thorFloatTexts = [];
+  let thorRafId = null;
+  let thorLastTickAt = 0;
+  let thorLastPointerDownAt = 0;
+  let isThorIntroLeaving = false;
+  let thorTimers = [];
+  let doomBattleState = "idle"; // "idle" | "phase1" | "phase2_intro" | "phase2" | "phase3_snap" | "won"
+  let doomBossHp = 100;
+  let doomHeroIndex = 0;
+  let doomHeroCharge = 0;
+  let doomArmorCracks = 0;
+  let doomClashPos = 0.34;
+  let doomSurgeTimer = 0;
+  let doomSurgeCooldown = 1.9;
+  let doomOrbs = [];
+  let doomOrbSpawnTimer = 0;
+  let doomHeroFx = [];
+  let doomParticles = [];
+  let doomDustParticles = [];
+  let doomFloatTexts = [];
+  let doomShockwave = 0;
+  let doomFlashColor = "";
+  let doomFlashAlpha = 0;
+  let doomShakeTimer = 0;
+  let doomShakeMag = 0;
+  let doomRafId = null;
+  let doomLastTickAt = 0;
+  let doomLastPointerDownAt = 0;
+  let isDoomIntroLeaving = false;
+  let doomTimers = [];
   let starfieldController = { sync() {} };
 
   /* ============================================================
@@ -726,6 +1224,11 @@
         imagen: typeof item.imagen === "string" && item.imagen.trim()
           ? item.imagen.trim()
           : (typeof item.portada === "string" ? item.portada.trim() : ""),
+        imagenPosicion: typeof item.imagenPosicion === "string"
+          ? item.imagenPosicion.trim().toLowerCase()
+          : "",
+        pieFoto: typeof item.pieFoto === "string" ? item.pieFoto.trim() : "",
+        mostrarViniloCompleto: Boolean(item.mostrarViniloCompleto),
         portada: typeof item.portada === "string" && item.portada.trim()
           ? item.portada.trim()
           : (typeof item.imagen === "string" ? item.imagen.trim() : ""),
@@ -799,8 +1302,41 @@
   }
 
   /* ============================================================
-     PERSISTENCIA (localStorage)
+     PERSISTENCIA (localStorage) + RESET ÚNICO DE LÍNEA TEMPORAL (DÍA 21)
      ============================================================ */
+  function applyDoomTimelineRestoreOnce() {
+    if (IS_TEST_MODE) return;
+    try {
+      if (window.localStorage.getItem(TIMELINE_RESET_KEY) === "true") return;
+
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          const restored = Array.from(
+            new Set(
+              parsed
+                .map(Number)
+                .filter(
+                  (n) =>
+                    Number.isInteger(n) &&
+                    n >= 1 &&
+                    n <= 24 &&
+                    !DOOM_TIMELINE_RESET_DAYS.has(n)
+                )
+            )
+          ).sort((a, b) => a - b);
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(restored));
+        }
+      }
+
+      // Guardamos inmediatamente la bandera para que no se vuelvan a cerrar en recargas futuras
+      window.localStorage.setItem(TIMELINE_RESET_KEY, "true");
+    } catch {
+      // Ignorar si el navegador bloquea localStorage
+    }
+  }
+
   function loadOpenedDays() {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
@@ -1085,6 +1621,9 @@
   }
 
   function isLetterType(item) {
+    const view = typeof item.tipoVista === "string" ? item.tipoVista.trim().toLowerCase() : "";
+    if (view === "sobre-arbol" || view === "carta") return true;
+    if (view === "postal") return false;
     return typeof item.tipo === "string" && item.tipo.trim().toLowerCase() === "carta";
   }
 
@@ -1707,9 +2246,10 @@
     dom.vinylSeek.style.setProperty("--seek-pct", `${clamped.toFixed(2)}%`);
   }
 
-  function renderVinylFragmentBadge(fragmentNum) {
+  function renderVinylFragmentBadge(fragmentNum, { showCompleteSummary = false } = {}) {
     if (!dom.vinylFragmentCard) return;
-    if (!Number.isInteger(fragmentNum) || fragmentNum < 1 || fragmentNum > 3) {
+    const hasFragment = Number.isInteger(fragmentNum) && fragmentNum >= 1 && fragmentNum <= 3;
+    if (!hasFragment && !showCompleteSummary) {
       dom.vinylFragmentCard.hidden = true;
       return;
     }
@@ -1718,7 +2258,20 @@
     const unlockedCount = vinylFragments.size;
     const remaining = Math.max(0, 3 - unlockedCount);
 
-    if (fragmentNum === 1) {
+    if (!hasFragment && showCompleteSummary) {
+      if (dom.vinylFragmentTitle) {
+        dom.vinylFragmentTitle.textContent =
+          remaining === 0
+            ? "💿 ¡Vinilo completo (3 de 3)!"
+            : `Progreso del vinilo (${unlockedCount} de 3)`;
+      }
+      if (dom.vinylFragmentSubtitle) {
+        dom.vinylFragmentSubtitle.textContent =
+          remaining === 0
+            ? "Reuniste los 3 fragmentos y salvaste la Navidad ✨🎄"
+            : "Abre también los Días 4, 12 y 15 para iluminar los 3 fragmentos ✨";
+      }
+    } else if (fragmentNum === 1) {
       if (dom.vinylFragmentTitle) {
         dom.vinylFragmentTitle.textContent = `Fragmento encontrado (${unlockedCount} de 3)`;
       }
@@ -1755,7 +2308,7 @@
 
     for (let i = 1; i <= 3; i += 1) {
       const isUnlocked = vinylFragments.has(i);
-      const isCurrent = fragmentNum === i && isUnlocked;
+      const isCurrent = (hasFragment && fragmentNum === i && isUnlocked) || (showCompleteSummary && remaining === 0);
       const pieceEl = pieces[i - 1];
       const slotEl = slots[i - 1];
       if (pieceEl) {
@@ -1769,7 +2322,28 @@
     }
   }
 
-  function stopVinylAudio() {
+  function setVinylPlayButtonUI(playing) {
+    if (dom.turntable) dom.turntable.classList.toggle("is-playing", playing);
+    if (dom.vinylPlayer) dom.vinylPlayer.classList.toggle("is-playing", playing);
+    if (dom.vinylPlayBtn) {
+      dom.vinylPlayBtn.setAttribute("aria-label", playing ? "Pausar canción" : "Escuchar canción");
+    }
+    if (dom.vinylPlayLabel) {
+      dom.vinylPlayLabel.textContent = playing ? "⏸ Pausar" : "▶ Escuchar canción";
+    }
+    if (dom.vinylDiscBtn) {
+      dom.vinylDiscBtn.setAttribute("aria-label", playing ? "Pausar vinilo" : "Reproducir vinilo");
+    }
+  }
+
+  function resumeBgMusicAfterVinyl() {
+    if (wasBgMusicPlayingBeforeVinyl) {
+      wasBgMusicPlayingBeforeVinyl = false;
+      soundEngine.start();
+    }
+  }
+
+  function stopVinylAudio({ resumeBg = false } = {}) {
     if (dom.vinylAudio) {
       try {
         dom.vinylAudio.pause();
@@ -1778,18 +2352,17 @@
         // Ignorar en entornos sin audio real
       }
     }
-    if (dom.turntable) dom.turntable.classList.remove("is-playing");
-    if (dom.vinylPlayer) dom.vinylPlayer.classList.remove("is-playing");
-    if (dom.vinylPlayBtn) dom.vinylPlayBtn.setAttribute("aria-label", "Reproducir canción");
-    if (dom.vinylDiscBtn) dom.vinylDiscBtn.setAttribute("aria-label", "Reproducir vinilo");
+    setVinylPlayButtonUI(false);
     if (dom.vinylCurrent) dom.vinylCurrent.textContent = "0:00";
     setVinylSeekVisual(0);
     isSeekingVinyl = false;
+    if (resumeBg) {
+      resumeBgMusicAfterVinyl();
+    }
   }
 
   function markVinylUnavailable() {
-    if (dom.turntable) dom.turntable.classList.remove("is-playing");
-    if (dom.vinylPlayer) dom.vinylPlayer.classList.remove("is-playing");
+    setVinylPlayButtonUI(false);
     if (dom.vinylPlayBtn) {
       dom.vinylPlayBtn.disabled = true;
       dom.vinylPlayBtn.setAttribute("aria-label", "Canción no disponible todavía");
@@ -1800,14 +2373,17 @@
     }
     if (dom.vinylSeek) dom.vinylSeek.disabled = true;
     if (dom.vinylUnavailable) dom.vinylUnavailable.hidden = false;
+    resumeBgMusicAfterVinyl();
   }
 
   function setupVinylPlayer(audioSrc) {
-    stopVinylAudio();
+    stopVinylAudio({ resumeBg: false });
     if (!dom.vinylPlayer || !dom.vinylAudio) return;
 
     if (!audioSrc) {
       dom.vinylPlayer.hidden = true;
+      dom.vinylAudio.dataset.fallbackTried = "";
+      dom.vinylAudio.dataset.originalSrc = "";
       dom.vinylAudio.removeAttribute("src");
       if (dom.vinylDiscBtn) dom.vinylDiscBtn.disabled = true;
       return;
@@ -1820,6 +2396,8 @@
     if (dom.vinylSeek) dom.vinylSeek.disabled = false;
     if (dom.vinylDuration) dom.vinylDuration.textContent = "--:--";
 
+    dom.vinylAudio.dataset.fallbackTried = "";
+    dom.vinylAudio.dataset.originalSrc = audioSrc;
     dom.vinylAudio.src = audioSrc;
     if (typeof dom.vinylAudio.load === "function") {
       dom.vinylAudio.load();
@@ -1828,7 +2406,7 @@
 
   function resetVinylView() {
     clearVinylTimers();
-    stopVinylAudio();
+    stopVinylAudio({ resumeBg: true });
     isVinylPlacing = false;
     currentVinylItem = null;
 
@@ -1848,31 +2426,31 @@
     if (!dom.vinylAudio || !dom.vinylPlayer || (dom.vinylPlayBtn && dom.vinylPlayBtn.disabled)) return;
     if (!dom.vinylAudio.src) return;
 
-    // Pausar otros audios para escuchar el vinilo sin empalmes
-    soundEngine.stop();
+    // Pausa música de fondo recordando si estaba sonando para reanudarla al pausar o cerrar
+    if (soundEngine.isActive()) {
+      wasBgMusicPlayingBeforeVinyl = true;
+      soundEngine.stop();
+    }
     stopVoiceAudio();
 
     const playPromise = dom.vinylAudio.play();
     if (playPromise && typeof playPromise.then === "function") {
       playPromise
         .then(() => {
-          if (dom.turntable) dom.turntable.classList.add("is-playing");
-          dom.vinylPlayer.classList.add("is-playing");
-          if (dom.vinylPlayBtn) dom.vinylPlayBtn.setAttribute("aria-label", "Pausar canción");
-          if (dom.vinylDiscBtn) dom.vinylDiscBtn.setAttribute("aria-label", "Pausar vinilo");
+          setVinylPlayButtonUI(true);
         })
         .catch((err) => {
           if (err && err.name === "AbortError") return;
-          if (silentOnAutoplayBlock && err && err.name === "NotAllowedError") return;
+          if (silentOnAutoplayBlock && err && err.name === "NotAllowedError") {
+            resumeBgMusicAfterVinyl();
+            return;
+          }
           if (!silentOnAutoplayBlock) {
             markVinylUnavailable();
           }
         });
     } else {
-      if (dom.turntable) dom.turntable.classList.add("is-playing");
-      dom.vinylPlayer.classList.add("is-playing");
-      if (dom.vinylPlayBtn) dom.vinylPlayBtn.setAttribute("aria-label", "Pausar canción");
-      if (dom.vinylDiscBtn) dom.vinylDiscBtn.setAttribute("aria-label", "Pausar vinilo");
+      setVinylPlayButtonUI(true);
     }
   }
 
@@ -1883,10 +2461,8 @@
       startVinylPlayback({ silentOnAutoplayBlock: false });
     } else {
       dom.vinylAudio.pause();
-      if (dom.turntable) dom.turntable.classList.remove("is-playing");
-      dom.vinylPlayer.classList.remove("is-playing");
-      if (dom.vinylPlayBtn) dom.vinylPlayBtn.setAttribute("aria-label", "Reproducir canción");
-      if (dom.vinylDiscBtn) dom.vinylDiscBtn.setAttribute("aria-label", "Reproducir vinilo");
+      setVinylPlayButtonUI(false);
+      resumeBgMusicAfterVinyl();
     }
   }
 
@@ -1901,7 +2477,11 @@
     // Si este día otorga un fragmento de vinilo (1, 2 o 3), lo guardamos al colocar el disco
     if (currentVinylItem && currentVinylItem.fragmentoVinilo) {
       collectVinylFragment(currentVinylItem.fragmentoVinilo);
-      renderVinylFragmentBadge(currentVinylItem.fragmentoVinilo);
+      renderVinylFragmentBadge(currentVinylItem.fragmentoVinilo, {
+        showCompleteSummary: Boolean(currentVinylItem.mostrarViniloCompleto)
+      });
+    } else if (currentVinylItem && currentVinylItem.mostrarViniloCompleto) {
+      renderVinylFragmentBadge(null, { showCompleteSummary: true });
     }
 
     triggerVibrate(25);
@@ -4635,6 +5215,5578 @@
     renderNailsStudio();
   }
 
+  /* ============================================================
+     VISTA INTERACTIVA "ROMPECABEZAS 3X3 + CARTA" (TIPO "ROMPECABEZAS" — DÍA 14)
+     ============================================================ */
+  function isPuzzleView(item) {
+    return Boolean(
+      item &&
+      item.tipoVista &&
+      item.tipoVista.trim().toLowerCase() === "rompecabezas"
+    );
+  }
+
+  function clearPuzzleTimers() {
+    puzzleTimers.forEach((id) => window.clearTimeout(id));
+    puzzleTimers = [];
+  }
+
+  function getPuzzleTileElements() {
+    return [
+      dom.puzzleSlot0,
+      dom.puzzleSlot1,
+      dom.puzzleSlot2,
+      dom.puzzleSlot3,
+      dom.puzzleSlot4,
+      dom.puzzleSlot5,
+      dom.puzzleSlot6,
+      dom.puzzleSlot7,
+      dom.puzzleSlot8
+    ];
+  }
+
+  function countPuzzleCorrect(order) {
+    let count = 0;
+    for (let i = 0; i < order.length; i += 1) {
+      if (order[i] === i) count += 1;
+    }
+    return count;
+  }
+
+  function createShuffledPuzzleOrder() {
+    const arr = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    for (let attempt = 0; attempt < 40; attempt += 1) {
+      for (let i = arr.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      if (countPuzzleCorrect(arr) <= 2) {
+        return arr.slice();
+      }
+    }
+    // Respaldo determinista que nunca inicia resuelto
+    return [4, 7, 1, 8, 2, 0, 5, 3, 6];
+  }
+
+  function applyPuzzleImageUrl(url, altText) {
+    puzzleCurrentImgUrl = url || "";
+    const cssBg = puzzleCurrentImgUrl
+      ? `url("${puzzleCurrentImgUrl.replace(/"/g, '\\"')}")`
+      : "";
+    getPuzzleTileElements().forEach((tile) => {
+      if (!tile) return;
+      tile.style.backgroundImage = cssBg;
+      tile.style.backgroundSize = "300% 300%";
+    });
+    if (dom.puzzleCompleteImg) {
+      if (puzzleCurrentImgUrl) {
+        dom.puzzleCompleteImg.src = puzzleCurrentImgUrl;
+        dom.puzzleCompleteImg.alt = altText || "Foto completa del rompecabezas";
+        dom.puzzleCompleteImg.hidden = false;
+      } else {
+        dom.puzzleCompleteImg.removeAttribute("src");
+        dom.puzzleCompleteImg.alt = "";
+        dom.puzzleCompleteImg.hidden = true;
+      }
+    }
+  }
+
+  function buildFallbackPuzzleArtwork() {
+    try {
+      const canvas = document.createElement("canvas");
+      if (!canvas || typeof canvas.getContext !== "function") return "";
+      const size = 720;
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return "";
+
+      // Fondo degradado borgoña nocturno glam con sectores bien distinguibles
+      const bg = ctx.createLinearGradient(0, 0, size, size);
+      bg.addColorStop(0, "#3B0D24");
+      bg.addColorStop(0.45, "#1E0F17");
+      bg.addColorStop(1, "#5C1130");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, size, size);
+
+      // Resplandor cálido central y esquinas contrastantes
+      const glow = ctx.createRadialGradient(size * 0.5, size * 0.46, 30, size * 0.5, size * 0.46, 320);
+      glow.addColorStop(0, "rgba(250, 204, 21, 0.42)");
+      glow.addColorStop(0.55, "rgba(244, 114, 182, 0.2)");
+      glow.addColorStop(1, "rgba(18, 9, 14, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, size, size);
+
+      // Luna creciente dorada (arriba izquierda)
+      ctx.fillStyle = "#FEF08A";
+      ctx.beginPath();
+      ctx.arc(140, 130, 52, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#340D20";
+      ctx.beginPath();
+      ctx.arc(162, 118, 44, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Destello estelar grande (arriba derecha)
+      ctx.fillStyle = "#FACC15";
+      ctx.beginPath();
+      ctx.moveTo(580, 74);
+      ctx.lineTo(596, 122);
+      ctx.lineTo(644, 138);
+      ctx.lineTo(596, 154);
+      ctx.lineTo(580, 202);
+      ctx.lineTo(564, 154);
+      ctx.lineTo(516, 138);
+      ctx.lineTo(564, 122);
+      ctx.closePath();
+      ctx.fill();
+
+      // Pinitos invernales en la base (abajo izquierda y derecha)
+      ctx.fillStyle = "#881337";
+      ctx.beginPath();
+      ctx.moveTo(40, 680);
+      ctx.lineTo(130, 505);
+      ctx.lineTo(220, 680);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#9F1239";
+      ctx.beginPath();
+      ctx.moveTo(500, 680);
+      ctx.lineTo(590, 485);
+      ctx.lineTo(680, 680);
+      ctx.closePath();
+      ctx.fill();
+
+      // Suelo nevado cálido abajo
+      ctx.fillStyle = "#FFF1F2";
+      ctx.beginPath();
+      ctx.moveTo(0, 650);
+      ctx.quadraticCurveTo(360, 596, 720, 646);
+      ctx.lineTo(720, 720);
+      ctx.lineTo(0, 720);
+      ctx.closePath();
+      ctx.fill();
+
+      // Gran corazón dorado y cereza en el centro
+      ctx.save();
+      ctx.translate(360, 365);
+      const heartGrad = ctx.createLinearGradient(-130, -120, 130, 130);
+      heartGrad.addColorStop(0, "#F472B6");
+      heartGrad.addColorStop(0.5, "#BE123C");
+      heartGrad.addColorStop(1, "#FACC15");
+      ctx.fillStyle = heartGrad;
+      ctx.strokeStyle = "#FEF08A";
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(0, 132);
+      ctx.bezierCurveTo(-190, 24, -192, -138, -74, -138);
+      ctx.bezierCurveTo(-24, -138, 0, -96, 0, -76);
+      ctx.bezierCurveTo(0, -96, 24, -138, 74, -138);
+      ctx.bezierCurveTo(192, -138, 190, 24, 0, 132);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#FFF1F2";
+      ctx.font = "italic 700 44px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("14 · Dic", 0, -6);
+      ctx.font = "600 22px system-ui, sans-serif";
+      ctx.fillStyle = "#FEF08A";
+      ctx.fillText("PIEZA POR PIEZA", 0, 36);
+      ctx.restore();
+
+      // Marco interior fino dorado
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.65)";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(24, 24, size - 48, size - 48);
+
+      return canvas.toDataURL("image/png");
+    } catch {
+      return "";
+    }
+  }
+
+  function loadPuzzleSquareImage(src, altText) {
+    puzzleLoadToken += 1;
+    const token = puzzleLoadToken;
+
+    if (!src) {
+      const fallback = buildFallbackPuzzleArtwork();
+      applyPuzzleImageUrl(fallback, altText);
+      return;
+    }
+
+    // Mostrar de inmediato con background-size: 300% 300% mientras se recorta a cuadrado perfecto
+    applyPuzzleImageUrl(src, altText);
+
+    if (typeof window.Image !== "function") return;
+
+    const img = new window.Image();
+    img.onload = () => {
+      if (token !== puzzleLoadToken) return;
+      const w = img.naturalWidth || img.width || 0;
+      const h = img.naturalHeight || img.height || 0;
+      if (!w || !h) return;
+
+      // Recorte cuadrado centrado (equivalente exacto a object-fit: cover) para que nunca se deforme
+      try {
+        const canvas = document.createElement("canvas");
+        if (!canvas || typeof canvas.getContext !== "function") return;
+        const targetSize = 720;
+        canvas.width = targetSize;
+        canvas.height = targetSize;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        const side = Math.min(w, h);
+        const sx = (w - side) / 2;
+        const sy = (h - side) / 2;
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, targetSize, targetSize);
+
+        const squareDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+        if (squareDataUrl && squareDataUrl.length > 64) {
+          applyPuzzleImageUrl(squareDataUrl, altText);
+        }
+      } catch {
+        // Si el navegador restringe toDataURL (ej. file://), mantenemos la ruta original
+      }
+    };
+
+    img.onerror = () => {
+      if (token !== puzzleLoadToken) return;
+      const fallback = buildFallbackPuzzleArtwork();
+      if (fallback) {
+        applyPuzzleImageUrl(fallback, altText);
+      }
+    };
+
+    img.src = src;
+  }
+
+  function spawnPuzzleBurst() {
+    if (!dom.puzzleBurst || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const particles = [
+      { glyph: "♥", color: "#FACC15" },
+      { glyph: "✦", color: "#FEF08A" },
+      { glyph: "♥", color: "#FBCFE8" },
+      { glyph: "✧", color: "#FFF1F2" }
+    ];
+    const count = 10;
+
+    for (let i = 0; i < count; i += 1) {
+      const p = document.createElement("span");
+      const spec = particles[i % particles.length];
+      p.className = "puzzle-burst__particle";
+      p.textContent = spec.glyph;
+
+      const angle = -Math.PI * 0.9 + (Math.PI * 0.8 * i) / (count - 1) + (Math.random() - 0.5) * 0.25;
+      const dist = 70 + Math.random() * 110;
+      const dx = Math.round(Math.cos(angle) * dist);
+      const dy = Math.round(Math.sin(angle) * dist - 20);
+      const rot = Math.round((Math.random() - 0.5) * 90);
+      const size = Math.round(12 + Math.random() * 9);
+      const dur = Math.round(820 + Math.random() * 420);
+
+      p.style.setProperty("--dx", `${dx}px`);
+      p.style.setProperty("--dy", `${dy}px`);
+      p.style.setProperty("--rot", `${rot}deg`);
+      p.style.setProperty("--size", `${size}px`);
+      p.style.setProperty("--dur", `${dur}ms`);
+      p.style.setProperty("--p-color", spec.color);
+
+      const cleanup = () => {
+        if (p.parentNode) p.remove();
+      };
+      p.addEventListener("animationend", cleanup);
+      puzzleTimers.push(window.setTimeout(cleanup, dur + 120));
+
+      dom.puzzleBurst.appendChild(p);
+    }
+  }
+
+  function handlePuzzleEnvelopeOpen() {
+    if (isPuzzleEnvelopeOpening || !dom.puzzleEnvelopeTrigger || !dom.puzzleCard) return;
+    isPuzzleEnvelopeOpening = true;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    dom.puzzleEnvelopeTrigger.classList.add("is-opening");
+    if (dom.puzzleEnvelopeScene) {
+      dom.puzzleEnvelopeScene.classList.add("is-opening-hint");
+    }
+
+    spawnPuzzleBurst();
+    triggerVibrate(22);
+    soundEngine.playOpenChime();
+
+    if (prefersReducedMotion) {
+      if (dom.puzzleEnvelopeScene) dom.puzzleEnvelopeScene.hidden = true;
+      dom.puzzleCard.hidden = false;
+      if (dom.puzzleScroll) dom.puzzleScroll.scrollTop = 0;
+      if (dom.puzzleSlot0) dom.puzzleSlot0.focus();
+      return;
+    }
+
+    puzzleTimers.push(
+      window.setTimeout(() => {
+        if (dom.puzzleEnvelopeScene) {
+          dom.puzzleEnvelopeScene.classList.add("is-fading");
+        }
+      }, 640)
+    );
+
+    puzzleTimers.push(
+      window.setTimeout(() => {
+        if (dom.puzzleEnvelopeScene) {
+          dom.puzzleEnvelopeScene.hidden = true;
+        }
+        dom.puzzleCard.hidden = false;
+        if (dom.puzzleScroll) dom.puzzleScroll.scrollTop = 0;
+        window.requestAnimationFrame(() => {
+          if (dom.puzzleSlot0) dom.puzzleSlot0.focus();
+        });
+      }, 860)
+    );
+  }
+
+  function spawnPuzzleConfetti(count = 32) {
+    if (!dom.puzzleConfetti || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const colors = ["#FACC15", "#FEF08A", "#FBCFE8", "#F472B6", "#FFF1F2", "#EAB308"];
+    for (let i = 0; i < count; i += 1) {
+      const piece = document.createElement("span");
+      piece.className = "puzzle-confetti__piece";
+      piece.style.left = `${4 + Math.random() * 92}%`;
+      piece.style.setProperty("--c", colors[i % colors.length]);
+      piece.style.setProperty("--w", `${6 + Math.round(Math.random() * 5)}px`);
+      piece.style.setProperty("--h", `${9 + Math.round(Math.random() * 7)}px`);
+      piece.style.setProperty("--drift", `${Math.round((Math.random() - 0.5) * 130)}px`);
+      piece.style.setProperty("--spin", `${Math.round((Math.random() - 0.5) * 720)}deg`);
+      piece.style.setProperty("--dur", `${(1.5 + Math.random() * 1.1).toFixed(2)}s`);
+      piece.style.setProperty("--delay", `${(Math.random() * 0.35).toFixed(2)}s`);
+
+      const cleanup = () => {
+        if (piece.parentNode) piece.remove();
+      };
+      piece.addEventListener("animationend", cleanup);
+      puzzleTimers.push(window.setTimeout(cleanup, 3100));
+      dom.puzzleConfetti.appendChild(piece);
+    }
+  }
+
+  function renderPuzzleBoard({ swappedSlots = [] } = {}) {
+    const tiles = getPuzzleTileElements();
+    const correctCount = countPuzzleCorrect(puzzleOrder);
+
+    tiles.forEach((tile, slotIdx) => {
+      if (!tile) return;
+      const pieceId = puzzleOrder[slotIdx];
+      const row = Math.floor(pieceId / 3);
+      const col = pieceId % 3;
+
+      tile.dataset.piece = String(pieceId);
+      tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+      tile.style.backgroundSize = "300% 300%";
+
+      const isSelected = !isPuzzleSolved && puzzleSelectedSlot === slotIdx;
+      tile.classList.toggle("is-selected", isSelected);
+      tile.classList.toggle("is-correct", pieceId === slotIdx);
+      tile.setAttribute("aria-pressed", isSelected ? "true" : "false");
+      tile.disabled = isPuzzleSolved;
+
+      if (swappedSlots.includes(slotIdx)) {
+        tile.classList.remove("is-swapped");
+        void tile.offsetWidth;
+        tile.classList.add("is-swapped");
+        puzzleTimers.push(
+          window.setTimeout(() => {
+            tile.classList.remove("is-swapped");
+          }, 360)
+        );
+      }
+    });
+
+    if (dom.puzzleBoardWrap) {
+      dom.puzzleBoardWrap.classList.toggle("is-solved", isPuzzleSolved);
+    }
+
+    if (dom.puzzleCounter) {
+      dom.puzzleCounter.textContent = isPuzzleSolved
+        ? "9 / 9 en su lugar ✨"
+        : `${correctCount} / 9 en su lugar`;
+      dom.puzzleCounter.classList.toggle("is-complete", isPuzzleSolved);
+    }
+
+    if (dom.puzzleHint) {
+      dom.puzzleHint.textContent = isPuzzleSolved
+        ? "¡Lo armaste! Aquí está tu carta 💌✨"
+        : "¡Casi! Primero ármanos pieza por pieza para leer tu carta 🧩";
+    }
+
+    if (dom.puzzleLetterCard) {
+      dom.puzzleLetterCard.hidden = !isPuzzleSolved;
+    }
+
+    if (dom.puzzleDone) {
+      dom.puzzleDone.classList.toggle("is-highlighted", isPuzzleSolved);
+    }
+  }
+
+  function completePuzzle(swappedSlots = []) {
+    isPuzzleSolved = true;
+    puzzleSelectedSlot = null;
+    renderPuzzleBoard({ swappedSlots });
+    spawnPuzzleConfetti(32);
+    triggerVibrate([30, 45, 80]);
+    soundEngine.playOpenChime();
+
+    // Fase 3: desplaza suavemente hacia la carta desplegada debajo de la foto
+    if (dom.puzzleLetterCard && typeof dom.puzzleLetterCard.scrollIntoView === "function") {
+      puzzleTimers.push(
+        window.setTimeout(() => {
+          try {
+            dom.puzzleLetterCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch {
+            // Ignorar
+          }
+        }, 380)
+      );
+    }
+  }
+
+  function handlePuzzleTileClick(slotIdx) {
+    if (isPuzzleSolved) return;
+    if (!Number.isInteger(slotIdx) || slotIdx < 0 || slotIdx > 8) return;
+
+    if (puzzleSelectedSlot === null) {
+      puzzleSelectedSlot = slotIdx;
+      triggerVibrate(10);
+      renderPuzzleBoard();
+      return;
+    }
+
+    if (puzzleSelectedSlot === slotIdx) {
+      puzzleSelectedSlot = null;
+      triggerVibrate(8);
+      renderPuzzleBoard();
+      return;
+    }
+
+    const firstSlot = puzzleSelectedSlot;
+    const tmp = puzzleOrder[firstSlot];
+    puzzleOrder[firstSlot] = puzzleOrder[slotIdx];
+    puzzleOrder[slotIdx] = tmp;
+    puzzleSelectedSlot = null;
+
+    if (countPuzzleCorrect(puzzleOrder) === 9) {
+      completePuzzle([firstSlot, slotIdx]);
+    } else {
+      triggerVibrate(14);
+      renderPuzzleBoard({ swappedSlots: [firstSlot, slotIdx] });
+    }
+  }
+
+  function resetPuzzleView() {
+    clearPuzzleTimers();
+    puzzleLoadToken += 1;
+    puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    puzzleSelectedSlot = null;
+    isPuzzleEnvelopeOpening = false;
+    isPuzzleSolved = false;
+    puzzleCurrentImgUrl = "";
+    if (dom.puzzleBurst) dom.puzzleBurst.innerHTML = "";
+    if (dom.puzzleConfetti) dom.puzzleConfetti.innerHTML = "";
+    if (dom.puzzleEnvelopeTrigger) {
+      dom.puzzleEnvelopeTrigger.classList.remove("is-opening");
+    }
+    if (dom.puzzleEnvelopeScene) {
+      dom.puzzleEnvelopeScene.classList.remove("is-fading", "is-opening-hint");
+      dom.puzzleEnvelopeScene.hidden = false;
+    }
+    if (dom.puzzleCard) {
+      dom.puzzleCard.hidden = true;
+    }
+    getPuzzleTileElements().forEach((tile) => {
+      if (!tile) return;
+      tile.classList.remove("is-selected", "is-swapped", "is-correct");
+    });
+    renderPuzzleBoard();
+  }
+
+  /* ============================================================
+     VISTA INTERACTIVA "EL REACTOR ARC DE PEPPER — IRON MAN 1" (TIPO "REACTOR" — DÍA 14)
+     ============================================================ */
+  const REACTOR_COIL_COUNT = 10;
+  const REACTOR_COIL_COORDS = [
+    { x: 50.0, y: 17.5 },
+    { x: 69.1, y: 23.7 },
+    { x: 80.9, y: 40.0 },
+    { x: 80.9, y: 60.0 },
+    { x: 69.1, y: 76.3 },
+    { x: 50.0, y: 82.5 },
+    { x: 30.9, y: 76.3 },
+    { x: 19.1, y: 60.0 },
+    { x: 19.1, y: 40.0 },
+    { x: 30.9, y: 23.7 }
+  ];
+
+  function isReactorView(item) {
+    return Boolean(
+      item &&
+      item.tipoVista &&
+      item.tipoVista.trim().toLowerCase() === "reactor"
+    );
+  }
+
+  function clearReactorTimers() {
+    reactorTimers.forEach((id) => window.clearTimeout(id));
+    reactorTimers = [];
+  }
+
+  function getReactorCoilElements() {
+    return [
+      dom.reactorCoil0,
+      dom.reactorCoil1,
+      dom.reactorCoil2,
+      dom.reactorCoil3,
+      dom.reactorCoil4,
+      dom.reactorCoil5,
+      dom.reactorCoil6,
+      dom.reactorCoil7,
+      dom.reactorCoil8,
+      dom.reactorCoil9
+    ];
+  }
+
+  function spawnReactorSparks(originXPercent, originYPercent, count = 8, includeGold = false) {
+    if (!dom.reactorSparks || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const colors = includeGold
+      ? ["#38BDF8", "#E0F2FE", "#FACC15", "#7DD3FC", "#FFFFFF"]
+      : ["#38BDF8", "#E0F2FE", "#7DD3FC", "#FFFFFF"];
+
+    for (let i = 0; i < count; i += 1) {
+      const spark = document.createElement("span");
+      spark.className = "reactor-spark";
+      spark.style.left = `${originXPercent}%`;
+      spark.style.top = `${originYPercent}%`;
+
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.6;
+      const dist = (includeGold ? 46 : 22) + Math.random() * (includeGold ? 96 : 36);
+      const dx = Math.round(Math.cos(angle) * dist);
+      const dy = Math.round(Math.sin(angle) * dist);
+      const size = Math.round(4 + Math.random() * 4.5);
+      const dur = Math.round((includeGold ? 680 : 420) + Math.random() * 280);
+
+      spark.style.setProperty("--dx", `${dx}px`);
+      spark.style.setProperty("--dy", `${dy}px`);
+      spark.style.setProperty("--s", `${size}px`);
+      spark.style.setProperty("--c", colors[i % colors.length]);
+      spark.style.setProperty("--dur", `${dur}ms`);
+
+      const cleanup = () => {
+        if (spark.parentNode) spark.remove();
+      };
+      spark.addEventListener("animationend", cleanup);
+      reactorTimers.push(window.setTimeout(cleanup, dur + 120));
+      dom.reactorSparks.appendChild(spark);
+    }
+  }
+
+  function renderReactorState() {
+    const count = reactorChargedCoils.size;
+    const pct = Math.min(100, count * 10);
+    const isFull = count >= REACTOR_COIL_COUNT;
+
+    getReactorCoilElements().forEach((btn, idx) => {
+      if (!btn) return;
+      const charged = reactorChargedCoils.has(idx);
+      btn.classList.toggle("is-charged", charged);
+      btn.setAttribute("aria-pressed", charged ? "true" : "false");
+    });
+
+    if (dom.reactorEnergyValue) {
+      dom.reactorEnergyValue.textContent = `${pct}%`;
+    }
+    if (dom.reactorEnergyFill) {
+      dom.reactorEnergyFill.style.width = `${pct}%`;
+    }
+    if (dom.reactorEnergyPanel) {
+      dom.reactorEnergyPanel.classList.toggle("is-full", isFull);
+    }
+
+    if (dom.reactorHint) {
+      if (isReactorActivated) {
+        dom.reactorHint.textContent = "¡Reactor Arc activado al 100%! 💠⚡";
+      } else if (isFull) {
+        dom.reactorHint.textContent = "¡Energía al 100%! Toca el núcleo central para activarlo 💠";
+      } else {
+        dom.reactorHint.textContent = "Toca las 10 bobinas para energizar el Reactor Arc ⚡";
+      }
+    }
+
+    if (dom.reactorCase) {
+      dom.reactorCase.classList.toggle("is-ready", isFull && !isReactorActivated);
+      dom.reactorCase.classList.toggle("is-activated", isReactorActivated);
+    }
+
+    if (dom.reactorCoreBtn) {
+      dom.reactorCoreBtn.disabled = !isFull || isReactorActivated;
+      dom.reactorCoreBtn.classList.toggle("is-ready", isFull && !isReactorActivated);
+      dom.reactorCoreBtn.classList.toggle("is-activated", isReactorActivated);
+    }
+
+    if (dom.reactorPlaque) {
+      if (isReactorActivated) {
+        dom.reactorPlaque.textContent = "PRUEBA DE QUE TONY STARK TIENE CORAZÓN";
+      } else if (isFull) {
+        dom.reactorPlaque.textContent = "ENERGÍA 100% · TOCA EL NÚCLEO CENTRAL";
+      } else {
+        dom.reactorPlaque.textContent = `STANDBY · ${count} / 10 BOBINAS`;
+      }
+    }
+
+    if (dom.reactorHudCard) {
+      dom.reactorHudCard.hidden = !isReactorActivated;
+    }
+
+    if (dom.reactorDone) {
+      dom.reactorDone.classList.toggle("is-highlighted", isReactorActivated);
+    }
+  }
+
+  function handleReactorCoilTap(coilIdx) {
+    if (isReactorActivated) return;
+    if (!Number.isInteger(coilIdx) || coilIdx < 0 || coilIdx >= REACTOR_COIL_COUNT) return;
+    if (reactorChargedCoils.has(coilIdx)) return;
+
+    reactorChargedCoils.add(coilIdx);
+    const coord = REACTOR_COIL_COORDS[coilIdx] || { x: 50, y: 50 };
+    spawnReactorSparks(coord.x, coord.y * 0.86 + 6, 8, false);
+    soundEngine.playReactorCoilCharge(reactorChargedCoils.size);
+    triggerVibrate(14);
+    renderReactorState();
+
+    if (reactorChargedCoils.size === REACTOR_COIL_COUNT && dom.reactorCoreBtn) {
+      triggerVibrate([20, 35, 30]);
+      window.requestAnimationFrame(() => {
+        if (dom.reactorCoreBtn && !dom.reactorCoreBtn.disabled) {
+          dom.reactorCoreBtn.focus();
+        }
+      });
+    }
+  }
+
+  function handleReactorCoreActivate() {
+    if (isReactorActivated || reactorChargedCoils.size < REACTOR_COIL_COUNT) return;
+    isReactorActivated = true;
+
+    soundEngine.playReactorPowerUp();
+    triggerVibrate([35, 45, 95]);
+
+    if (dom.reactorHoloFlash) {
+      dom.reactorHoloFlash.classList.remove("is-flashing");
+      void dom.reactorHoloFlash.offsetWidth;
+      dom.reactorHoloFlash.classList.add("is-flashing");
+      reactorTimers.push(
+        window.setTimeout(() => {
+          if (dom.reactorHoloFlash) dom.reactorHoloFlash.classList.remove("is-flashing");
+        }, 1000)
+      );
+    }
+
+    spawnReactorSparks(50, 46, 26, true);
+    renderReactorState();
+
+    if (dom.reactorHudCard && typeof dom.reactorHudCard.scrollIntoView === "function") {
+      reactorTimers.push(
+        window.setTimeout(() => {
+          try {
+            dom.reactorHudCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch {
+            // Ignorar
+          }
+        }, 320)
+      );
+    }
+  }
+
+  function handleReactorStartProtocol() {
+    if (isReactorIntroLeaving || !dom.reactorIntroCard || !dom.reactorCard) return;
+    isReactorIntroLeaving = true;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    soundEngine.playReactorCoilCharge(4);
+    triggerVibrate(18);
+
+    if (prefersReducedMotion) {
+      dom.reactorIntroCard.hidden = true;
+      dom.reactorCard.hidden = false;
+      if (dom.reactorScroll) dom.reactorScroll.scrollTop = 0;
+      if (dom.reactorCoil0) dom.reactorCoil0.focus();
+      return;
+    }
+
+    dom.reactorIntroCard.classList.add("is-leaving");
+    reactorTimers.push(
+      window.setTimeout(() => {
+        if (dom.reactorIntroCard) {
+          dom.reactorIntroCard.hidden = true;
+          dom.reactorIntroCard.classList.remove("is-leaving");
+        }
+        if (dom.reactorCard) {
+          dom.reactorCard.hidden = false;
+          if (dom.reactorScroll) dom.reactorScroll.scrollTop = 0;
+          window.requestAnimationFrame(() => {
+            if (dom.reactorCoil0) dom.reactorCoil0.focus();
+          });
+        }
+      }, 260)
+    );
+  }
+
+  function resetReactorView() {
+    clearReactorTimers();
+    reactorChargedCoils.clear();
+    isReactorIntroLeaving = false;
+    isReactorActivated = false;
+    if (dom.reactorSparks) dom.reactorSparks.innerHTML = "";
+    if (dom.reactorHoloFlash) dom.reactorHoloFlash.classList.remove("is-flashing");
+    if (dom.reactorIntroCard) {
+      dom.reactorIntroCard.classList.remove("is-leaving");
+      dom.reactorIntroCard.hidden = false;
+    }
+    if (dom.reactorCard) {
+      dom.reactorCard.hidden = true;
+    }
+    renderReactorState();
+  }
+
+  /* ============================================================
+     VISTA INTERACTIVA "RECLUTAMIENTO DE LOKI — JUEGO DE ILUSIONES" (tipoVista: "loki")
+     ============================================================ */
+  const LOKI_SLOT_COORDS = [
+    { x: "0%", y: "0%" },
+    { x: "112.77%", y: "0%" },
+    { x: "0%", y: "112.77%" },
+    { x: "112.77%", y: "112.77%" }
+  ];
+
+  const LOKI_ROUND_CONFIG = {
+    1: { swaps: 3, stepMs: 560, animMs: 490 },
+    2: { swaps: 4, stepMs: 470, animMs: 410 },
+    3: { swaps: 5, stepMs: 380, animMs: 330 }
+  };
+
+  function isLokiView(item) {
+    return Boolean(
+      item &&
+      item.tipoVista &&
+      item.tipoVista.trim().toLowerCase() === "loki"
+    );
+  }
+
+  function clearLokiTimers() {
+    lokiTimers.forEach((id) => window.clearTimeout(id));
+    lokiTimers = [];
+  }
+
+  function getLokiPortalElements() {
+    return [dom.lokiPortal0, dom.lokiPortal1, dom.lokiPortal2, dom.lokiPortal3];
+  }
+
+  function getLokiPipElements() {
+    return [dom.lokiPip1, dom.lokiPip2, dom.lokiPip3];
+  }
+
+  function applyLokiPortalPositions(animMs = 460) {
+    const portals = getLokiPortalElements();
+    portals.forEach((btn, portalId) => {
+      if (!btn) return;
+      const slotIdx = lokiSlotByPortal[portalId] ?? portalId;
+      const coords = LOKI_SLOT_COORDS[slotIdx] || LOKI_SLOT_COORDS[0];
+      btn.style.setProperty("--slot-x", coords.x);
+      btn.style.setProperty("--slot-y", coords.y);
+      btn.style.setProperty("--swap-ms", `${animMs}ms`);
+      btn.dataset.slot = String(slotIdx);
+    });
+  }
+
+  function setLokiGuide(text, stateClass = "") {
+    if (!dom.lokiGuide) return;
+    dom.lokiGuide.textContent = text;
+    dom.lokiGuide.classList.remove("is-prompt", "is-error", "is-success");
+    if (stateClass) dom.lokiGuide.classList.add(stateClass);
+  }
+
+  function updateLokiRoundUI(roundNum, allCompleted = false) {
+    if (dom.lokiRoundBadge) {
+      dom.lokiRoundBadge.textContent = allCompleted
+        ? "COMPLETADO · 3 / 3"
+        : `RONDA ${roundNum} / 3`;
+    }
+    getLokiPipElements().forEach((pip, idx) => {
+      if (!pip) return;
+      const num = idx + 1;
+      pip.classList.toggle("is-won", allCompleted || num < roundNum);
+      pip.classList.toggle("is-current", !allCompleted && num === roundNum);
+    });
+  }
+
+  function buildLokiSwapPlan(swapsCount, realId) {
+    const plan = [];
+    let lastKey = "";
+    for (let i = 0; i < swapsCount; i += 1) {
+      const involveReal = i === 0 || i === swapsCount - 1 || Math.random() < 0.78;
+      let a;
+      let b;
+      let attempts = 0;
+      do {
+        if (involveReal) {
+          a = realId;
+          const others = [0, 1, 2, 3].filter((n) => n !== realId);
+          b = others[Math.floor(Math.random() * others.length)];
+        } else {
+          const all = [0, 1, 2, 3];
+          a = all[Math.floor(Math.random() * all.length)];
+          const rest = all.filter((n) => n !== a);
+          b = rest[Math.floor(Math.random() * rest.length)];
+        }
+        const pairKey = a < b ? `${a}-${b}` : `${b}-${a}`;
+        attempts += 1;
+        if (pairKey !== lastKey || attempts > 8) {
+          lastKey = pairKey;
+          break;
+        }
+      } while (attempts <= 8);
+      plan.push([a, b]);
+    }
+    return plan;
+  }
+
+  function spawnLokiConfetti(count = 36) {
+    if (!dom.lokiConfetti) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    dom.lokiConfetti.innerHTML = "";
+
+    const colors = ["#10B981", "#34D399", "#6EE7B7", "#FACC15", "#D97706", "#FEF08A"];
+    for (let i = 0; i < count; i += 1) {
+      const piece = document.createElement("span");
+      piece.className = "loki-confetti__piece";
+      const size = 6 + Math.random() * 6;
+      piece.style.left = `${4 + Math.random() * 92}%`;
+      piece.style.width = `${size}px`;
+      piece.style.height = `${Math.round(size * (0.55 + Math.random() * 0.75))}px`;
+      piece.style.backgroundColor = colors[i % colors.length];
+      piece.style.setProperty("--dur", `${(1.75 + Math.random() * 1.15).toFixed(2)}s`);
+      piece.style.setProperty("--delay", `${(Math.random() * 0.42).toFixed(2)}s`);
+      piece.style.setProperty("--drift", `${Math.round((Math.random() - 0.5) * 140)}px`);
+      piece.style.setProperty("--spin", `${Math.round((Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 440))}deg`);
+      dom.lokiConfetti.appendChild(piece);
+    }
+  }
+
+  function startLokiRound(roundNum) {
+    clearLokiTimers();
+    lokiRound = roundNum;
+    lokiPhase = "reveal";
+    updateLokiRoundUI(roundNum, false);
+
+    const cfg = LOKI_ROUND_CONFIG[roundNum] || LOKI_ROUND_CONFIG[1];
+    const portals = getLokiPortalElements();
+    lokiRealPortalId = Math.floor(Math.random() * 4);
+
+    portals.forEach((btn, idx) => {
+      if (!btn) return;
+      btn.disabled = true;
+      btn.classList.remove("is-real-revealed", "is-guessing", "is-shuffling", "is-correct-hit", "is-illusion-miss");
+      if (idx === lokiRealPortalId) {
+        btn.classList.add("is-real-revealed");
+      }
+    });
+
+    applyLokiPortalPositions(cfg.animMs);
+    setLokiGuide("Observa bien dónde aparece el Loki REAL... 👀✨");
+
+    const revealMs = 900;
+    lokiTimers.push(
+      window.setTimeout(() => {
+        portals.forEach((btn) => {
+          if (!btn) return;
+          btn.classList.remove("is-real-revealed");
+          btn.classList.add("is-shuffling");
+        });
+
+        lokiPhase = "shuffling";
+        setLokiGuide("¡No lo pierdas de vista! Mezclando ilusiones... 🌀");
+
+        const swaps = buildLokiSwapPlan(cfg.swaps, lokiRealPortalId);
+        const startOffset = 150;
+
+        swaps.forEach(([pA, pB], stepIdx) => {
+          lokiTimers.push(
+            window.setTimeout(() => {
+              const tmp = lokiSlotByPortal[pA];
+              lokiSlotByPortal[pA] = lokiSlotByPortal[pB];
+              lokiSlotByPortal[pB] = tmp;
+              applyLokiPortalPositions(cfg.animMs);
+              soundEngine.playLokiSwap();
+            }, startOffset + stepIdx * cfg.stepMs)
+          );
+        });
+
+        const endDelay = startOffset + swaps.length * cfg.stepMs + 90;
+        lokiTimers.push(
+          window.setTimeout(() => {
+            lokiPhase = "guessing";
+            portals.forEach((btn) => {
+              if (!btn) return;
+              btn.classList.remove("is-shuffling");
+              btn.classList.add("is-guessing");
+              btn.disabled = false;
+            });
+            setLokiGuide("¿Dónde está el Loki verdadero? Tócalo 👇", "is-prompt");
+          }, endDelay)
+        );
+      }, revealMs)
+    );
+  }
+
+  function completeLokiRecruitment() {
+    clearLokiTimers();
+    lokiPhase = "won";
+    updateLokiRoundUI(3, true);
+
+    getLokiPortalElements().forEach((btn, idx) => {
+      if (!btn) return;
+      btn.disabled = true;
+      btn.classList.remove("is-guessing", "is-shuffling", "is-illusion-miss");
+      btn.classList.toggle("is-real-revealed", idx === lokiRealPortalId);
+    });
+
+    setLokiGuide("¡Loki ha sido reclutado para tu equipo! 💚👑", "is-success");
+
+    if (dom.lokiRecruitedBadge) dom.lokiRecruitedBadge.hidden = false;
+    if (dom.lokiRewardCard) dom.lokiRewardCard.hidden = false;
+    if (dom.lokiDone) dom.lokiDone.classList.add("is-highlighted");
+
+    spawnLokiConfetti(38);
+    soundEngine.playLokiVictory();
+    triggerVibrate([25, 35, 45, 35, 65]);
+
+    lokiTimers.push(
+      window.setTimeout(() => {
+        if (dom.lokiRewardCard && typeof dom.lokiRewardCard.scrollIntoView === "function") {
+          dom.lokiRewardCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }, 140)
+    );
+  }
+
+  function handleLokiPortalPick(portalId) {
+    if (lokiPhase !== "guessing") return;
+    const portals = getLokiPortalElements();
+    const pickedBtn = portals[portalId];
+    if (!pickedBtn) return;
+
+    portals.forEach((btn) => {
+      if (!btn) return;
+      btn.disabled = true;
+      btn.classList.remove("is-guessing");
+    });
+
+    if (portalId === lokiRealPortalId) {
+      lokiPhase = "round_win";
+      pickedBtn.classList.add("is-real-revealed", "is-correct-hit");
+      soundEngine.playLokiSuccess();
+      triggerVibrate([15, 25, 30]);
+
+      const pip = getLokiPipElements()[lokiRound - 1];
+      if (pip) {
+        pip.classList.remove("is-current");
+        pip.classList.add("is-won");
+      }
+
+      if (lokiRound < 3) {
+        setLokiGuide("¡Acertaste! ✨ Prepárate para la siguiente ilusión...", "is-success");
+        lokiTimers.push(
+          window.setTimeout(() => {
+            startLokiRound(lokiRound + 1);
+          }, 950)
+        );
+      } else {
+        setLokiGuide("¡Lo atrapaste! Superaste todas las ilusiones de Loki 👑✨", "is-success");
+        lokiTimers.push(
+          window.setTimeout(() => {
+            completeLokiRecruitment();
+          }, 620)
+        );
+      }
+      return;
+    }
+
+    // Falló: era una ilusión -> mensaje burlón y repite la misma ronda
+    lokiPhase = "round_miss";
+    pickedBtn.classList.add("is-illusion-miss");
+    soundEngine.playLokiIllusion();
+    triggerVibrate([35, 30, 35]);
+    setLokiGuide("¡Ja! Era solo una ilusión 😏 Intenta de nuevo", "is-error");
+
+    lokiTimers.push(
+      window.setTimeout(() => {
+        startLokiRound(lokiRound);
+      }, 1250)
+    );
+  }
+
+  function handleLokiStartGame() {
+    if (isLokiIntroLeaving) return;
+    isLokiIntroLeaving = true;
+    clearLokiTimers();
+
+    soundEngine.playLokiSwap();
+    triggerVibrate([18, 28, 32]);
+
+    if (dom.lokiIntroCard) {
+      dom.lokiIntroCard.classList.add("is-leaving");
+    }
+
+    lokiTimers.push(
+      window.setTimeout(() => {
+        if (dom.lokiIntroCard) {
+          dom.lokiIntroCard.hidden = true;
+          dom.lokiIntroCard.classList.remove("is-leaving");
+        }
+        if (dom.lokiCard) {
+          dom.lokiCard.hidden = false;
+          if (dom.lokiScroll) dom.lokiScroll.scrollTop = 0;
+        }
+        startLokiRound(1);
+      }, 260)
+    );
+  }
+
+  function resetLokiView() {
+    clearLokiTimers();
+    lokiSlotByPortal = [0, 1, 2, 3];
+    lokiRealPortalId = 0;
+    lokiRound = 1;
+    lokiPhase = "intro";
+    isLokiIntroLeaving = false;
+
+    if (dom.lokiConfetti) dom.lokiConfetti.innerHTML = "";
+    if (dom.lokiRecruitedBadge) dom.lokiRecruitedBadge.hidden = true;
+    if (dom.lokiRewardCard) dom.lokiRewardCard.hidden = true;
+    if (dom.lokiDone) dom.lokiDone.classList.remove("is-highlighted");
+    if (dom.lokiIntroCard) {
+      dom.lokiIntroCard.classList.remove("is-leaving");
+      dom.lokiIntroCard.hidden = false;
+    }
+    if (dom.lokiCard) {
+      dom.lokiCard.hidden = true;
+    }
+
+    getLokiPortalElements().forEach((btn) => {
+      if (!btn) return;
+      btn.disabled = true;
+      btn.classList.remove("is-real-revealed", "is-guessing", "is-shuffling", "is-correct-hit", "is-illusion-miss");
+    });
+
+    applyLokiPortalPositions(0);
+    updateLokiRoundUI(1, false);
+    setLokiGuide("Observa bien dónde aparece el Loki REAL... 👀✨");
+  }
+
+  /* ============================================================
+     VISTA INTERACTIVA "REESCRIBIR LA REALIDAD — WANDAVISION" (tipoVista: "wanda")
+     ============================================================ */
+  const WANDA_ERAS = {
+    1: {
+      label: "1950s • B&N — Realidad alterada",
+      guide: "Mantén presionado (o da toques rápidos) para romper el blanco y negro 📺🔴"
+    },
+    2: {
+      label: "1980s • VHS — Rompiendo el hechizo",
+      guide: "¡El color está volviendo! Sigue canalizando la magia ✨"
+    },
+    3: {
+      label: "2026 • REALIDAD ESCARLATA — ¡Un poco más!",
+      guide: "¡Último empujón! Libera todo el poder de la Magia del Caos 🔴⚡"
+    }
+  };
+
+  function isWandaView(item) {
+    return Boolean(
+      item &&
+      item.tipoVista &&
+      item.tipoVista.trim().toLowerCase() === "wanda"
+    );
+  }
+
+  function clearWandaTimers() {
+    wandaTimers.forEach((id) => window.clearTimeout(id));
+    wandaTimers = [];
+  }
+
+  function stopWandaRaf() {
+    if (wandaRafId !== null) {
+      window.cancelAnimationFrame(wandaRafId);
+      wandaRafId = null;
+    }
+  }
+
+  function getWandaPipElements() {
+    return [dom.wandaPip1, dom.wandaPip2, dom.wandaPip3];
+  }
+
+  function renderWandaState() {
+    const pct = Math.max(0, Math.min(100, Math.round(wandaProgress)));
+    if (dom.wandaEraFill) {
+      dom.wandaEraFill.style.width = `${wandaIsWon ? 100 : pct}%`;
+    }
+    if (dom.wandaEraPct) {
+      dom.wandaEraPct.textContent = `${wandaIsWon ? 100 : pct}%`;
+    }
+    if (dom.wandaEraBadge) {
+      dom.wandaEraBadge.textContent = wandaIsWon
+        ? "COMPLETADO · 3 / 3"
+        : `ERA ${wandaEra} / 3`;
+    }
+    getWandaPipElements().forEach((pip, idx) => {
+      if (!pip) return;
+      const eraNum = idx + 1;
+      pip.classList.toggle("is-won", wandaIsWon || eraNum < wandaEra);
+      pip.classList.toggle("is-current", !wandaIsWon && eraNum === wandaEra);
+    });
+    if (dom.wandaTv) {
+      dom.wandaTv.dataset.era = String(wandaEra);
+      dom.wandaTv.classList.toggle("is-restored", wandaIsWon);
+    }
+    if (dom.wandaEraLabel) {
+      dom.wandaEraLabel.textContent = wandaIsWon
+        ? "✨ REALIDAD RESTAURADA ✨"
+        : (WANDA_ERAS[wandaEra] || WANDA_ERAS[1]).label;
+    }
+    if (dom.wandaGuide && !wandaIsWon) {
+      dom.wandaGuide.textContent = (WANDA_ERAS[wandaEra] || WANDA_ERAS[1]).guide;
+    }
+  }
+
+  function spawnWandaMagicBurst(heavy = false) {
+    if (!dom.wandaMagicSparks) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const wave = document.createElement("span");
+    wave.className = "wanda-magic-wave";
+    dom.wandaMagicSparks.appendChild(wave);
+    wandaTimers.push(window.setTimeout(() => wave.remove(), 680));
+
+    const sparkCount = heavy ? 10 : 5;
+    for (let i = 0; i < sparkCount; i += 1) {
+      const spark = document.createElement("span");
+      spark.className = "wanda-magic-spark";
+      const angle = (Math.PI * 2 * i) / sparkCount + Math.random() * 0.55;
+      const dist = (heavy ? 52 : 36) + Math.random() * 44;
+      spark.style.setProperty("--dx", `${Math.round(Math.cos(angle) * dist)}px`);
+      spark.style.setProperty("--dy", `${Math.round(Math.sin(angle) * dist)}px`);
+      dom.wandaMagicSparks.appendChild(spark);
+      wandaTimers.push(window.setTimeout(() => spark.remove(), 580));
+    }
+  }
+
+  function spawnWandaConfetti(count = 40) {
+    if (!dom.wandaConfetti) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    dom.wandaConfetti.innerHTML = "";
+
+    const colors = ["#EF4444", "#DC2626", "#F43F5E", "#BE185D", "#FFF1F2", "#FCA5A5"];
+    for (let i = 0; i < count; i += 1) {
+      const piece = document.createElement("span");
+      piece.className = "wanda-confetti__piece";
+      const size = 6 + Math.random() * 6;
+      piece.style.left = `${4 + Math.random() * 92}%`;
+      piece.style.width = `${size}px`;
+      piece.style.height = `${Math.round(size * (0.55 + Math.random() * 0.75))}px`;
+      piece.style.backgroundColor = colors[i % colors.length];
+      piece.style.setProperty("--dur", `${(1.75 + Math.random() * 1.15).toFixed(2)}s`);
+      piece.style.setProperty("--delay", `${(Math.random() * 0.42).toFixed(2)}s`);
+      piece.style.setProperty("--drift", `${Math.round((Math.random() - 0.5) * 145)}px`);
+      piece.style.setProperty("--spin", `${Math.round((Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 440))}deg`);
+      dom.wandaConfetti.appendChild(piece);
+    }
+  }
+
+  function triggerWandaTvFlash(climax = false) {
+    if (!dom.wandaTvFlash) return;
+    dom.wandaTvFlash.classList.remove("is-flashing", "is-climax");
+    void dom.wandaTvFlash.offsetWidth;
+    dom.wandaTvFlash.classList.add(climax ? "is-climax" : "is-flashing");
+  }
+
+  function stopWandaHold() {
+    wandaIsHolding = false;
+    stopWandaRaf();
+    if (dom.wandaChannelBtn) dom.wandaChannelBtn.classList.remove("is-holding");
+    if (dom.wandaTv) dom.wandaTv.classList.remove("is-channeling");
+  }
+
+  function completeWandaRecruitment() {
+    clearWandaTimers();
+    stopWandaHold();
+    wandaFingerDown = false;
+    wandaIsTransitioning = false;
+    wandaIsWon = true;
+    wandaEra = 3;
+    wandaProgress = 100;
+
+    renderWandaState();
+    triggerWandaTvFlash(true);
+    spawnWandaMagicBurst(true);
+
+    if (dom.wandaChannelBtn) dom.wandaChannelBtn.disabled = true;
+    if (dom.wandaChannelWrap) dom.wandaChannelWrap.hidden = true;
+    if (dom.wandaRecruitedHeader) dom.wandaRecruitedHeader.hidden = false;
+    if (dom.wandaRewardCard) dom.wandaRewardCard.hidden = false;
+    if (dom.wandaDone) dom.wandaDone.classList.add("is-highlighted");
+
+    spawnWandaConfetti(42);
+    soundEngine.playWandaVictory();
+    triggerVibrate([25, 35, 50, 35, 70]);
+
+    wandaTimers.push(
+      window.setTimeout(() => {
+        if (dom.wandaRewardCard && typeof dom.wandaRewardCard.scrollIntoView === "function") {
+          dom.wandaRewardCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }, 150)
+    );
+  }
+
+  function completeWandaEra() {
+    if (wandaIsWon || wandaIsTransitioning) return;
+    wandaProgress = 100;
+    wandaIsTransitioning = true;
+    stopWandaHold();
+    renderWandaState();
+
+    if (wandaEra >= 3) {
+      completeWandaRecruitment();
+      return;
+    }
+
+    // Destello rojo y transición a la siguiente Era (1 -> 2 -> 3)
+    triggerWandaTvFlash(false);
+    spawnWandaMagicBurst(true);
+    soundEngine.playWandaEraShift();
+    triggerVibrate([20, 28, 36]);
+
+    wandaTimers.push(
+      window.setTimeout(() => {
+        wandaEra += 1;
+        wandaProgress = 0;
+        wandaIsTransitioning = false;
+        renderWandaState();
+
+        // Si Alejandra sigue manteniendo el dedo presionado, continúa fluido en la nueva era
+        if (wandaFingerDown && !wandaIsWon) {
+          startWandaHoldLoop();
+        }
+      }, 420)
+    );
+  }
+
+  function stepWandaChannel(now) {
+    if (!wandaIsHolding || wandaIsWon || wandaIsTransitioning) {
+      wandaRafId = null;
+      return;
+    }
+
+    const dt = Math.min(0.1, Math.max(0, (now - wandaLastTickAt) / 1000));
+    wandaLastTickAt = now;
+    wandaProgress = Math.min(100, wandaProgress + dt * 50);
+    renderWandaState();
+
+    if (now - wandaLastSparkAt >= 175) {
+      wandaLastSparkAt = now;
+      spawnWandaMagicBurst(false);
+    }
+    if (now - wandaLastSoundAt >= 230) {
+      wandaLastSoundAt = now;
+      soundEngine.playWandaChannelPulse(wandaEra, wandaProgress);
+    }
+
+    if (wandaProgress >= 100) {
+      completeWandaEra();
+      return;
+    }
+
+    wandaRafId = window.requestAnimationFrame(stepWandaChannel);
+  }
+
+  function startWandaHoldLoop() {
+    if (wandaIsWon || wandaIsTransitioning) return;
+    wandaIsHolding = true;
+    wandaLastTickAt = performance.now();
+    if (dom.wandaChannelBtn) dom.wandaChannelBtn.classList.add("is-holding");
+    if (dom.wandaTv) dom.wandaTv.classList.add("is-channeling");
+    stopWandaRaf();
+    wandaRafId = window.requestAnimationFrame(stepWandaChannel);
+  }
+
+  function applyWandaTapImpulse() {
+    if (wandaIsWon || wandaIsTransitioning) return;
+    wandaProgress = Math.min(100, wandaProgress + 16);
+    renderWandaState();
+    spawnWandaMagicBurst(false);
+    soundEngine.playWandaChannelPulse(wandaEra, wandaProgress);
+    triggerVibrate(14);
+
+    if (dom.wandaTv) {
+      dom.wandaTv.classList.add("is-channeling");
+      wandaTimers.push(
+        window.setTimeout(() => {
+          if (!wandaIsHolding && dom.wandaTv) {
+            dom.wandaTv.classList.remove("is-channeling");
+          }
+        }, 160)
+      );
+    }
+
+    if (wandaProgress >= 100) {
+      completeWandaEra();
+    }
+  }
+
+  function handleWandaPointerDown(event) {
+    if (wandaIsWon || wandaIsTransitioning) return;
+    if (event.button !== undefined && event.button !== 0) return;
+    if (typeof event.preventDefault === "function") event.preventDefault();
+
+    wandaLastPointerDownAt = performance.now();
+    wandaFingerDown = true;
+    wandaActivePointerId = event.pointerId ?? null;
+    if (dom.wandaChannelBtn && event.pointerId !== undefined && typeof dom.wandaChannelBtn.setPointerCapture === "function") {
+      try {
+        dom.wandaChannelBtn.setPointerCapture(event.pointerId);
+      } catch (_) {}
+    }
+
+    // Da un impulso inmediato (para toques rápidos) y arranca la carga continua (para mantener presionado)
+    applyWandaTapImpulse();
+    if (!wandaIsWon && !wandaIsTransitioning) {
+      wandaLastSparkAt = performance.now();
+      wandaLastSoundAt = performance.now();
+      startWandaHoldLoop();
+    }
+  }
+
+  function handleWandaPointerUp(event) {
+    if (wandaActivePointerId !== null && event && event.pointerId !== undefined && event.pointerId !== wandaActivePointerId) {
+      return;
+    }
+    wandaFingerDown = false;
+    wandaActivePointerId = null;
+    stopWandaHold();
+  }
+
+  function handleWandaFallbackClick() {
+    if (wandaIsWon || wandaIsTransitioning) return;
+    // Evita doble conteo si ya fue manejado por pointerdown hace menos de 450ms
+    if (performance.now() - wandaLastPointerDownAt < 450) return;
+    applyWandaTapImpulse();
+  }
+
+  function handleWandaStartHex() {
+    if (isWandaIntroLeaving) return;
+    isWandaIntroLeaving = true;
+    clearWandaTimers();
+
+    soundEngine.playWandaEraShift();
+    triggerVibrate([18, 28, 34]);
+
+    if (dom.wandaIntroCard) {
+      dom.wandaIntroCard.classList.add("is-leaving");
+    }
+
+    wandaTimers.push(
+      window.setTimeout(() => {
+        if (dom.wandaIntroCard) {
+          dom.wandaIntroCard.hidden = true;
+          dom.wandaIntroCard.classList.remove("is-leaving");
+        }
+        if (dom.wandaCard) {
+          dom.wandaCard.hidden = false;
+          if (dom.wandaScroll) dom.wandaScroll.scrollTop = 0;
+          window.requestAnimationFrame(() => {
+            if (dom.wandaChannelBtn) dom.wandaChannelBtn.focus();
+          });
+        }
+      }, 260)
+    );
+  }
+
+  function resetWandaView() {
+    clearWandaTimers();
+    stopWandaHold();
+    wandaEra = 1;
+    wandaProgress = 0;
+    wandaFingerDown = false;
+    wandaIsTransitioning = false;
+    wandaIsWon = false;
+    isWandaIntroLeaving = false;
+    wandaActivePointerId = null;
+
+    if (dom.wandaConfetti) dom.wandaConfetti.innerHTML = "";
+    if (dom.wandaMagicSparks) dom.wandaMagicSparks.innerHTML = "";
+    if (dom.wandaTvFlash) dom.wandaTvFlash.classList.remove("is-flashing", "is-climax");
+    if (dom.wandaRecruitedHeader) dom.wandaRecruitedHeader.hidden = true;
+    if (dom.wandaRewardCard) dom.wandaRewardCard.hidden = true;
+    if (dom.wandaChannelWrap) dom.wandaChannelWrap.hidden = false;
+    if (dom.wandaChannelBtn) dom.wandaChannelBtn.disabled = false;
+    if (dom.wandaDone) dom.wandaDone.classList.remove("is-highlighted");
+    if (dom.wandaIntroCard) {
+      dom.wandaIntroCard.classList.remove("is-leaving");
+      dom.wandaIntroCard.hidden = false;
+    }
+    if (dom.wandaCard) {
+      dom.wandaCard.hidden = true;
+    }
+
+    renderWandaState();
+  }
+
+  /* ============================================================
+     VISTA INTERACTIVA "INFILTRACIÓN EN EL FIREWALL DE DOOM — ANT-MAN" (tipoVista: "antman")
+     ============================================================ */
+  const ANTMAN_W = 440;
+  const ANTMAN_H = 236;
+  const ANTMAN_CEIL_Y = 26;
+  const ANTMAN_GROUND_Y = 196;
+  const ANTMAN_PLAYER_X = 96;
+  const ANTMAN_TOTAL_OBSTACLES = 10;
+
+  function isAntmanView(item) {
+    return Boolean(
+      item &&
+      item.tipoVista &&
+      item.tipoVista.trim().toLowerCase() === "antman"
+    );
+  }
+
+  function clearAntmanTimers() {
+    antmanTimers.forEach((id) => window.clearTimeout(id));
+    antmanTimers = [];
+  }
+
+  function stopAntmanRaf() {
+    if (antmanRafId !== null) {
+      window.cancelAnimationFrame(antmanRafId);
+      antmanRafId = null;
+    }
+  }
+
+  function updateAntmanHud() {
+    if (dom.antmanObstaclesLabel) {
+      dom.antmanObstaclesLabel.textContent = `OBSTÁCULOS: ${antmanClearedCount} / ${ANTMAN_TOTAL_OBSTACLES}`;
+    }
+    if (dom.antmanLives) {
+      const hearts = "❤️".repeat(Math.max(0, antmanLivesCount)) + "🖤".repeat(Math.max(0, 3 - antmanLivesCount));
+      dom.antmanLives.textContent = hearts;
+      dom.antmanLives.setAttribute("aria-label", `${Math.max(0, antmanLivesCount)} vidas restantes`);
+    }
+    if (dom.antmanSizePill) {
+      dom.antmanSizePill.dataset.size = antmanSizeMode;
+      dom.antmanSizePill.textContent =
+        antmanSizeMode === "shrink"
+          ? "🔴 HORMIGA"
+          : antmanSizeMode === "grow"
+            ? "🔵 GIANT-MAN"
+            : "NORMAL";
+    }
+    if (dom.antmanShrinkBtn) {
+      dom.antmanShrinkBtn.classList.toggle("is-active", antmanSizeMode === "shrink");
+    }
+    if (dom.antmanGrowBtn) {
+      dom.antmanGrowBtn.classList.toggle("is-active", antmanSizeMode === "grow");
+    }
+    if (dom.antmanArena) {
+      dom.antmanArena.dataset.state = antmanGameState;
+      const nextObs = antmanObstacles.find((o) => !o.resolved && o.x + 20 >= ANTMAN_PLAYER_X - 14);
+      dom.antmanArena.dataset.nextType = nextObs ? nextObs.type : "";
+    }
+  }
+
+  function emitAntmanParticles(x, y, color, count = 10, speed = 135, gravity = 180) {
+    for (let i = 0; i < count; i += 1) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = (0.35 + Math.random() * 0.85) * speed;
+      antmanParticles.push({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 35,
+        size: 2.2 + Math.random() * 4.2,
+        life: 0.35 + Math.random() * 0.42,
+        maxLife: 0.77,
+        color,
+        gravity
+      });
+    }
+  }
+
+  function addAntmanFloatText(x, y, text, color) {
+    antmanFloatTexts.push({
+      x,
+      y,
+      text,
+      color,
+      life: 0.85,
+      maxLife: 0.85
+    });
+  }
+
+  function setAntmanSizeMode(mode, isHold = false) {
+    if (antmanGameState !== "playing") return;
+    const prevMode = antmanSizeMode;
+    antmanSizeMode = mode;
+    antmanModeTimer = isHold ? 1.55 : 1.45;
+
+    if (mode !== prevMode || !isHold) {
+      const color = mode === "shrink" ? "#EF4444" : "#38BDF8";
+      emitAntmanParticles(ANTMAN_PLAYER_X, ANTMAN_GROUND_Y - 24, color, 11, 145, 80);
+      if (mode === "shrink") {
+        soundEngine.playAntmanShrink();
+      } else if (mode === "grow") {
+        soundEngine.playAntmanGrow();
+      }
+      triggerVibrate(14);
+    }
+
+    updateAntmanHud();
+  }
+
+  function handleAntmanControlDown(mode, event) {
+    if (antmanGameState !== "playing") return;
+    if (event && event.button !== undefined && event.button !== 0) return;
+    if (event && typeof event.preventDefault === "function") event.preventDefault();
+    antmanLastPointerDownAt = performance.now();
+    antmanHeldMode = mode;
+    setAntmanSizeMode(mode, true);
+  }
+
+  function handleAntmanControlUp(mode) {
+    if (mode === null || antmanHeldMode === mode) {
+      if (antmanHeldMode !== null) {
+        antmanHeldMode = null;
+        if (antmanSizeMode !== "normal") {
+          antmanModeTimer = Math.max(antmanModeTimer, 0.7);
+        }
+      }
+    }
+  }
+
+  function handleAntmanControlFallbackClick(mode) {
+    if (antmanGameState !== "playing") return;
+    if (performance.now() - antmanLastPointerDownAt < 450) return;
+    setAntmanSizeMode(mode, false);
+  }
+
+  function pickNextAntmanObstacleType() {
+    let type;
+    if (antmanStreakCount >= 2) {
+      type = antmanStreakType === "laser" ? "wall" : "laser";
+    } else if (!antmanStreakType) {
+      type = "laser";
+    } else {
+      type = Math.random() < 0.56 ? (antmanStreakType === "laser" ? "wall" : "laser") : antmanStreakType;
+    }
+    if (type === antmanStreakType) {
+      antmanStreakCount += 1;
+    } else {
+      antmanStreakType = type;
+      antmanStreakCount = 1;
+    }
+    return type;
+  }
+
+  function spawnAntmanObstacle(xPos) {
+    const type = pickNextAntmanObstacleType();
+    antmanObstacles.push({
+      type,
+      x: xPos,
+      w: type === "wall" ? 38 : 32,
+      resolved: false,
+      smashed: false,
+      dissolved: false
+    });
+  }
+
+  function spawnAntmanConfetti(count = 42) {
+    if (!dom.antmanConfetti) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    dom.antmanConfetti.innerHTML = "";
+
+    const colors = ["#EF4444", "#DC2626", "#38BDF8", "#0EA5E9", "#E2E8F0", "#FCA5A5"];
+    for (let i = 0; i < count; i += 1) {
+      const piece = document.createElement("span");
+      piece.className = "antman-confetti__piece";
+      const size = 6 + Math.random() * 6;
+      piece.style.left = `${4 + Math.random() * 92}%`;
+      piece.style.width = `${size}px`;
+      piece.style.height = `${Math.round(size * (0.55 + Math.random() * 0.75))}px`;
+      piece.style.backgroundColor = colors[i % colors.length];
+      piece.style.setProperty("--dur", `${(1.75 + Math.random() * 1.15).toFixed(2)}s`);
+      piece.style.setProperty("--delay", `${(Math.random() * 0.42).toFixed(2)}s`);
+      piece.style.setProperty("--drift", `${Math.round((Math.random() - 0.5) * 145)}px`);
+      piece.style.setProperty("--spin", `${Math.round((Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 440))}deg`);
+      dom.antmanConfetti.appendChild(piece);
+    }
+  }
+
+  function setupAntmanCanvasContext() {
+    const canvas = dom.antmanCanvas;
+    if (!canvas) return null;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetW = Math.round(ANTMAN_W * dpr);
+    const targetH = Math.round(ANTMAN_H * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    if (typeof ctx.setTransform === "function") {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    return ctx;
+  }
+
+  function drawAntmanCharacter(ctx, x, groundY, scale, mode, runPhase) {
+    ctx.save();
+    ctx.translate(x, groundY);
+    ctx.scale(scale, scale);
+
+    // Aura de partículas Pym según el tamaño
+    if (mode === "shrink" || mode === "grow") {
+      const auraColor = mode === "shrink" ? "rgba(239, 68, 68, 0.36)" : "rgba(56, 189, 248, 0.34)";
+      const ringColor = mode === "shrink" ? "#EF4444" : "#38BDF8";
+      ctx.fillStyle = auraColor;
+      ctx.beginPath();
+      ctx.arc(0, -24, 24, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = ringColor;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, -24, 21 + Math.sin(runPhase * 1.4) * 2.2, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    const stride = Math.sin(runPhase);
+    const bounce = Math.abs(Math.cos(runPhase)) * 2.4;
+
+    // Piernas corriendo (traje negro + rojo Ant-Man)
+    ctx.lineCap = "round";
+    ctx.lineWidth = 4.4;
+    ctx.strokeStyle = "#1E293B";
+    ctx.beginPath();
+    ctx.moveTo(-2, -16 - bounce);
+    ctx.lineTo(-2 + stride * 9, -2);
+    ctx.stroke();
+
+    ctx.strokeStyle = "#DC2626";
+    ctx.beginPath();
+    ctx.moveTo(2, -16 - bounce);
+    ctx.lineTo(2 - stride * 9, -2);
+    ctx.stroke();
+
+    // Torso (traje rojo/negro con regulador Pym en el cinturón)
+    ctx.fillStyle = "#0F172A";
+    ctx.fillRect(-7, -33 - bounce, 14, 18);
+    ctx.fillStyle = "#DC2626";
+    ctx.fillRect(-5, -32 - bounce, 10, 11);
+    ctx.fillStyle = "#E2E8F0";
+    ctx.fillRect(-7, -20 - bounce, 14, 3);
+    ctx.fillStyle = mode === "grow" ? "#38BDF8" : "#EF4444";
+    ctx.beginPath();
+    ctx.arc(0, -18.5 - bounce, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Brazo delantero balanceándose
+    ctx.strokeStyle = "#EF4444";
+    ctx.lineWidth = 3.6;
+    ctx.beginPath();
+    ctx.moveTo(2, -30 - bounce);
+    ctx.lineTo(4 + stride * 7, -21 - bounce);
+    ctx.stroke();
+
+    // Casco plateado de Ant-Man + visor rojo brillante + antenas
+    ctx.fillStyle = "#CBD5E1";
+    ctx.beginPath();
+    ctx.arc(0, -40 - bounce, 8.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#94A3B8";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(-4, -46 - bounce);
+    ctx.lineTo(-9, -53 - bounce);
+    ctx.moveTo(4, -46 - bounce);
+    ctx.lineTo(9, -53 - bounce);
+    ctx.stroke();
+
+    // Visor rojo brillante
+    ctx.fillStyle = "#EF4444";
+    ctx.fillRect(1, -43 - bounce, 7.5, 4.5);
+    ctx.fillStyle = "#FFE4E6";
+    ctx.fillRect(3, -42 - bounce, 3.5, 1.5);
+
+    ctx.restore();
+  }
+
+  function renderAntmanCanvas() {
+    const ctx = setupAntmanCanvasContext();
+    if (!ctx) return;
+
+    ctx.save();
+    if (antmanShakeTimer > 0) {
+      const sx = (Math.random() - 0.5) * 2 * antmanShakeMag;
+      const sy = (Math.random() - 0.5) * 2 * antmanShakeMag;
+      ctx.translate(sx, sy);
+    }
+
+    // Fondo del pasillo tecnológico del Firewall de Doctor Doom
+    ctx.fillStyle = "#060913";
+    ctx.fillRect(0, 0, ANTMAN_W, ANTMAN_H);
+
+    // Franjas de circuitos verdes/azules moviéndose hacia la izquierda
+    ctx.strokeStyle = "rgba(34, 197, 94, 0.14)";
+    ctx.lineWidth = 1;
+    const gridOffset = -(antmanBgScroll % 44);
+    for (let x = gridOffset; x < ANTMAN_W + 44; x += 44) {
+      ctx.beginPath();
+      ctx.moveTo(x, ANTMAN_CEIL_Y);
+      ctx.lineTo(x, ANTMAN_GROUND_Y);
+      ctx.stroke();
+    }
+    for (let y = 62; y < ANTMAN_GROUND_Y; y += 34) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(ANTMAN_W, y);
+      ctx.stroke();
+    }
+
+    // Techo blindado de Doom
+    ctx.fillStyle = "#0F172A";
+    ctx.fillRect(0, 0, ANTMAN_W, ANTMAN_CEIL_Y);
+    ctx.fillStyle = "#22C55E";
+    ctx.fillRect(0, ANTMAN_CEIL_Y - 2, ANTMAN_W, 2);
+
+    // Piso tecnológico deslizándose
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(0, ANTMAN_GROUND_Y, ANTMAN_W, ANTMAN_H - ANTMAN_GROUND_Y);
+    ctx.fillStyle = "#38BDF8";
+    ctx.fillRect(0, ANTMAN_GROUND_Y, ANTMAN_W, 2.5);
+
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.25)";
+    ctx.lineWidth = 1.5;
+    const floorOffset = -(antmanBgScroll % 36);
+    for (let x = floorOffset; x < ANTMAN_W + 36; x += 36) {
+      ctx.beginPath();
+      ctx.moveTo(x, ANTMAN_GROUND_Y + 3);
+      ctx.lineTo(x - 16, ANTMAN_H);
+      ctx.stroke();
+    }
+
+    // Dibujar obstáculos (Láser verde de Doom / Muro agrietado de Firewall)
+    for (let i = 0; i < antmanObstacles.length; i += 1) {
+      const obs = antmanObstacles[i];
+      if (obs.smashed || obs.dissolved) continue;
+
+      if (obs.type === "laser") {
+        // Emisor metálico superior + rejilla láser verde dejando solo un hueco diminuto abajo (26px)
+        const beamBottom = ANTMAN_GROUND_Y - 26;
+        ctx.fillStyle = "#1E293B";
+        ctx.fillRect(obs.x - 16, ANTMAN_CEIL_Y, 32, 16);
+        ctx.fillStyle = "#22C55E";
+        ctx.fillRect(obs.x - 12, ANTMAN_CEIL_Y + 13, 24, 3);
+
+        // Resplandor verde de los rayos láser
+        ctx.fillStyle = "rgba(34, 197, 94, 0.22)";
+        ctx.fillRect(obs.x - 14, ANTMAN_CEIL_Y + 16, 28, beamBottom - (ANTMAN_CEIL_Y + 16));
+
+        // 3 haces de láser neón
+        ctx.fillStyle = "#4ADE80";
+        ctx.fillRect(obs.x - 9, ANTMAN_CEIL_Y + 16, 3.5, beamBottom - (ANTMAN_CEIL_Y + 16));
+        ctx.fillRect(obs.x - 1.5, ANTMAN_CEIL_Y + 16, 3.5, beamBottom - (ANTMAN_CEIL_Y + 16));
+        ctx.fillRect(obs.x + 6, ANTMAN_CEIL_Y + 16, 3.5, beamBottom - (ANTMAN_CEIL_Y + 16));
+
+        // Barra límite inferior del láser (hueco diminuto para modo Hormiga)
+        ctx.fillStyle = "#052E16";
+        ctx.fillRect(obs.x - 16, beamBottom - 5, 32, 6);
+        ctx.fillStyle = "#EF4444";
+        ctx.fillRect(obs.x - 14, beamBottom - 2, 28, 2);
+
+        // Etiqueta clara "⬇️ ENCOGER"
+        ctx.fillStyle = "rgba(153, 27, 27, 0.92)";
+        ctx.fillRect(obs.x - 38, ANTMAN_CEIL_Y + 24, 76, 18);
+        ctx.strokeStyle = "#FCA5A5";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(obs.x - 38, ANTMAN_CEIL_Y + 24, 76, 18);
+        if (typeof ctx.fillText === "function") {
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "bold 9.5px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("⬇ ENCOGER", obs.x, ANTMAN_CEIL_Y + 36);
+        }
+      } else {
+        // Muro blindado agrietado del Firewall de Doom (para romper como Giant-Man)
+        const wallH = 98;
+        const wallTop = ANTMAN_GROUND_Y - wallH;
+        ctx.fillStyle = "#1E293B";
+        ctx.fillRect(obs.x - 19, wallTop, 38, wallH);
+        ctx.strokeStyle = "#22C55E";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(obs.x - 19, wallTop, 38, wallH);
+
+        // Grietas brillantes verdes del firewall (indicando que se puede destrozar)
+        ctx.strokeStyle = "#4ADE80";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(obs.x - 8, wallTop + 14);
+        ctx.lineTo(obs.x + 3, wallTop + 34);
+        ctx.lineTo(obs.x - 6, wallTop + 56);
+        ctx.lineTo(obs.x + 9, wallTop + 80);
+        ctx.moveTo(obs.x + 3, wallTop + 34);
+        ctx.lineTo(obs.x + 14, wallTop + 44);
+        ctx.stroke();
+
+        // Etiqueta clara "⬆️ ROMPER"
+        ctx.fillStyle = "rgba(3, 105, 161, 0.94)";
+        ctx.fillRect(obs.x - 36, wallTop - 24, 72, 18);
+        ctx.strokeStyle = "#7DD3FC";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(obs.x - 36, wallTop - 24, 72, 18);
+        if (typeof ctx.fillText === "function") {
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "bold 9.5px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("⬆ ROMPER", obs.x, wallTop - 12);
+        }
+      }
+    }
+
+    // Dibujar a Ant-Man (escala animada fluida)
+    drawAntmanCharacter(ctx, ANTMAN_PLAYER_X, ANTMAN_GROUND_Y, antmanScale, antmanSizeMode, antmanRunPhase);
+
+    // Partículas (Pym rojas/azules y pedazos del muro destrozado)
+    for (let i = 0; i < antmanParticles.length; i += 1) {
+      const p = antmanParticles[i];
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life / p.maxLife));
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+    }
+    ctx.globalAlpha = 1;
+
+    // Textos flotantes (+1 ✓, 💥 ¡ROTO!, etc.)
+    if (typeof ctx.fillText === "function") {
+      ctx.font = "bold 12px monospace";
+      ctx.textAlign = "center";
+      for (let i = 0; i < antmanFloatTexts.length; i += 1) {
+        const ft = antmanFloatTexts[i];
+        ctx.globalAlpha = Math.max(0, Math.min(1, ft.life / ft.maxLife));
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // Destello rojo si sufrió daño
+    if (antmanDamageFlash > 0) {
+      ctx.fillStyle = `rgba(239, 68, 68, ${(antmanDamageFlash * 0.65).toFixed(2)})`;
+      ctx.fillRect(0, 0, ANTMAN_W, ANTMAN_H);
+    }
+
+    // Destello cuántico de victoria
+    if (antmanVictoryFlash > 0) {
+      ctx.fillStyle = `rgba(56, 189, 248, ${(antmanVictoryFlash * 0.45).toFixed(2)})`;
+      ctx.fillRect(0, 0, ANTMAN_W, ANTMAN_H);
+    }
+
+    ctx.restore();
+  }
+
+  function triggerAntmanGameOver() {
+    antmanGameState = "gameover";
+    antmanHeldMode = null;
+    stopAntmanRaf();
+    updateAntmanHud();
+    if (dom.antmanGameoverOverlay) dom.antmanGameoverOverlay.hidden = false;
+    if (dom.antmanShrinkBtn) dom.antmanShrinkBtn.disabled = true;
+    if (dom.antmanGrowBtn) dom.antmanGrowBtn.disabled = true;
+    renderAntmanCanvas();
+  }
+
+  function completeAntmanVictory() {
+    antmanGameState = "won";
+    antmanHeldMode = null;
+    antmanSizeMode = "normal";
+    antmanVictoryFlash = 0.85;
+    emitAntmanParticles(ANTMAN_PLAYER_X, ANTMAN_GROUND_Y - 26, "#EF4444", 18, 190, 90);
+    emitAntmanParticles(ANTMAN_PLAYER_X, ANTMAN_GROUND_Y - 26, "#38BDF8", 18, 190, 90);
+    addAntmanFloatText(ANTMAN_W * 0.5, 92, "🐜 ¡FIREWALL SUPERADO! 🔵🔴", "#38BDF8");
+
+    updateAntmanHud();
+    if (dom.antmanControls) dom.antmanControls.hidden = true;
+    if (dom.antmanRecruitedBadge) dom.antmanRecruitedBadge.hidden = false;
+    if (dom.antmanRewardCard) dom.antmanRewardCard.hidden = false;
+    if (dom.antmanDone) dom.antmanDone.classList.add("is-highlighted");
+
+    spawnAntmanConfetti(44);
+    soundEngine.playAntmanVictory();
+    triggerVibrate([25, 35, 50, 35, 70]);
+    renderAntmanCanvas();
+
+    antmanTimers.push(
+      window.setTimeout(() => {
+        if (dom.antmanRewardCard && typeof dom.antmanRewardCard.scrollIntoView === "function") {
+          dom.antmanRewardCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }, 150)
+    );
+  }
+
+  function stepAntmanGame(now) {
+    const dt = Math.min(0.05, Math.max(0.004, (now - antmanLastTickAt) / 1000));
+    antmanLastTickAt = now;
+
+    // Actualizar partículas y textos flotantes incluso brevemente tras ganar
+    for (let i = antmanParticles.length - 1; i >= 0; i -= 1) {
+      const p = antmanParticles[i];
+      p.life -= dt;
+      if (p.life <= 0) {
+        antmanParticles.splice(i, 1);
+        continue;
+      }
+      p.vy += p.gravity * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+    }
+
+    for (let i = antmanFloatTexts.length - 1; i >= 0; i -= 1) {
+      const ft = antmanFloatTexts[i];
+      ft.life -= dt;
+      if (ft.life <= 0) {
+        antmanFloatTexts.splice(i, 1);
+        continue;
+      }
+      ft.y -= 28 * dt;
+    }
+
+    if (antmanShakeTimer > 0) antmanShakeTimer = Math.max(0, antmanShakeTimer - dt);
+    if (antmanDamageFlash > 0) antmanDamageFlash = Math.max(0, antmanDamageFlash - dt * 1.8);
+    if (antmanVictoryFlash > 0) antmanVictoryFlash = Math.max(0, antmanVictoryFlash - dt * 1.4);
+
+    if (antmanGameState === "playing") {
+      // Velocidad progresiva suave
+      const speed = 150 + antmanClearedCount * 7;
+      antmanBgScroll += speed * dt;
+      antmanRunPhase += dt * (antmanSizeMode === "shrink" ? 18 : antmanSizeMode === "grow" ? 9.5 : 13.5);
+
+      // Temporizador de tamaño Pym (~1.45s o mientras mantenga presionado el botón)
+      if (antmanHeldMode) {
+        antmanSizeMode = antmanHeldMode;
+        antmanModeTimer = 1.45;
+      } else if (antmanSizeMode !== "normal") {
+        antmanModeTimer -= dt;
+        if (antmanModeTimer <= 0) {
+          antmanSizeMode = "normal";
+          antmanModeTimer = 0;
+          updateAntmanHud();
+        }
+      }
+
+      // Escala visual animada fluida
+      const targetScale =
+        antmanSizeMode === "shrink" ? 0.34 : antmanSizeMode === "grow" ? 1.92 : 1.0;
+      antmanScale += (targetScale - antmanScale) * Math.min(1, dt * 16);
+
+      // Generar obstáculos hasta completar 10 superados
+      const activeUnresolved = antmanObstacles.filter((o) => !o.resolved).length;
+      if (antmanClearedCount + activeUnresolved < ANTMAN_TOTAL_OBSTACLES) {
+        const rightmostX = antmanObstacles.reduce((max, o) => Math.max(max, o.x), -999);
+        if (rightmostX < ANTMAN_W - 258) {
+          spawnAntmanObstacle(ANTMAN_W + 52);
+        }
+      }
+
+      // Mover obstáculos y evaluar colisiones / superación
+      for (let i = antmanObstacles.length - 1; i >= 0; i -= 1) {
+        const obs = antmanObstacles[i];
+        obs.x -= speed * dt;
+
+        if (!obs.resolved) {
+          if (obs.type === "laser") {
+            const inZone = obs.x - 16 <= ANTMAN_PLAYER_X + 14 && obs.x + 16 >= ANTMAN_PLAYER_X - 14;
+            if (inZone && antmanSizeMode !== "shrink" && antmanScale > 0.58) {
+              // Chocó con el láser por no encogerse
+              obs.resolved = true;
+              obs.dissolved = true;
+              antmanLivesCount -= 1;
+              antmanDamageFlash = 0.72;
+              antmanShakeTimer = 0.24;
+              antmanShakeMag = 6;
+              emitAntmanParticles(ANTMAN_PLAYER_X + 10, ANTMAN_GROUND_Y - 28, "#EF4444", 12, 160, 140);
+              addAntmanFloatText(ANTMAN_PLAYER_X + 10, ANTMAN_GROUND_Y - 58, "¡ENCOGE! ⬇️", "#F87171");
+              soundEngine.playAntmanHit();
+              triggerVibrate([35, 25, 35]);
+              updateAntmanHud();
+              if (antmanLivesCount <= 0) {
+                triggerAntmanGameOver();
+                return;
+              }
+            } else if (obs.x + 18 < ANTMAN_PLAYER_X - 14) {
+              // ¡Pasó limpio por debajo del láser!
+              obs.resolved = true;
+              antmanClearedCount += 1;
+              emitAntmanParticles(ANTMAN_PLAYER_X, ANTMAN_GROUND_Y - 12, "#EF4444", 8, 110, 60);
+              addAntmanFloatText(ANTMAN_PLAYER_X + 14, ANTMAN_GROUND_Y - 46, "+1 ✓", "#4ADE80");
+              soundEngine.playAntmanPass();
+              updateAntmanHud();
+              if (antmanClearedCount >= ANTMAN_TOTAL_OBSTACLES) {
+                completeAntmanVictory();
+                break;
+              }
+            }
+          } else {
+            // Muro de Firewall agrietado de Doom
+            const hitsWall = obs.x - 20 <= ANTMAN_PLAYER_X + 26 && obs.x + 20 >= ANTMAN_PLAYER_X - 14;
+            if (hitsWall) {
+              if (antmanSizeMode === "grow" || antmanScale >= 1.38) {
+                // ¡GIANT-MAN DESTROZA EL MURO!
+                obs.resolved = true;
+                obs.smashed = true;
+                antmanClearedCount += 1;
+                antmanShakeTimer = 0.28;
+                antmanShakeMag = 8.5;
+                emitAntmanParticles(obs.x, ANTMAN_GROUND_Y - 48, "#22C55E", 14, 210, 320);
+                emitAntmanParticles(obs.x, ANTMAN_GROUND_Y - 48, "#38BDF8", 10, 185, 240);
+                addAntmanFloatText(obs.x, ANTMAN_GROUND_Y - 96, "💥 ¡ROTO!", "#7DD3FC");
+                soundEngine.playAntmanSmash();
+                triggerVibrate([24, 18, 34]);
+                updateAntmanHud();
+                if (antmanClearedCount >= ANTMAN_TOTAL_OBSTACLES) {
+                  completeAntmanVictory();
+                  break;
+                }
+              } else {
+                // Chocó con el muro sin ser Giant-Man
+                obs.resolved = true;
+                obs.dissolved = true;
+                antmanLivesCount -= 1;
+                antmanDamageFlash = 0.72;
+                antmanShakeTimer = 0.24;
+                antmanShakeMag = 6;
+                emitAntmanParticles(obs.x, ANTMAN_GROUND_Y - 36, "#EF4444", 12, 160, 180);
+                addAntmanFloatText(ANTMAN_PLAYER_X + 10, ANTMAN_GROUND_Y - 58, "¡AGRANDA! ⬆️", "#F87171");
+                soundEngine.playAntmanHit();
+                triggerVibrate([35, 25, 35]);
+                updateAntmanHud();
+                if (antmanLivesCount <= 0) {
+                  triggerAntmanGameOver();
+                  return;
+                }
+              }
+            }
+          }
+        }
+
+        if (obs.x < -60) {
+          antmanObstacles.splice(i, 1);
+        }
+      }
+
+      updateAntmanHud();
+    }
+
+    renderAntmanCanvas();
+
+    if (antmanGameState === "playing" || antmanParticles.length > 0 || antmanFloatTexts.length > 0 || antmanVictoryFlash > 0) {
+      antmanRafId = window.requestAnimationFrame(stepAntmanGame);
+    } else {
+      antmanRafId = null;
+    }
+  }
+
+  function startAntmanRun() {
+    clearAntmanTimers();
+    stopAntmanRaf();
+    antmanGameState = "playing";
+    antmanClearedCount = 0;
+    antmanLivesCount = 3;
+    antmanSizeMode = "normal";
+    antmanHeldMode = null;
+    antmanModeTimer = 0;
+    antmanScale = 1;
+    antmanRunPhase = 0;
+    antmanBgScroll = 0;
+    antmanShakeTimer = 0;
+    antmanDamageFlash = 0;
+    antmanVictoryFlash = 0;
+    antmanObstacles = [];
+    antmanParticles = [];
+    antmanFloatTexts = [];
+    antmanStreakType = "";
+    antmanStreakCount = 0;
+
+    if (dom.antmanGameoverOverlay) dom.antmanGameoverOverlay.hidden = true;
+    if (dom.antmanRecruitedBadge) dom.antmanRecruitedBadge.hidden = true;
+    if (dom.antmanRewardCard) dom.antmanRewardCard.hidden = true;
+    if (dom.antmanControls) dom.antmanControls.hidden = false;
+    if (dom.antmanShrinkBtn) dom.antmanShrinkBtn.disabled = false;
+    if (dom.antmanGrowBtn) dom.antmanGrowBtn.disabled = false;
+    if (dom.antmanDone) dom.antmanDone.classList.remove("is-highlighted");
+    if (dom.antmanConfetti) dom.antmanConfetti.innerHTML = "";
+
+    // Primer obstáculo entrando suavemente desde la derecha
+    spawnAntmanObstacle(ANTMAN_W + 76);
+    updateAntmanHud();
+    renderAntmanCanvas();
+
+    antmanLastTickAt = performance.now();
+    antmanRafId = window.requestAnimationFrame(stepAntmanGame);
+  }
+
+  function handleAntmanStartGame() {
+    if (isAntmanIntroLeaving) return;
+    isAntmanIntroLeaving = true;
+    clearAntmanTimers();
+
+    soundEngine.playAntmanShrink();
+    triggerVibrate([18, 25, 35]);
+
+    if (dom.antmanIntroCard) {
+      dom.antmanIntroCard.classList.add("is-leaving");
+    }
+
+    antmanTimers.push(
+      window.setTimeout(() => {
+        if (dom.antmanIntroCard) {
+          dom.antmanIntroCard.hidden = true;
+          dom.antmanIntroCard.classList.remove("is-leaving");
+        }
+        if (dom.antmanCard) {
+          dom.antmanCard.hidden = false;
+          if (dom.antmanScroll) dom.antmanScroll.scrollTop = 0;
+        }
+        startAntmanRun();
+      }, 260)
+    );
+  }
+
+  function resetAntmanView() {
+    clearAntmanTimers();
+    stopAntmanRaf();
+    antmanGameState = "idle";
+    antmanClearedCount = 0;
+    antmanLivesCount = 3;
+    antmanSizeMode = "normal";
+    antmanHeldMode = null;
+    antmanModeTimer = 0;
+    antmanScale = 1;
+    antmanObstacles = [];
+    antmanParticles = [];
+    antmanFloatTexts = [];
+    antmanShakeTimer = 0;
+    antmanDamageFlash = 0;
+    antmanVictoryFlash = 0;
+    isAntmanIntroLeaving = false;
+
+    if (dom.antmanConfetti) dom.antmanConfetti.innerHTML = "";
+    if (dom.antmanGameoverOverlay) dom.antmanGameoverOverlay.hidden = true;
+    if (dom.antmanRecruitedBadge) dom.antmanRecruitedBadge.hidden = true;
+    if (dom.antmanRewardCard) dom.antmanRewardCard.hidden = true;
+    if (dom.antmanControls) dom.antmanControls.hidden = false;
+    if (dom.antmanShrinkBtn) dom.antmanShrinkBtn.disabled = false;
+    if (dom.antmanGrowBtn) dom.antmanGrowBtn.disabled = false;
+    if (dom.antmanDone) dom.antmanDone.classList.remove("is-highlighted");
+    if (dom.antmanIntroCard) {
+      dom.antmanIntroCard.classList.remove("is-leaving");
+      dom.antmanIntroCard.hidden = false;
+    }
+    if (dom.antmanCard) {
+      dom.antmanCard.hidden = true;
+    }
+
+    updateAntmanHud();
+  }
+
+  /* ============================================================
+     VISTA INTERACTIVA "DEFENSA DE NUEVA YORK — SPIDER-MAN" (tipoVista: "spiderman" — DÍA 18)
+     Minijuego Arcade HTML5 Canvas a 60fps: derriba 12 drones de Doom con telarañas
+     ============================================================ */
+  const SPIDEY_W = 440;
+  const SPIDEY_H = 320;
+  const SPIDEY_SHOOTER_X = 220;
+  const SPIDEY_SHOOTER_Y = 294;
+  const SPIDEY_TOTAL_DRONES = 12;
+  const SPIDEY_HIT_RADIUS = 46;
+  const SPIDEY_BUILDINGS = [
+    { x: 0, w: 34, h: 66, winRows: 3 },
+    { x: 32, w: 38, h: 92, winRows: 4 },
+    { x: 68, w: 28, h: 58, winRows: 2 },
+    { x: 94, w: 42, h: 112, winRows: 5, spire: true },
+    { x: 134, w: 36, h: 74, winRows: 3 },
+    { x: 168, w: 34, h: 54, winRows: 2 },
+    { x: 200, w: 40, h: 86, winRows: 4 },
+    { x: 238, w: 32, h: 62, winRows: 3 },
+    { x: 268, w: 46, h: 118, winRows: 5, spire: true },
+    { x: 312, w: 34, h: 78, winRows: 3 },
+    { x: 344, w: 36, h: 56, winRows: 2 },
+    { x: 378, w: 34, h: 94, winRows: 4 },
+    { x: 410, w: 32, h: 70, winRows: 3 }
+  ];
+
+  function isSpideyView(item) {
+    return typeof item.tipoVista === "string" && item.tipoVista.trim().toLowerCase() === "spiderman";
+  }
+
+  function clearSpideyTimers() {
+    spideyTimers.forEach((id) => window.clearTimeout(id));
+    spideyTimers = [];
+  }
+
+  function stopSpideyRaf() {
+    if (spideyRafId !== null) {
+      window.cancelAnimationFrame(spideyRafId);
+      spideyRafId = null;
+    }
+  }
+
+  function initSpideyRain() {
+    spideyRaindrops = Array.from({ length: 42 }, () => ({
+      x: Math.random() * SPIDEY_W,
+      y: Math.random() * SPIDEY_H,
+      len: 10 + Math.random() * 14,
+      speed: 220 + Math.random() * 140,
+      alpha: 0.16 + Math.random() * 0.24
+    }));
+  }
+
+  function spawnSpideyConfetti(count = 44) {
+    if (!dom.spideyConfetti || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    dom.spideyConfetti.innerHTML = "";
+    const colors = ["#EF4444", "#DC2626", "#2563EB", "#3B82F6", "#F8FAFC", "#FACC15"];
+
+    for (let i = 0; i < count; i += 1) {
+      const piece = document.createElement("span");
+      piece.className = "spidey-confetti__piece";
+      const left = Math.round(Math.random() * 100);
+      const drift = Math.round((Math.random() - 0.5) * 140);
+      const spin = Math.round(280 + Math.random() * 520);
+      const dur = (1.7 + Math.random() * 1.45).toFixed(2);
+      const delay = (Math.random() * 0.4).toFixed(2);
+      const w = Math.round(6 + Math.random() * 5);
+      const h = Math.round(10 + Math.random() * 7);
+
+      piece.style.left = `${left}%`;
+      piece.style.width = `${w}px`;
+      piece.style.height = `${h}px`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.setProperty("--drift", `${drift}px`);
+      piece.style.setProperty("--spin", `${spin}deg`);
+      piece.style.setProperty("--dur", `${dur}s`);
+      piece.style.setProperty("--delay", `${delay}s`);
+
+      const cleanup = () => {
+        if (piece.parentNode) piece.remove();
+      };
+      piece.addEventListener("animationend", cleanup);
+      spideyTimers.push(window.setTimeout(cleanup, Math.round((Number(dur) + Number(delay) + 0.3) * 1000)));
+      dom.spideyConfetti.appendChild(piece);
+    }
+  }
+
+  function emitSpideyParticles(x, y, color, count = 10, spread = 165) {
+    for (let i = 0; i < count; i += 1) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 36 + Math.random() * spread;
+      spideyParticles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 20,
+        size: 2.2 + Math.random() * 3.8,
+        color,
+        life: 0.34 + Math.random() * 0.28,
+        maxLife: 0.62
+      });
+    }
+  }
+
+  function addSpideyFloatText(x, y, text, color) {
+    spideyFloatTexts.push({
+      x: Math.max(46, Math.min(SPIDEY_W - 46, x)),
+      y: Math.max(36, y),
+      text,
+      color,
+      life: 0.78,
+      maxLife: 0.78
+    });
+  }
+
+  function spawnSpideyDrone() {
+    let x = 80 + Math.random() * (SPIDEY_W - 160);
+    let y = 62 + Math.random() * 124;
+
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      const candX = 64 + Math.random() * (SPIDEY_W - 128);
+      const candY = 58 + Math.random() * 128;
+      let clear = true;
+      for (let i = 0; i < spideyDrones.length; i += 1) {
+        const d = spideyDrones[i];
+        const dist = Math.hypot(candX - d.x, candY - d.y);
+        if (dist < 102) {
+          clear = false;
+          break;
+        }
+      }
+      if (clear) {
+        x = candX;
+        y = candY;
+        break;
+      }
+    }
+
+    const dirX = Math.random() < 0.5 ? -1 : 1;
+    const speedX = 28 + Math.random() * 34 + spideyDownedCount * 1.8;
+    const speedY = (Math.random() - 0.5) * 26;
+    const chargeDuration = Math.max(2.75, 3.35 - spideyDownedCount * 0.04);
+
+    spideyDrones.push({
+      id: spideyNextDroneId++,
+      x,
+      y,
+      vx: dirX * speedX,
+      vy: speedY,
+      radius: 22,
+      bobPhase: Math.random() * Math.PI * 2,
+      age: 0,
+      charge: 0,
+      chargeDuration,
+      webbed: false,
+      webTimer: 0
+    });
+  }
+
+  function updateSpideyHud() {
+    if (dom.spideyDronesLabel) {
+      dom.spideyDronesLabel.textContent = `DRONES: ${spideyDownedCount} / ${SPIDEY_TOTAL_DRONES}`;
+    }
+
+    const shownCombo = Math.max(1, spideyCombo);
+    if (dom.spideyComboPill) {
+      dom.spideyComboPill.textContent = `COMBO x${shownCombo}`;
+      dom.spideyComboPill.classList.toggle("is-hot", spideyCombo >= 2);
+    }
+
+    if (dom.spideyLives) {
+      const hearts = "❤️".repeat(Math.max(0, spideyLivesCount)) + "🖤".repeat(Math.max(0, 3 - spideyLivesCount));
+      dom.spideyLives.textContent = hearts;
+      dom.spideyLives.setAttribute("aria-label", `${spideyLivesCount} vidas restantes`);
+    }
+
+    if (dom.spideyArena) {
+      dom.spideyArena.dataset.state = spideyGameState;
+      dom.spideyArena.dataset.drones = String(spideyDownedCount);
+      dom.spideyArena.dataset.combo = String(shownCombo);
+      const activeTarget = spideyDrones.find((d) => !d.webbed);
+      if (activeTarget) {
+        dom.spideyArena.dataset.targetX = String(Math.round(activeTarget.x));
+        dom.spideyArena.dataset.targetY = String(Math.round(activeTarget.y));
+      } else {
+        dom.spideyArena.dataset.targetX = "";
+        dom.spideyArena.dataset.targetY = "";
+      }
+    }
+  }
+
+  function triggerSpideyGameOver() {
+    spideyGameState = "gameover";
+    spideyDamageFlash = 0.88;
+    updateSpideyHud();
+
+    if (dom.spideyGameoverOverlay) {
+      dom.spideyGameoverOverlay.hidden = false;
+    }
+    if (dom.spideyGuide) {
+      dom.spideyGuide.textContent = "Los drones dispararon... ¡Toca Reintentar y dispara tus telarañas! 🕸️";
+    }
+    soundEngine.playSpideyLaserHit();
+    triggerVibrate([55, 35, 70]);
+  }
+
+  function completeSpideyVictory() {
+    if (spideyGameState === "won") return;
+    spideyGameState = "won";
+    spideyDownedCount = SPIDEY_TOTAL_DRONES;
+    spideyVictoryFlash = 0.85;
+    spideyLasers = [];
+    spideyDrones = [];
+
+    emitSpideyParticles(SPIDEY_W * 0.5, SPIDEY_H * 0.42, "#EF4444", 18, 220);
+    emitSpideyParticles(SPIDEY_W * 0.5, SPIDEY_H * 0.42, "#3B82F6", 18, 220);
+    emitSpideyParticles(SPIDEY_W * 0.5, SPIDEY_H * 0.42, "#F8FAFC", 16, 200);
+    addSpideyFloatText(SPIDEY_W * 0.5, 118, "🕸️ ¡NUEVA YORK A SALVO!", "#F8FAFC");
+
+    updateSpideyHud();
+
+    if (dom.spideyGameoverOverlay) dom.spideyGameoverOverlay.hidden = true;
+    if (dom.spideyGuide) {
+      dom.spideyGuide.textContent = "✨ ¡Nueva York a salvo! Spider-Man se unió a tu equipo 🕸️☔";
+    }
+    if (dom.spideyRecruitedBadge) dom.spideyRecruitedBadge.hidden = false;
+    if (dom.spideyRewardCard) dom.spideyRewardCard.hidden = false;
+    if (dom.spideyDone) dom.spideyDone.classList.add("is-highlighted");
+
+    spawnSpideyConfetti(44);
+    soundEngine.playSpideyVictory();
+    triggerVibrate([40, 45, 70, 45, 110]);
+
+    spideyTimers.push(
+      window.setTimeout(() => {
+        if (dom.spideyRewardCard && typeof dom.spideyRewardCard.scrollIntoView === "function") {
+          dom.spideyRewardCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }, 220)
+    );
+  }
+
+  function handleSpideyCanvasPointerDown(event) {
+    if (spideyGameState !== "playing" || !dom.spideyCanvas) return;
+    if (event && typeof event.preventDefault === "function") {
+      event.preventDefault();
+    }
+
+    const rect =
+      typeof dom.spideyCanvas.getBoundingClientRect === "function"
+        ? dom.spideyCanvas.getBoundingClientRect()
+        : { left: 0, top: 0, width: SPIDEY_W, height: SPIDEY_H };
+    const rectW = rect.width || SPIDEY_W;
+    const rectH = rect.height || SPIDEY_H;
+    const rawX = typeof event.clientX === "number" ? event.clientX - rect.left : rectW * 0.5;
+    const rawY = typeof event.clientY === "number" ? event.clientY - rect.top : rectH * 0.4;
+    const tapX = Math.max(0, Math.min(SPIDEY_W, (rawX / rectW) * SPIDEY_W));
+    const tapY = Math.max(0, Math.min(SPIDEY_H, (rawY / rectH) * SPIDEY_H));
+
+    spideyAimX = tapX;
+    spideyAimY = tapY;
+
+    // Buscar el drone activo más cercano dentro del hitbox táctil generoso
+    let closestDrone = null;
+    let closestDist = SPIDEY_HIT_RADIUS + 1;
+    for (let i = 0; i < spideyDrones.length; i += 1) {
+      const d = spideyDrones[i];
+      if (d.webbed) continue;
+      const dist = Math.hypot(tapX - d.x, tapY - d.y);
+      if (dist <= SPIDEY_HIT_RADIUS && dist < closestDist) {
+        closestDist = dist;
+        closestDrone = d;
+      }
+    }
+
+    if (closestDrone) {
+      closestDrone.webbed = true;
+      closestDrone.webTimer = 0.14;
+      spideyDownedCount += 1;
+      spideyCombo += 1;
+      spideyShakeTimer = 0.14;
+      spideyShakeMag = 4.5;
+      spideyAimX = closestDrone.x;
+      spideyAimY = closestDrone.y;
+
+      spideyWebShots.push({
+        x1: SPIDEY_SHOOTER_X,
+        y1: SPIDEY_SHOOTER_Y,
+        x2: closestDrone.x,
+        y2: closestDrone.y,
+        life: 0.28,
+        maxLife: 0.28,
+        hit: true
+      });
+
+      emitSpideyParticles(closestDrone.x, closestDrone.y, "#F8FAFC", 10, 175);
+      emitSpideyParticles(closestDrone.x, closestDrone.y, "#22C55E", 12, 195);
+      addSpideyFloatText(
+        closestDrone.x,
+        closestDrone.y - 22,
+        spideyCombo >= 2 ? `🕸️ THWIP! x${spideyCombo}` : "🕸️ ¡THWIP!",
+        spideyCombo >= 3 ? "#FACC15" : "#F8FAFC"
+      );
+
+      soundEngine.playSpideyThwip();
+      soundEngine.playSpideyDronePop(spideyCombo);
+      triggerVibrate(18);
+      updateSpideyHud();
+
+      if (spideyDownedCount >= SPIDEY_TOTAL_DRONES) {
+        completeSpideyVictory();
+      }
+      renderSpideyCanvas();
+      return;
+    }
+
+    // Disparo cosmético de telaraña al cielo si tocó fuera de un drone (sin penalizar vidas)
+    spideyWebShots.push({
+      x1: SPIDEY_SHOOTER_X,
+      y1: SPIDEY_SHOOTER_Y,
+      x2: tapX,
+      y2: tapY,
+      life: 0.2,
+      maxLife: 0.2,
+      hit: false
+    });
+    emitSpideyParticles(tapX, tapY, "#E2E8F0", 4, 72);
+    soundEngine.playSpideyThwip();
+    renderSpideyCanvas();
+  }
+
+  function drawSpideySenseLines(ctx, t) {
+    const pulse = 0.65 + 0.35 * Math.sin(t * 24);
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.globalAlpha = pulse;
+
+    const pairs = [
+      { pts: [[24, 28], [40, 16], [52, 28], [68, 16]], color: "#EF4444", w: 3 },
+      { pts: [[84, 22], [96, 12], [108, 22], [120, 12]], color: "#FACC15", w: 2.5 },
+      { pts: [[320, 12], [332, 22], [344, 12], [356, 22]], color: "#FACC15", w: 2.5 },
+      { pts: [[372, 16], [388, 28], [400, 16], [416, 28]], color: "#EF4444", w: 3 }
+    ];
+
+    for (let i = 0; i < pairs.length; i += 1) {
+      const p = pairs[i];
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = p.w;
+      ctx.beginPath();
+      ctx.moveTo(p.pts[0][0], p.pts[0][1]);
+      for (let j = 1; j < p.pts.length; j += 1) {
+        ctx.lineTo(p.pts[j][0], p.pts[j][1]);
+      }
+      ctx.stroke();
+    }
+
+    if (typeof ctx.fillText === "function") {
+      ctx.font = "900 10px ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#FACC15";
+      ctx.fillText("⚡ ¡SENTIDO ARÁCNIDO — DISPARA! ⚡", SPIDEY_W * 0.5, 22);
+    }
+    ctx.restore();
+  }
+
+  function drawSpideyDrone(ctx, drone, t) {
+    const bobY = Math.sin(t * 5.2 + drone.bobPhase) * 3.5;
+    const cx = drone.x;
+    const cy = drone.y + bobY;
+    const inDanger = !drone.webbed && drone.charge >= 0.7;
+    const dangerFlash = inDanger && Math.sin(t * 28) > 0;
+
+    ctx.save();
+
+    // Anillo circular de carga del drone (se llena en ~3.2s; >70% parpadea rojo)
+    ctx.beginPath();
+    ctx.arc(cx, cy, 30, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+    ctx.lineWidth = 3.2;
+    ctx.stroke();
+
+    if (!drone.webbed && drone.charge > 0) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, 30, -Math.PI * 0.5, -Math.PI * 0.5 + Math.min(1, drone.charge) * Math.PI * 2);
+      ctx.strokeStyle = inDanger ? (dangerFlash ? "#FACC15" : "#EF4444") : "#22C55E";
+      ctx.lineWidth = inDanger ? 4.2 : 3.4;
+      ctx.stroke();
+    }
+
+    // Aura verde o roja de peligro
+    ctx.fillStyle = inDanger ? "rgba(239, 68, 68, 0.28)" : "rgba(34, 197, 94, 0.22)";
+    ctx.beginPath();
+    ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Aletas laterales metálicas del drone de Doctor Doom
+    ctx.fillStyle = "#334155";
+    ctx.strokeStyle = "#94A3B8";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(cx - 24, cy - 6);
+    ctx.lineTo(cx - 12, cy - 11);
+    ctx.lineTo(cx - 12, cy + 11);
+    ctx.lineTo(cx - 24, cy + 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(cx + 24, cy - 6);
+    ctx.lineTo(cx + 12, cy - 11);
+    ctx.lineTo(cx + 12, cy + 11);
+    ctx.lineTo(cx + 24, cy + 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Chasis metálico oscuro verde-acero de Doom
+    ctx.fillStyle = "#0F291E";
+    ctx.strokeStyle = inDanger ? "#EF4444" : "#22C55E";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Visor / ojo láser central brillante
+    ctx.fillStyle = inDanger ? (dangerFlash ? "#FEF08A" : "#EF4444") : "#4ADE80";
+    ctx.beginPath();
+    ctx.arc(cx, cy, 6.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(cx - 1.8, cy - 1.8, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Envoltura de telaraña blanca cuando acaba de ser atrapado
+    if (drone.webbed) {
+      ctx.strokeStyle = "#F8FAFC";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 20, 0, Math.PI * 2);
+      ctx.moveTo(cx - 20, cy - 12);
+      ctx.lineTo(cx + 20, cy + 12);
+      ctx.moveTo(cx + 20, cy - 12);
+      ctx.lineTo(cx - 20, cy + 12);
+      ctx.moveTo(cx, cy - 21);
+      ctx.lineTo(cx, cy + 21);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawSpideyWebShooter(ctx) {
+    const angle = Math.atan2(spideyAimY - SPIDEY_SHOOTER_Y, spideyAimX - SPIDEY_SHOOTER_X);
+    ctx.save();
+    ctx.translate(SPIDEY_SHOOTER_X, SPIDEY_SHOOTER_Y);
+
+    // Base azul del traje en el centro inferior
+    ctx.fillStyle = "#1E3A8A";
+    ctx.strokeStyle = "#F8FAFC";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(0, 8, 26, Math.PI, 0);
+    ctx.fill();
+    ctx.stroke();
+
+    // Lanzarredes rojo apuntando hacia el último disparo
+    ctx.rotate(angle + Math.PI * 0.5);
+    ctx.fillStyle = "#DC2626";
+    ctx.strokeStyle = "#090D16";
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(-7, -20, 14, 22);
+    ctx.strokeRect(-7, -20, 14, 22);
+
+    ctx.fillStyle = "#F8FAFC";
+    ctx.fillRect(-3.5, -24, 7, 5);
+    ctx.restore();
+  }
+
+  function renderSpideyCanvas() {
+    if (!dom.spideyCanvas) return;
+    const ctx = dom.spideyCanvas.getContext("2d");
+    if (!ctx) return;
+
+    const nowSec = performance.now() * 0.001;
+    ctx.save();
+
+    if (spideyShakeTimer > 0) {
+      const s = spideyShakeMag * (spideyShakeTimer / 0.24);
+      ctx.translate((Math.random() - 0.5) * s * 2, (Math.random() - 0.5) * s * 2);
+    }
+
+    // 1. Cielo nocturno lluvioso de Nueva York
+    const sky = ctx.createLinearGradient(0, 0, 0, SPIDEY_H);
+    sky.addColorStop(0, "#050914");
+    sky.addColorStop(0.55, "#0B162D");
+    sky.addColorStop(1, "#132242");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, SPIDEY_W, SPIDEY_H);
+
+    // Resplandor sutil rojo/azul en el horizonte
+    ctx.fillStyle = "rgba(220, 38, 38, 0.08)";
+    ctx.fillRect(0, SPIDEY_H - 125, SPIDEY_W * 0.55, 125);
+    ctx.fillStyle = "rgba(37, 99, 235, 0.1)";
+    ctx.fillRect(SPIDEY_W * 0.45, SPIDEY_H - 125, SPIDEY_W * 0.55, 125);
+
+    // 2. Silueta de rascacielos de Nueva York en la parte inferior
+    for (let i = 0; i < SPIDEY_BUILDINGS.length; i += 1) {
+      const b = SPIDEY_BUILDINGS[i];
+      const topY = SPIDEY_H - b.h;
+      ctx.fillStyle = "#060B16";
+      ctx.fillRect(b.x, topY, b.w, b.h);
+      ctx.strokeStyle = "rgba(59, 130, 246, 0.24)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(b.x, topY, b.w, b.h);
+
+      if (b.spire) {
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
+        ctx.beginPath();
+        ctx.moveTo(b.x + b.w * 0.5, topY);
+        ctx.lineTo(b.x + b.w * 0.5, topY - 18);
+        ctx.stroke();
+      }
+
+      // Ventanitas encendidas en los edificios
+      for (let r = 0; r < b.winRows; r += 1) {
+        const wy = topY + 10 + r * 15;
+        if (wy > SPIDEY_H - 12) break;
+        ctx.fillStyle = (i + r) % 3 === 0 ? "rgba(250, 204, 21, 0.34)" : "rgba(147, 197, 253, 0.22)";
+        ctx.fillRect(b.x + 6, wy, 5, 6);
+        if (b.w >= 34) {
+          ctx.fillRect(b.x + b.w - 11, wy, 5, 6);
+        }
+      }
+    }
+
+    // 3. Lluvia diagonal animada
+    ctx.strokeStyle = "rgba(186, 230, 253, 0.35)";
+    ctx.lineWidth = 1.1;
+    for (let i = 0; i < spideyRaindrops.length; i += 1) {
+      const r = spideyRaindrops[i];
+      ctx.globalAlpha = r.alpha;
+      ctx.beginPath();
+      ctx.moveTo(r.x, r.y);
+      ctx.lineTo(r.x - 4.2, r.y + r.len);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    // 4. Rayos de láser verde de drones que alcanzaron el 100%
+    for (let i = 0; i < spideyLasers.length; i += 1) {
+      const l = spideyLasers[i];
+      const alpha = Math.max(0, l.life / l.maxLife);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = "#22C55E";
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.moveTo(l.x, l.y);
+      ctx.lineTo(l.x, SPIDEY_H);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#DCFCE7";
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(l.x, l.y);
+      ctx.lineTo(l.x, SPIDEY_H);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 5. Drones metálicos verdes de Doctor Doom + alerta de Sentido Arácnido (>70%)
+    let anyDanger = false;
+    for (let i = 0; i < spideyDrones.length; i += 1) {
+      const d = spideyDrones[i];
+      if (!d.webbed && d.charge >= 0.7) {
+        anyDanger = true;
+      }
+      drawSpideyDrone(ctx, d, nowSec);
+    }
+    if (anyDanger && spideyGameState === "playing") {
+      drawSpideySenseLines(ctx, nowSec);
+    }
+
+    // 6. Líneas blancas animadas de telaraña desde el lanzarredes inferior
+    for (let i = 0; i < spideyWebShots.length; i += 1) {
+      const w = spideyWebShots[i];
+      const alpha = Math.max(0, w.life / w.maxLife);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = "#F8FAFC";
+      ctx.lineWidth = w.hit ? 3.2 : 1.8;
+      ctx.beginPath();
+      ctx.moveTo(w.x1, w.y1);
+      ctx.lineTo(w.x2, w.y2);
+      ctx.stroke();
+
+      if (w.hit) {
+        // Anillito de impacto de telaraña
+        ctx.strokeStyle = "#E2E8F0";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(w.x2, w.y2, 16 * (1.25 - alpha * 0.4), 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 7. Lanzarredes de Spider-Man en la base central
+    drawSpideyWebShooter(ctx);
+
+    // 8. Partículas de explosión (verdes y blancas)
+    for (let i = 0; i < spideyParticles.length; i += 1) {
+      const p = spideyParticles[i];
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+      ctx.restore();
+    }
+
+    // 9. Textos flotantes ("🕸️ ¡THWIP!", "⚡ ¡IMPACTO!")
+    if (typeof ctx.fillText === "function") {
+      for (let i = 0; i < spideyFloatTexts.length; i += 1) {
+        const ft = spideyFloatTexts[i];
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+        ctx.font = "900 13px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#060A14";
+        ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      }
+    }
+
+    // 10. Flash rojo de daño / destello blanco-azul de victoria
+    if (spideyDamageFlash > 0) {
+      ctx.fillStyle = `rgba(239, 68, 68, ${(spideyDamageFlash * 0.44).toFixed(3)})`;
+      ctx.fillRect(0, 0, SPIDEY_W, SPIDEY_H);
+    }
+    if (spideyVictoryFlash > 0) {
+      ctx.fillStyle = `rgba(59, 130, 246, ${(spideyVictoryFlash * 0.34).toFixed(3)})`;
+      ctx.fillRect(0, 0, SPIDEY_W, SPIDEY_H);
+    }
+
+    ctx.restore();
+  }
+
+  function stepSpideyGame(now) {
+    if (spideyGameState !== "playing" && spideyGameState !== "won") {
+      spideyRafId = null;
+      return;
+    }
+
+    const dt = spideyLastTickAt ? Math.min(0.05, Math.max(0.008, (now - spideyLastTickAt) / 1000)) : 0.016;
+    spideyLastTickAt = now;
+
+    if (spideyShakeTimer > 0) spideyShakeTimer = Math.max(0, spideyShakeTimer - dt);
+    if (spideyDamageFlash > 0) spideyDamageFlash = Math.max(0, spideyDamageFlash - dt * 2.2);
+    if (spideyVictoryFlash > 0) spideyVictoryFlash = Math.max(0, spideyVictoryFlash - dt * 1.4);
+
+    // Animar lluvia diagonal
+    for (let i = 0; i < spideyRaindrops.length; i += 1) {
+      const r = spideyRaindrops[i];
+      r.x -= r.speed * 0.28 * dt;
+      r.y += r.speed * dt;
+      if (r.y > SPIDEY_H + 16) {
+        r.y = -16;
+        r.x = Math.random() * (SPIDEY_W + 60);
+      }
+      if (r.x < -16) {
+        r.x = SPIDEY_W + 12;
+      }
+    }
+
+    // Actualizar disparos de telaraña
+    for (let i = spideyWebShots.length - 1; i >= 0; i -= 1) {
+      spideyWebShots[i].life -= dt;
+      if (spideyWebShots[i].life <= 0) spideyWebShots.splice(i, 1);
+    }
+
+    // Actualizar rayos láser de Doom
+    for (let i = spideyLasers.length - 1; i >= 0; i -= 1) {
+      spideyLasers[i].life -= dt;
+      if (spideyLasers[i].life <= 0) spideyLasers.splice(i, 1);
+    }
+
+    // Actualizar partículas y textos flotantes
+    for (let i = spideyParticles.length - 1; i >= 0; i -= 1) {
+      const p = spideyParticles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 260 * dt;
+      p.life -= dt;
+      if (p.life <= 0) spideyParticles.splice(i, 1);
+    }
+    for (let i = spideyFloatTexts.length - 1; i >= 0; i -= 1) {
+      const ft = spideyFloatTexts[i];
+      ft.y -= 36 * dt;
+      ft.life -= dt;
+      if (ft.life <= 0) spideyFloatTexts.splice(i, 1);
+    }
+
+    if (spideyGameState === "playing") {
+      // Spawnear 1 o 2 drones simultáneamente (sin superar los restantes por derribar)
+      const activeUnwebbed = spideyDrones.filter((d) => !d.webbed).length;
+      const remainingToDown = Math.max(0, SPIDEY_TOTAL_DRONES - spideyDownedCount);
+      const maxConcurrent = Math.min(remainingToDown, spideyDownedCount >= 3 ? 2 : 1);
+
+      spideySpawnCooldown = Math.max(0, spideySpawnCooldown - dt);
+      if (activeUnwebbed < maxConcurrent && spideySpawnCooldown <= 0) {
+        spawnSpideyDrone();
+        spideySpawnCooldown = 0.42;
+      }
+
+      // Actualizar drones activos y sus anillos de carga
+      for (let i = spideyDrones.length - 1; i >= 0; i -= 1) {
+        const d = spideyDrones[i];
+        d.age += dt;
+
+        if (d.webbed) {
+          d.webTimer -= dt;
+          if (d.webTimer <= 0) {
+            emitSpideyParticles(d.x, d.y, "#22C55E", 8, 150);
+            spideyDrones.splice(i, 1);
+          }
+          continue;
+        }
+
+        // Desplazamiento suave rebotando en los márgenes del cielo nocturno
+        d.x += d.vx * dt;
+        d.y += d.vy * dt;
+        if (d.x < 52) {
+          d.x = 52;
+          d.vx = Math.abs(d.vx);
+        } else if (d.x > SPIDEY_W - 52) {
+          d.x = SPIDEY_W - 52;
+          d.vx = -Math.abs(d.vx);
+        }
+        if (d.y < 52) {
+          d.y = 52;
+          d.vy = Math.abs(d.vy);
+        } else if (d.y > 196) {
+          d.y = 196;
+          d.vy = -Math.abs(d.vy);
+        }
+
+        d.charge += dt / d.chargeDuration;
+        if (d.charge >= 1) {
+          // El drone cargó al 100% y dispara su láser verde hacia abajo
+          spideyLasers.push({ x: d.x, y: d.y + 14, life: 0.34, maxLife: 0.34 });
+          spideyLivesCount = Math.max(0, spideyLivesCount - 1);
+          spideyCombo = 0;
+          spideyDamageFlash = 0.72;
+          spideyShakeTimer = 0.24;
+          spideyShakeMag = 7;
+          emitSpideyParticles(d.x, d.y, "#22C55E", 10, 145);
+          addSpideyFloatText(d.x, Math.max(46, d.y - 16), "⚡ ¡IMPACTO!", "#F87171");
+          spideyDrones.splice(i, 1);
+
+          soundEngine.playSpideyLaserHit();
+          triggerVibrate([35, 25, 45]);
+          updateSpideyHud();
+
+          if (spideyLivesCount <= 0) {
+            triggerSpideyGameOver();
+            break;
+          }
+        }
+      }
+
+      if (spideyGameState === "playing") {
+        updateSpideyHud();
+      }
+    }
+
+    renderSpideyCanvas();
+
+    if (
+      spideyGameState === "playing" ||
+      spideyParticles.length > 0 ||
+      spideyFloatTexts.length > 0 ||
+      spideyWebShots.length > 0 ||
+      spideyVictoryFlash > 0
+    ) {
+      spideyRafId = window.requestAnimationFrame(stepSpideyGame);
+    } else {
+      spideyRafId = null;
+    }
+  }
+
+  function startSpideyDefense() {
+    clearSpideyTimers();
+    stopSpideyRaf();
+    spideyGameState = "playing";
+    spideyDownedCount = 0;
+    spideyCombo = 0;
+    spideyLivesCount = 3;
+    spideyDrones = [];
+    spideyWebShots = [];
+    spideyLasers = [];
+    spideyParticles = [];
+    spideyFloatTexts = [];
+    spideyShakeTimer = 0;
+    spideyDamageFlash = 0;
+    spideyVictoryFlash = 0;
+    spideySpawnCooldown = 0.55;
+    spideyAimX = SPIDEY_W * 0.5;
+    spideyAimY = 120;
+    initSpideyRain();
+
+    if (dom.spideyGameoverOverlay) dom.spideyGameoverOverlay.hidden = true;
+    if (dom.spideyRecruitedBadge) dom.spideyRecruitedBadge.hidden = true;
+    if (dom.spideyRewardCard) dom.spideyRewardCard.hidden = true;
+    if (dom.spideyDone) dom.spideyDone.classList.remove("is-highlighted");
+    if (dom.spideyConfetti) dom.spideyConfetti.innerHTML = "";
+    if (dom.spideyGuide) {
+      dom.spideyGuide.textContent =
+        "Toca cada drone verde de Doom para disparar tu telaraña antes de que dispare 🕸️";
+    }
+
+    // Primer drone apareciendo en el cielo lluvioso de Nueva York
+    spawnSpideyDrone();
+    updateSpideyHud();
+    renderSpideyCanvas();
+
+    spideyLastTickAt = performance.now();
+    spideyRafId = window.requestAnimationFrame(stepSpideyGame);
+  }
+
+  function handleSpideyStartGame() {
+    if (isSpideyIntroLeaving) return;
+    isSpideyIntroLeaving = true;
+    clearSpideyTimers();
+
+    soundEngine.playSpideyThwip();
+    triggerVibrate([18, 25, 35]);
+
+    if (dom.spideyIntroCard) {
+      dom.spideyIntroCard.classList.add("is-leaving");
+    }
+
+    spideyTimers.push(
+      window.setTimeout(() => {
+        if (dom.spideyIntroCard) {
+          dom.spideyIntroCard.hidden = true;
+          dom.spideyIntroCard.classList.remove("is-leaving");
+        }
+        if (dom.spideyCard) {
+          dom.spideyCard.hidden = false;
+          if (dom.spideyScroll) dom.spideyScroll.scrollTop = 0;
+        }
+        startSpideyDefense();
+      }, 260)
+    );
+  }
+
+  function resetSpideyView() {
+    clearSpideyTimers();
+    stopSpideyRaf();
+    spideyGameState = "idle";
+    spideyDownedCount = 0;
+    spideyCombo = 0;
+    spideyLivesCount = 3;
+    spideyDrones = [];
+    spideyWebShots = [];
+    spideyLasers = [];
+    spideyParticles = [];
+    spideyFloatTexts = [];
+    spideyShakeTimer = 0;
+    spideyDamageFlash = 0;
+    spideyVictoryFlash = 0;
+    spideySpawnCooldown = 0;
+    isSpideyIntroLeaving = false;
+
+    if (dom.spideyConfetti) dom.spideyConfetti.innerHTML = "";
+    if (dom.spideyGameoverOverlay) dom.spideyGameoverOverlay.hidden = true;
+    if (dom.spideyRecruitedBadge) dom.spideyRecruitedBadge.hidden = true;
+    if (dom.spideyRewardCard) dom.spideyRewardCard.hidden = true;
+    if (dom.spideyDone) dom.spideyDone.classList.remove("is-highlighted");
+    if (dom.spideyIntroCard) {
+      dom.spideyIntroCard.classList.remove("is-leaving");
+      dom.spideyIntroCard.hidden = false;
+    }
+    if (dom.spideyCard) {
+      dom.spideyCard.hidden = true;
+    }
+
+    updateSpideyHud();
+  }
+
+  /* ============================================================
+     VISTA INTERACTIVA "ROMPER EL ESCUDO DE LATVERIA — THOR" (tipoVista: "thor" — DÍA 19)
+     Minijuego Arcade HTML5 Canvas a 60fps: carga el Mjolnir al 100% y lanza 3 rayos
+     ============================================================ */
+  const THOR_W = 440;
+  const THOR_H = 310;
+  const THOR_MAX_SHIELD = 3;
+  const THOR_MJOLNIR_X = 220;
+  const THOR_MJOLNIR_Y = 236;
+  const THOR_SHIELD_CX = 220;
+  const THOR_SHIELD_CY = 148;
+  const THOR_SHIELD_R = 114;
+
+  function isThorView(item) {
+    return typeof item.tipoVista === "string" && item.tipoVista.trim().toLowerCase() === "thor";
+  }
+
+  function clearThorTimers() {
+    thorTimers.forEach((id) => window.clearTimeout(id));
+    thorTimers = [];
+  }
+
+  function stopThorRaf() {
+    if (thorRafId !== null) {
+      window.cancelAnimationFrame(thorRafId);
+      thorRafId = null;
+    }
+  }
+
+  function spawnThorConfetti(count = 48) {
+    if (!dom.thorConfetti || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    dom.thorConfetti.innerHTML = "";
+    const colors = ["#38BDF8", "#7DD3FC", "#E2E8F0", "#FFFFFF", "#DC2626", "#EF4444"];
+
+    for (let i = 0; i < count; i += 1) {
+      const piece = document.createElement("span");
+      piece.className = "thor-confetti__piece";
+      const left = Math.round(Math.random() * 100);
+      const drift = Math.round((Math.random() - 0.5) * 146);
+      const spin = Math.round(280 + Math.random() * 540);
+      const dur = (1.7 + Math.random() * 1.45).toFixed(2);
+      const delay = (Math.random() * 0.4).toFixed(2);
+      const w = Math.round(6 + Math.random() * 5);
+      const h = Math.round(10 + Math.random() * 7);
+
+      piece.style.left = `${left}%`;
+      piece.style.width = `${w}px`;
+      piece.style.height = `${h}px`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.setProperty("--drift", `${drift}px`);
+      piece.style.setProperty("--spin", `${spin}deg`);
+      piece.style.setProperty("--dur", `${dur}s`);
+      piece.style.setProperty("--delay", `${delay}s`);
+
+      const cleanup = () => {
+        if (piece.parentNode) piece.remove();
+      };
+      piece.addEventListener("animationend", cleanup);
+      thorTimers.push(window.setTimeout(cleanup, Math.round((Number(dur) + Number(delay) + 0.3) * 1000)));
+      dom.thorConfetti.appendChild(piece);
+    }
+  }
+
+  function emitThorParticles(x, y, color, count = 12, spread = 175) {
+    for (let i = 0; i < count; i += 1) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 40 + Math.random() * spread;
+      thorParticles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 25,
+        size: 2.2 + Math.random() * 4.2,
+        color,
+        life: 0.34 + Math.random() * 0.32,
+        maxLife: 0.66
+      });
+    }
+  }
+
+  function addThorFloatText(x, y, text, color) {
+    thorFloatTexts.push({
+      x: Math.max(54, Math.min(THOR_W - 54, x)),
+      y: Math.max(36, y),
+      text,
+      color,
+      life: 0.92,
+      maxLife: 0.92
+    });
+  }
+
+  function buildThorBoltPath(x1, y1, x2, y2, segments = 8, jitter = 22) {
+    const pts = [[x1, y1]];
+    for (let i = 1; i < segments; i += 1) {
+      const t = i / segments;
+      const bx = x1 + (x2 - x1) * t + (Math.random() - 0.5) * jitter * 2;
+      const by = y1 + (y2 - y1) * t + (Math.random() - 0.5) * 8;
+      pts.push([bx, by]);
+    }
+    pts.push([x2, y2]);
+    return pts;
+  }
+
+  function spawnThorShieldShatter() {
+    const shardColors = ["#22C55E", "#4ADE80", "#86EFAC", "#38BDF8", "#7DD3FC", "#E2E8F0"];
+    for (let i = 0; i < 46; i += 1) {
+      const angle = Math.PI + Math.random() * Math.PI;
+      const r = 45 + Math.random() * (THOR_SHIELD_R - 35);
+      const sx = THOR_SHIELD_CX + Math.cos(angle) * r;
+      const sy = THOR_SHIELD_CY + Math.sin(angle) * r;
+      const outAngle = Math.atan2(sy - THOR_SHIELD_CY, sx - THOR_SHIELD_CX) + (Math.random() - 0.5) * 0.6;
+      const speed = 95 + Math.random() * 215;
+      thorShards.push({
+        x: sx,
+        y: sy,
+        vx: Math.cos(outAngle) * speed,
+        vy: Math.sin(outAngle) * speed - 45,
+        size: 5 + Math.random() * 9,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 11,
+        color: shardColors[i % shardColors.length],
+        life: 0.95 + Math.random() * 0.55,
+        maxLife: 1.5
+      });
+    }
+  }
+
+  function updateThorHud() {
+    const shieldPct = Math.max(0, Math.min(100, (thorShieldHp / THOR_MAX_SHIELD) * 100));
+    const chargeInt = Math.max(0, Math.min(100, Math.round(thorCharge)));
+
+    if (dom.thorShieldLabel) {
+      dom.thorShieldLabel.textContent = `ESCUDO DE DOOM: ${thorShieldHp} / ${THOR_MAX_SHIELD}`;
+    }
+    if (dom.thorShieldBarFill) {
+      dom.thorShieldBarFill.style.width = `${shieldPct.toFixed(1)}%`;
+    }
+    if (dom.thorChargeLabel) {
+      dom.thorChargeLabel.textContent = `CARGA DE RAYO: ${chargeInt}%`;
+    }
+    if (dom.thorChargeBarFill) {
+      dom.thorChargeBarFill.style.width = `${chargeInt}%`;
+    }
+    if (dom.thorArena) {
+      dom.thorArena.dataset.state = thorGameState;
+      dom.thorArena.dataset.shield = String(thorShieldHp);
+      dom.thorArena.dataset.charge = String(chargeInt);
+      dom.thorArena.dataset.strikes = String(THOR_MAX_SHIELD - thorShieldHp);
+    }
+  }
+
+  function completeThorVictory() {
+    if (thorGameState === "won") return;
+    thorGameState = "won";
+    thorShieldHp = 0;
+    thorCharge = 100;
+    thorVictoryFlash = 0.9;
+
+    emitThorParticles(THOR_SHIELD_CX, THOR_SHIELD_CY - 40, "#38BDF8", 22, 230);
+    emitThorParticles(THOR_SHIELD_CX, THOR_SHIELD_CY - 40, "#22C55E", 22, 240);
+    emitThorParticles(THOR_SHIELD_CX, THOR_SHIELD_CY - 40, "#FFFFFF", 16, 200);
+    addThorFloatText(THOR_W * 0.5, 92, "⚡ ¡ESCUDO DESTROZADO! ⚡", "#F8FAFC");
+
+    updateThorHud();
+
+    if (dom.thorTapWrap) dom.thorTapWrap.hidden = true;
+    if (dom.thorTapBtn) dom.thorTapBtn.disabled = true;
+    if (dom.thorGuide) {
+      dom.thorGuide.textContent = "✨ ¡Escudo de Latveria destrozado! El camino hacia el Día 20 está abierto ⚡🔨";
+    }
+    if (dom.thorRecruitedBadge) dom.thorRecruitedBadge.hidden = false;
+    if (dom.thorRewardCard) dom.thorRewardCard.hidden = false;
+    if (dom.thorDone) dom.thorDone.classList.add("is-highlighted");
+
+    spawnThorConfetti(48);
+    soundEngine.playThorVictory();
+    triggerVibrate([45, 40, 80, 40, 120]);
+
+    thorTimers.push(
+      window.setTimeout(() => {
+        if (dom.thorRewardCard && typeof dom.thorRewardCard.scrollIntoView === "function") {
+          dom.thorRewardCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }, 220)
+    );
+  }
+
+  function fireThorLightningStrike() {
+    thorShieldHp = Math.max(0, thorShieldHp - 1);
+    const strikeNum = THOR_MAX_SHIELD - thorShieldHp;
+    thorCharge = 0;
+    thorStrikeLockTimer = thorShieldHp > 0 ? 0.24 : 0;
+    thorFlashAlpha = 0.92;
+    thorShakeTimer = 0.36;
+    thorShakeMag = thorShieldHp === 0 ? 11.5 : 7.5;
+
+    const hitX = THOR_SHIELD_CX + (strikeNum === 1 ? -18 : strikeNum === 2 ? 20 : 0);
+    const hitY = 74;
+
+    // Rayo masivo central + 2 ramificaciones eléctricas desde el Mjolnir hasta la cúpula de Doom
+    thorBolts.push({
+      pts: buildThorBoltPath(THOR_MJOLNIR_X, THOR_MJOLNIR_Y - 26, hitX, hitY, 9, 24),
+      width: 11,
+      life: 0.44,
+      maxLife: 0.44
+    });
+    thorBolts.push({
+      pts: buildThorBoltPath(THOR_MJOLNIR_X, THOR_MJOLNIR_Y - 26, hitX - 48, hitY + 26, 7, 18),
+      width: 5,
+      life: 0.36,
+      maxLife: 0.36
+    });
+    thorBolts.push({
+      pts: buildThorBoltPath(THOR_MJOLNIR_X, THOR_MJOLNIR_Y - 26, hitX + 48, hitY + 26, 7, 18),
+      width: 5,
+      life: 0.36,
+      maxLife: 0.36
+    });
+
+    emitThorParticles(hitX, hitY, "#38BDF8", 16, 200);
+    emitThorParticles(hitX, hitY, "#FFFFFF", 12, 180);
+    emitThorParticles(hitX, hitY, "#22C55E", 16, 210);
+
+    soundEngine.playThorThunderStrike(strikeNum);
+    triggerVibrate([35, 25, 60]);
+
+    if (thorShieldHp === 2) {
+      addThorFloatText(hitX, hitY + 22, "⚡ ¡IMPACTO 1 / 3!", "#7DD3FC");
+      if (dom.thorGuide) {
+        dom.thorGuide.textContent = "¡Primer rayo conectado! El escudo se agrietó... ¡sigue cargando rápido! ⚡";
+      }
+      updateThorHud();
+    } else if (thorShieldHp === 1) {
+      addThorFloatText(hitX, hitY + 22, "⚡ ¡ESCUDO AGRIETADO!", "#FACC15");
+      if (dom.thorGuide) {
+        dom.thorGuide.textContent = "¡Un último impacto! Carga al 100% para destrozar el escudo de Doom 🔨⚡";
+      }
+      updateThorHud();
+    } else {
+      spawnThorShieldShatter();
+      completeThorVictory();
+    }
+
+    renderThorCanvas();
+  }
+
+  function handleThorChargeTap(event) {
+    if (thorGameState !== "playing") return;
+    if (event && typeof event.preventDefault === "function") {
+      event.preventDefault();
+    }
+    if (thorStrikeLockTimer > 0) return;
+
+    // Cada golpe pide un poquito más de energía, manteniéndolo dinámico y cómodo en celular
+    const gainPerTap = thorShieldHp === 3 ? 14 : thorShieldHp === 2 ? 11 : 9;
+    thorCharge = Math.min(100, thorCharge + gainPerTap);
+
+    if (dom.thorTapBtn) {
+      dom.thorTapBtn.classList.add("is-tapping");
+      thorTimers.push(
+        window.setTimeout(() => {
+          if (dom.thorTapBtn) dom.thorTapBtn.classList.remove("is-tapping");
+        }, 90)
+      );
+    }
+
+    emitThorParticles(
+      THOR_MJOLNIR_X + (Math.random() - 0.5) * 44,
+      THOR_MJOLNIR_Y - 12 + (Math.random() - 0.5) * 26,
+      Math.random() < 0.65 ? "#38BDF8" : "#F8FAFC",
+      6,
+      115
+    );
+    soundEngine.playThorSpark(thorCharge);
+    triggerVibrate(10);
+
+    if (thorCharge >= 100) {
+      fireThorLightningStrike();
+      return;
+    }
+
+    updateThorHud();
+    renderThorCanvas();
+  }
+
+  function handleThorBtnPointerDown(event) {
+    if (thorGameState !== "playing") return;
+    if (event && event.button !== undefined && event.button !== 0) return;
+    thorLastPointerDownAt = performance.now();
+    handleThorChargeTap(event);
+  }
+
+  function handleThorBtnFallbackClick(event) {
+    if (performance.now() - thorLastPointerDownAt < 380) return;
+    handleThorChargeTap(event);
+  }
+
+  function drawThorFortress(ctx) {
+    const baseY = 148;
+    ctx.save();
+
+    // Base rocosa / muralla oscura de Latveria
+    ctx.fillStyle = "#080F1C";
+    ctx.fillRect(108, baseY - 12, 224, 16);
+
+    // Torres laterales góticas
+    ctx.fillStyle = "#0F172A";
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 1.2;
+
+    // Torre izquierda
+    ctx.fillRect(130, baseY - 56, 30, 52);
+    ctx.strokeRect(130, baseY - 56, 30, 52);
+    ctx.beginPath();
+    ctx.moveTo(126, baseY - 56);
+    ctx.lineTo(145, baseY - 82);
+    ctx.lineTo(164, baseY - 56);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Torre derecha
+    ctx.fillRect(280, baseY - 56, 30, 52);
+    ctx.strokeRect(280, baseY - 56, 30, 52);
+    ctx.beginPath();
+    ctx.moveTo(276, baseY - 56);
+    ctx.lineTo(295, baseY - 82);
+    ctx.lineTo(314, baseY - 56);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Ciudadela central de Doctor Doom
+    ctx.fillRect(166, baseY - 70, 108, 66);
+    ctx.strokeRect(166, baseY - 70, 108, 66);
+    ctx.beginPath();
+    ctx.moveTo(192, baseY - 70);
+    ctx.lineTo(220, baseY - 104);
+    ctx.lineTo(248, baseY - 70);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Ventanas verde neón de Doom
+    const glowColor = thorShieldHp > 0 ? "#22C55E" : "#38BDF8";
+    ctx.fillStyle = glowColor;
+    ctx.fillRect(141, baseY - 42, 8, 12);
+    ctx.fillRect(291, baseY - 42, 8, 12);
+    ctx.fillRect(184, baseY - 46, 10, 14);
+    ctx.fillRect(214, baseY - 52, 12, 18);
+    ctx.fillRect(246, baseY - 46, 10, 14);
+
+    // Puerta central
+    ctx.fillStyle = "#040812";
+    ctx.fillRect(208, baseY - 26, 24, 24);
+    ctx.strokeStyle = glowColor;
+    ctx.strokeRect(208, baseY - 26, 24, 24);
+
+    ctx.restore();
+  }
+
+  function drawThorDoomShield(ctx, t) {
+    if (thorShieldHp <= 0) return;
+
+    const pulse = 0.72 + 0.28 * Math.sin(t * (thorShieldHp === 1 ? 16 : 5));
+    const unstable = thorShieldHp === 1 && Math.sin(t * 24) > 0.35;
+
+    ctx.save();
+
+    // Cúpula verde neón translúcida protegiendo la fortaleza
+    const domeGrad = ctx.createRadialGradient(
+      THOR_SHIELD_CX,
+      THOR_SHIELD_CY - 22,
+      20,
+      THOR_SHIELD_CX,
+      THOR_SHIELD_CY,
+      THOR_SHIELD_R
+    );
+    domeGrad.addColorStop(0, "rgba(34, 197, 94, 0.08)");
+    domeGrad.addColorStop(0.68, unstable ? "rgba(239, 68, 68, 0.22)" : "rgba(34, 197, 94, 0.22)");
+    domeGrad.addColorStop(1, unstable ? "rgba(74, 222, 128, 0.54)" : "rgba(34, 197, 94, 0.48)");
+
+    ctx.beginPath();
+    ctx.arc(THOR_SHIELD_CX, THOR_SHIELD_CY, THOR_SHIELD_R, Math.PI, 0);
+    ctx.closePath();
+    ctx.fillStyle = domeGrad;
+    ctx.fill();
+
+    // Patrón hexagonal interior sobre la cúpula
+    ctx.strokeStyle = `rgba(74, 222, 128, ${(0.24 * pulse).toFixed(2)})`;
+    ctx.lineWidth = 1.1;
+    const hexR = 18;
+    for (let row = 0; row < 4; row += 1) {
+      const hy = THOR_SHIELD_CY - 16 - row * 25;
+      for (let col = -4; col <= 4; col += 1) {
+        const hx = THOR_SHIELD_CX + col * 28 + (row % 2 === 0 ? 0 : 14);
+        if (Math.hypot(hx - THOR_SHIELD_CX, hy - THOR_SHIELD_CY) > THOR_SHIELD_R - 14) continue;
+        ctx.beginPath();
+        for (let k = 0; k < 6; k += 1) {
+          const a = (Math.PI / 3) * k + Math.PI / 6;
+          const px = hx + Math.cos(a) * (hexR * 0.62);
+          const py = hy + Math.sin(a) * (hexR * 0.62);
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+    }
+
+    // Borde exterior luminoso del escudo
+    ctx.beginPath();
+    ctx.arc(THOR_SHIELD_CX, THOR_SHIELD_CY, THOR_SHIELD_R, Math.PI, 0);
+    ctx.strokeStyle = unstable ? "#86EFAC" : "#22C55E";
+    ctx.lineWidth = 3.2;
+    ctx.stroke();
+
+    // Grietas progresivas según el daño (2 HP = grietas medias, 1 HP = grietas críticas)
+    const cracks = [];
+    if (thorShieldHp <= 2) {
+      cracks.push([[188, 52], [202, 74], [194, 92], [210, 114]]);
+      cracks.push([[252, 60], [238, 84], [248, 102], [232, 120]]);
+    }
+    if (thorShieldHp <= 1) {
+      cracks.push([[220, 36], [214, 62], [228, 86], [218, 112], [234, 134]]);
+      cracks.push([[146, 86], [166, 98], [158, 116], [178, 132]]);
+      cracks.push([[296, 86], [274, 100], [282, 118], [262, 134]]);
+    }
+
+    if (cracks.length > 0) {
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      for (let i = 0; i < cracks.length; i += 1) {
+        const c = cracks[i];
+        ctx.strokeStyle = "#38BDF8";
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(c[0][0], c[0][1]);
+        for (let j = 1; j < c.length; j += 1) ctx.lineTo(c[j][0], c[j][1]);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(c[0][0], c[0][1]);
+        for (let j = 1; j < c.length; j += 1) ctx.lineTo(c[j][0], c[j][1]);
+        ctx.stroke();
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function drawThorMjolnir(ctx, t) {
+    const ratio = Math.max(0, Math.min(1, thorCharge / 100));
+    const bobY = Math.sin(t * 4.2) * 4;
+    const vibAmp = 0.6 + ratio * 6.5;
+    const vx = (Math.random() - 0.5) * vibAmp * 2;
+    const vy = (Math.random() - 0.5) * vibAmp * 1.4;
+    const mx = THOR_MJOLNIR_X + vx;
+    const my = THOR_MJOLNIR_Y + bobY + vy;
+
+    ctx.save();
+
+    // Anillo circular eléctrico de carga alrededor del Mjolnir
+    ctx.beginPath();
+    ctx.arc(THOR_MJOLNIR_X, THOR_MJOLNIR_Y, 48, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+    ctx.lineWidth = 3.4;
+    ctx.stroke();
+
+    if (ratio > 0.01) {
+      ctx.beginPath();
+      ctx.arc(THOR_MJOLNIR_X, THOR_MJOLNIR_Y, 48, -Math.PI * 0.5, -Math.PI * 0.5 + ratio * Math.PI * 2);
+      ctx.strokeStyle = ratio > 0.78 ? "#FFFFFF" : "#38BDF8";
+      ctx.lineWidth = 4.2;
+      ctx.stroke();
+    }
+
+    // Aura de rayos creciendo conforme sube la carga
+    const aura = ctx.createRadialGradient(mx, my - 6, 6, mx, my - 6, 42 + ratio * 30);
+    aura.addColorStop(0, `rgba(224, 242, 254, ${(0.22 + ratio * 0.45).toFixed(2)})`);
+    aura.addColorStop(0.55, `rgba(56, 189, 248, ${(0.12 + ratio * 0.38).toFixed(2)})`);
+    aura.addColorStop(1, "rgba(5, 10, 20, 0)");
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(mx, my - 6, 42 + ratio * 30, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Mango de cuero y pomo metálico
+    ctx.fillStyle = "#92400E";
+    ctx.strokeStyle = "#0F172A";
+    ctx.lineWidth = 1.8;
+    ctx.fillRect(mx - 6, my + 2, 12, 34);
+    ctx.strokeRect(mx - 6, my + 2, 12, 34);
+
+    ctx.fillStyle = "#CBD5E1";
+    ctx.fillRect(mx - 8, my + 34, 16, 6);
+    ctx.strokeRect(mx - 8, my + 34, 16, 6);
+
+    // Cabeza metálica biselada del Mjolnir
+    const headGrad = ctx.createLinearGradient(mx - 34, my - 28, mx + 34, my + 4);
+    headGrad.addColorStop(0, "#F8FAFC");
+    headGrad.addColorStop(0.45, "#CBD5E1");
+    headGrad.addColorStop(1, "#475569");
+    ctx.fillStyle = headGrad;
+    ctx.strokeStyle = ratio > 0.5 ? "#7DD3FC" : "#0F172A";
+    ctx.lineWidth = 2.2;
+
+    ctx.beginPath();
+    ctx.moveTo(mx - 28, my - 28);
+    ctx.lineTo(mx + 28, my - 28);
+    ctx.lineTo(mx + 34, my - 20);
+    ctx.lineTo(mx + 34, my - 2);
+    ctx.lineTo(mx + 28, my + 6);
+    ctx.lineTo(mx - 28, my + 6);
+    ctx.lineTo(mx - 34, my - 2);
+    ctx.lineTo(mx - 34, my - 20);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Grabado rúnico azul brillante en el centro del Mjolnir
+    ctx.strokeStyle = ratio > 0.6 ? "#FFFFFF" : "#38BDF8";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(mx - 10, my - 19);
+    ctx.lineTo(mx, my - 11);
+    ctx.lineTo(mx - 10, my - 3);
+    ctx.moveTo(mx + 10, my - 19);
+    ctx.lineTo(mx, my - 11);
+    ctx.lineTo(mx + 10, my - 3);
+    ctx.moveTo(mx, my - 21);
+    ctx.lineTo(mx, my - 1);
+    ctx.stroke();
+
+    // Arcos de rayos azul eléctrico crepitando alrededor del martillo
+    const arcCount = Math.floor(1 + ratio * 6);
+    ctx.lineCap = "round";
+    for (let i = 0; i < arcCount; i += 1) {
+      const a1 = (Math.PI * 2 * i) / arcCount + t * 4.5;
+      const r1 = 22 + Math.random() * 14;
+      const r2 = 36 + ratio * 26;
+      const x1 = mx + Math.cos(a1) * r1;
+      const y1 = my - 10 + Math.sin(a1) * r1;
+      const x2 = mx + Math.cos(a1 + 0.35) * r2;
+      const y2 = my - 10 + Math.sin(a1 + 0.35) * r2;
+      const midX = (x1 + x2) * 0.5 + (Math.random() - 0.5) * 14;
+      const midY = (y1 + y2) * 0.5 + (Math.random() - 0.5) * 14;
+
+      ctx.strokeStyle = "#38BDF8";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(midX, midY);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(midX, midY);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function renderThorCanvas() {
+    if (!dom.thorCanvas) return;
+    const ctx = dom.thorCanvas.getContext("2d");
+    if (!ctx) return;
+
+    const nowSec = performance.now() * 0.001;
+    ctx.save();
+
+    if (thorShakeTimer > 0) {
+      const s = thorShakeMag * (thorShakeTimer / 0.36);
+      ctx.translate((Math.random() - 0.5) * s * 2, (Math.random() - 0.5) * s * 2);
+    }
+
+    // 1. Cielo tormentoso de Latveria
+    const sky = ctx.createLinearGradient(0, 0, 0, THOR_H);
+    sky.addColorStop(0, "#040812");
+    sky.addColorStop(0.5, "#0A172D");
+    sky.addColorStop(1, "#0E2242");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, THOR_W, THOR_H);
+
+    // Nubes tormentosas superiores con leve brillo eléctrico
+    ctx.fillStyle = "rgba(56, 189, 248, 0.09)";
+    ctx.beginPath();
+    ctx.arc(85, 22, 68, 0, Math.PI * 2);
+    ctx.arc(220, 14, 88, 0, Math.PI * 2);
+    ctx.arc(360, 24, 72, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Suelo de plataforma oscura abajo
+    ctx.fillStyle = "#060C18";
+    ctx.fillRect(0, 148, THOR_W, THOR_H - 148);
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.25)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(0, 148);
+    ctx.lineTo(THOR_W, 148);
+    ctx.stroke();
+
+    // 2. Fortaleza de Doctor Doom + Escudo Hexagonal verde neón
+    drawThorFortress(ctx);
+    drawThorDoomShield(ctx, nowSec);
+
+    // 3. Pedazos del escudo destrozado volando en mil fragmentos
+    for (let i = 0; i < thorShards.length; i += 1) {
+      const sh = thorShards[i];
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, sh.life / sh.maxLife);
+      ctx.translate(sh.x, sh.y);
+      ctx.rotate(sh.rot);
+      ctx.fillStyle = sh.color;
+      ctx.beginPath();
+      ctx.moveTo(0, -sh.size);
+      ctx.lineTo(sh.size * 0.75, sh.size * 0.45);
+      ctx.lineTo(-sh.size * 0.75, sh.size * 0.7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 4. Mjolnir flotando y vibrando en el centro-abajo
+    drawThorMjolnir(ctx, nowSec);
+
+    // 5. Rayos masivos azul/blanco disparados desde Mjolnir al escudo
+    for (let i = 0; i < thorBolts.length; i += 1) {
+      const b = thorBolts[i];
+      const alpha = Math.max(0, b.life / b.maxLife);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      ctx.strokeStyle = "#38BDF8";
+      ctx.lineWidth = b.width;
+      ctx.beginPath();
+      ctx.moveTo(b.pts[0][0], b.pts[0][1]);
+      for (let j = 1; j < b.pts.length; j += 1) ctx.lineTo(b.pts[j][0], b.pts[j][1]);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = Math.max(2, b.width * 0.42);
+      ctx.beginPath();
+      ctx.moveTo(b.pts[0][0], b.pts[0][1]);
+      for (let j = 1; j < b.pts.length; j += 1) ctx.lineTo(b.pts[j][0], b.pts[j][1]);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 6. Chispas y partículas
+    for (let i = 0; i < thorParticles.length; i += 1) {
+      const p = thorParticles[i];
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+      ctx.restore();
+    }
+
+    // 7. Textos flotantes de impacto
+    if (typeof ctx.fillText === "function") {
+      for (let i = 0; i < thorFloatTexts.length; i += 1) {
+        const ft = thorFloatTexts[i];
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+        ctx.font = "900 13px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#050A14";
+        ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      }
+    }
+
+    // 8. Flash blanco/azul de relámpago al impactar el escudo
+    if (thorFlashAlpha > 0) {
+      ctx.fillStyle = `rgba(224, 242, 254, ${(thorFlashAlpha * 0.62).toFixed(3)})`;
+      ctx.fillRect(0, 0, THOR_W, THOR_H);
+    }
+    if (thorVictoryFlash > 0) {
+      ctx.fillStyle = `rgba(56, 189, 248, ${(thorVictoryFlash * 0.35).toFixed(3)})`;
+      ctx.fillRect(0, 0, THOR_W, THOR_H);
+    }
+
+    ctx.restore();
+  }
+
+  function stepThorGame(now) {
+    if (thorGameState !== "playing" && thorGameState !== "won") {
+      thorRafId = null;
+      return;
+    }
+
+    const dt = thorLastTickAt ? Math.min(0.05, Math.max(0.008, (now - thorLastTickAt) / 1000)) : 0.016;
+    thorLastTickAt = now;
+
+    if (thorStrikeLockTimer > 0) thorStrikeLockTimer = Math.max(0, thorStrikeLockTimer - dt);
+    if (thorShakeTimer > 0) thorShakeTimer = Math.max(0, thorShakeTimer - dt);
+    if (thorFlashAlpha > 0) thorFlashAlpha = Math.max(0, thorFlashAlpha - dt * 2.5);
+    if (thorVictoryFlash > 0) thorVictoryFlash = Math.max(0, thorVictoryFlash - dt * 1.4);
+
+    // La carga baja suavemente si deja de tocar, dándole emoción
+    if (thorGameState === "playing" && thorCharge > 0 && thorStrikeLockTimer <= 0) {
+      const decayPerSec = thorShieldHp === 3 ? 10 : thorShieldHp === 2 ? 13 : 16;
+      thorCharge = Math.max(0, thorCharge - decayPerSec * dt);
+      updateThorHud();
+    }
+
+    for (let i = thorBolts.length - 1; i >= 0; i -= 1) {
+      thorBolts[i].life -= dt;
+      if (thorBolts[i].life <= 0) thorBolts.splice(i, 1);
+    }
+    for (let i = thorShards.length - 1; i >= 0; i -= 1) {
+      const sh = thorShards[i];
+      sh.x += sh.vx * dt;
+      sh.y += sh.vy * dt;
+      sh.vy += 290 * dt;
+      sh.rot += sh.vrot * dt;
+      sh.life -= dt;
+      if (sh.life <= 0) thorShards.splice(i, 1);
+    }
+    for (let i = thorParticles.length - 1; i >= 0; i -= 1) {
+      const p = thorParticles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 240 * dt;
+      p.life -= dt;
+      if (p.life <= 0) thorParticles.splice(i, 1);
+    }
+    for (let i = thorFloatTexts.length - 1; i >= 0; i -= 1) {
+      const ft = thorFloatTexts[i];
+      ft.y -= 34 * dt;
+      ft.life -= dt;
+      if (ft.life <= 0) thorFloatTexts.splice(i, 1);
+    }
+
+    renderThorCanvas();
+
+    if (
+      thorGameState === "playing" ||
+      thorBolts.length > 0 ||
+      thorShards.length > 0 ||
+      thorParticles.length > 0 ||
+      thorFloatTexts.length > 0 ||
+      thorFlashAlpha > 0 ||
+      thorVictoryFlash > 0
+    ) {
+      thorRafId = window.requestAnimationFrame(stepThorGame);
+    } else {
+      thorRafId = null;
+    }
+  }
+
+  function startThorStorm() {
+    clearThorTimers();
+    stopThorRaf();
+    thorGameState = "playing";
+    thorShieldHp = THOR_MAX_SHIELD;
+    thorCharge = 0;
+    thorStrikeLockTimer = 0;
+    thorFlashAlpha = 0;
+    thorVictoryFlash = 0;
+    thorShakeTimer = 0;
+    thorBolts = [];
+    thorShards = [];
+    thorParticles = [];
+    thorFloatTexts = [];
+
+    if (dom.thorTapWrap) dom.thorTapWrap.hidden = false;
+    if (dom.thorTapBtn) {
+      dom.thorTapBtn.disabled = false;
+      dom.thorTapBtn.classList.remove("is-tapping");
+    }
+    if (dom.thorRecruitedBadge) dom.thorRecruitedBadge.hidden = true;
+    if (dom.thorRewardCard) dom.thorRewardCard.hidden = true;
+    if (dom.thorDone) dom.thorDone.classList.remove("is-highlighted");
+    if (dom.thorConfetti) dom.thorConfetti.innerHTML = "";
+    if (dom.thorGuide) {
+      dom.thorGuide.textContent =
+        "Toca rápido el botón o el lienzo para cargar el Mjolnir al 100% y lanzar 3 rayos ⚡";
+    }
+
+    updateThorHud();
+    renderThorCanvas();
+
+    thorLastTickAt = performance.now();
+    thorRafId = window.requestAnimationFrame(stepThorGame);
+  }
+
+  function handleThorStartGame() {
+    if (isThorIntroLeaving) return;
+    isThorIntroLeaving = true;
+    clearThorTimers();
+
+    soundEngine.playThorThunderStrike(1);
+    triggerVibrate([20, 25, 45]);
+
+    if (dom.thorIntroCard) {
+      dom.thorIntroCard.classList.add("is-leaving");
+    }
+
+    thorTimers.push(
+      window.setTimeout(() => {
+        if (dom.thorIntroCard) {
+          dom.thorIntroCard.hidden = true;
+          dom.thorIntroCard.classList.remove("is-leaving");
+        }
+        if (dom.thorCard) {
+          dom.thorCard.hidden = false;
+          if (dom.thorScroll) dom.thorScroll.scrollTop = 0;
+        }
+        startThorStorm();
+      }, 260)
+    );
+  }
+
+  function resetThorView() {
+    clearThorTimers();
+    stopThorRaf();
+    thorGameState = "idle";
+    thorShieldHp = THOR_MAX_SHIELD;
+    thorCharge = 0;
+    thorStrikeLockTimer = 0;
+    thorFlashAlpha = 0;
+    thorVictoryFlash = 0;
+    thorShakeTimer = 0;
+    thorBolts = [];
+    thorShards = [];
+    thorParticles = [];
+    thorFloatTexts = [];
+    isThorIntroLeaving = false;
+
+    if (dom.thorConfetti) dom.thorConfetti.innerHTML = "";
+    if (dom.thorTapWrap) dom.thorTapWrap.hidden = false;
+    if (dom.thorTapBtn) {
+      dom.thorTapBtn.disabled = false;
+      dom.thorTapBtn.classList.remove("is-tapping");
+    }
+    if (dom.thorRecruitedBadge) dom.thorRecruitedBadge.hidden = true;
+    if (dom.thorRewardCard) dom.thorRewardCard.hidden = true;
+    if (dom.thorDone) dom.thorDone.classList.remove("is-highlighted");
+    if (dom.thorIntroCard) {
+      dom.thorIntroCard.classList.remove("is-leaving");
+      dom.thorIntroCard.hidden = false;
+    }
+    if (dom.thorCard) {
+      dom.thorCard.hidden = true;
+    }
+
+    updateThorHud();
+  }
+
+  /* ============================================================
+     VISTA INTERACTIVA "BATALLA FINAL: VENGADORES VS. DOCTOR DOOM" (tipoVista: "doom" — DÍA 20)
+     Fase 1: Asalto en Equipo (100% -> 40%) -> Fase 2: Choque de Rayos con Iron Man (40% -> 0%) -> Fase 3: "Y yo... soy Iron Man"
+     ============================================================ */
+  const DOOM_W = 440;
+  const DOOM_H = 310;
+  const DOOM_BOSS_X = 220;
+  const DOOM_BOSS_Y = 74;
+  const DOOM_ORB_HIT_RADIUS = 36;
+  const DOOM_TEAM_ATTACKS = [
+    {
+      id: "spidey",
+      label: "🕸️ SPIDER-MAN: ¡TELARAÑA!",
+      shortName: "🕸️ SPIDER-MAN",
+      callout: "🕸️ ¡TELARAÑA ENREDADA! -12%",
+      color: "#F8FAFC",
+      accent: "#EF4444"
+    },
+    {
+      id: "antman",
+      label: "🐜 ANT-MAN: ¡GIANT-MAN!",
+      shortName: "🐜 ANT-MAN",
+      callout: "🐜 ¡GOLPE GIANT-MAN! -12%",
+      color: "#38BDF8",
+      accent: "#EF4444"
+    },
+    {
+      id: "loki",
+      label: "🐍 LOKI: ¡ILUSIÓN!",
+      shortName: "🐍 LOKI",
+      callout: "🐍 ¡GUARDIA ROTA! -12%",
+      color: "#FACC15",
+      accent: "#10B981"
+    },
+    {
+      id: "wanda",
+      label: "🔴 WANDA: ¡MAGIA DEL CAOS!",
+      shortName: "🔴 WANDA",
+      callout: "🔴 ¡MAGIA DEL CAOS! -12%",
+      color: "#F43F5E",
+      accent: "#DC2626"
+    },
+    {
+      id: "thor",
+      label: "⚡ THOR: ¡RAYO ASGARDIANO!",
+      shortName: "⚡ THOR",
+      callout: "⚡ ¡RAYO ASGARDIANO! -12%",
+      color: "#7DD3FC",
+      accent: "#38BDF8"
+    }
+  ];
+
+  function isDoomView(item) {
+    return typeof item.tipoVista === "string" && item.tipoVista.trim().toLowerCase() === "doom";
+  }
+
+  function clearDoomTimers() {
+    doomTimers.forEach((id) => window.clearTimeout(id));
+    doomTimers = [];
+  }
+
+  function stopDoomRaf() {
+    if (doomRafId !== null) {
+      window.cancelAnimationFrame(doomRafId);
+      doomRafId = null;
+    }
+  }
+
+  function getDoomPipElements() {
+    return [dom.doomPip0, dom.doomPip1, dom.doomPip2, dom.doomPip3, dom.doomPip4];
+  }
+
+  function spawnDoomConfetti(count = 60) {
+    if (!dom.doomConfetti || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    dom.doomConfetti.innerHTML = "";
+    // Colores de todos los héroes: rojo, dorado, verde, azul, escarlata y plata
+    const colors = ["#EF4444", "#FBBF24", "#10B981", "#38BDF8", "#BE185D", "#E2E8F0", "#2563EB", "#F59E0B"];
+
+    for (let i = 0; i < count; i += 1) {
+      const piece = document.createElement("span");
+      piece.className = "doom-confetti__piece";
+      const left = Math.round(Math.random() * 100);
+      const drift = Math.round((Math.random() - 0.5) * 160);
+      const spin = Math.round(300 + Math.random() * 540);
+      const dur = (1.75 + Math.random() * 1.5).toFixed(2);
+      const delay = (Math.random() * 0.45).toFixed(2);
+      const w = Math.round(6 + Math.random() * 5);
+      const h = Math.round(10 + Math.random() * 8);
+
+      piece.style.left = `${left}%`;
+      piece.style.width = `${w}px`;
+      piece.style.height = `${h}px`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.setProperty("--drift", `${drift}px`);
+      piece.style.setProperty("--spin", `${spin}deg`);
+      piece.style.setProperty("--dur", `${dur}s`);
+      piece.style.setProperty("--delay", `${delay}s`);
+
+      const cleanup = () => {
+        if (piece.parentNode) piece.remove();
+      };
+      piece.addEventListener("animationend", cleanup);
+      doomTimers.push(window.setTimeout(cleanup, Math.round((Number(dur) + Number(delay) + 0.3) * 1000)));
+      dom.doomConfetti.appendChild(piece);
+    }
+  }
+
+  function emitDoomParticles(x, y, color, count = 12, spread = 185) {
+    for (let i = 0; i < count; i += 1) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 38 + Math.random() * spread;
+      doomParticles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 20,
+        size: 2.2 + Math.random() * 4.2,
+        color,
+        life: 0.36 + Math.random() * 0.34,
+        maxLife: 0.7
+      });
+    }
+  }
+
+  function spawnDoomDisintegration() {
+    const dustColors = ["#22C55E", "#10B981", "#064E3B", "#CBD5E1", "#64748B", "#FBBF24"];
+    for (let i = 0; i < 72; i += 1) {
+      const ox = DOOM_BOSS_X + (Math.random() - 0.5) * 84;
+      const oy = DOOM_BOSS_Y + (Math.random() - 0.5) * 92;
+      doomDustParticles.push({
+        x: ox,
+        y: oy,
+        vx: (Math.random() - 0.3) * 115,
+        vy: -35 - Math.random() * 115,
+        size: 2.5 + Math.random() * 4.8,
+        color: dustColors[i % dustColors.length],
+        life: 1.0 + Math.random() * 0.8,
+        maxLife: 1.8
+      });
+    }
+  }
+
+  function addDoomFloatText(x, y, text, color) {
+    doomFloatTexts.push({
+      x: Math.max(58, Math.min(DOOM_W - 58, x)),
+      y: Math.max(36, y),
+      text,
+      color,
+      life: 0.96,
+      maxLife: 0.96
+    });
+  }
+
+  function spawnDoomOrb(forceKind = null) {
+    const x = 56 + Math.random() * (DOOM_W - 112);
+    const activeGreenCount = doomOrbs.filter((o) => o.kind !== "trap").length;
+    const allowTrap = doomHeroIndex >= 1 && activeGreenCount >= 1;
+    const kind = forceKind || (allowTrap && Math.random() < 0.27 ? "trap" : "green");
+    const speedBoost = doomHeroIndex * 18;
+    doomOrbs.push({
+      kind,
+      x,
+      y: DOOM_BOSS_Y + 34,
+      vx: (Math.random() - 0.5) * (68 + doomHeroIndex * 14),
+      vy: (kind === "trap" ? 104 : 98) + speedBoost + Math.random() * 28,
+      swayAmp: 34 + doomHeroIndex * 10,
+      swayFreq: 3.4 + Math.random() * 2.2,
+      radius: kind === "trap" ? 16 : 16.5,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+
+  function updateDoomHud() {
+    const hpInt = Math.max(0, Math.min(100, Math.round(doomBossHp)));
+    if (dom.doomHpLabel) {
+      dom.doomHpLabel.textContent = `DOCTOR DOOM: ${hpInt}%`;
+      dom.doomHpLabel.classList.toggle("is-critical", hpInt <= 40);
+    }
+    if (dom.doomHpFill) {
+      dom.doomHpFill.style.width = `${hpInt}%`;
+      dom.doomHpFill.classList.toggle("is-danger", hpInt <= 40);
+    }
+    if (dom.doomPhasePill) {
+      if (doomBattleState === "phase1") {
+        dom.doomPhasePill.textContent = "FASE 1 · EQUIPO";
+      } else if (doomBattleState === "phase2_intro" || doomBattleState === "phase2") {
+        dom.doomPhasePill.textContent = "FASE 2 · IRON MAN";
+      } else if (doomBattleState === "phase3_snap") {
+        dom.doomPhasePill.textContent = "FASE 3 · GOLPE FINAL";
+      } else if (doomBattleState === "won") {
+        dom.doomPhasePill.textContent = "VICTORIA TOTAL 🏆";
+      } else {
+        dom.doomPhasePill.textContent = "ASALTO EN EQUIPO";
+      }
+    }
+
+    // Actualizar pips y botón de ataque especial de Fase 1
+    const pips = getDoomPipElements();
+    pips.forEach((pip, idx) => {
+      if (!pip) return;
+      pip.classList.toggle("is-used", idx < doomHeroIndex);
+      pip.classList.toggle("is-current", doomBattleState === "phase1" && idx === doomHeroIndex);
+    });
+
+    if (dom.doomHeroBtn && doomHeroIndex < DOOM_TEAM_ATTACKS.length) {
+      const hero = DOOM_TEAM_ATTACKS[doomHeroIndex];
+      const chargeInt = doomHeroCharge >= 100 ? 100 : Math.max(0, Math.min(99, Math.floor(doomHeroCharge)));
+      const ready = doomBattleState === "phase1" && doomHeroCharge >= 100;
+      dom.doomHeroBtn.dataset.hero = hero.id;
+      dom.doomHeroBtn.disabled = !ready;
+      dom.doomHeroBtn.classList.toggle("is-ready", ready);
+      if (dom.doomHeroBtnFill) {
+        dom.doomHeroBtnFill.style.width = `${chargeInt}%`;
+      }
+      if (dom.doomHeroBtnLabel) {
+        dom.doomHeroBtnLabel.textContent = ready
+          ? hero.label
+          : `Cargando ${hero.shortName}: ${chargeInt}%`;
+      }
+    }
+
+    if (dom.doomArena) {
+      dom.doomArena.dataset.state = doomBattleState;
+      dom.doomArena.dataset.hp = String(hpInt);
+      dom.doomArena.dataset.heroIndex = String(doomHeroIndex);
+      dom.doomArena.dataset.heroCharge = String(Math.round(doomHeroCharge));
+      dom.doomArena.dataset.clashPos = doomClashPos.toFixed(2);
+      dom.doomArena.dataset.surge = doomSurgeTimer > 0 ? "1" : "0";
+      const firstGreen = doomOrbs.find((o) => o.kind !== "trap");
+      const firstTrap = doomOrbs.find((o) => o.kind === "trap");
+      dom.doomArena.dataset.orbX = firstGreen ? String(Math.round(firstGreen.x)) : "";
+      dom.doomArena.dataset.orbY = firstGreen ? String(Math.round(firstGreen.y)) : "";
+      dom.doomArena.dataset.trapX = firstTrap ? String(Math.round(firstTrap.x)) : "";
+      dom.doomArena.dataset.trapY = firstTrap ? String(Math.round(firstTrap.y)) : "";
+    }
+  }
+
+  function enterDoomPhase2() {
+    if (doomBattleState !== "phase1") return;
+    doomBattleState = "phase2_intro";
+    doomOrbs = [];
+    doomClashPos = 0.34;
+    doomSurgeTimer = 0;
+    doomSurgeCooldown = 1.9;
+
+    if (dom.doomTeamControls) dom.doomTeamControls.hidden = true;
+    if (dom.doomPhaseBanner) dom.doomPhaseBanner.hidden = false;
+    if (dom.doomGuide) {
+      dom.doomGuide.textContent = "⚠️ ¡Doctor Doom desata todo su poder! Iron Man toma el frente...";
+    }
+
+    soundEngine.playReactorPowerUp();
+    soundEngine.switchBgTrack("ironman", {
+      fadeOutMs: 400,
+      fadeInMs: 280,
+      startTime: 0,
+      volume: 0.62
+    });
+    triggerVibrate([35, 30, 65]);
+    updateDoomHud();
+
+    doomTimers.push(
+      window.setTimeout(() => {
+        if (doomBattleState !== "phase2_intro") return;
+        doomBattleState = "phase2";
+        if (dom.doomPhaseBanner) dom.doomPhaseBanner.hidden = true;
+        if (dom.doomClashControls) dom.doomClashControls.hidden = false;
+        if (dom.doomGuide) {
+          dom.doomGuide.textContent =
+            "¡Toca muy rápido para empujar el Unibeam y resistir los contraataques de Doctor Doom! 🔥💠";
+        }
+        updateDoomHud();
+        renderDoomCanvas();
+      }, 1250)
+    );
+  }
+
+  function enterDoomPhase3Snap() {
+    if (doomBattleState === "phase3_snap" || doomBattleState === "won") return;
+    doomBattleState = "phase3_snap";
+    doomBossHp = 0;
+    doomClashPos = 1;
+    doomFlashColor = "251, 191, 36";
+    doomFlashAlpha = 0.85;
+    doomShakeTimer = 0.3;
+    doomShakeMag = 6;
+
+    if (dom.doomClashControls) dom.doomClashControls.hidden = true;
+    if (dom.doomSnapOverlay) dom.doomSnapOverlay.hidden = false;
+    if (dom.doomGuide) {
+      dom.doomGuide.textContent = "¡El instante decisivo! Toca el botón dorado para acabar con Doctor Doom 🫰✨";
+    }
+
+    soundEngine.playReactorPowerUp();
+    triggerVibrate([30, 35, 70]);
+    updateDoomHud();
+    renderDoomCanvas();
+  }
+
+  function handleDoomHeroAttack() {
+    if (doomBattleState !== "phase1" || doomHeroCharge < 100) return;
+    const hero = DOOM_TEAM_ATTACKS[doomHeroIndex];
+    if (!hero) return;
+
+    doomBossHp = Math.max(40, doomBossHp - 12);
+    doomHeroIndex += 1;
+    doomHeroCharge = 0;
+
+    // Animación, sacudida y sonido únicos por cada integrante del equipo
+    if (hero.id === "spidey") {
+      doomHeroFx.push({ type: "spidey", life: 0.72, maxLife: 0.72 });
+      doomFlashColor = "248, 250, 252";
+      doomFlashAlpha = 0.42;
+      doomShakeTimer = 0.24;
+      doomShakeMag = 6;
+      emitDoomParticles(DOOM_BOSS_X, DOOM_BOSS_Y, "#F8FAFC", 16, 190);
+      emitDoomParticles(DOOM_BOSS_X, DOOM_BOSS_Y, "#EF4444", 12, 175);
+      soundEngine.playSpideyThwip();
+      soundEngine.playSpideyDronePop(5);
+    } else if (hero.id === "antman") {
+      doomHeroFx.push({ type: "antman", life: 0.68, maxLife: 0.68 });
+      doomFlashColor = "56, 189, 248";
+      doomFlashAlpha = 0.56;
+      doomShakeTimer = 0.36;
+      doomShakeMag = 10;
+      emitDoomParticles(DOOM_BOSS_X, DOOM_BOSS_Y, "#EF4444", 16, 210);
+      emitDoomParticles(DOOM_BOSS_X, DOOM_BOSS_Y, "#38BDF8", 16, 210);
+      soundEngine.playAntmanGrow();
+      soundEngine.playAntmanSmash();
+    } else if (hero.id === "loki") {
+      doomHeroFx.push({ type: "loki", life: 0.74, maxLife: 0.74 });
+      doomFlashColor = "250, 204, 21";
+      doomFlashAlpha = 0.5;
+      doomShakeTimer = 0.26;
+      doomShakeMag = 6.5;
+      emitDoomParticles(DOOM_BOSS_X, DOOM_BOSS_Y, "#FACC15", 18, 205);
+      emitDoomParticles(DOOM_BOSS_X, DOOM_BOSS_Y, "#10B981", 14, 185);
+      soundEngine.playLokiSwap();
+      soundEngine.playLokiSuccess();
+    } else if (hero.id === "wanda") {
+      doomArmorCracks = 1;
+      doomHeroFx.push({ type: "wanda", life: 0.78, maxLife: 0.78 });
+      doomFlashColor = "239, 68, 68";
+      doomFlashAlpha = 0.62;
+      doomShakeTimer = 0.34;
+      doomShakeMag = 8.5;
+      emitDoomParticles(DOOM_BOSS_X, DOOM_BOSS_Y, "#EF4444", 20, 220);
+      emitDoomParticles(DOOM_BOSS_X, DOOM_BOSS_Y, "#BE185D", 16, 200);
+      soundEngine.playWandaEraShift();
+    } else if (hero.id === "thor") {
+      doomArmorCracks = 2;
+      doomHeroFx.push({
+        type: "thor",
+        pts: buildThorBoltPath(DOOM_BOSS_X, 0, DOOM_BOSS_X, DOOM_BOSS_Y + 12, 8, 26),
+        life: 0.66,
+        maxLife: 0.66
+      });
+      doomFlashColor = "224, 242, 254";
+      doomFlashAlpha = 0.85;
+      doomShakeTimer = 0.38;
+      doomShakeMag = 10.5;
+      emitDoomParticles(DOOM_BOSS_X, DOOM_BOSS_Y, "#38BDF8", 22, 230);
+      emitDoomParticles(DOOM_BOSS_X, DOOM_BOSS_Y, "#FFFFFF", 16, 205);
+      soundEngine.playThorThunderStrike(3);
+    }
+
+    addDoomFloatText(DOOM_BOSS_X, DOOM_BOSS_Y + 46, hero.callout, hero.color);
+    triggerVibrate([28, 22, 48]);
+    updateDoomHud();
+    renderDoomCanvas();
+
+    // Tras el rayo de Thor (5to ataque -> Doom al 40%), comienza la Fase 2 con Iron Man
+    if (doomHeroIndex >= DOOM_TEAM_ATTACKS.length) {
+      doomTimers.push(window.setTimeout(enterDoomPhase2, 520));
+    }
+  }
+
+  function handleDoomBeamPush(event) {
+    if (doomBattleState !== "phase2") return;
+    if (event && typeof event.preventDefault === "function") {
+      event.preventDefault();
+    }
+
+    doomClashPos = Math.min(1, doomClashPos + 0.052);
+    const progress = Math.max(0, Math.min(1, (doomClashPos - 0.3) / 0.7));
+    doomBossHp = Math.max(0, Math.min(40, Math.round(40 * (1 - progress))));
+
+    const clashY = 238 - doomClashPos * 144;
+    emitDoomParticles(DOOM_W * 0.5 + (Math.random() - 0.5) * 26, clashY, Math.random() < 0.5 ? "#38BDF8" : "#FBBF24", 8, 155);
+    doomShakeTimer = 0.1;
+    doomShakeMag = 3.2;
+
+    if (dom.doomBeamBtn) {
+      dom.doomBeamBtn.classList.add("is-pushing");
+      doomTimers.push(
+        window.setTimeout(() => {
+          if (dom.doomBeamBtn) dom.doomBeamBtn.classList.remove("is-pushing");
+        }, 80)
+      );
+    }
+
+    soundEngine.playDoomBeamPush(doomClashPos);
+    triggerVibrate(12);
+
+    if (doomClashPos >= 1) {
+      enterDoomPhase3Snap();
+      return;
+    }
+
+    updateDoomHud();
+    renderDoomCanvas();
+  }
+
+  function handleDoomBeamBtnPointerDown(event) {
+    if (doomBattleState !== "phase2") return;
+    if (event && event.button !== undefined && event.button !== 0) return;
+    doomLastPointerDownAt = performance.now();
+    handleDoomBeamPush(event);
+  }
+
+  function handleDoomBeamBtnFallbackClick(event) {
+    if (performance.now() - doomLastPointerDownAt < 380) return;
+    handleDoomBeamPush(event);
+  }
+
+  function handleDoomIronManSnap() {
+    if (doomBattleState !== "phase3_snap") return;
+    doomBattleState = "won";
+    doomBossHp = 0;
+    doomShockwave = 0.02;
+    doomFlashColor = "251, 191, 36";
+    doomFlashAlpha = 0.96;
+    doomShakeTimer = 0.45;
+    doomShakeMag = 11;
+
+    spawnDoomDisintegration();
+    emitDoomParticles(DOOM_BOSS_X, DOOM_BOSS_Y, "#FBBF24", 24, 240);
+    emitDoomParticles(DOOM_BOSS_X, DOOM_BOSS_Y, "#38BDF8", 22, 230);
+    emitDoomParticles(DOOM_BOSS_X, DOOM_BOSS_Y, "#22C55E", 20, 220);
+    addDoomFloatText(DOOM_W * 0.5, 134, "🫰 ¡Y YO... SOY IRON MAN!", "#FEF08A");
+
+    if (dom.doomSnapOverlay) dom.doomSnapOverlay.hidden = true;
+    if (dom.doomTeamControls) dom.doomTeamControls.hidden = true;
+    if (dom.doomClashControls) dom.doomClashControls.hidden = true;
+    if (dom.doomGuide) {
+      dom.doomGuide.textContent = "🏆 ¡Doctor Doom derrotado! Salvaste el calendario de adviento 🛡️❤️";
+    }
+    if (dom.doomRecruitedBadge) dom.doomRecruitedBadge.hidden = false;
+    if (dom.doomRewardCard) dom.doomRewardCard.hidden = false;
+    if (dom.doomDone) dom.doomDone.classList.add("is-highlighted");
+
+    spawnDoomConfetti(60);
+    soundEngine.playDoomSnapVictory();
+    triggerVibrate([50, 40, 90, 40, 140]);
+    updateDoomHud();
+    renderDoomCanvas();
+
+    doomTimers.push(
+      window.setTimeout(() => {
+        if (dom.doomRewardCard && typeof dom.doomRewardCard.scrollIntoView === "function") {
+          dom.doomRewardCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }, 240)
+    );
+  }
+
+  function handleDoomCanvasPointerDown(event) {
+    if (!dom.doomCanvas) return;
+    if (event && typeof event.preventDefault === "function") {
+      event.preventDefault();
+    }
+
+    if (doomBattleState === "phase2") {
+      handleDoomBeamPush(event);
+      return;
+    }
+
+    if (doomBattleState !== "phase1") return;
+
+    const rect =
+      typeof dom.doomCanvas.getBoundingClientRect === "function"
+        ? dom.doomCanvas.getBoundingClientRect()
+        : { left: 0, top: 0, width: DOOM_W, height: DOOM_H };
+    const rectW = rect.width || DOOM_W;
+    const rectH = rect.height || DOOM_H;
+    const rawX = typeof event.clientX === "number" ? event.clientX - rect.left : rectW * 0.5;
+    const rawY = typeof event.clientY === "number" ? event.clientY - rect.top : rectH * 0.5;
+    const tapX = Math.max(0, Math.min(DOOM_W, (rawX / rectW) * DOOM_W));
+    const tapY = Math.max(0, Math.min(DOOM_H, (rawY / rectH) * DOOM_H));
+
+    let hitIdx = -1;
+    let bestDist = DOOM_ORB_HIT_RADIUS + 1;
+    for (let i = 0; i < doomOrbs.length; i += 1) {
+      const o = doomOrbs[i];
+      const d = Math.hypot(tapX - o.x, tapY - o.y);
+      if (d <= DOOM_ORB_HIT_RADIUS && d < bestDist) {
+        bestDist = d;
+        hitIdx = i;
+      }
+    }
+
+    if (hitIdx >= 0) {
+      const orb = doomOrbs[hitIdx];
+      doomOrbs.splice(hitIdx, 1);
+
+      if (orb.kind === "trap") {
+        doomHeroCharge = Math.max(0, doomHeroCharge - 25);
+        doomFlashColor = "239, 68, 68";
+        doomFlashAlpha = 0.56;
+        doomShakeTimer = 0.28;
+        doomShakeMag = 7.5;
+        emitDoomParticles(orb.x, orb.y, "#EF4444", 16, 185);
+        emitDoomParticles(orb.x, orb.y, "#FCA5A5", 8, 140);
+        addDoomFloatText(orb.x, orb.y - 10, "💥 ¡TRAMPA! -25%", "#FCA5A5");
+        soundEngine.playDoomDamageHit();
+        triggerVibrate([35, 20, 45]);
+      } else {
+        doomHeroCharge = Math.min(100, doomHeroCharge + 25);
+        emitDoomParticles(orb.x, orb.y, "#22C55E", 10, 150);
+        emitDoomParticles(orb.x, orb.y, "#FBBF24", 8, 130);
+        addDoomFloatText(orb.x, orb.y - 10, "+25% ⚡", "#FDE68A");
+        soundEngine.playDoomOrbPop();
+        triggerVibrate(14);
+      }
+
+      updateDoomHud();
+      renderDoomCanvas();
+    }
+  }
+
+  function drawDoomBossOnCanvas(ctx, t) {
+    if (doomBattleState === "won") return;
+
+    const bobY = Math.sin(t * 3.4) * 5;
+    const cx = DOOM_BOSS_X;
+    const cy = DOOM_BOSS_Y + bobY;
+    const enraged = doomBattleState === "phase2_intro" || doomBattleState === "phase2";
+
+    ctx.save();
+
+    // Aura verde esmeralda giratoria alrededor de Doctor Doom
+    const aura = ctx.createRadialGradient(cx, cy, 14, cx, cy, enraged ? 72 : 58);
+    aura.addColorStop(0, enraged ? "rgba(34, 197, 94, 0.54)" : "rgba(16, 185, 129, 0.4)");
+    aura.addColorStop(0.6, "rgba(6, 78, 59, 0.24)");
+    aura.addColorStop(1, "rgba(4, 7, 6, 0)");
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(cx, cy, enraged ? 72 : 58, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Capucha verde oscuro de Doom
+    ctx.fillStyle = "#064E3B";
+    ctx.strokeStyle = enraged ? "#4ADE80" : "#10B981";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 42);
+    ctx.lineTo(cx + 34, cy - 12);
+    ctx.lineTo(cx + 38, cy + 36);
+    ctx.lineTo(cx, cy + 28);
+    ctx.lineTo(cx - 38, cy + 36);
+    ctx.lineTo(cx - 34, cy - 12);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Interior oscuro de la capucha
+    ctx.fillStyle = "#030706";
+    ctx.beginPath();
+    ctx.arc(cx, cy - 2, 24, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Máscara metálica de acero/plata
+    ctx.fillStyle = "#CBD5E1";
+    ctx.strokeStyle = "#0F172A";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 24);
+    ctx.lineTo(cx + 18, cy - 16);
+    ctx.lineTo(cx + 20, cy + 4);
+    ctx.lineTo(cx + 13, cy + 22);
+    ctx.lineTo(cx, cy + 26);
+    ctx.lineTo(cx - 13, cy + 22);
+    ctx.lineTo(cx - 20, cy + 4);
+    ctx.lineTo(cx - 18, cy - 16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Ojos brillantes verde neón
+    ctx.fillStyle = "#040706";
+    ctx.fillRect(cx - 14, cy - 7, 11, 6);
+    ctx.fillRect(cx + 3, cy - 7, 11, 6);
+    ctx.fillStyle = enraged ? "#86EFAC" : "#22C55E";
+    ctx.fillRect(cx - 12, cy - 5.5, 7, 3.2);
+    ctx.fillRect(cx + 5, cy - 5.5, 7, 3.2);
+
+    // Rejilla de la boca
+    ctx.fillStyle = "#0F172A";
+    ctx.fillRect(cx - 10, cy + 10, 20, 8);
+    ctx.strokeStyle = "#CBD5E1";
+    ctx.lineWidth = 1.2;
+    for (let gx = -6; gx <= 6; gx += 4) {
+      ctx.beginPath();
+      ctx.moveTo(cx + gx, cy + 10);
+      ctx.lineTo(cx + gx, cy + 18);
+      ctx.stroke();
+    }
+
+    // Grietas en la armadura tras Wanda / Thor
+    if (doomArmorCracks >= 1) {
+      ctx.strokeStyle = "#EF4444";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(cx - 14, cy - 16);
+      ctx.lineTo(cx - 6, cy - 4);
+      ctx.lineTo(cx - 12, cy + 8);
+      ctx.stroke();
+    }
+    if (doomArmorCracks >= 2) {
+      ctx.strokeStyle = "#38BDF8";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(cx + 14, cy - 14);
+      ctx.lineTo(cx + 6, cy + 2);
+      ctx.lineTo(cx + 12, cy + 14);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawDoomIronManFighter(ctx, t) {
+    const cx = DOOM_W * 0.5;
+    const cy = 266;
+    const pulse = 0.78 + 0.22 * Math.sin(t * 14);
+
+    ctx.save();
+    // Hombros de la armadura Iron Man (carmesí y dorado)
+    ctx.fillStyle = "#991B1B";
+    ctx.strokeStyle = "#FBBF24";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - 46, DOOM_H);
+    ctx.lineTo(cx - 34, cy - 12);
+    ctx.lineTo(cx + 34, cy - 12);
+    ctx.lineTo(cx + 46, DOOM_H);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Casco estilizado de Iron Man
+    ctx.fillStyle = "#B91C1C";
+    ctx.beginPath();
+    ctx.arc(cx, cy - 18, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#F59E0B";
+    ctx.fillRect(cx - 10, cy - 26, 20, 14);
+    ctx.fillStyle = "#E0F2FE";
+    ctx.fillRect(cx - 8, cy - 22, 6, 3);
+    ctx.fillRect(cx + 2, cy - 22, 6, 3);
+
+    // Reactor Arc central brillando en azul/dorado
+    const arcGlow = ctx.createRadialGradient(cx, cy + 4, 2, cx, cy + 4, 24 * pulse);
+    arcGlow.addColorStop(0, "#FFFFFF");
+    arcGlow.addColorStop(0.45, "#38BDF8");
+    arcGlow.addColorStop(1, "rgba(56, 189, 248, 0)");
+    ctx.fillStyle = arcGlow;
+    ctx.beginPath();
+    ctx.arc(cx, cy + 4, 24 * pulse, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#E0F2FE";
+    ctx.strokeStyle = "#38BDF8";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy + 4, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function renderDoomCanvas() {
+    if (!dom.doomCanvas) return;
+    const ctx = dom.doomCanvas.getContext("2d");
+    if (!ctx) return;
+
+    const nowSec = performance.now() * 0.001;
+    ctx.save();
+
+    if (doomShakeTimer > 0) {
+      const s = doomShakeMag * (doomShakeTimer / 0.36);
+      ctx.translate((Math.random() - 0.5) * s * 2, (Math.random() - 0.5) * s * 2);
+    }
+
+    // 1. Campo de batalla de Latveria / Doomsday
+    const bg = ctx.createLinearGradient(0, 0, 0, DOOM_H);
+    bg.addColorStop(0, "#040807");
+    bg.addColorStop(0.55, "#091512");
+    bg.addColorStop(1, "#0F172A");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, DOOM_W, DOOM_H);
+
+    // Piso en perspectiva táctica
+    ctx.strokeStyle = "rgba(16, 185, 129, 0.2)";
+    ctx.lineWidth = 1;
+    for (let y = 210; y <= DOOM_H; y += 24) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(DOOM_W, y);
+      ctx.stroke();
+    }
+
+    // 2. Doctor Doom flotando en la parte superior
+    drawDoomBossOnCanvas(ctx, nowSec);
+
+    // 3. Fase 1: Línea defensiva inferior + Orbes verdes (+25%) y Trampas rojas con ✕ (-25%)
+    if (doomBattleState === "phase1") {
+      ctx.save();
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.36)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(14, DOOM_H - 16);
+      ctx.lineTo(DOOM_W - 14, DOOM_H - 16);
+      ctx.stroke();
+      ctx.restore();
+
+      for (let i = 0; i < doomOrbs.length; i += 1) {
+        const o = doomOrbs[i];
+        const pulse = 1 + 0.12 * Math.sin(nowSec * 9 + o.phase);
+        ctx.save();
+        if (o.kind === "trap") {
+          // Orbe trampa rojo con púas y ✕ (¡NO tocar!)
+          ctx.fillStyle = "rgba(239, 68, 68, 0.32)";
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, (o.radius + 7) * pulse, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = "#FCA5A5";
+          ctx.lineWidth = 2;
+          for (let s = 0; s < 8; s += 1) {
+            const ang = (s * Math.PI) / 4 + nowSec * 2.4;
+            ctx.beginPath();
+            ctx.moveTo(o.x + Math.cos(ang) * (o.radius - 2), o.y + Math.sin(ang) * (o.radius - 2));
+            ctx.lineTo(o.x + Math.cos(ang) * (o.radius + 6), o.y + Math.sin(ang) * (o.radius + 6));
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = "#991B1B";
+          ctx.strokeStyle = "#EF4444";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, o.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = "#FEF2F2";
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(o.x - 5.5, o.y - 5.5);
+          ctx.lineTo(o.x + 5.5, o.y + 5.5);
+          ctx.moveTo(o.x + 5.5, o.y - 5.5);
+          ctx.lineTo(o.x - 5.5, o.y + 5.5);
+          ctx.stroke();
+        } else {
+          // Orbe verde de energía de Doom (tocar para destruir y cargar +25%)
+          ctx.fillStyle = "rgba(34, 197, 94, 0.28)";
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, (o.radius + 7) * pulse, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#10B981";
+          ctx.strokeStyle = "#86EFAC";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, o.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#ECFDF5";
+          ctx.beginPath();
+          ctx.arc(o.x - 4, o.y - 4, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    // 4. Efectos visuales de los 5 ataques especiales del equipo
+    for (let i = 0; i < doomHeroFx.length; i += 1) {
+      const fx = doomHeroFx[i];
+      const alpha = Math.max(0, fx.life / fx.maxLife);
+      const prog = 1 - alpha;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      if (fx.type === "spidey") {
+        ctx.strokeStyle = "#F8FAFC";
+        ctx.lineWidth = 2.8;
+        for (let w = -2; w <= 2; w += 1) {
+          ctx.beginPath();
+          ctx.moveTo(DOOM_W * 0.5 + w * 65, DOOM_H);
+          ctx.lineTo(DOOM_BOSS_X + w * 12, DOOM_BOSS_Y + (w % 2) * 8);
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(DOOM_BOSS_X, DOOM_BOSS_Y, 34, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (fx.type === "antman") {
+        ctx.strokeStyle = "#EF4444";
+        ctx.lineWidth = 8 * alpha;
+        ctx.beginPath();
+        ctx.arc(DOOM_BOSS_X, DOOM_BOSS_Y, 18 + prog * 92, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = "#38BDF8";
+        ctx.lineWidth = 4 * alpha;
+        ctx.beginPath();
+        ctx.arc(DOOM_BOSS_X, DOOM_BOSS_Y, 10 + prog * 68, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (fx.type === "loki") {
+        ctx.strokeStyle = "#FACC15";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(DOOM_BOSS_X, DOOM_BOSS_Y, 22 + prog * 64, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = "#10B981";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(DOOM_BOSS_X - 58, DOOM_BOSS_Y - 28);
+        ctx.lineTo(DOOM_BOSS_X + 58, DOOM_BOSS_Y + 28);
+        ctx.moveTo(DOOM_BOSS_X + 58, DOOM_BOSS_Y - 28);
+        ctx.lineTo(DOOM_BOSS_X - 58, DOOM_BOSS_Y + 28);
+        ctx.stroke();
+      } else if (fx.type === "wanda") {
+        const hexGrad = ctx.createRadialGradient(DOOM_BOSS_X, DOOM_BOSS_Y, 6, DOOM_BOSS_X, DOOM_BOSS_Y, 24 + prog * 96);
+        hexGrad.addColorStop(0, "rgba(255, 228, 230, 0.85)");
+        hexGrad.addColorStop(0.5, "rgba(239, 68, 68, 0.65)");
+        hexGrad.addColorStop(1, "rgba(190, 24, 93, 0)");
+        ctx.fillStyle = hexGrad;
+        ctx.beginPath();
+        ctx.arc(DOOM_BOSS_X, DOOM_BOSS_Y, 24 + prog * 96, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (fx.type === "thor" && fx.pts) {
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#38BDF8";
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.moveTo(fx.pts[0][0], fx.pts[0][1]);
+        for (let j = 1; j < fx.pts.length; j += 1) ctx.lineTo(fx.pts[j][0], fx.pts[j][1]);
+        ctx.stroke();
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.moveTo(fx.pts[0][0], fx.pts[0][1]);
+        for (let j = 1; j < fx.pts.length; j += 1) ctx.lineTo(fx.pts[j][0], fx.pts[j][1]);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 5. Fase 2 y 3: Iron Man vs. Doctor Doom — Choque de Rayos (Unibeam azul/dorado vs. Rayo verde Doom)
+    if (doomBattleState === "phase2" || doomBattleState === "phase3_snap") {
+      const beamX = DOOM_W * 0.5;
+      const topY = DOOM_BOSS_Y + 22;
+      const botY = 258;
+      const clashY = botY - doomClashPos * (botY - topY);
+      const jitter = doomBattleState === "phase2" ? Math.sin(nowSec * 42) * 3 : 0;
+
+      // Rayo masivo verde neón de Doctor Doom bajando desde arriba (se engrosa durante contraataque)
+      const surgeBoost = doomSurgeTimer > 0 ? 12 : 0;
+      ctx.save();
+      ctx.strokeStyle = doomSurgeTimer > 0 ? "rgba(74, 222, 128, 0.62)" : "rgba(34, 197, 94, 0.42)";
+      ctx.lineWidth = 34 + surgeBoost;
+      ctx.beginPath();
+      ctx.moveTo(beamX, topY);
+      ctx.lineTo(beamX + jitter, clashY);
+      ctx.stroke();
+
+      ctx.strokeStyle = doomSurgeTimer > 0 ? "#4ADE80" : "#22C55E";
+      ctx.lineWidth = 18 + surgeBoost * 0.55;
+      ctx.beginPath();
+      ctx.moveTo(beamX, topY);
+      ctx.lineTo(beamX + jitter, clashY);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#DCFCE7";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(beamX, topY);
+      ctx.lineTo(beamX + jitter, clashY);
+      ctx.stroke();
+
+      // Unibeam azul/dorado de Iron Man subiendo desde abajo
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.44)";
+      ctx.lineWidth = 36;
+      ctx.beginPath();
+      ctx.moveTo(beamX, botY);
+      ctx.lineTo(beamX - jitter, clashY);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#38BDF8";
+      ctx.lineWidth = 20;
+      ctx.beginPath();
+      ctx.moveTo(beamX, botY);
+      ctx.lineTo(beamX - jitter, clashY);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#FEF9C3";
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(beamX, botY);
+      ctx.lineTo(beamX - jitter, clashY);
+      ctx.stroke();
+
+      // Esfera explosiva en el punto de choque
+      const orbR = 24 + Math.sin(nowSec * 30) * 4;
+      const clashGrad = ctx.createRadialGradient(beamX, clashY, 3, beamX, clashY, orbR + 12);
+      clashGrad.addColorStop(0, "#FFFFFF");
+      clashGrad.addColorStop(0.45, "#FBBF24");
+      clashGrad.addColorStop(0.75, "#38BDF8");
+      clashGrad.addColorStop(1, "rgba(34, 197, 94, 0)");
+      ctx.fillStyle = clashGrad;
+      ctx.beginPath();
+      ctx.arc(beamX, clashY, orbR + 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      drawDoomIronManFighter(ctx, nowSec);
+    }
+
+    // 6. Onda expansiva dorada/azul + cenizas verdes de desintegración de Doctor Doom (Fase 3 Victoria)
+    if (doomShockwave > 0 && doomShockwave < 1.25) {
+      const alpha = Math.max(0, 1 - doomShockwave / 1.25);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = "#FBBF24";
+      ctx.lineWidth = 14 * alpha;
+      ctx.beginPath();
+      ctx.arc(DOOM_W * 0.5, DOOM_H * 0.45, doomShockwave * 280, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#38BDF8";
+      ctx.lineWidth = 6 * alpha;
+      ctx.beginPath();
+      ctx.arc(DOOM_W * 0.5, DOOM_H * 0.45, doomShockwave * 220, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    for (let i = 0; i < doomDustParticles.length; i += 1) {
+      const d = doomDustParticles[i];
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, d.life / d.maxLife);
+      ctx.fillStyle = d.color;
+      ctx.fillRect(d.x - d.size * 0.5, d.y - d.size * 0.5, d.size, d.size);
+      ctx.restore();
+    }
+
+    // 7. Partículas de combate
+    for (let i = 0; i < doomParticles.length; i += 1) {
+      const p = doomParticles[i];
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+      ctx.restore();
+    }
+
+    // 8. Textos flotantes de combate
+    if (typeof ctx.fillText === "function") {
+      for (let i = 0; i < doomFloatTexts.length; i += 1) {
+        const ft = doomFloatTexts[i];
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+        ctx.font = "900 13px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#040706";
+        ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      }
+    }
+
+    // 9. Flash de impacto / golpe final dorado
+    if (doomFlashAlpha > 0 && doomFlashColor) {
+      ctx.fillStyle = `rgba(${doomFlashColor}, ${(doomFlashAlpha * 0.55).toFixed(3)})`;
+      ctx.fillRect(0, 0, DOOM_W, DOOM_H);
+    }
+
+    ctx.restore();
+  }
+
+  function stepDoomBattle(now) {
+    if (doomBattleState === "idle") {
+      doomRafId = null;
+      return;
+    }
+
+    const dt = doomLastTickAt ? Math.min(0.05, Math.max(0.008, (now - doomLastTickAt) / 1000)) : 0.016;
+    doomLastTickAt = now;
+
+    if (doomShakeTimer > 0) doomShakeTimer = Math.max(0, doomShakeTimer - dt);
+    if (doomFlashAlpha > 0) doomFlashAlpha = Math.max(0, doomFlashAlpha - dt * 2.1);
+    if (doomShockwave > 0 && doomShockwave < 1.25) doomShockwave += dt * 1.9;
+
+    if (doomBattleState === "phase1") {
+      // Sin carga regalada: debes interceptar los orbes VERDES (+25%) y evitar las trampas ROJAS (-25%)
+      const nowSec = now * 0.001;
+      doomOrbSpawnTimer -= dt;
+      const maxOrbs = doomHeroIndex >= 2 ? 5 : 4;
+      if (doomOrbSpawnTimer <= 0 && doomOrbs.length < maxOrbs) {
+        spawnDoomOrb();
+        // A partir de la ronda 3 (Loki), Doom lanza ráfagas dobles ocasionales
+        if (doomHeroIndex >= 2 && doomOrbs.length < maxOrbs && Math.random() < 0.36) {
+          spawnDoomOrb();
+        }
+        doomOrbSpawnTimer = Math.max(0.52, 0.86 - doomHeroIndex * 0.085);
+      }
+
+      for (let i = doomOrbs.length - 1; i >= 0; i -= 1) {
+        const o = doomOrbs[i];
+        const sway = Math.sin(nowSec * o.swayFreq + o.phase) * o.swayAmp;
+        o.x += (o.vx + sway) * dt;
+        o.y += o.vy * dt;
+        if (o.x < 30) {
+          o.x = 30;
+          o.vx = Math.abs(o.vx);
+        } else if (o.x > DOOM_W - 30) {
+          o.x = DOOM_W - 30;
+          o.vx = -Math.abs(o.vx);
+        }
+
+        if (o.kind !== "trap" && o.y >= DOOM_H - 14) {
+          // Un orbe verde impactó al equipo: Doom drena -25% de carga mientras estás cargando
+          const wasReady = doomHeroCharge >= 100;
+          const lostCharge = !wasReady && doomHeroCharge > 0;
+          if (!wasReady) {
+            doomHeroCharge = Math.max(0, doomHeroCharge - 25);
+          }
+          doomFlashColor = "239, 68, 68";
+          doomFlashAlpha = 0.48;
+          doomShakeTimer = 0.24;
+          doomShakeMag = 6.5;
+          emitDoomParticles(o.x, DOOM_H - 16, "#22C55E", 12, 165);
+          emitDoomParticles(o.x, DOOM_H - 16, "#EF4444", 8, 140);
+          addDoomFloatText(
+            o.x,
+            DOOM_H - 28,
+            wasReady
+              ? "⚡ ¡LANZA EL ATAQUE YA!"
+              : lostCharge
+                ? "💥 ¡DOOM ATACÓ! -25%"
+                : "⚠️ ¡BLOQUEA LOS VERDES!",
+            "#FCA5A5"
+          );
+          soundEngine.playDoomDamageHit();
+          triggerVibrate([25, 20, 35]);
+          doomOrbs.splice(i, 1);
+        } else if (o.kind === "trap" && o.y > DOOM_H + 20) {
+          // Trampa esquivada con éxito
+          doomOrbs.splice(i, 1);
+        }
+      }
+
+      updateDoomHud();
+    } else if (doomBattleState === "phase2") {
+      // Doctor Doom resiste con fuerza y lanza contraataques periódicos de rayo verde
+      if (doomSurgeTimer > 0) {
+        doomSurgeTimer = Math.max(0, doomSurgeTimer - dt);
+      } else {
+        doomSurgeCooldown -= dt;
+        if (doomSurgeCooldown <= 0) {
+          doomSurgeTimer = 0.72;
+          doomSurgeCooldown = 2.35;
+          doomShakeTimer = 0.24;
+          doomShakeMag = 5.5;
+          addDoomFloatText(DOOM_W * 0.5, DOOM_BOSS_Y + 42, "⚡ ¡DOOM CONTRAATACA!", "#86EFAC");
+          soundEngine.playDoomDamageHit();
+        }
+      }
+
+      const pushBack = 0.21 + 0.11 * doomClashPos + (doomSurgeTimer > 0 ? 0.085 : 0);
+      doomClashPos = Math.max(0, doomClashPos - pushBack * dt);
+
+      if (doomClashPos <= 0.04) {
+        // Doom sobrecarga el Unibeam si bajas el ritmo: te empuja de regreso al inicio de la Fase 2
+        doomClashPos = 0.28;
+        doomBossHp = 40;
+        doomSurgeTimer = 0;
+        doomSurgeCooldown = 1.9;
+        doomFlashColor = "34, 197, 94";
+        doomFlashAlpha = 0.65;
+        doomShakeTimer = 0.34;
+        doomShakeMag = 9;
+        emitDoomParticles(DOOM_W * 0.5, 245, "#22C55E", 18, 210);
+        addDoomFloatText(DOOM_W * 0.5, 206, "💥 ¡DOOM TE EMPUJÓ! ¡MÁS RÁPIDO!", "#86EFAC");
+        soundEngine.playDoomDamageHit();
+        triggerVibrate([40, 25, 60]);
+      } else {
+        const progress = Math.max(0, Math.min(1, (doomClashPos - 0.3) / 0.7));
+        doomBossHp = Math.max(0, Math.min(40, Math.round(40 * (1 - progress))));
+      }
+
+      updateDoomHud();
+    }
+
+    for (let i = doomHeroFx.length - 1; i >= 0; i -= 1) {
+      doomHeroFx[i].life -= dt;
+      if (doomHeroFx[i].life <= 0) doomHeroFx.splice(i, 1);
+    }
+    for (let i = doomParticles.length - 1; i >= 0; i -= 1) {
+      const p = doomParticles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 220 * dt;
+      p.life -= dt;
+      if (p.life <= 0) doomParticles.splice(i, 1);
+    }
+    for (let i = doomDustParticles.length - 1; i >= 0; i -= 1) {
+      const d = doomDustParticles[i];
+      d.x += d.vx * dt;
+      d.y += d.vy * dt;
+      d.life -= dt;
+      if (d.life <= 0) doomDustParticles.splice(i, 1);
+    }
+    for (let i = doomFloatTexts.length - 1; i >= 0; i -= 1) {
+      const ft = doomFloatTexts[i];
+      ft.y -= 34 * dt;
+      ft.life -= dt;
+      if (ft.life <= 0) doomFloatTexts.splice(i, 1);
+    }
+
+    renderDoomCanvas();
+
+    if (
+      doomBattleState !== "won" ||
+      doomShockwave < 1.25 ||
+      doomDustParticles.length > 0 ||
+      doomParticles.length > 0 ||
+      doomFloatTexts.length > 0 ||
+      doomFlashAlpha > 0
+    ) {
+      doomRafId = window.requestAnimationFrame(stepDoomBattle);
+    } else {
+      doomRafId = null;
+    }
+  }
+
+  function startDoomFinalBattle() {
+    clearDoomTimers();
+    stopDoomRaf();
+    doomBattleState = "phase1";
+    doomBossHp = 100;
+    doomHeroIndex = 0;
+    doomHeroCharge = 0;
+    doomArmorCracks = 0;
+    doomClashPos = 0.34;
+    doomSurgeTimer = 0;
+    doomSurgeCooldown = 1.9;
+    doomOrbs = [];
+    doomOrbSpawnTimer = 0.45;
+    doomHeroFx = [];
+    doomParticles = [];
+    doomDustParticles = [];
+    doomFloatTexts = [];
+    doomShockwave = 0;
+    doomFlashColor = "";
+    doomFlashAlpha = 0;
+    doomShakeTimer = 0;
+
+    if (dom.doomPhaseBanner) dom.doomPhaseBanner.hidden = true;
+    if (dom.doomSnapOverlay) dom.doomSnapOverlay.hidden = true;
+    if (dom.doomTeamControls) dom.doomTeamControls.hidden = false;
+    if (dom.doomClashControls) dom.doomClashControls.hidden = true;
+    if (dom.doomRecruitedBadge) dom.doomRecruitedBadge.hidden = true;
+    if (dom.doomRewardCard) dom.doomRewardCard.hidden = true;
+    if (dom.doomDone) dom.doomDone.classList.remove("is-highlighted");
+    if (dom.doomConfetti) dom.doomConfetti.innerHTML = "";
+    if (dom.doomGuide) {
+      dom.doomGuide.textContent =
+        "Destruye los orbes VERDES (+25%) antes de que caigan para cargar cada héroe • ¡Evita las trampas ROJAS con ✕! 🛡️";
+    }
+
+    spawnDoomOrb("green");
+    soundEngine.switchBgTrack("doom", { fadeOutMs: 320, fadeInMs: 320 });
+    updateDoomHud();
+    renderDoomCanvas();
+
+    doomLastTickAt = performance.now();
+    doomRafId = window.requestAnimationFrame(stepDoomBattle);
+  }
+
+  function handleDoomStartBattle() {
+    if (isDoomIntroLeaving) return;
+    isDoomIntroLeaving = true;
+    clearDoomTimers();
+
+    soundEngine.playDoomPortalAssemble();
+    triggerVibrate([24, 24, 52]);
+
+    if (dom.doomIntroCard) {
+      dom.doomIntroCard.classList.add("is-leaving");
+    }
+
+    doomTimers.push(
+      window.setTimeout(() => {
+        if (dom.doomIntroCard) {
+          dom.doomIntroCard.hidden = true;
+          dom.doomIntroCard.classList.remove("is-leaving");
+        }
+        if (dom.doomCard) {
+          dom.doomCard.hidden = false;
+          if (dom.doomScroll) dom.doomScroll.scrollTop = 0;
+        }
+        startDoomFinalBattle();
+      }, 260)
+    );
+  }
+
+  function resetDoomView() {
+    clearDoomTimers();
+    stopDoomRaf();
+    doomBattleState = "idle";
+    doomBossHp = 100;
+    doomHeroIndex = 0;
+    doomHeroCharge = 0;
+    doomArmorCracks = 0;
+    doomClashPos = 0.34;
+    doomSurgeTimer = 0;
+    doomSurgeCooldown = 1.9;
+    doomOrbs = [];
+    doomHeroFx = [];
+    doomParticles = [];
+    doomDustParticles = [];
+    doomFloatTexts = [];
+    doomShockwave = 0;
+    doomFlashColor = "";
+    doomFlashAlpha = 0;
+    doomShakeTimer = 0;
+    isDoomIntroLeaving = false;
+
+    if (dom.doomConfetti) dom.doomConfetti.innerHTML = "";
+    if (dom.doomPhaseBanner) dom.doomPhaseBanner.hidden = true;
+    if (dom.doomSnapOverlay) dom.doomSnapOverlay.hidden = true;
+    if (dom.doomTeamControls) dom.doomTeamControls.hidden = false;
+    if (dom.doomClashControls) dom.doomClashControls.hidden = true;
+    if (dom.doomRecruitedBadge) dom.doomRecruitedBadge.hidden = true;
+    if (dom.doomRewardCard) dom.doomRewardCard.hidden = true;
+    if (dom.doomDone) dom.doomDone.classList.remove("is-highlighted");
+    if (dom.doomIntroCard) {
+      dom.doomIntroCard.classList.remove("is-leaving");
+      dom.doomIntroCard.hidden = false;
+    }
+    if (dom.doomCard) {
+      dom.doomCard.hidden = true;
+    }
+
+    soundEngine.switchBgTrack("doom", { fadeOutMs: 350, fadeInMs: 350 });
+    updateDoomHud();
+  }
+
+  /* ============================================================
+     VISTAS ESPECIALES DÍAS 16, 17, 19, 20 Y 21
+     ("coraline", "cupon", "santa-regalo", "foto-estrella", "jack-navidad")
+     ============================================================ */
+  function isCoralineView(item) {
+    return typeof item.tipoVista === "string" && item.tipoVista.trim().toLowerCase() === "coraline";
+  }
+
+  function isCouponView(item) {
+    return typeof item.tipoVista === "string" && item.tipoVista.trim().toLowerCase() === "cupon";
+  }
+
+  function isSantaGiftView(item) {
+    return typeof item.tipoVista === "string" && item.tipoVista.trim().toLowerCase() === "santa-regalo";
+  }
+
+  function isStarPhotoView(item) {
+    return typeof item.tipoVista === "string" && item.tipoVista.trim().toLowerCase() === "foto-estrella";
+  }
+
+  function isJackChristmasView(item) {
+    return typeof item.tipoVista === "string" && item.tipoVista.trim().toLowerCase() === "jack-navidad";
+  }
+
+  function spawnBurstGlyphs(hostEl, timersArr, glyphs, colors, className, count = 22) {
+    if (!hostEl || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    hostEl.innerHTML = "";
+    for (let i = 0; i < count; i += 1) {
+      const p = document.createElement("span");
+      p.className = className;
+      p.textContent = glyphs[i % glyphs.length];
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const dist = 68 + Math.random() * 150;
+      p.style.setProperty("--dx", `${Math.round(Math.cos(ang) * dist)}px`);
+      p.style.setProperty("--dy", `${Math.round(Math.sin(ang) * dist - 24)}px`);
+      p.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 320)}deg`);
+      p.style.setProperty("--sz", `${12 + Math.round(Math.random() * 11)}px`);
+      p.style.setProperty("--c", colors[i % colors.length]);
+      p.style.setProperty("--dur", `${(0.95 + Math.random() * 0.48).toFixed(2)}s`);
+      hostEl.appendChild(p);
+      timersArr.push(
+        window.setTimeout(() => {
+          if (p.parentNode) p.remove();
+        }, 1550)
+      );
+    }
+  }
+
+  function clearSantaTimers() {
+    santaTimers.forEach((id) => window.clearTimeout(id));
+    santaTimers = [];
+  }
+
+  function resetSantaView() {
+    clearSantaTimers();
+    isSantaOpening = false;
+    if (dom.santaConfetti) dom.santaConfetti.innerHTML = "";
+    if (dom.santaGiftScene) {
+      dom.santaGiftScene.classList.remove("is-opening", "is-fading");
+      dom.santaGiftScene.hidden = false;
+    }
+    if (dom.santaGiftTrigger) dom.santaGiftTrigger.disabled = false;
+    if (dom.santaCard) dom.santaCard.hidden = true;
+  }
+
+  function handleSantaGiftOpen() {
+    if (isSantaOpening || !dom.santaGiftScene || !dom.santaCard) return;
+    isSantaOpening = true;
+    if (dom.santaGiftTrigger) dom.santaGiftTrigger.disabled = true;
+
+    triggerVibrate([24, 24, 48]);
+    soundEngine.playOpenChime();
+    spawnBurstGlyphs(
+      dom.santaConfetti,
+      santaTimers,
+      ["✦", "❄", "★", "🎅", "✨"],
+      ["#EF4444", "#FBBF24", "#FFFDF5", "#22C55E"],
+      "santa-confetti__piece",
+      24
+    );
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      dom.santaGiftScene.hidden = true;
+      dom.santaCard.hidden = false;
+      if (dom.santaScroll) dom.santaScroll.scrollTop = 0;
+      dom.santaCard.focus();
+      return;
+    }
+
+    dom.santaGiftScene.classList.add("is-opening");
+    santaTimers.push(
+      window.setTimeout(() => {
+        if (dom.santaGiftScene) dom.santaGiftScene.classList.add("is-fading");
+      }, 420)
+    );
+    santaTimers.push(
+      window.setTimeout(() => {
+        if (dom.santaGiftScene) dom.santaGiftScene.hidden = true;
+        dom.santaCard.hidden = false;
+        if (dom.santaScroll) dom.santaScroll.scrollTop = 0;
+        window.requestAnimationFrame(() => dom.santaCard.focus());
+      }, 660)
+    );
+  }
+
+  function clearStarPhotoTimers() {
+    starphotoTimers.forEach((id) => window.clearTimeout(id));
+    starphotoTimers = [];
+  }
+
+  function resetStarPhotoView() {
+    clearStarPhotoTimers();
+    isStarPhotoRevealing = false;
+    if (dom.starphotoParticles) dom.starphotoParticles.innerHTML = "";
+    if (dom.starphotoTrigger) {
+      dom.starphotoTrigger.classList.remove("is-snapping");
+      dom.starphotoTrigger.disabled = false;
+    }
+    if (dom.starphotoScene) {
+      dom.starphotoScene.classList.remove("is-fading");
+      dom.starphotoScene.hidden = false;
+    }
+    if (dom.starphotoCard) dom.starphotoCard.hidden = true;
+    if (dom.starphotoImage) dom.starphotoImage.classList.remove("is-developing");
+  }
+
+  function handleStarPhotoReveal() {
+    if (isStarPhotoRevealing || !dom.starphotoScene || !dom.starphotoCard) return;
+    isStarPhotoRevealing = true;
+    if (dom.starphotoTrigger) dom.starphotoTrigger.disabled = true;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    soundEngine.playShutterClick();
+    soundEngine.playOpenChime();
+    triggerVibrate([20, 26, 44]);
+
+    if (prefersReducedMotion) {
+      dom.starphotoScene.hidden = true;
+      dom.starphotoCard.hidden = false;
+      if (dom.starphotoImage) dom.starphotoImage.classList.remove("is-developing");
+      if (dom.starphotoScroll) dom.starphotoScroll.scrollTop = 0;
+      dom.starphotoCard.focus();
+      return;
+    }
+
+    if (dom.starphotoTrigger) {
+      dom.starphotoTrigger.classList.remove("is-snapping");
+      void dom.starphotoTrigger.offsetWidth;
+      dom.starphotoTrigger.classList.add("is-snapping");
+    }
+
+    if (dom.cameraFlash) {
+      dom.cameraFlash.classList.remove("is-flashing");
+      void dom.cameraFlash.offsetWidth;
+      dom.cameraFlash.classList.add("is-flashing");
+    }
+
+    // En el pico del flash blanco (~135ms), aparece la Polaroid oscura/desenfocada y se revela suavemente
+    starphotoTimers.push(
+      window.setTimeout(() => {
+        if (dom.starphotoScene) dom.starphotoScene.hidden = true;
+        if (dom.starphotoImage) dom.starphotoImage.classList.add("is-developing");
+        dom.starphotoCard.hidden = false;
+        if (dom.starphotoScroll) dom.starphotoScroll.scrollTop = 0;
+        spawnBurstGlyphs(
+          dom.starphotoParticles,
+          starphotoTimers,
+          ["✦", "♥", "✨", "★", "💛"],
+          ["#FBBF24", "#FEF08A", "#FB7185", "#FFFDF5"],
+          "starphoto-particle",
+          24
+        );
+      }, 135)
+    );
+
+    starphotoTimers.push(
+      window.setTimeout(() => {
+        if (dom.starphotoImage) dom.starphotoImage.classList.remove("is-developing");
+      }, 210)
+    );
+
+    starphotoTimers.push(
+      window.setTimeout(() => {
+        if (dom.cameraFlash) dom.cameraFlash.classList.remove("is-flashing");
+        if (dom.starphotoTrigger) dom.starphotoTrigger.classList.remove("is-snapping");
+        window.requestAnimationFrame(() => dom.starphotoCard.focus());
+      }, 440)
+    );
+  }
+
+  function clearJackTimers() {
+    jackTimers.forEach((id) => window.clearTimeout(id));
+    jackTimers = [];
+  }
+
+  function resetJackView() {
+    clearJackTimers();
+    isJackSnapping = false;
+    if (dom.jackParticles) dom.jackParticles.innerHTML = "";
+    if (dom.jackTrigger) {
+      dom.jackTrigger.classList.remove("is-snapping");
+      dom.jackTrigger.disabled = false;
+    }
+    if (dom.jackIntroScene) dom.jackIntroScene.hidden = false;
+    if (dom.jackCard) dom.jackCard.hidden = true;
+  }
+
+  // Reutiliza exactamente la mecánica interactiva de toque + snap + flash del Día 2
+  function handleJackGiftSnap() {
+    if (isJackSnapping || !dom.jackTrigger || !dom.jackCard) return;
+    isJackSnapping = true;
+    dom.jackTrigger.disabled = true;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    soundEngine.playShutterClick();
+    soundEngine.playOpenChime();
+    triggerVibrate([24, 24, 52]);
+
+    if (prefersReducedMotion) {
+      if (dom.jackIntroScene) dom.jackIntroScene.hidden = true;
+      dom.jackCard.hidden = false;
+      if (dom.jackScroll) dom.jackScroll.scrollTop = 0;
+      dom.jackCard.focus();
+      return;
+    }
+
+    dom.jackTrigger.classList.remove("is-snapping");
+    void dom.jackTrigger.offsetWidth;
+    dom.jackTrigger.classList.add("is-snapping");
+
+    if (dom.cameraFlash) {
+      dom.cameraFlash.classList.remove("is-flashing");
+      void dom.cameraFlash.offsetWidth;
+      dom.cameraFlash.classList.add("is-flashing");
+    }
+
+    // Al pico del flash (~135ms), cambia el regalo de Jack por la luna, colina en espiral y mensaje final
+    jackTimers.push(
+      window.setTimeout(() => {
+        if (dom.jackIntroScene) dom.jackIntroScene.hidden = true;
+        dom.jackCard.hidden = false;
+        if (dom.jackScroll) dom.jackScroll.scrollTop = 0;
+        spawnBurstGlyphs(
+          dom.jackParticles,
+          jackTimers,
+          ["❄", "✦", "★", "✨", "🎄"],
+          ["#FEF08A", "#FFFDF5", "#C084FC", "#FACC15"],
+          "jack-particle",
+          24
+        );
+      }, 135)
+    );
+
+    jackTimers.push(
+      window.setTimeout(() => {
+        if (dom.cameraFlash) dom.cameraFlash.classList.remove("is-flashing");
+        if (dom.jackTrigger) dom.jackTrigger.classList.remove("is-snapping");
+        window.requestAnimationFrame(() => dom.jackCard.focus());
+      }, 440)
+    );
+  }
+
+  function clearCoralineTimers() {
+    coralineTimers.forEach((id) => window.clearTimeout(id));
+    coralineTimers = [];
+  }
+
+  function spawnCoralineParticles(count = 20) {
+    spawnBurstGlyphs(
+      dom.coralineParticles,
+      coralineTimers,
+      ["✦", "●", "★", "✧", "🗝️"],
+      ["#38BDF8", "#FACC15", "#7DD3FC", "#FEF08A"],
+      "coraline-particle",
+      count
+    );
+  }
+
+  function resetCoralineView() {
+    clearCoralineTimers();
+    isCoralineOpening = false;
+    if (dom.coralineParticles) dom.coralineParticles.innerHTML = "";
+    if (dom.coralineDoorScene) {
+      dom.coralineDoorScene.classList.remove("is-opening", "is-fading");
+      dom.coralineDoorScene.hidden = false;
+    }
+    if (dom.coralineKeyBtn) dom.coralineKeyBtn.disabled = false;
+    if (dom.coralineKeyLabel) dom.coralineKeyLabel.textContent = "Abrir con la llave de botón";
+    if (dom.coralineCard) dom.coralineCard.hidden = true;
+  }
+
+  function handleCoralineKeyOpen() {
+    if (isCoralineOpening || !dom.coralineDoorScene || !dom.coralineCard) return;
+    isCoralineOpening = true;
+    if (dom.coralineKeyBtn) dom.coralineKeyBtn.disabled = true;
+    if (dom.coralineKeyLabel) dom.coralineKeyLabel.textContent = "✨ Abriendo puerta secreta...";
+
+    triggerVibrate([24, 26, 48]);
+    soundEngine.playOpenChime();
+    spawnCoralineParticles(22);
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      dom.coralineDoorScene.hidden = true;
+      dom.coralineCard.hidden = false;
+      if (dom.coralineScroll) dom.coralineScroll.scrollTop = 0;
+      dom.coralineCard.focus();
+      return;
+    }
+
+    dom.coralineDoorScene.classList.add("is-opening");
+    coralineTimers.push(
+      window.setTimeout(() => {
+        if (dom.coralineDoorScene) dom.coralineDoorScene.classList.add("is-fading");
+      }, 540)
+    );
+    coralineTimers.push(
+      window.setTimeout(() => {
+        if (dom.coralineDoorScene) dom.coralineDoorScene.hidden = true;
+        dom.coralineCard.hidden = false;
+        if (dom.coralineScroll) dom.coralineScroll.scrollTop = 0;
+        window.requestAnimationFrame(() => dom.coralineCard.focus());
+      }, 820)
+    );
+  }
+
+  function hideAllModalStages() {
+    [
+      dom.letterStage, dom.polaroidStage, dom.hugStage, dom.vinylStage,
+      dom.jarStage, dom.slotStage, dom.gingerStage, dom.windowStage,
+      dom.snowmanStage, dom.clawStage, dom.colaStage, dom.radioStage,
+      dom.nailsStage, dom.puzzleStage, dom.reactorStage, dom.lokiStage,
+      dom.wandaStage, dom.antmanStage, dom.spideyStage, dom.thorStage,
+      dom.doomStage, dom.santaStage, dom.starphotoStage, dom.coralineStage,
+      dom.couponStage, dom.jackStage
+    ].forEach((st) => {
+      if (st) st.hidden = true;
+    });
+  }
+
   function openModal(item, triggerEl, isFirstOpen) {
     lastFocusedTrigger = triggerEl;
     clearEnvelopeTimers();
@@ -4651,11 +10803,808 @@
     resetColaView();
     resetRadioView();
     resetNailsView();
+    resetPuzzleView();
+    resetReactorView();
+    resetLokiView();
+    resetWandaView();
+    resetAntmanView();
+    resetSpideyView();
+    resetThorView();
+    resetDoomView();
+    resetSantaView();
+    resetStarPhotoView();
+    resetJackView();
+    resetCoralineView();
+    hideAllModalStages();
 
     const dayLabelText =
       item.dia === 24
         ? "Día 24 · Nochebuena"
         : `Día ${item.dia} · ${item.dia} de diciembre`;
+
+    // Día 16: Coraline — "La Puerta Secreta" (tipoVista: "coraline")
+    if (isCoralineView(item) && dom.coralineStage) {
+      dom.modal.dataset.mode = "coraline";
+      dom.modal.setAttribute("aria-labelledby", "coraline-title");
+      dom.coralineStage.hidden = false;
+      resetCoralineView();
+
+      if (dom.coralineSceneDay) dom.coralineSceneDay.textContent = dayLabelText;
+      if (dom.coralineDayLabel) dom.coralineDayLabel.textContent = dayLabelText;
+      if (dom.coralineTitle) dom.coralineTitle.textContent = item.titulo || "🗝️ La Puerta Secreta";
+      if (dom.coralineSubtitle) {
+        dom.coralineSubtitle.textContent = item.premioTitulo || "✨ Mucho mejor que el Otro Mundo";
+      }
+      if (dom.coralineMessage) dom.coralineMessage.textContent = item.mensaje;
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      window.requestAnimationFrame(() => {
+        if (dom.coralineKeyBtn) dom.coralineKeyBtn.focus();
+      });
+      return;
+    }
+
+    // Día 17: Cupón VIP Coleccionable (tipoVista: "cupon")
+    if (isCouponView(item) && dom.couponStage) {
+      dom.modal.dataset.mode = "cupon";
+      dom.modal.setAttribute("aria-labelledby", "coupon-title");
+      dom.couponStage.hidden = false;
+
+      if (dom.couponDayLabel) dom.couponDayLabel.textContent = dayLabelText;
+      if (dom.couponTitle) dom.couponTitle.textContent = item.titulo;
+      if (dom.couponSubtitle) dom.couponSubtitle.textContent = item.premioTitulo || "";
+      if (dom.couponMessage) dom.couponMessage.textContent = item.mensaje;
+
+      const waUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+      if (waUrl && dom.couponWhatsappBtn && dom.couponWhatsappWrap) {
+        dom.couponWhatsappBtn.href = waUrl;
+        dom.couponWhatsappWrap.hidden = false;
+      } else if (dom.couponWhatsappBtn && dom.couponWhatsappWrap) {
+        dom.couponWhatsappBtn.removeAttribute("href");
+        dom.couponWhatsappWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.couponScroll) dom.couponScroll.scrollTop = 0;
+      window.requestAnimationFrame(() => {
+        if (dom.couponCard) dom.couponCard.focus();
+      });
+      return;
+    }
+
+    // Día 19: Chimenea + Regalo Navideño Interactivo -> Polaroid "Tu Santa oficial" (tipoVista: "santa-regalo")
+    if (isSantaGiftView(item) && dom.santaStage) {
+      dom.modal.dataset.mode = "santa-regalo";
+      dom.modal.setAttribute("aria-labelledby", "santa-title");
+      dom.santaStage.hidden = false;
+      resetSantaView();
+
+      if (dom.santaSceneDay) dom.santaSceneDay.textContent = dayLabelText;
+      if (dom.santaDayLabel) dom.santaDayLabel.textContent = dayLabelText;
+      if (dom.santaTitle) dom.santaTitle.textContent = item.titulo || "Tu Santa oficial";
+      if (dom.santaSubtitle) {
+        dom.santaSubtitle.textContent = item.premioTitulo || "🎅 ¡Ho, ho, ho... feliz diciembre!";
+        dom.santaSubtitle.hidden = !dom.santaSubtitle.textContent;
+      }
+      if (dom.santaImage && dom.santaPolaroid) {
+        if (item.imagen) {
+          dom.santaImage.dataset.fallbackTried = "";
+          dom.santaImage.dataset.originalSrc = item.imagen;
+          dom.santaImage.style.objectPosition = item.imagenPosicion || "top";
+          dom.santaImage.src = item.imagen;
+          dom.santaImage.alt = item.titulo || "Tu Santa oficial";
+          dom.santaPolaroid.hidden = false;
+        } else {
+          dom.santaPolaroid.hidden = true;
+        }
+      }
+      if (dom.santaCaption) dom.santaCaption.textContent = item.pieFoto || "Tu Santa oficial 🎅";
+      if (dom.santaMessage) dom.santaMessage.textContent = item.mensaje;
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      window.requestAnimationFrame(() => {
+        if (dom.santaGiftTrigger) dom.santaGiftTrigger.focus();
+      });
+      return;
+    }
+
+    // Día 20: Recuerdo Estrella — Flash + Revelado de Polaroid (tipoVista: "foto-estrella")
+    if (isStarPhotoView(item) && dom.starphotoStage) {
+      dom.modal.dataset.mode = "foto-estrella";
+      dom.modal.setAttribute("aria-labelledby", "starphoto-title");
+      dom.starphotoStage.hidden = false;
+      resetStarPhotoView();
+
+      if (dom.starphotoSceneDay) dom.starphotoSceneDay.textContent = dayLabelText;
+      if (dom.starphotoDayLabel) dom.starphotoDayLabel.textContent = dayLabelText;
+      if (dom.starphotoTitle) dom.starphotoTitle.textContent = item.titulo || "Mi foto favorita de esta Navidad";
+      if (dom.starphotoSubtitle) {
+        dom.starphotoSubtitle.textContent = item.premioTitulo || "📸 Navidad HMO contigo";
+        dom.starphotoSubtitle.hidden = !dom.starphotoSubtitle.textContent;
+      }
+      if (dom.starphotoImage && dom.starphotoPolaroid) {
+        if (item.imagen) {
+          dom.starphotoImage.dataset.fallbackTried = "";
+          dom.starphotoImage.dataset.originalSrc = item.imagen;
+          dom.starphotoImage.style.objectPosition = item.imagenPosicion || "center";
+          dom.starphotoImage.src = item.imagen;
+          dom.starphotoImage.alt = item.titulo || "Navidad HMO contigo";
+          dom.starphotoPolaroid.hidden = false;
+        } else {
+          dom.starphotoPolaroid.hidden = true;
+        }
+      }
+      if (dom.starphotoCaption) dom.starphotoCaption.textContent = item.pieFoto || "Navidad HMO contigo ❤️";
+      if (dom.starphotoMessage) dom.starphotoMessage.textContent = item.mensaje;
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      window.requestAnimationFrame(() => {
+        if (dom.starphotoTrigger) dom.starphotoTrigger.focus();
+      });
+      return;
+    }
+
+    // Día 21: Fase 1 estilo Día 2 (Regalo de Jack) -> Cierre "Navidad Salvada" (tipoVista: "jack-navidad")
+    if (isJackChristmasView(item) && dom.jackStage) {
+      dom.modal.dataset.mode = "jack-navidad";
+      dom.modal.setAttribute("aria-labelledby", "jack-title");
+      dom.jackStage.hidden = false;
+      resetJackView();
+
+      if (dom.jackSceneDay) dom.jackSceneDay.textContent = dayLabelText;
+      if (dom.jackDayLabel) dom.jackDayLabel.textContent = dayLabelText;
+      if (dom.jackTitle) dom.jackTitle.textContent = item.titulo || "¡Navidad Salvada!";
+      if (dom.jackSubtitle) {
+        dom.jackSubtitle.textContent = item.premioTitulo || "🎃🎄 Al estilo de El Increíble Mundo de Jack";
+      }
+      if (dom.jackMessage) dom.jackMessage.textContent = item.mensaje;
+
+      const waUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+      if (waUrl && dom.jackWhatsappBtn && dom.jackWhatsappWrap) {
+        dom.jackWhatsappBtn.href = waUrl;
+        dom.jackWhatsappWrap.hidden = false;
+      } else if (dom.jackWhatsappBtn && dom.jackWhatsappWrap) {
+        dom.jackWhatsappBtn.removeAttribute("href");
+        dom.jackWhatsappWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      window.requestAnimationFrame(() => {
+        if (dom.jackTrigger) dom.jackTrigger.focus();
+      });
+      return;
+    }
+
+    // 000000000000000000. Vista interactiva "Batalla Final: Vengadores vs. Doctor Doom" (tipoVista: "doom")
+    if (isDoomView(item) && dom.doomStage) {
+      dom.modal.dataset.mode = "doom";
+      dom.modal.setAttribute("aria-labelledby", "doom-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      if (dom.slotStage) dom.slotStage.hidden = true;
+      if (dom.gingerStage) dom.gingerStage.hidden = true;
+      if (dom.windowStage) dom.windowStage.hidden = true;
+      if (dom.snowmanStage) dom.snowmanStage.hidden = true;
+      if (dom.clawStage) dom.clawStage.hidden = true;
+      if (dom.colaStage) dom.colaStage.hidden = true;
+      if (dom.radioStage) dom.radioStage.hidden = true;
+      if (dom.nailsStage) dom.nailsStage.hidden = true;
+      if (dom.puzzleStage) dom.puzzleStage.hidden = true;
+      if (dom.reactorStage) dom.reactorStage.hidden = true;
+      if (dom.lokiStage) dom.lokiStage.hidden = true;
+      if (dom.wandaStage) dom.wandaStage.hidden = true;
+      if (dom.antmanStage) dom.antmanStage.hidden = true;
+      if (dom.spideyStage) dom.spideyStage.hidden = true;
+      if (dom.thorStage) dom.thorStage.hidden = true;
+      dom.doomStage.hidden = false;
+      resetDoomView();
+
+      if (dom.doomIntroDayLabel) dom.doomIntroDayLabel.textContent = dayLabelText;
+      if (dom.doomDayLabel) dom.doomDayLabel.textContent = dayLabelText;
+      if (dom.doomSpecialPill) dom.doomSpecialPill.hidden = !item.especial;
+
+      if (dom.doomTypeBadge) {
+        if (item.tipo) {
+          dom.doomTypeBadge.textContent = item.tipo;
+          dom.doomTypeBadge.hidden = false;
+        } else {
+          dom.doomTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.doomTitle) dom.doomTitle.textContent = item.titulo || "Batalla Final — Vengadores vs. Doctor Doom";
+      if (dom.doomPrizeTitle) {
+        dom.doomPrizeTitle.textContent =
+          item.premioTitulo || "🏆 «Y YO... SOY IRON MAN» — ¡VICTORIA TOTAL! ❤️";
+      }
+      if (dom.doomMessage) dom.doomMessage.textContent = item.mensaje;
+
+      const waUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+      if (waUrl && dom.doomWhatsappBtn && dom.doomWhatsappWrap) {
+        dom.doomWhatsappBtn.href = waUrl;
+        dom.doomWhatsappWrap.hidden = false;
+      } else if (dom.doomWhatsappBtn && dom.doomWhatsappWrap) {
+        dom.doomWhatsappBtn.removeAttribute("href");
+        dom.doomWhatsappWrap.hidden = true;
+      }
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.doomLink && dom.doomLinkWrap) {
+        dom.doomLink.href = item.linkUrl;
+        if (dom.doomLinkText) {
+          dom.doomLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.doomLinkWrap.hidden = false;
+      } else if (dom.doomLink && dom.doomLinkWrap) {
+        dom.doomLink.removeAttribute("href");
+        dom.doomLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.doomScroll) dom.doomScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.doomStartBtn) dom.doomStartBtn.focus();
+      });
+      return;
+    }
+
+    if (dom.doomStage) {
+      dom.doomStage.hidden = true;
+    }
+
+    // 00000000000000000. Vista interactiva "Romper el Escudo de Latveria — Thor" (tipoVista: "thor")
+    if (isThorView(item) && dom.thorStage) {
+      dom.modal.dataset.mode = "thor";
+      dom.modal.setAttribute("aria-labelledby", "thor-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      if (dom.slotStage) dom.slotStage.hidden = true;
+      if (dom.gingerStage) dom.gingerStage.hidden = true;
+      if (dom.windowStage) dom.windowStage.hidden = true;
+      if (dom.snowmanStage) dom.snowmanStage.hidden = true;
+      if (dom.clawStage) dom.clawStage.hidden = true;
+      if (dom.colaStage) dom.colaStage.hidden = true;
+      if (dom.radioStage) dom.radioStage.hidden = true;
+      if (dom.nailsStage) dom.nailsStage.hidden = true;
+      if (dom.puzzleStage) dom.puzzleStage.hidden = true;
+      if (dom.reactorStage) dom.reactorStage.hidden = true;
+      if (dom.lokiStage) dom.lokiStage.hidden = true;
+      if (dom.wandaStage) dom.wandaStage.hidden = true;
+      if (dom.antmanStage) dom.antmanStage.hidden = true;
+      if (dom.spideyStage) dom.spideyStage.hidden = true;
+      dom.thorStage.hidden = false;
+      resetThorView();
+
+      if (dom.thorIntroDayLabel) dom.thorIntroDayLabel.textContent = dayLabelText;
+      if (dom.thorDayLabel) dom.thorDayLabel.textContent = dayLabelText;
+      if (dom.thorSpecialPill) dom.thorSpecialPill.hidden = !item.especial;
+
+      if (dom.thorTypeBadge) {
+        if (item.tipo) {
+          dom.thorTypeBadge.textContent = item.tipo;
+          dom.thorTypeBadge.hidden = false;
+        } else {
+          dom.thorTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.thorTitle) dom.thorTitle.textContent = item.titulo || "Tormenta sobre Latveria — Thor";
+      if (dom.thorPrizeTitle) {
+        dom.thorPrizeTitle.textContent =
+          item.premioTitulo || "⚡ «ERES MÁS QUE DIGNA» ⚡🔨";
+      }
+      if (dom.thorMessage) dom.thorMessage.textContent = item.mensaje;
+
+      const waUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+      if (waUrl && dom.thorWhatsappBtn && dom.thorWhatsappWrap) {
+        dom.thorWhatsappBtn.href = waUrl;
+        dom.thorWhatsappWrap.hidden = false;
+      } else if (dom.thorWhatsappBtn && dom.thorWhatsappWrap) {
+        dom.thorWhatsappBtn.removeAttribute("href");
+        dom.thorWhatsappWrap.hidden = true;
+      }
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.thorLink && dom.thorLinkWrap) {
+        dom.thorLink.href = item.linkUrl;
+        if (dom.thorLinkText) {
+          dom.thorLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.thorLinkWrap.hidden = false;
+      } else if (dom.thorLink && dom.thorLinkWrap) {
+        dom.thorLink.removeAttribute("href");
+        dom.thorLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.thorScroll) dom.thorScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.thorStartBtn) dom.thorStartBtn.focus();
+      });
+      return;
+    }
+
+    if (dom.thorStage) {
+      dom.thorStage.hidden = true;
+    }
+
+    // 0000000000000000. Vista interactiva "Defensa de Nueva York — Spider-Man" (tipoVista: "spiderman")
+    if (isSpideyView(item) && dom.spideyStage) {
+      dom.modal.dataset.mode = "spiderman";
+      dom.modal.setAttribute("aria-labelledby", "spidey-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      if (dom.slotStage) dom.slotStage.hidden = true;
+      if (dom.gingerStage) dom.gingerStage.hidden = true;
+      if (dom.windowStage) dom.windowStage.hidden = true;
+      if (dom.snowmanStage) dom.snowmanStage.hidden = true;
+      if (dom.clawStage) dom.clawStage.hidden = true;
+      if (dom.colaStage) dom.colaStage.hidden = true;
+      if (dom.radioStage) dom.radioStage.hidden = true;
+      if (dom.nailsStage) dom.nailsStage.hidden = true;
+      if (dom.puzzleStage) dom.puzzleStage.hidden = true;
+      if (dom.reactorStage) dom.reactorStage.hidden = true;
+      if (dom.lokiStage) dom.lokiStage.hidden = true;
+      if (dom.wandaStage) dom.wandaStage.hidden = true;
+      if (dom.antmanStage) dom.antmanStage.hidden = true;
+      dom.spideyStage.hidden = false;
+      resetSpideyView();
+
+      if (dom.spideyIntroDayLabel) dom.spideyIntroDayLabel.textContent = dayLabelText;
+      if (dom.spideyDayLabel) dom.spideyDayLabel.textContent = dayLabelText;
+      if (dom.spideySpecialPill) dom.spideySpecialPill.hidden = !item.especial;
+
+      if (dom.spideyTypeBadge) {
+        if (item.tipo) {
+          dom.spideyTypeBadge.textContent = item.tipo;
+          dom.spideyTypeBadge.hidden = false;
+        } else {
+          dom.spideyTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.spideyTitle) dom.spideyTitle.textContent = item.titulo || "Defensa de Nueva York — Spider-Man";
+      if (dom.spideyPrizeTitle) {
+        dom.spideyPrizeTitle.textContent =
+          item.premioTitulo || "🕸️ «BAJO MI PARAGUAS SIEMPRE» ☔❤️";
+      }
+      if (dom.spideyMessage) dom.spideyMessage.textContent = item.mensaje;
+
+      const waUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+      if (waUrl && dom.spideyWhatsappBtn && dom.spideyWhatsappWrap) {
+        dom.spideyWhatsappBtn.href = waUrl;
+        dom.spideyWhatsappWrap.hidden = false;
+      } else if (dom.spideyWhatsappBtn && dom.spideyWhatsappWrap) {
+        dom.spideyWhatsappBtn.removeAttribute("href");
+        dom.spideyWhatsappWrap.hidden = true;
+      }
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.spideyLink && dom.spideyLinkWrap) {
+        dom.spideyLink.href = item.linkUrl;
+        if (dom.spideyLinkText) {
+          dom.spideyLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.spideyLinkWrap.hidden = false;
+      } else if (dom.spideyLink && dom.spideyLinkWrap) {
+        dom.spideyLink.removeAttribute("href");
+        dom.spideyLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.spideyScroll) dom.spideyScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.spideyStartBtn) dom.spideyStartBtn.focus();
+      });
+      return;
+    }
+
+    if (dom.spideyStage) {
+      dom.spideyStage.hidden = true;
+    }
+
+    // 000000000000000. Vista interactiva "Infiltración en el Firewall de Doom — Ant-Man" (tipoVista: "antman")
+    if (isAntmanView(item) && dom.antmanStage) {
+      dom.modal.dataset.mode = "antman";
+      dom.modal.setAttribute("aria-labelledby", "antman-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      if (dom.slotStage) dom.slotStage.hidden = true;
+      if (dom.gingerStage) dom.gingerStage.hidden = true;
+      if (dom.windowStage) dom.windowStage.hidden = true;
+      if (dom.snowmanStage) dom.snowmanStage.hidden = true;
+      if (dom.clawStage) dom.clawStage.hidden = true;
+      if (dom.colaStage) dom.colaStage.hidden = true;
+      if (dom.radioStage) dom.radioStage.hidden = true;
+      if (dom.nailsStage) dom.nailsStage.hidden = true;
+      if (dom.puzzleStage) dom.puzzleStage.hidden = true;
+      if (dom.reactorStage) dom.reactorStage.hidden = true;
+      if (dom.lokiStage) dom.lokiStage.hidden = true;
+      if (dom.wandaStage) dom.wandaStage.hidden = true;
+      dom.antmanStage.hidden = false;
+      resetAntmanView();
+
+      if (dom.antmanIntroDayLabel) dom.antmanIntroDayLabel.textContent = dayLabelText;
+      if (dom.antmanDayLabel) dom.antmanDayLabel.textContent = dayLabelText;
+      if (dom.antmanSpecialPill) dom.antmanSpecialPill.hidden = !item.especial;
+
+      if (dom.antmanTypeBadge) {
+        if (item.tipo) {
+          dom.antmanTypeBadge.textContent = item.tipo;
+          dom.antmanTypeBadge.hidden = false;
+        } else {
+          dom.antmanTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.antmanTitle) dom.antmanTitle.textContent = item.titulo || "Infiltración Cuántica — Ant-Man";
+      if (dom.antmanPrizeTitle) {
+        dom.antmanPrizeTitle.textContent =
+          item.premioTitulo || "🐜 «EL HÉROE MÁS PEQUEÑO (Y MÁS GRANDE)» 🔵🔴";
+      }
+      if (dom.antmanMessage) dom.antmanMessage.textContent = item.mensaje;
+
+      const waUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+      if (waUrl && dom.antmanWhatsappBtn && dom.antmanWhatsappWrap) {
+        dom.antmanWhatsappBtn.href = waUrl;
+        dom.antmanWhatsappWrap.hidden = false;
+      } else if (dom.antmanWhatsappBtn && dom.antmanWhatsappWrap) {
+        dom.antmanWhatsappBtn.removeAttribute("href");
+        dom.antmanWhatsappWrap.hidden = true;
+      }
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.antmanLink && dom.antmanLinkWrap) {
+        dom.antmanLink.href = item.linkUrl;
+        if (dom.antmanLinkText) {
+          dom.antmanLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.antmanLinkWrap.hidden = false;
+      } else if (dom.antmanLink && dom.antmanLinkWrap) {
+        dom.antmanLink.removeAttribute("href");
+        dom.antmanLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.antmanScroll) dom.antmanScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.antmanStartBtn) dom.antmanStartBtn.focus();
+      });
+      return;
+    }
+
+    if (dom.antmanStage) {
+      dom.antmanStage.hidden = true;
+    }
+
+    // 00000000000000. Vista interactiva "Reescribir la Realidad — WandaVision" (tipoVista: "wanda")
+    if (isWandaView(item) && dom.wandaStage) {
+      dom.modal.dataset.mode = "wanda";
+      dom.modal.setAttribute("aria-labelledby", "wanda-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      if (dom.slotStage) dom.slotStage.hidden = true;
+      if (dom.gingerStage) dom.gingerStage.hidden = true;
+      if (dom.windowStage) dom.windowStage.hidden = true;
+      if (dom.snowmanStage) dom.snowmanStage.hidden = true;
+      if (dom.clawStage) dom.clawStage.hidden = true;
+      if (dom.colaStage) dom.colaStage.hidden = true;
+      if (dom.radioStage) dom.radioStage.hidden = true;
+      if (dom.nailsStage) dom.nailsStage.hidden = true;
+      if (dom.puzzleStage) dom.puzzleStage.hidden = true;
+      if (dom.reactorStage) dom.reactorStage.hidden = true;
+      if (dom.lokiStage) dom.lokiStage.hidden = true;
+      dom.wandaStage.hidden = false;
+      resetWandaView();
+
+      if (dom.wandaIntroDayLabel) dom.wandaIntroDayLabel.textContent = dayLabelText;
+      if (dom.wandaDayLabel) dom.wandaDayLabel.textContent = dayLabelText;
+      if (dom.wandaSpecialPill) dom.wandaSpecialPill.hidden = !item.especial;
+
+      if (dom.wandaTypeBadge) {
+        if (item.tipo) {
+          dom.wandaTypeBadge.textContent = item.tipo;
+          dom.wandaTypeBadge.hidden = false;
+        } else {
+          dom.wandaTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.wandaTitle) dom.wandaTitle.textContent = item.titulo || "Realidad Escarlata — Wanda";
+      if (dom.wandaPrizeTitle) {
+        dom.wandaPrizeTitle.textContent =
+          item.premioTitulo || "🔴 «TÚ ERES MI REALIDAD FAVORITA» 🔴";
+      }
+      if (dom.wandaMessage) dom.wandaMessage.textContent = item.mensaje;
+
+      const waUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+      if (waUrl && dom.wandaWhatsappBtn && dom.wandaWhatsappWrap) {
+        dom.wandaWhatsappBtn.href = waUrl;
+        dom.wandaWhatsappWrap.hidden = false;
+      } else if (dom.wandaWhatsappBtn && dom.wandaWhatsappWrap) {
+        dom.wandaWhatsappBtn.removeAttribute("href");
+        dom.wandaWhatsappWrap.hidden = true;
+      }
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.wandaLink && dom.wandaLinkWrap) {
+        dom.wandaLink.href = item.linkUrl;
+        if (dom.wandaLinkText) {
+          dom.wandaLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.wandaLinkWrap.hidden = false;
+      } else if (dom.wandaLink && dom.wandaLinkWrap) {
+        dom.wandaLink.removeAttribute("href");
+        dom.wandaLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.wandaScroll) dom.wandaScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.wandaStartBtn) dom.wandaStartBtn.focus();
+      });
+      return;
+    }
+
+    if (dom.wandaStage) {
+      dom.wandaStage.hidden = true;
+    }
+
+    // 0000000000000. Vista interactiva "Reclutamiento de Loki — Juego de Ilusiones" (tipoVista: "loki")
+    if (isLokiView(item) && dom.lokiStage) {
+      dom.modal.dataset.mode = "loki";
+      dom.modal.setAttribute("aria-labelledby", "loki-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      if (dom.slotStage) dom.slotStage.hidden = true;
+      if (dom.gingerStage) dom.gingerStage.hidden = true;
+      if (dom.windowStage) dom.windowStage.hidden = true;
+      if (dom.snowmanStage) dom.snowmanStage.hidden = true;
+      if (dom.clawStage) dom.clawStage.hidden = true;
+      if (dom.colaStage) dom.colaStage.hidden = true;
+      if (dom.radioStage) dom.radioStage.hidden = true;
+      if (dom.nailsStage) dom.nailsStage.hidden = true;
+      if (dom.puzzleStage) dom.puzzleStage.hidden = true;
+      if (dom.reactorStage) dom.reactorStage.hidden = true;
+      dom.lokiStage.hidden = false;
+      resetLokiView();
+
+      if (dom.lokiIntroDayLabel) dom.lokiIntroDayLabel.textContent = dayLabelText;
+      if (dom.lokiDayLabel) dom.lokiDayLabel.textContent = dayLabelText;
+      if (dom.lokiSpecialPill) dom.lokiSpecialPill.hidden = !item.especial;
+
+      if (dom.lokiTypeBadge) {
+        if (item.tipo) {
+          dom.lokiTypeBadge.textContent = item.tipo;
+          dom.lokiTypeBadge.hidden = false;
+        } else {
+          dom.lokiTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.lokiTitle) dom.lokiTitle.textContent = item.titulo || "Propósito Glorioso — Loki";
+      if (dom.lokiPrizeTitle) {
+        dom.lokiPrizeTitle.textContent =
+          item.premioTitulo || "👑 «CARGADO CON UN PROPÓSITO GLORIOSO» 👑";
+      }
+      if (dom.lokiMessage) dom.lokiMessage.textContent = item.mensaje;
+
+      const waUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+      if (waUrl && dom.lokiWhatsappBtn && dom.lokiWhatsappWrap) {
+        dom.lokiWhatsappBtn.href = waUrl;
+        dom.lokiWhatsappWrap.hidden = false;
+      } else if (dom.lokiWhatsappBtn && dom.lokiWhatsappWrap) {
+        dom.lokiWhatsappBtn.removeAttribute("href");
+        dom.lokiWhatsappWrap.hidden = true;
+      }
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.lokiLink && dom.lokiLinkWrap) {
+        dom.lokiLink.href = item.linkUrl;
+        if (dom.lokiLinkText) {
+          dom.lokiLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.lokiLinkWrap.hidden = false;
+      } else if (dom.lokiLink && dom.lokiLinkWrap) {
+        dom.lokiLink.removeAttribute("href");
+        dom.lokiLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.lokiScroll) dom.lokiScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.lokiStartBtn) dom.lokiStartBtn.focus();
+      });
+      return;
+    }
+
+    if (dom.lokiStage) {
+      dom.lokiStage.hidden = true;
+    }
+
+    // 000000000000. Vista interactiva "El Reactor Arc de Pepper — Iron Man 1" (tipoVista: "reactor")
+    if (isReactorView(item) && dom.reactorStage) {
+      dom.modal.dataset.mode = "reactor";
+      dom.modal.setAttribute("aria-labelledby", "reactor-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      if (dom.slotStage) dom.slotStage.hidden = true;
+      if (dom.gingerStage) dom.gingerStage.hidden = true;
+      if (dom.windowStage) dom.windowStage.hidden = true;
+      if (dom.snowmanStage) dom.snowmanStage.hidden = true;
+      if (dom.clawStage) dom.clawStage.hidden = true;
+      if (dom.colaStage) dom.colaStage.hidden = true;
+      if (dom.radioStage) dom.radioStage.hidden = true;
+      if (dom.nailsStage) dom.nailsStage.hidden = true;
+      if (dom.puzzleStage) dom.puzzleStage.hidden = true;
+      dom.reactorStage.hidden = false;
+      resetReactorView();
+
+      if (dom.reactorIntroDayLabel) dom.reactorIntroDayLabel.textContent = dayLabelText;
+      if (dom.reactorDayLabel) dom.reactorDayLabel.textContent = dayLabelText;
+      if (dom.reactorSpecialPill) dom.reactorSpecialPill.hidden = !item.especial;
+
+      if (dom.reactorTypeBadge) {
+        if (item.tipo) {
+          dom.reactorTypeBadge.textContent = item.tipo;
+          dom.reactorTypeBadge.hidden = false;
+        } else {
+          dom.reactorTypeBadge.hidden = true;
+        }
+      }
+
+      if (dom.reactorTitle) dom.reactorTitle.textContent = item.titulo || "Protocolo Stark — Día 1";
+      if (dom.reactorPrizeTitle) {
+        dom.reactorPrizeTitle.textContent =
+          item.premioTitulo || "💠 PRUEBA DE QUE TONY STARK TIENE CORAZÓN 💠";
+      }
+      if (dom.reactorMessage) dom.reactorMessage.textContent = item.mensaje;
+
+      const waUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+      if (waUrl && dom.reactorWhatsappBtn && dom.reactorWhatsappWrap) {
+        dom.reactorWhatsappBtn.href = waUrl;
+        dom.reactorWhatsappWrap.hidden = false;
+      } else if (dom.reactorWhatsappBtn && dom.reactorWhatsappWrap) {
+        dom.reactorWhatsappBtn.removeAttribute("href");
+        dom.reactorWhatsappWrap.hidden = true;
+      }
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.reactorLink && dom.reactorLinkWrap) {
+        dom.reactorLink.href = item.linkUrl;
+        if (dom.reactorLinkText) {
+          dom.reactorLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.reactorLinkWrap.hidden = false;
+      } else if (dom.reactorLink && dom.reactorLinkWrap) {
+        dom.reactorLink.removeAttribute("href");
+        dom.reactorLinkWrap.hidden = true;
+      }
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.reactorScroll) dom.reactorScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.reactorStartBtn) dom.reactorStartBtn.focus();
+      });
+      return;
+    }
+
+    if (dom.reactorStage) {
+      dom.reactorStage.hidden = true;
+    }
+
+    // 00000000000. Vista interactiva "Rompecabezas 3x3 + Carta" (tipoVista: "rompecabezas")
+    if (isPuzzleView(item) && dom.puzzleStage) {
+      dom.modal.dataset.mode = "rompecabezas";
+      dom.modal.setAttribute("aria-labelledby", "puzzle-title");
+      if (dom.letterStage) dom.letterStage.hidden = true;
+      if (dom.polaroidStage) dom.polaroidStage.hidden = true;
+      if (dom.hugStage) dom.hugStage.hidden = true;
+      if (dom.vinylStage) dom.vinylStage.hidden = true;
+      if (dom.jarStage) dom.jarStage.hidden = true;
+      if (dom.slotStage) dom.slotStage.hidden = true;
+      if (dom.gingerStage) dom.gingerStage.hidden = true;
+      if (dom.windowStage) dom.windowStage.hidden = true;
+      if (dom.snowmanStage) dom.snowmanStage.hidden = true;
+      if (dom.clawStage) dom.clawStage.hidden = true;
+      if (dom.colaStage) dom.colaStage.hidden = true;
+      if (dom.radioStage) dom.radioStage.hidden = true;
+      if (dom.nailsStage) dom.nailsStage.hidden = true;
+      dom.puzzleStage.hidden = false;
+      resetPuzzleView();
+
+      if (dom.puzzleEnvelopeDayLabel) dom.puzzleEnvelopeDayLabel.textContent = dayLabelText;
+      if (dom.puzzleDayLabel) dom.puzzleDayLabel.textContent = dayLabelText;
+      if (dom.puzzleSpecialPill) dom.puzzleSpecialPill.hidden = !item.especial;
+
+      if (dom.puzzleTypeBadge) {
+        if (item.tipo) {
+          dom.puzzleTypeBadge.textContent = item.tipo;
+          dom.puzzleTypeBadge.hidden = false;
+        } else {
+          dom.puzzleTypeBadge.hidden = true;
+        }
+      }
+
+      const displayTitle = item.titulo || "Pieza por pieza";
+      if (dom.puzzleTitle) dom.puzzleTitle.textContent = displayTitle;
+      if (dom.puzzleLetterHeading) dom.puzzleLetterHeading.textContent = displayTitle;
+      if (dom.puzzleMessage) dom.puzzleMessage.textContent = item.mensaje;
+
+      if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.puzzleLink && dom.puzzleLinkWrap) {
+        dom.puzzleLink.href = item.linkUrl;
+        if (dom.puzzleLinkText) {
+          dom.puzzleLinkText.textContent = item.linkTexto || "Abrir sorpresa";
+        }
+        dom.puzzleLinkWrap.hidden = false;
+      } else if (dom.puzzleLink && dom.puzzleLinkWrap) {
+        dom.puzzleLink.removeAttribute("href");
+        dom.puzzleLinkWrap.hidden = true;
+      }
+
+      puzzleOrder = createShuffledPuzzleOrder();
+      loadPuzzleSquareImage(item.imagen, displayTitle);
+      renderPuzzleBoard();
+
+      dom.modal.hidden = false;
+      document.body.classList.add("modal-open");
+      starfieldController.sync();
+      if (dom.puzzleScroll) dom.puzzleScroll.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        if (dom.puzzleEnvelopeTrigger) dom.puzzleEnvelopeTrigger.focus();
+      });
+      return;
+    }
+
+    if (dom.puzzleStage) {
+      dom.puzzleStage.hidden = true;
+    }
 
     // 0000000000. Vista interactiva "Estudio de Uñas Navideño" (tipoVista: "unas")
     if (isNailsView(item) && dom.nailsStage) {
@@ -5324,7 +12273,11 @@
         dom.vinylStamp.textContent =
           item.dia === 4
             ? "33 RPM ✦ BALAS PERDIDAS"
-            : `33 RPM ✦ VINILO NOCTURNO · DÍA ${item.dia}`;
+            : item.dia === 21
+              ? "33 RPM ✦ NAVIDAD RESTAURADA · VINILO COMPLETO"
+              : item.dia === 15
+                ? "33 RPM ✦ FRAGMENTO 3/3 · DÍA 15"
+                : `33 RPM ✦ VINILO NOCTURNO · DÍA ${item.dia}`;
       }
 
       const coverSrc = item.portada || item.imagen;
@@ -5334,14 +12287,40 @@
       applyVinylCoverTarget(dom.vinylCover, dom.vinylCoverFallback, coverSrc, coverAlt);
       applyVinylCoverTarget(dom.vinylPeekCover, dom.vinylPeekFallback, coverSrc, coverAlt);
       applyVinylCoverTarget(dom.vinylSleeveCover, dom.vinylSleeveFallback, coverSrc, coverAlt);
+      applyVinylCoverTarget(dom.vinylAlbumCover, dom.vinylAlbumFallback, coverSrc, coverAlt);
+      if (dom.vinylAlbumCover) {
+        dom.vinylAlbumCover.dataset.fallbackTried = "";
+        dom.vinylAlbumCover.dataset.originalSrc = coverSrc || "";
+      }
+
+      if (dom.vinylPrizeTitle) {
+        if (item.premioTitulo) {
+          dom.vinylPrizeTitle.textContent = item.premioTitulo;
+          dom.vinylPrizeTitle.hidden = false;
+        } else {
+          dom.vinylPrizeTitle.textContent = "";
+          dom.vinylPrizeTitle.hidden = true;
+        }
+      }
 
       if (dom.vinylMessage) {
         dom.vinylMessage.textContent = item.mensaje;
         dom.vinylMessage.hidden = !item.mensaje;
       }
 
-      renderVinylFragmentBadge(item.fragmentoVinilo);
+      renderVinylFragmentBadge(item.fragmentoVinilo, {
+        showCompleteSummary: Boolean(item.mostrarViniloCompleto)
+      });
       setupVinylPlayer(item.audio);
+
+      const vinylWaUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+      if (vinylWaUrl && dom.vinylWhatsappBtn && dom.vinylWhatsappWrap) {
+        dom.vinylWhatsappBtn.href = vinylWaUrl;
+        dom.vinylWhatsappWrap.hidden = false;
+      } else if (dom.vinylWhatsappBtn && dom.vinylWhatsappWrap) {
+        dom.vinylWhatsappBtn.removeAttribute("href");
+        dom.vinylWhatsappWrap.hidden = true;
+      }
 
       if (item.linkUrl && isSafeUrl(item.linkUrl) && dom.vinylLink && dom.vinylLinkWrap) {
         dom.vinylLink.href = item.linkUrl;
@@ -5487,12 +12466,48 @@
       dom.polaroidStage.hidden = true;
     }
 
-    // 2. Si el regalo es tipo "Carta", mostramos el sobre interactivo 3D (intacto)
+    // 2. Si el regalo es tipo "Carta" (Día 1 morado, Día 14 navideño + Polaroid, Día 18 pergamino + lacre rojo)
     if (isLetterType(item) && dom.letterStage) {
+      const viewMode = typeof item.tipoVista === "string" ? item.tipoVista.trim().toLowerCase() : "";
+      const letterTheme =
+        viewMode === "sobre-arbol"
+          ? "christmas"
+          : viewMode === "carta"
+            ? "parchment"
+            : "purple";
+
       dom.modal.dataset.mode = "carta";
       dom.modal.setAttribute("aria-labelledby", "letter-title");
+      dom.letterStage.dataset.theme = letterTheme;
       dom.letterStage.hidden = false;
       resetEnvelopeView();
+
+      if (dom.envelopeSceneHint) {
+        dom.envelopeSceneHint.textContent =
+          letterTheme === "christmas"
+            ? "Toca el sello para abrir tu carta"
+            : "Toca el sobre para abrir tu carta 💌";
+      }
+      if (dom.letterWaxSeal) {
+        dom.letterWaxSeal.hidden = letterTheme !== "parchment";
+      }
+      if (dom.letterSubtitle) {
+        if (item.premioTitulo && letterTheme !== "purple") {
+          dom.letterSubtitle.textContent = item.premioTitulo;
+          dom.letterSubtitle.hidden = false;
+        } else {
+          dom.letterSubtitle.textContent = "";
+          dom.letterSubtitle.hidden = true;
+        }
+      }
+      if (dom.letterSign) {
+        dom.letterSign.textContent =
+          letterTheme === "parchment"
+            ? "Siempre tuyo, Erick ♥"
+            : letterTheme === "christmas"
+              ? "🎄 Diciembre contigo"
+              : "Con cariño ♥";
+      }
 
       if (dom.envelopeDayLabel) dom.envelopeDayLabel.textContent = dayLabelText;
       if (dom.letterDayLabel) dom.letterDayLabel.textContent = dayLabelText;
@@ -5501,6 +12516,14 @@
       if (dom.letterMessage) dom.letterMessage.textContent = item.mensaje;
 
       if (item.imagen && dom.letterImage && dom.letterFigure) {
+        const usePolaroid = Boolean(item.pieFoto);
+        dom.letterFigure.classList.toggle("is-polaroid", usePolaroid);
+        if (dom.letterCaption) {
+          dom.letterCaption.textContent = item.pieFoto || "";
+          dom.letterCaption.hidden = !usePolaroid;
+        }
+        dom.letterImage.dataset.fallbackTried = "";
+        dom.letterImage.dataset.originalSrc = item.imagen;
         dom.letterImage.src = item.imagen;
         dom.letterImage.alt = item.titulo || `Imagen del día ${item.dia}`;
         dom.letterFigure.hidden = false;
@@ -5508,6 +12531,13 @@
           dom.letterImage.decode().catch(() => {});
         }
       } else if (dom.letterImage && dom.letterFigure) {
+        dom.letterFigure.classList.remove("is-polaroid");
+        if (dom.letterCaption) {
+          dom.letterCaption.textContent = "";
+          dom.letterCaption.hidden = true;
+        }
+        dom.letterImage.dataset.fallbackTried = "";
+        dom.letterImage.dataset.originalSrc = "";
         dom.letterImage.removeAttribute("src");
         dom.letterImage.alt = "";
         dom.letterFigure.hidden = true;
@@ -5553,16 +12583,60 @@
     }
 
     dom.modalTitle.textContent = item.titulo;
+    if (dom.modalPrizeTitle) {
+      if (item.premioTitulo) {
+        dom.modalPrizeTitle.textContent = item.premioTitulo;
+        dom.modalPrizeTitle.hidden = false;
+      } else {
+        dom.modalPrizeTitle.textContent = "";
+        dom.modalPrizeTitle.hidden = true;
+      }
+    }
     dom.modalMessage.textContent = item.mensaje;
 
     if (item.imagen) {
+      const imgPos =
+        item.imagenPosicion === "top" || item.dia === 19
+          ? "top"
+          : item.imagenPosicion === "bottom"
+            ? "bottom"
+            : "center";
+      const isPolaroid = Boolean(item.pieFoto);
+      dom.modalFigure.classList.toggle("is-polaroid", isPolaroid);
+      if (dom.modalCaption) {
+        dom.modalCaption.textContent = item.pieFoto || "";
+        dom.modalCaption.hidden = !isPolaroid;
+      }
+      dom.modalImage.dataset.fallbackTried = "";
+      dom.modalImage.dataset.originalSrc = item.imagen;
+      dom.modalImage.classList.toggle("is-pos-top", imgPos === "top");
+      dom.modalImage.classList.toggle("is-pos-center", imgPos === "center");
+      dom.modalImage.style.objectPosition = imgPos;
       dom.modalImage.src = item.imagen;
       dom.modalImage.alt = item.titulo || `Imagen del día ${item.dia}`;
       dom.modalFigure.hidden = false;
     } else {
+      dom.modalFigure.classList.remove("is-polaroid");
+      if (dom.modalCaption) {
+        dom.modalCaption.textContent = "";
+        dom.modalCaption.hidden = true;
+      }
+      dom.modalImage.dataset.fallbackTried = "";
+      dom.modalImage.dataset.originalSrc = "";
+      dom.modalImage.classList.remove("is-pos-top", "is-pos-center");
+      dom.modalImage.style.objectPosition = "";
       dom.modalImage.removeAttribute("src");
       dom.modalImage.alt = "";
       dom.modalFigure.hidden = true;
+    }
+
+    const stdWaUrl = buildWhatsAppUrl(item.whatsapp, item.textoWhatsapp);
+    if (stdWaUrl && dom.modalWhatsappBtn && dom.modalWhatsappWrap) {
+      dom.modalWhatsappBtn.href = stdWaUrl;
+      dom.modalWhatsappWrap.hidden = false;
+    } else if (dom.modalWhatsappBtn && dom.modalWhatsappWrap) {
+      dom.modalWhatsappBtn.removeAttribute("href");
+      dom.modalWhatsappWrap.hidden = true;
     }
 
     if (item.linkUrl && isSafeUrl(item.linkUrl)) {
@@ -5608,6 +12682,18 @@
     resetColaView();
     resetRadioView();
     resetNailsView();
+    resetPuzzleView();
+    resetReactorView();
+    resetLokiView();
+    resetWandaView();
+    resetAntmanView();
+    resetSpideyView();
+    resetThorView();
+    resetDoomView();
+    resetSantaView();
+    resetStarPhotoView();
+    resetJackView();
+    resetCoralineView();
 
     if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
       lastFocusedTrigger.focus();
@@ -5758,11 +12844,31 @@
     }
 
     dom.modalImage.addEventListener("error", () => {
+      const orig = dom.modalImage.dataset.originalSrc || "";
+      if (!dom.modalImage.dataset.fallbackTried && orig) {
+        let altSrc = "";
+        if (orig.startsWith("imagenes/")) {
+          altSrc = `assets/img/${orig.slice("imagenes/".length)}`;
+        } else if (orig.startsWith("assets/img/")) {
+          altSrc = `imagenes/${orig.slice("assets/img/".length)}`;
+        }
+        if (altSrc) {
+          dom.modalImage.dataset.fallbackTried = "1";
+          dom.modalImage.src = altSrc;
+          return;
+        }
+      }
       dom.modalFigure.hidden = true;
     });
 
     if (dom.letterImage && dom.letterFigure) {
       dom.letterImage.addEventListener("error", () => {
+        const orig = dom.letterImage.dataset.originalSrc || "";
+        if (!dom.letterImage.dataset.fallbackTried && orig.startsWith("imagenes/")) {
+          dom.letterImage.dataset.fallbackTried = "1";
+          dom.letterImage.src = `assets/img/${orig.slice("imagenes/".length)}`;
+          return;
+        }
         dom.letterFigure.hidden = true;
       });
     }
@@ -5793,6 +12899,64 @@
         if (dom.vinylSleeveFallback) dom.vinylSleeveFallback.hidden = false;
       });
     }
+    if (dom.vinylAlbumCover) {
+      dom.vinylAlbumCover.addEventListener("error", () => {
+        const orig = dom.vinylAlbumCover.dataset.originalSrc || "";
+        if (!dom.vinylAlbumCover.dataset.fallbackTried && orig.startsWith("imagenes/")) {
+          dom.vinylAlbumCover.dataset.fallbackTried = "1";
+          dom.vinylAlbumCover.src = "assets/img/la-mejor-de-las-historias.jpg";
+          return;
+        }
+        dom.vinylAlbumCover.hidden = true;
+        if (dom.vinylAlbumFallback) dom.vinylAlbumFallback.hidden = false;
+      });
+    }
+
+    // Eventos de las vistas nuevas Días 16, 17, 19, 20 y 21
+    if (dom.santaSceneClose) dom.santaSceneClose.addEventListener("click", closeModal);
+    if (dom.santaClose) dom.santaClose.addEventListener("click", closeModal);
+    if (dom.santaDone) dom.santaDone.addEventListener("click", closeModal);
+    if (dom.santaGiftTrigger) dom.santaGiftTrigger.addEventListener("click", handleSantaGiftOpen);
+    if (dom.santaImage && dom.santaPolaroid) {
+      dom.santaImage.addEventListener("error", () => {
+        const orig = dom.santaImage.dataset.originalSrc || "";
+        if (!dom.santaImage.dataset.fallbackTried && orig.startsWith("imagenes/")) {
+          dom.santaImage.dataset.fallbackTried = "1";
+          dom.santaImage.src = `assets/img/${orig.slice("imagenes/".length)}`;
+          return;
+        }
+        dom.santaPolaroid.hidden = true;
+      });
+    }
+
+    if (dom.starphotoSceneClose) dom.starphotoSceneClose.addEventListener("click", closeModal);
+    if (dom.starphotoClose) dom.starphotoClose.addEventListener("click", closeModal);
+    if (dom.starphotoDone) dom.starphotoDone.addEventListener("click", closeModal);
+    if (dom.starphotoTrigger) dom.starphotoTrigger.addEventListener("click", handleStarPhotoReveal);
+    if (dom.starphotoImage && dom.starphotoPolaroid) {
+      dom.starphotoImage.addEventListener("error", () => {
+        const orig = dom.starphotoImage.dataset.originalSrc || "";
+        if (!dom.starphotoImage.dataset.fallbackTried && orig.startsWith("imagenes/")) {
+          dom.starphotoImage.dataset.fallbackTried = "1";
+          dom.starphotoImage.src = `assets/img/${orig.slice("imagenes/".length)}`;
+          return;
+        }
+        dom.starphotoPolaroid.hidden = true;
+      });
+    }
+
+    if (dom.coralineSceneClose) dom.coralineSceneClose.addEventListener("click", closeModal);
+    if (dom.coralineClose) dom.coralineClose.addEventListener("click", closeModal);
+    if (dom.coralineDone) dom.coralineDone.addEventListener("click", closeModal);
+    if (dom.coralineKeyBtn) dom.coralineKeyBtn.addEventListener("click", handleCoralineKeyOpen);
+
+    if (dom.couponClose) dom.couponClose.addEventListener("click", closeModal);
+    if (dom.couponDone) dom.couponDone.addEventListener("click", closeModal);
+
+    if (dom.jackSceneClose) dom.jackSceneClose.addEventListener("click", closeModal);
+    if (dom.jackTrigger) dom.jackTrigger.addEventListener("click", handleJackGiftSnap);
+    if (dom.jackClose) dom.jackClose.addEventListener("click", closeModal);
+    if (dom.jackDone) dom.jackDone.addEventListener("click", closeModal);
 
     if (dom.vinylAudio) {
       const syncVinylDuration = () => {
@@ -5819,16 +12983,21 @@
       });
 
       dom.vinylAudio.addEventListener("ended", () => {
-        if (dom.turntable) dom.turntable.classList.remove("is-playing");
-        if (dom.vinylPlayer) dom.vinylPlayer.classList.remove("is-playing");
-        if (dom.vinylPlayBtn) dom.vinylPlayBtn.setAttribute("aria-label", "Reproducir canción");
-        if (dom.vinylDiscBtn) dom.vinylDiscBtn.setAttribute("aria-label", "Reproducir vinilo");
+        setVinylPlayButtonUI(false);
         dom.vinylAudio.currentTime = 0;
         if (dom.vinylCurrent) dom.vinylCurrent.textContent = "0:00";
         setVinylSeekVisual(0);
+        resumeBgMusicAfterVinyl();
       });
 
       dom.vinylAudio.addEventListener("error", () => {
+        const orig = dom.vinylAudio.dataset.originalSrc || "";
+        if (!dom.vinylAudio.dataset.fallbackTried && orig.startsWith("audio/")) {
+          dom.vinylAudio.dataset.fallbackTried = "1";
+          dom.vinylAudio.src = "assets/audio/la-mejor-de-las-historias.mp3";
+          if (typeof dom.vinylAudio.load === "function") dom.vinylAudio.load();
+          return;
+        }
         markVinylUnavailable();
       });
     }
@@ -6103,10 +13272,153 @@
       });
     }
 
+    // Eventos de la vista en 3 fases: Sobre -> Rompecabezas 3x3 -> Carta (tipoVista: "rompecabezas")
+    if (dom.puzzleEnvelopeClose) dom.puzzleEnvelopeClose.addEventListener("click", closeModal);
+    if (dom.puzzleEnvelopeTrigger) dom.puzzleEnvelopeTrigger.addEventListener("click", handlePuzzleEnvelopeOpen);
+    if (dom.puzzleEnvelopeHint) dom.puzzleEnvelopeHint.addEventListener("click", handlePuzzleEnvelopeOpen);
+    if (dom.puzzleClose) dom.puzzleClose.addEventListener("click", closeModal);
+    if (dom.puzzleDone) dom.puzzleDone.addEventListener("click", closeModal);
+
+    getPuzzleTileElements().forEach((tile, slotIdx) => {
+      if (tile) {
+        tile.addEventListener("click", () => handlePuzzleTileClick(slotIdx));
+      }
+    });
+
+    // Eventos de la vista "El Reactor Arc de Pepper" (tipoVista: "reactor")
+    if (dom.reactorIntroClose) dom.reactorIntroClose.addEventListener("click", closeModal);
+    if (dom.reactorStartBtn) dom.reactorStartBtn.addEventListener("click", handleReactorStartProtocol);
+    if (dom.reactorClose) dom.reactorClose.addEventListener("click", closeModal);
+    if (dom.reactorDone) dom.reactorDone.addEventListener("click", closeModal);
+    if (dom.reactorCoreBtn) dom.reactorCoreBtn.addEventListener("click", handleReactorCoreActivate);
+
+    getReactorCoilElements().forEach((coilBtn, idx) => {
+      if (coilBtn) {
+        coilBtn.addEventListener("click", () => handleReactorCoilTap(idx));
+      }
+    });
+
+    // Eventos de la vista "Reclutamiento de Loki — Juego de Ilusiones" (tipoVista: "loki")
+    if (dom.lokiIntroClose) dom.lokiIntroClose.addEventListener("click", closeModal);
+    if (dom.lokiStartBtn) dom.lokiStartBtn.addEventListener("click", handleLokiStartGame);
+    if (dom.lokiClose) dom.lokiClose.addEventListener("click", closeModal);
+    if (dom.lokiDone) dom.lokiDone.addEventListener("click", closeModal);
+
+    getLokiPortalElements().forEach((portalBtn, idx) => {
+      if (portalBtn) {
+        portalBtn.addEventListener("click", () => handleLokiPortalPick(idx));
+      }
+    });
+
+    // Eventos de la vista "Reescribir la Realidad — WandaVision" (tipoVista: "wanda")
+    if (dom.wandaIntroClose) dom.wandaIntroClose.addEventListener("click", closeModal);
+    if (dom.wandaStartBtn) dom.wandaStartBtn.addEventListener("click", handleWandaStartHex);
+    if (dom.wandaClose) dom.wandaClose.addEventListener("click", closeModal);
+    if (dom.wandaDone) dom.wandaDone.addEventListener("click", closeModal);
+    if (dom.wandaChannelBtn) {
+      dom.wandaChannelBtn.addEventListener("pointerdown", handleWandaPointerDown);
+      dom.wandaChannelBtn.addEventListener("pointerup", handleWandaPointerUp);
+      dom.wandaChannelBtn.addEventListener("pointercancel", handleWandaPointerUp);
+      dom.wandaChannelBtn.addEventListener("click", handleWandaFallbackClick);
+    }
+    window.addEventListener("pointerup", handleWandaPointerUp);
+    window.addEventListener("pointercancel", handleWandaPointerUp);
+
+    // Eventos de la vista "Infiltración en el Firewall de Doom — Ant-Man" (tipoVista: "antman")
+    if (dom.antmanIntroClose) dom.antmanIntroClose.addEventListener("click", closeModal);
+    if (dom.antmanStartBtn) dom.antmanStartBtn.addEventListener("click", handleAntmanStartGame);
+    if (dom.antmanClose) dom.antmanClose.addEventListener("click", closeModal);
+    if (dom.antmanDone) dom.antmanDone.addEventListener("click", closeModal);
+    if (dom.antmanRetryBtn) dom.antmanRetryBtn.addEventListener("click", startAntmanRun);
+
+    if (dom.antmanShrinkBtn) {
+      dom.antmanShrinkBtn.addEventListener("pointerdown", (e) => handleAntmanControlDown("shrink", e));
+      dom.antmanShrinkBtn.addEventListener("pointerup", () => handleAntmanControlUp("shrink"));
+      dom.antmanShrinkBtn.addEventListener("pointercancel", () => handleAntmanControlUp("shrink"));
+      dom.antmanShrinkBtn.addEventListener("click", () => handleAntmanControlFallbackClick("shrink"));
+    }
+    if (dom.antmanGrowBtn) {
+      dom.antmanGrowBtn.addEventListener("pointerdown", (e) => handleAntmanControlDown("grow", e));
+      dom.antmanGrowBtn.addEventListener("pointerup", () => handleAntmanControlUp("grow"));
+      dom.antmanGrowBtn.addEventListener("pointercancel", () => handleAntmanControlUp("grow"));
+      dom.antmanGrowBtn.addEventListener("click", () => handleAntmanControlFallbackClick("grow"));
+    }
+    window.addEventListener("pointerup", () => handleAntmanControlUp(null));
+    window.addEventListener("pointercancel", () => handleAntmanControlUp(null));
+
+    // Eventos de la vista "Defensa de Nueva York — Spider-Man" (tipoVista: "spiderman")
+    if (dom.spideyIntroClose) dom.spideyIntroClose.addEventListener("click", closeModal);
+    if (dom.spideyStartBtn) dom.spideyStartBtn.addEventListener("click", handleSpideyStartGame);
+    if (dom.spideyClose) dom.spideyClose.addEventListener("click", closeModal);
+    if (dom.spideyDone) dom.spideyDone.addEventListener("click", closeModal);
+    if (dom.spideyRetryBtn) dom.spideyRetryBtn.addEventListener("click", startSpideyDefense);
+    if (dom.spideyCanvas) {
+      dom.spideyCanvas.addEventListener("pointerdown", handleSpideyCanvasPointerDown, { passive: false });
+      dom.spideyCanvas.addEventListener("contextmenu", (event) => event.preventDefault());
+    }
+
+    // Eventos de la vista "Romper el Escudo de Latveria — Thor" (tipoVista: "thor")
+    if (dom.thorIntroClose) dom.thorIntroClose.addEventListener("click", closeModal);
+    if (dom.thorStartBtn) dom.thorStartBtn.addEventListener("click", handleThorStartGame);
+    if (dom.thorClose) dom.thorClose.addEventListener("click", closeModal);
+    if (dom.thorDone) dom.thorDone.addEventListener("click", closeModal);
+    if (dom.thorCanvas) {
+      dom.thorCanvas.addEventListener("pointerdown", handleThorBtnPointerDown, { passive: false });
+      dom.thorCanvas.addEventListener("contextmenu", (event) => event.preventDefault());
+    }
+    if (dom.thorTapBtn) {
+      dom.thorTapBtn.addEventListener("pointerdown", handleThorBtnPointerDown, { passive: false });
+      dom.thorTapBtn.addEventListener("click", handleThorBtnFallbackClick);
+    }
+
+    // Eventos de la vista "Batalla Final: Vengadores vs. Doctor Doom" (tipoVista: "doom")
+    if (dom.doomIntroClose) dom.doomIntroClose.addEventListener("click", closeModal);
+    if (dom.doomStartBtn) dom.doomStartBtn.addEventListener("click", handleDoomStartBattle);
+    if (dom.doomClose) dom.doomClose.addEventListener("click", closeModal);
+    if (dom.doomDone) dom.doomDone.addEventListener("click", closeModal);
+    if (dom.doomHeroBtn) dom.doomHeroBtn.addEventListener("click", handleDoomHeroAttack);
+    if (dom.doomSnapBtn) dom.doomSnapBtn.addEventListener("click", handleDoomIronManSnap);
+    if (dom.doomCanvas) {
+      dom.doomCanvas.addEventListener("pointerdown", handleDoomCanvasPointerDown, { passive: false });
+      dom.doomCanvas.addEventListener("contextmenu", (event) => event.preventDefault());
+    }
+    if (dom.doomBeamBtn) {
+      dom.doomBeamBtn.addEventListener("pointerdown", handleDoomBeamBtnPointerDown, { passive: false });
+      dom.doomBeamBtn.addEventListener("click", handleDoomBeamBtnFallbackClick);
+    }
+
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !dom.modal.hidden) {
         closeModal();
         return;
+      }
+      if (!dom.modal.hidden && dom.modal.dataset.mode === "doom") {
+        if (doomBattleState === "phase2" && (event.key === " " || event.key === "Enter") && !event.repeat) {
+          event.preventDefault();
+          handleDoomBeamPush(event);
+          return;
+        }
+      }
+      if (!dom.modal.hidden && dom.modal.dataset.mode === "thor" && thorGameState === "playing") {
+        if ((event.key === " " || event.key === "Enter") && !event.repeat) {
+          event.preventDefault();
+          handleThorChargeTap(event);
+          return;
+        }
+      }
+      if (!dom.modal.hidden && dom.modal.dataset.mode === "antman" && antmanGameState === "playing") {
+        if (event.key === "ArrowDown" && !event.repeat) {
+          event.preventDefault();
+          antmanHeldMode = "shrink";
+          setAntmanSizeMode("shrink", true);
+          return;
+        }
+        if (event.key === "ArrowUp" && !event.repeat) {
+          event.preventDefault();
+          antmanHeldMode = "grow";
+          setAntmanSizeMode("grow", true);
+          return;
+        }
       }
       if (!dom.modal.hidden && dom.modal.dataset.mode === "garra" && !isClawBusy && !isClawWon) {
         if (event.key === "ArrowLeft" && !event.repeat) {
@@ -6126,11 +13438,16 @@
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         stopClawMove();
       }
+      if (event.key === "ArrowDown") {
+        handleAntmanControlUp("shrink");
+      } else if (event.key === "ArrowUp") {
+        handleAntmanControlUp("grow");
+      }
     });
   }
 
   /* ============================================================
-     CAJITA MUSICAL NAVIDEÑA SUAVE (WEB AUDIO API SIN ARCHIVOS)
+     CAJITA MUSICAL NAVIDEÑA SUAVE (ORIGINAL PRE-DOOM — WEB AUDIO API)
      ============================================================ */
   const soundEngine = (() => {
     let audioCtx = null;
@@ -6138,7 +13455,7 @@
     let stepTimer = null;
     let noteIndex = 0;
 
-    // Melodía suave estilo cajita musical invernal (Hz)
+    // Melodía suave estilo cajita musical invernal (Hz) restaurada del calendario original
     const melody = [
       523.25, 659.25, 783.99, 659.25,
       587.33, 783.99, 987.77, 783.99,
@@ -6199,12 +13516,25 @@
       stepTimer = window.setTimeout(tickMelody, 620);
     }
 
+    function syncButtonUI(active) {
+      if (!dom.soundToggle) return;
+      dom.soundToggle.classList.toggle("is-playing", active);
+      dom.soundToggle.setAttribute("aria-pressed", active ? "true" : "false");
+      dom.soundToggle.setAttribute(
+        "aria-label",
+        active ? "Silenciar sonido navideño" : "Activar sonido navideño"
+      );
+    }
+
     function toggle() {
       if (isPlaying) {
         isPlaying = false;
         if (stepTimer !== null) {
           window.clearTimeout(stepTimer);
           stepTimer = null;
+        }
+        if (dom.bgMusic && typeof dom.bgMusic.pause === "function") {
+          dom.bgMusic.pause();
         }
         return false;
       }
@@ -6215,6 +13545,10 @@
       isPlaying = true;
       tickMelody();
       return true;
+    }
+
+    function switchBgTrack() {
+      // Mantenida por compatibilidad con vistas archivadas; la música navideña usa la cajita musical
     }
 
     function playOpenChime() {
@@ -6235,11 +13569,10 @@
         window.clearTimeout(stepTimer);
         stepTimer = null;
       }
-      if (dom.soundToggle) {
-        dom.soundToggle.classList.remove("is-playing");
-        dom.soundToggle.setAttribute("aria-pressed", "false");
-        dom.soundToggle.setAttribute("aria-label", "Activar sonido navideño");
+      if (dom.bgMusic && typeof dom.bgMusic.pause === "function") {
+        dom.bgMusic.pause();
       }
+      syncButtonUI(false);
     }
 
     function playShutterClick() {
@@ -6248,7 +13581,618 @@
       window.setTimeout(() => playBell(980, 0.09, 0.03), 45);
     }
 
-    return { toggle, stop, playOpenChime, playLockedTap, playShutterClick };
+    // Sonido sutil de carga eléctrica del Reactor Arc (Web Audio API sin archivos externos)
+    function playReactorCoilCharge(step = 1) {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const baseFreq = 260 + Math.min(10, Math.max(1, step)) * 54;
+      const osc = ctx.createOscillator();
+      const sub = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(baseFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.48, now + 0.16);
+
+      sub.type = "sine";
+      sub.frequency.setValueAtTime(baseFreq * 0.5, now);
+      sub.frequency.exponentialRampToValueAtTime(baseFreq * 0.9, now + 0.16);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+
+      osc.connect(gain);
+      sub.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      sub.start(now);
+      osc.stop(now + 0.25);
+      sub.stop(now + 0.25);
+    }
+
+    // Encendido futurista completo del núcleo del Reactor Arc (Web Audio API)
+    function playReactorPowerUp() {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const sweep = ctx.createOscillator();
+      const sweepGain = ctx.createGain();
+      sweep.type = "sawtooth";
+      sweep.frequency.setValueAtTime(110, now);
+      sweep.frequency.exponentialRampToValueAtTime(660, now + 0.52);
+
+      sweepGain.gain.setValueAtTime(0.0001, now);
+      sweepGain.gain.exponentialRampToValueAtTime(0.042, now + 0.12);
+      sweepGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.68);
+
+      sweep.connect(sweepGain);
+      sweepGain.connect(ctx.destination);
+      sweep.start(now);
+      sweep.stop(now + 0.72);
+
+      playBell(523.25, 0.9, 0.04);
+      window.setTimeout(() => playBell(659.25, 1.0, 0.042), 110);
+      window.setTimeout(() => playBell(1046.5, 1.25, 0.048), 220);
+    }
+
+    // Sonido mágico sutil al intercambiar ilusiones de Loki (Web Audio API)
+    function playLokiSwap() {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.09);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.028, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.13);
+    }
+
+    // Acierto de ronda contra las ilusiones de Loki (Web Audio API)
+    function playLokiSuccess() {
+      playBell(587.33, 0.45, 0.042);
+      window.setTimeout(() => playBell(880, 0.72, 0.046), 85);
+    }
+
+    // Ilusión fallida: tono travieso descendente (Web Audio API)
+    function playLokiIllusion() {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(380, now);
+      osc.frequency.exponentialRampToValueAtTime(195, now + 0.22);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.042, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.27);
+    }
+
+    // Fanfarria mágica asgardiana al reclutar a Loki (Web Audio API)
+    function playLokiVictory() {
+      playBell(523.25, 0.85, 0.042);
+      window.setTimeout(() => playBell(659.25, 0.9, 0.044), 100);
+      window.setTimeout(() => playBell(783.99, 1.0, 0.046), 200);
+      window.setTimeout(() => playBell(1046.5, 1.35, 0.05), 310);
+    }
+
+    // Pulso de energía de Magia del Caos de Wanda (Web Audio API)
+    function playWandaChannelPulse(era = 1, pct = 0) {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const baseFreq = 210 + (era - 1) * 95 + (Math.min(100, Math.max(0, pct)) / 100) * 140;
+      const osc = ctx.createOscillator();
+      const harm = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(baseFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.32, now + 0.14);
+
+      harm.type = "triangle";
+      harm.frequency.setValueAtTime(baseFreq * 1.5, now);
+      harm.frequency.exponentialRampToValueAtTime(baseFreq * 2.0, now + 0.14);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.038, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
+
+      osc.connect(gain);
+      harm.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      harm.start(now);
+      osc.stop(now + 0.19);
+      harm.stop(now + 0.19);
+    }
+
+    // Cambio de era / destello del Hex (Web Audio API)
+    function playWandaEraShift() {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(180, now);
+      osc.frequency.exponentialRampToValueAtTime(640, now + 0.34);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.035, now + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.4);
+
+      playBell(659.25, 0.55, 0.04);
+    }
+
+    // Explosión carmesí triunfal al reclutar a la Bruja Escarlata (Web Audio API)
+    function playWandaVictory() {
+      playWandaEraShift();
+      window.setTimeout(() => playBell(523.25, 0.9, 0.044), 90);
+      window.setTimeout(() => playBell(659.25, 0.95, 0.046), 190);
+      window.setTimeout(() => playBell(783.99, 1.1, 0.048), 290);
+      window.setTimeout(() => playBell(1046.5, 1.4, 0.052), 400);
+    }
+
+    // Sonido Pym al encogerse a modo Hormiga (barrido ascendente agudo)
+    function playAntmanShrink() {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(1180, now + 0.14);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.042, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.18);
+    }
+
+    // Sonido Pym al agrandarse a Giant-Man (barrido grave potente)
+    function playAntmanGrow() {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(115, now + 0.18);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.21);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.23);
+    }
+
+    // Impacto al destrozar un muro blindado del Firewall como Giant-Man
+    function playAntmanSmash() {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const sub = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.exponentialRampToValueAtTime(48, now + 0.24);
+
+      sub.type = "square";
+      sub.frequency.setValueAtTime(95, now);
+      sub.frequency.exponentialRampToValueAtTime(36, now + 0.2);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+
+      osc.connect(gain);
+      sub.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      sub.start(now);
+      osc.stop(now + 0.28);
+      sub.stop(now + 0.28);
+
+      playBell(659.25, 0.3, 0.036);
+    }
+
+    // Acierto limpio al pasar por debajo de un láser en modo Hormiga
+    function playAntmanPass() {
+      playBell(783.99, 0.28, 0.036);
+      window.setTimeout(() => playBell(1046.5, 0.34, 0.036), 65);
+    }
+
+    // Daño al chocar con tamaño incorrecto
+    function playAntmanHit() {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(92, now + 0.22);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.052, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.26);
+    }
+
+    // Fanfarria cuántica al reclutar a Ant-Man
+    function playAntmanVictory() {
+      playAntmanShrink();
+      window.setTimeout(() => playBell(523.25, 0.75, 0.044), 100);
+      window.setTimeout(() => playBell(659.25, 0.85, 0.046), 195);
+      window.setTimeout(() => playBell(783.99, 1.0, 0.048), 290);
+      window.setTimeout(() => playBell(1046.5, 1.35, 0.052), 395);
+    }
+
+    // Disparo "thwip" de telaraña de Spider-Man (Web Audio API sin archivos externos)
+    function playSpideyThwip() {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(1480, now);
+      osc.frequency.exponentialRampToValueAtTime(340, now + 0.09);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.13);
+    }
+
+    // Impacto / explosión de drone de Doom + campanita ascendente por combo
+    function playSpideyDronePop(combo = 1) {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(68, now + 0.14);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.046, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.18);
+
+      const pitch = Math.min(1320, 560 + Math.max(0, combo - 1) * 58);
+      playBell(pitch, 0.28, 0.036);
+    }
+
+    // Láser enemigo de Doctor Doom al recibir impacto
+    function playSpideyLaserHit() {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(86, now + 0.25);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.056, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.27);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.29);
+    }
+
+    // Fanfarria heroica al reclutar a Spider-Man y salvar Nueva York
+    function playSpideyVictory() {
+      playSpideyThwip();
+      window.setTimeout(() => playBell(523.25, 0.78, 0.044), 95);
+      window.setTimeout(() => playBell(659.25, 0.88, 0.046), 190);
+      window.setTimeout(() => playBell(783.99, 1.0, 0.048), 285);
+      window.setTimeout(() => playBell(1046.5, 1.38, 0.054), 390);
+    }
+
+    // Chispa eléctrica ascendente al cargar el Mjolnir (Web Audio API)
+    function playThorSpark(chargePct = 0) {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const baseFreq = 320 + (Math.min(100, Math.max(0, chargePct)) / 100) * 620;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(baseFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.07);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.04, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.11);
+    }
+
+    // Trueno asgardiano e impacto masivo de rayo sobre el escudo de Latveria (Web Audio API)
+    function playThorThunderStrike(strikeNum = 1) {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const crack = ctx.createOscillator();
+      const rumble = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      crack.type = "sawtooth";
+      crack.frequency.setValueAtTime(980 + strikeNum * 140, now);
+      crack.frequency.exponentialRampToValueAtTime(110, now + 0.24);
+
+      rumble.type = "triangle";
+      rumble.frequency.setValueAtTime(125, now);
+      rumble.frequency.exponentialRampToValueAtTime(42, now + 0.48);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.068, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.52);
+
+      crack.connect(gain);
+      rumble.connect(gain);
+      gain.connect(ctx.destination);
+      crack.start(now);
+      rumble.start(now);
+      crack.stop(now + 0.54);
+      rumble.stop(now + 0.54);
+
+      playBell(587.33 + strikeNum * 95, 0.55, 0.038);
+    }
+
+    // Trueno final + acorde asgardiano al destrozar el escudo de Doctor Doom
+    function playThorVictory() {
+      playThorThunderStrike(3);
+      window.setTimeout(() => playBell(523.25, 0.85, 0.045), 110);
+      window.setTimeout(() => playBell(659.25, 0.95, 0.046), 210);
+      window.setTimeout(() => playBell(783.99, 1.1, 0.048), 310);
+      window.setTimeout(() => playBell(1046.5, 1.45, 0.056), 420);
+    }
+
+    // Portal dorado Avengers al reunir al equipo contra Doctor Doom
+    function playDoomPortalAssemble() {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.42);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.5);
+
+      playBell(523.25, 0.6, 0.04);
+      window.setTimeout(() => playBell(783.99, 0.72, 0.044), 100);
+    }
+
+    // Destrucción de orbe verde de Doctor Doom
+    function playDoomOrbPop() {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(1180, now + 0.09);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.13);
+    }
+
+    // Impacto de Doctor Doom (orbe perdido, trampa roja o contraataque en Fase 2)
+    function playDoomDamageHit() {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.exponentialRampToValueAtTime(62, now + 0.18);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.014);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.22);
+    }
+
+    // Pulso de empuje del Unibeam de Iron Man en el choque de rayos
+    function playDoomBeamPush(pos = 0.5) {
+      const ctx = ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const freq = 280 + Math.min(1, Math.max(0, pos)) * 540;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.3, now + 0.08);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.042, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    }
+
+    // Chasquido "Y yo... soy Iron Man" + fanfarria épica de victoria total
+    function playDoomSnapVictory() {
+      const ctx = ensureContext();
+      if (ctx) {
+        const now = ctx.currentTime;
+        const snap = ctx.createOscillator();
+        const boom = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        snap.type = "triangle";
+        snap.frequency.setValueAtTime(2200, now);
+        snap.frequency.exponentialRampToValueAtTime(260, now + 0.08);
+
+        boom.type = "sine";
+        boom.frequency.setValueAtTime(140, now);
+        boom.frequency.exponentialRampToValueAtTime(38, now + 0.62);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.075, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+
+        snap.connect(gain);
+        boom.connect(gain);
+        gain.connect(ctx.destination);
+        snap.start(now);
+        boom.start(now);
+        snap.stop(now + 0.68);
+        boom.stop(now + 0.68);
+      }
+
+      window.setTimeout(() => playBell(523.25, 0.9, 0.046), 110);
+      window.setTimeout(() => playBell(659.25, 1.0, 0.048), 220);
+      window.setTimeout(() => playBell(783.99, 1.15, 0.05), 330);
+      window.setTimeout(() => playBell(1046.5, 1.55, 0.058), 450);
+    }
+
+    function start() {
+      if (isPlaying) return true;
+      const active = toggle();
+      syncButtonUI(active);
+      return active;
+    }
+
+    return {
+      start,
+      toggle,
+      stop,
+      isActive: () => isPlaying,
+      switchBgTrack,
+      playOpenChime,
+      playLockedTap,
+      playShutterClick,
+      playReactorCoilCharge,
+      playReactorPowerUp,
+      playLokiSwap,
+      playLokiSuccess,
+      playLokiIllusion,
+      playLokiVictory,
+      playWandaChannelPulse,
+      playWandaEraShift,
+      playWandaVictory,
+      playAntmanShrink,
+      playAntmanGrow,
+      playAntmanSmash,
+      playAntmanPass,
+      playAntmanHit,
+      playAntmanVictory,
+      playSpideyThwip,
+      playSpideyDronePop,
+      playSpideyLaserHit,
+      playSpideyVictory,
+      playThorSpark,
+      playThorThunderStrike,
+      playThorVictory,
+      playDoomPortalAssemble,
+      playDoomOrbPop,
+      playDoomDamageHit,
+      playDoomBeamPush,
+      playDoomSnapVictory
+    };
   })();
 
   function bindSoundButton() {
@@ -6265,7 +14209,7 @@
   }
 
   /* ============================================================
-     FONDO ANIMADO "SALÓN GLAM NAVIDEÑO": DESTELLOS DORADO Y ROSA PERLA
+     FONDO ANIMADO "NAVIDAD CLÁSICA": NIEVE CAYENDO Y DESTELLOS DORADOS
      ============================================================ */
   function initStarfield() {
     const canvas = document.getElementById("starfield");
@@ -6274,8 +14218,8 @@
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const palette = ["#FDE047", "#FACC15", "#FBCFE8", "#FFF1F2"];
-    const driftColors = ["#FDE047", "#FBCFE8", "#FFF1F2", "#F472B6"];
+    const palette = ["#FFFDF5", "#FEF3C7", "#FBBF24", "#FDE68A"];
+    const driftColors = ["#FFFFFF", "#FFFDF5", "#FEF3C7", "#FDE68A"];
     const FRAME_INTERVAL = 33; // ~30 fps: suave y fluido para GPU y batería
 
     let width = 0;
@@ -6305,30 +14249,31 @@
 
       const starCount = Math.max(36, Math.min(72, Math.floor((width * height) / 18000)));
       stars = Array.from({ length: starCount }, () => {
-        const isSilver = Math.random() < 0.58;
+        const isCream = Math.random() < 0.52;
         return {
           x: Math.random() * width,
           y: Math.random() * height,
-          radius: isSilver ? 0.65 + Math.random() * 0.95 : 0.75 + Math.random() * 1.0,
-          baseAlpha: isSilver ? 0.22 + Math.random() * 0.36 : 0.24 + Math.random() * 0.34,
+          radius: isCream ? 0.7 + Math.random() * 1.0 : 0.8 + Math.random() * 1.1,
+          baseAlpha: isCream ? 0.24 + Math.random() * 0.36 : 0.26 + Math.random() * 0.36,
           twinkleSpeed: 0.45 + Math.random() * 1.15,
           phase: Math.random() * Math.PI * 2,
-          color: isSilver
+          color: isCream
             ? palette[Math.random() < 0.6 ? 0 : 1]
-            : palette[Math.random() < 0.65 ? 2 : 3]
+            : palette[Math.random() < 0.6 ? 2 : 3]
         };
       });
 
-      const driftCount = Math.max(10, Math.min(18, Math.floor(width / 62)));
+      // Copos de nieve suaves cayendo en el fondo navideño
+      const driftCount = Math.max(26, Math.min(48, Math.floor(width / 22)));
       drifters = Array.from({ length: driftCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        radius: 0.9 + Math.random() * 1.15,
-        speedY: 0.2 + Math.random() * 0.36,
-        swayAmp: 0.14 + Math.random() * 0.26,
-        swaySpeed: 0.38 + Math.random() * 0.6,
+        radius: 1.2 + Math.random() * 2.1,
+        speedY: 0.42 + Math.random() * 0.78,
+        swayAmp: 0.28 + Math.random() * 0.48,
+        swaySpeed: 0.45 + Math.random() * 0.75,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.16 + Math.random() * 0.22,
+        alpha: 0.26 + Math.random() * 0.44,
         color: driftColors[Math.floor(Math.random() * driftColors.length)]
       }));
 
@@ -6410,123 +14355,36 @@
   }
 
   /* ============================================================
-     PANTALLA INICIAL: ENVOLTORIO INTERACTIVO (5 TOQUES)
+     PANTALLA INICIAL FESTIVA: LÍNEA TEMPORAL RESTAURADA (SOLO PARA LA SESIÓN ACTUAL)
      ============================================================ */
-  function isIntroAlreadyOpened() {
-    try {
-      return window.localStorage.getItem(INTRO_STORAGE_KEY) === "true";
-    } catch {
-      return false;
-    }
-  }
-
-  function markIntroOpened() {
-    // En modo prueba (?test=1 o ?intro=1) no ensuciamos el localStorage del link normal
-    if (IS_TEST_MODE || IS_INTRO_FORCED) return;
-    try {
-      window.localStorage.setItem(INTRO_STORAGE_KEY, "true");
-    } catch {
-      // Ignorar si localStorage no está disponible
-    }
-  }
-
   function initGiftIntro() {
     const overlay = dom.giftIntro;
     if (!overlay) return;
-
-    if (!IS_INTRO_FORCED && isIntroAlreadyOpened()) {
-      overlay.remove();
-      document.body.classList.remove("intro-open");
-      return;
-    }
 
     document.documentElement.classList.remove("skip-intro");
     document.body.classList.add("intro-open");
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const dots = dom.giftIntroDots
-      ? Array.from(dom.giftIntroDots.children)
-      : [];
-
-    let taps = 0;
     let isOpening = false;
 
-    if (dom.giftIntroHint) {
-      dom.giftIntroHint.textContent = INTRO_MESSAGES[0];
-    }
-
-    function retriggerClass(el, className) {
-      if (!el) return;
-      el.classList.remove(className);
-      void el.offsetWidth;
-      el.classList.add(className);
-    }
-
-    function spawnIntroSparks(count, minRadius, maxRadius) {
-      if (!dom.giftIntroSparks || prefersReducedMotion) return;
-      const glyphs = ["✦", "✧", "★", "✦", "•"];
-
-      for (let i = 0; i < count; i += 1) {
-        const spark = document.createElement("span");
-        spark.className = "gift-spark";
-        spark.textContent = glyphs[i % glyphs.length];
-
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-        const distance = minRadius + Math.random() * (maxRadius - minRadius);
-        const dx = Math.round(Math.cos(angle) * distance);
-        const dy = Math.round(Math.sin(angle) * distance);
-        const rot = Math.round((Math.random() - 0.5) * 260);
-        const size = Math.round(11 + Math.random() * 12);
-        const dur = Math.round(520 + Math.random() * 380);
-        const scale = (0.85 + Math.random() * 0.65).toFixed(2);
-
-        spark.style.setProperty("--dx", `${dx}px`);
-        spark.style.setProperty("--dy", `${dy}px`);
-        spark.style.setProperty("--rot", `${rot}deg`);
-        spark.style.setProperty("--size", `${size}px`);
-        spark.style.setProperty("--dur", `${dur}ms`);
-        spark.style.setProperty("--scale", scale);
-
-        const removeSpark = () => {
-          if (spark.parentNode) spark.remove();
-        };
-        spark.addEventListener("animationend", removeSpark);
-        window.setTimeout(removeSpark, dur + 120);
-
-        dom.giftIntroSparks.appendChild(spark);
-      }
-    }
-
-    function handleIntroTap() {
+    function handleXmasOpen() {
       if (isOpening) return;
-      taps += 1;
-
-      if (dots[taps - 1]) {
-        dots[taps - 1].classList.add("is-lit");
-      }
-
-      if (taps < INTRO_REQUIRED_TAPS) {
-        overlay.dataset.taps = String(taps);
-        retriggerClass(dom.giftIntroBow, "is-bouncing");
-        retriggerClass(dom.giftIntroTag, "is-swinging");
-
-        if (dom.giftIntroHint) {
-          dom.giftIntroHint.textContent = INTRO_MESSAGES[taps];
-          retriggerClass(dom.giftIntroHint, "is-pop");
-        }
-
-        spawnIntroSparks(7 + taps, 55, 130 + taps * 16);
-        return;
-      }
-
-      // Toque 5: desatar listones/moño, explosión de destellos y abrir puertas
       isOpening = true;
-      overlay.dataset.taps = String(INTRO_REQUIRED_TAPS);
-      markIntroOpened();
-      spawnIntroSparks(20, 75, 220);
+
+      soundEngine.start();
+      soundEngine.playOpenChime();
+      triggerVibrate([24, 22, 48]);
+
+      if (dom.xmasActivateBtn) {
+        dom.xmasActivateBtn.disabled = true;
+      }
+      if (dom.xmasActivateLabel) {
+        dom.xmasActivateLabel.textContent = "✨ ¡FELIZ NAVIDAD!";
+      }
+
       overlay.classList.add("is-opening");
 
-      const finishDelay = prefersReducedMotion ? 30 : 980;
+      const finishDelay = prefersReducedMotion ? 30 : 560;
       window.setTimeout(() => {
         document.body.classList.remove("intro-open");
         overlay.remove();
@@ -6534,25 +14392,16 @@
       }, finishDelay);
     }
 
-    if (dom.giftIntroBow) {
-      dom.giftIntroBow.addEventListener("animationend", () => {
-        dom.giftIntroBow.classList.remove("is-bouncing");
+    if (dom.xmasActivateBtn) {
+      dom.xmasActivateBtn.addEventListener("click", handleXmasOpen);
+      window.requestAnimationFrame(() => {
+        if (!overlay.removed && dom.xmasActivateBtn) {
+          dom.xmasActivateBtn.focus();
+        }
       });
+    } else {
+      overlay.addEventListener("click", handleXmasOpen);
     }
-
-    if (dom.giftIntroTag) {
-      dom.giftIntroTag.addEventListener("animationend", () => {
-        dom.giftIntroTag.classList.remove("is-swinging");
-      });
-    }
-
-    overlay.addEventListener("click", handleIntroTap);
-    overlay.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        handleIntroTap();
-      }
-    });
   }
 
   /* ============================================================

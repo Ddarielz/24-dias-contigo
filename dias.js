@@ -9,7 +9,7 @@
  *    - especial:  true para días especiales (1, 7, 14 y 24), false para el resto.
  *    - titulo:    Título que aparece al abrir el regalo.
  *    - tipo:      Etiqueta del regalo (ej. "Carta", "Cupón", "Sorpresa", "Canción", "Recuerdo").
- *    - tipoVista: (Opcional) "polaroids", "abrazo", "vinilo", "frasco", "tragaperras", "jengibre", "ventana", "muneco", "garra", "cocacola", "radio_vinilo" o "unas" para vistas interactivas especiales.
+ *    - tipoVista: (Opcional) "polaroids", "abrazo", "vinilo", "frasco", "tragaperras", "jengibre", "ventana", "muneco", "garra", "cocacola", "radio_vinilo", "unas", "rompecabezas", "postal", "sobre-arbol", "coraline", "cupon", "carta", "santa-regalo", "foto-estrella", "jack-navidad", "reactor", "loki", "wanda", "antman", "spiderman", "thor" o "doom" para vistas interactivas especiales.
  *    - fragmentoVinilo: (Opcional) 1, 2 o 3 para otorgar un fragmento coleccionable rumbo al Día 23.
  *    - mensaje:   Texto del día. Usa comillas invertidas (`...`) para escribir
  *                 varios párrafos o saltos de línea libremente.
@@ -257,81 +257,166 @@ Quise hacerte este mini estudio porque admiro muchísimo tu talento, la pacienci
   },
   {
     dia: 14,
-    especial: true, // ⭐ Día especial
-    titulo: "Sorpresa del día 14",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
-    imagen: "",
+    especial: false,
+    titulo: "Bajo las luces de diciembre",
+    tipo: "Recuerdo",
+    tipoVista: "sobre-arbol",
+    premioTitulo: "🎄 El verdadero Día 14",
+    imagen: "imagenes/Pino de navidad.jpeg",
+    pieFoto: "Bajo las luces de diciembre ✨",
+    imagenPosicion: "center",
+    mensaje: `¡Sorpresa! Doctor Doom había escondido los regalos reales desde el 14... así que aquí empieza tu maratón navideño de verdad ✨
+
+Quise abrir esta recuperación con esta foto porque me encanta cómo se veía ese árbol enorme iluminado con la catedral atrás, pero más me encanta saber que este diciembre por fin me toca vivir estas noches contigo.
+
+Todo se ve más bonito cuando vas de mi mano ❤️`,
+    whatsapp: "",
+    textoWhatsapp: "",
     linkTexto: "",
     linkUrl: ""
   },
   {
     dia: 15,
-    especial: false,
-    titulo: "Sorpresa del día 15",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
-    imagen: "",
+    especial: true,
+    titulo: "La Mejor de las Historias",
+    cancion: "La Mejor de las Historias",
+    artista: "Alfredo Olivas",
+    tipo: "Vinilo (3/3)",
+    tipoVista: "vinilo",
+    fragmentoVinilo: 3,
+    premioTitulo: "💿 Un pedacito de nuestra canción",
+    imagen: "imagenes/La Mejor de las Historias.jpg",
+    portada: "imagenes/La Mejor de las Historias.jpg",
+    audio: "audio/La Mejor de las Historias.mp3",
+    mensaje: `Recuperaste el verdadero Día 15... y con él un fragmento clave de nuestro vinilo 🎶✨
+
+No necesito tener grandes lujos para darte un detalle que dure para siempre: mientras tengamos canciones que nos hagan pensar el uno en el otro, siempre vamos a tener un lugar al que volver cuando suenen los primeros segundos.
+
+Sigue abriendo los demás, todavía te quedan varias sorpresas hoy ❤️`,
+    whatsapp: "",
+    textoWhatsapp: "",
     linkTexto: "",
     linkUrl: ""
   },
   {
     dia: 16,
     especial: false,
-    titulo: "Sorpresa del día 16",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
+    titulo: "🗝️ La Puerta Secreta",
+    tipo: "Interactivo",
+    tipoVista: "coraline",
+    premioTitulo: "✨ Mucho mejor que el Otro Mundo",
     imagen: "",
+    mensaje: `Dicen que en el Otro Mundo todo parece perfecto... pero yo no cambiaría el nuestro por nada.
+
+Aquí tengo a la niña más bonita, con la mejor risa, amante de Coraline, del pastel de chocolate y de los chihuahuas. Si alguna vez me tocara cruzar un túnel mágico, solo sería para volver a encontrarte a ti.
+
+(Prometo nunca pedirte botones en los ojos, solo que sigas mirándome igual de bonito 💙💛)`,
+    whatsapp: "",
+    textoWhatsapp: "",
     linkTexto: "",
     linkUrl: ""
   },
   {
     dia: 17,
     especial: false,
-    titulo: "Sorpresa del día 17",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
+    titulo: "Vale de consentimiento total",
+    tipo: "Cupón VIP",
+    tipoVista: "cupon",
+    premioTitulo: "💆‍♀️ Modo consentida activado",
     imagen: "",
+    mensaje: `Oficialmente tienes un vale canjeable cuando tú digas (costo $0, valor infinito):
+
+- Sesión completa de masaje en espalda y hombros.
+- Piojito sin límite de tiempo y sin quejas.
+- Cero pendientes: tú solo te acuestas, descansas y te dejas consentir.
+
+Bonus: acompañado de tu pastel de chocolate favorito en cuanto se pueda 🍰🐾
+
+Mándame un mensaje cuando lo quieras cobrar y lo activamos en automático ❤️`,
+    whatsapp: "526624628209",
+    textoWhatsapp: "¡Amor! Voy a querer cobrar pronto mi vale de masaje y piojito del Día 17 💆‍♀️🍰❤️",
     linkTexto: "",
     linkUrl: ""
   },
   {
     dia: 18,
     especial: false,
-    titulo: "Sorpresa del día 18",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
+    titulo: "Una carta guardada para ti",
+    tipo: "Carta",
+    tipoVista: "carta",
+    premioTitulo: "💌 Para leer despacito",
     imagen: "",
+    mensaje: `Mi vida hermosa:
+
+A veces me pongo a pensar en todo lo que ha pasado desde finales de agosto y no puedo evitar sonreír. Te convertiste súper rápido en la persona con la que quiero compartir las cosas buenas, los memes raros, las salidas improvisadas y hasta los días en los que no pasa nada extraordinario.
+
+Gracias por tu paciencia, por tu forma tan linda de querer y por hacerme sentir en casa cada vez que estoy contigo. No siempre tengo todo resuelto ni los regalos más caros, pero sí tienes a alguien que te elige todos los días y que se muere de ganas de seguir armando recuerdos contigo.
+
+Te quiero muchísimo, Alejandra ❤️`,
+    whatsapp: "",
+    textoWhatsapp: "",
     linkTexto: "",
     linkUrl: ""
   },
   {
     dia: 19,
     especial: false,
-    titulo: "Sorpresa del día 19",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
-    imagen: "",
+    titulo: "Tu Santa oficial",
+    tipo: "Foto",
+    tipoVista: "santa-regalo",
+    premioTitulo: "🎅 ¡Ho, ho, ho... feliz diciembre!",
+    imagen: "imagenes/daniel santa.jpeg",
+    pieFoto: "Tu Santa oficial 🎅",
+    imagenPosicion: "top",
+    mensaje: `Tenía que meter un respiro de risas en medio de tanto romanticismo 😂🎅
+
+Aquí tienes a tu Santa oficial, listo para entregar sonrisas y con la mejor mirada de "ya sé quién se portó bien este año" (tú, obvio).
+
+Aunque me tocara ponerme la barba, la peluca y los lentes, mi verdadero regalo navideño no cabía en ningún costal... porque ya lo tengo contigo ❤️`,
+    whatsapp: "",
+    textoWhatsapp: "",
     linkTexto: "",
     linkUrl: ""
   },
   {
     dia: 20,
-    especial: false,
-    titulo: "Sorpresa del día 20",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
-    imagen: "",
+    especial: true,
+    titulo: "Mi foto favorita de esta Navidad",
+    tipo: "Foto",
+    tipoVista: "foto-estrella",
+    premioTitulo: "📸 Navidad HMO contigo",
+    imagen: "imagenes/en el arbol.jpeg",
+    pieFoto: "Navidad HMO contigo ❤️",
+    imagenPosicion: "center",
+    mensaje: `Ahora sí llegamos a la joya de toda la línea temporal restaurada ❤️✨
+
+No me canso de ver esta foto. Tú dándome un beso en la mejilla, las luces atrás, el letrero de Navidad HMO y yo con una cara de paz y felicidad que no se puede fingir (y obviamente con mi suéter navideño haciendo acto de presencia).
+
+Si algún día alguien me pregunta cómo se siente ser afortunado en diciembre, le enseñaría exactamente este momento. Gracias por dejarme vivir la Navidad más bonita de todas a tu lado, mi vida hermosa.
+
+Te amo muchísimo ❤️`,
+    whatsapp: "",
+    textoWhatsapp: "",
     linkTexto: "",
     linkUrl: ""
   },
   {
     dia: 21,
-    especial: false,
-    titulo: "Sorpresa del día 21",
-    tipo: "Sorpresa",
-    mensaje: `Próximamente...`,
+    especial: true,
+    titulo: "¡Navidad Salvada!",
+    tipo: "Especial",
+    tipoVista: "jack-navidad",
+    premioTitulo: "🎃🎄 Al estilo de El Increíble Mundo de Jack",
     imagen: "",
+    mensaje: `¡Llegaste al final del maratón navideño, amor! ✨🎄
+
+Entre derrotar a Doctor Doom y recuperar los 7 días reales, oficialmente salvaste la Navidad mejor que Jack Skellington.
+
+Quedan poquitos días para Nochebuena, pero prepárate... porque el Día 23 se libera una playlist muy especial con tus canciones favoritas y las mías 🎧❤️
+
+Mándame un mensajito cuando termines de abrir todos para saber cuál fue tu favorito (si no fue tu Santa oficial, me ofendo tantito 😂❤️).`,
+    whatsapp: "526624628209",
+    textoWhatsapp: "¡Amor! Ya abrí todo el rush de regalos del 14 al 21 🎄🎃❤️ Me encantaron las fotos, sobre todo la de Navidad HMO 🥺✨",
     linkTexto: "",
     linkUrl: ""
   },
